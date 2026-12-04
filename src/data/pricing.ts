@@ -158,16 +158,16 @@ export const pricingPackages: readonly PricingPackage[] = [
 ];
 
 export const domainHostingOptions = {
-  note: 'Sudah termasuk registrasi domain atas nama klien, konfigurasi DNS, sertifikat SSL HTTPS aktif, serta setup server siap pakai selama 1 tahun.',
+  note: 'Domain & hosting wajib dimiliki agar website bisa online (boleh pakai milik sendiri jika sudah punya, atau wajib beli jika belum ada). Sudah termasuk registrasi domain atas nama klien, konfigurasi DNS, SSL HTTPS aktif, serta setup server siap pakai selama 1 tahun.',
   domains: [
-    { id: 'DOM_COM', name: 'Domain .com', price: 219000, billing: 'per tahun', description: 'Ekstensi global paling dikenal untuk bisnis umum & toko online, termasuk setup DNS.' },
+    { id: 'DOM_COM', name: 'Domain .com', price: 249000, billing: 'per tahun', description: 'Ekstensi global paling dipercaya untuk bisnis & toko online, termasuk setup DNS.' },
   ] as readonly DomainHostingItem[],
   hosting: [
-    { id: 'HOST_BASIC', name: 'Server / Hosting Basic', price: 199000, billing: 'per tahun', description: 'Server cepat + SSL aktif untuk website profil UMKM, menu digital, portofolio, dan katalog.' },
-    { id: 'HOST_BISNIS', name: 'Server / Hosting Bisnis', price: 349000, billing: 'per tahun', description: 'Kapasitas server lega + backup berkala untuk trafik tinggi, banyak foto produk, atau aplikasi custom.' },
+    { id: 'HOST_BASIC', name: 'Server / Hosting Basic', price: 249000, billing: 'per tahun', description: 'Server cepat + SSL aktif untuk website profil UMKM, menu digital, portofolio, dan katalog.' },
+    { id: 'HOST_BISNIS', name: 'Server / Hosting Bisnis', price: 449000, billing: 'per tahun', description: 'Kapasitas server lega + backup berkala untuk trafik tinggi, banyak foto produk, atau aplikasi custom.' },
   ] as readonly DomainHostingItem[],
   bundling: [
-    { id: 'BND_COM', name: 'Bundling .com + Server Basic', price: 349000, billing: 'per tahun', saving: 69000, description: 'Paket siap online hemat: alamat .com sekaligus server aktif & SSL 1 tahun penuh.' },
+    { id: 'BND_COM', name: 'Bundling .com + Server Basic', price: 399000, billing: 'per tahun', saving: 99000, description: 'Paling hemat: beli satuan Rp498.000, bundling langsung Rp399.000 (alamat .com + server aktif & SSL 1 tahun).' },
   ] as readonly DomainHostingItem[],
 } as const;
 

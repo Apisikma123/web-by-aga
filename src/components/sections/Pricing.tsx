@@ -212,7 +212,7 @@ function PackageEstimator() {
 
           <div>
             <label htmlFor="sim-infra" className="block text-sm font-bold text-ink">
-              2. Pilih Domain & Hosting (Tahunan, Terpisah)
+              2. Domain & Hosting (Wajib Jika Belum Punya, Tahunan)
             </label>
             <select
               id="sim-infra"
@@ -220,12 +220,12 @@ function PackageEstimator() {
               onChange={(e) => setInfraId(e.target.value)}
               className="mt-2 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm font-medium text-ink"
             >
-              <option value="NONE">Sudah punya domain/hosting sendiri (Rp0)</option>
               {allInfraChoices.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name} ({formatRupiah(item.price)}/tahun)
                 </option>
               ))}
+              <option value="NONE">Sudah punya domain & hosting aktif sendiri (Rp0)</option>
             </select>
           </div>
 
@@ -332,7 +332,7 @@ export function Pricing() {
           </h2>
           <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-ink-muted sm:text-lg">
             Semua harga paket adalah biaya jasa sekali bayar dengan sistem DP 50% di awal dan pelunasan 50% setelah desain
-            disetujui. Domain dan hosting dibayar terpisah secara transparan.
+            disetujui. Domain dan hosting wajib dimiliki (beli terpisah per tahun jika belum punya).
           </p>
         </div>
 
@@ -421,7 +421,7 @@ export function Pricing() {
                   Biaya Alamat Website & Server (Per Tahun)
                 </h3>
               </div>
-              <p className="text-xs font-medium text-ink-muted">Boleh pakai domain/hosting milik Anda sendiri.</p>
+              <p className="text-xs font-medium text-ink-muted">Wajib beli jika belum punya (boleh pakai milik sendiri jika sudah ada).</p>
             </div>
 
             <div className="mt-6 grid gap-4 lg:grid-cols-3">

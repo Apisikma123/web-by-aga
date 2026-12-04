@@ -48,7 +48,7 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Belum termasuk dalam harga paket jasa. Domain & hosting dibayar terpisah per tahun secara transparan (mulai ${formatRupiah(comDomain?.price ?? 299000)}/tahun untuk .com, atau paket bundling .com + Hosting Basic ${formatRupiah(comBundle?.price ?? 599000)}/tahun). Anda juga boleh memakai domain dan hosting yang sudah dimiliki.`,
+    a: `Belum termasuk dalam harga paket jasa. Domain & hosting wajib ada agar website bisa online: jika belum punya wajib beli terpisah per tahun (Domain .com ${formatRupiah(comDomain?.price ?? 249000)}/tahun, atau paling hemat Bundling .com + Server Basic ${formatRupiah(comBundle?.price ?? 399000)}/tahun). Jika sudah punya sendiri, boleh langsung dipakai.`,
   },
   {
     q: 'Bagaimana sistem pembayaran?',
