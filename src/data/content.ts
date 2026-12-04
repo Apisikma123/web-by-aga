@@ -9,7 +9,8 @@ import {
 
 const prices = pricingPackages.filter((p) => !p.startingFrom).map((p) => p.price);
 const custom = pricingPackages.find((p) => p.startingFrom);
-const comDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_COM');
+const myIdDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_MY_ID');
+const myIdBundle = domainHostingOptions.bundling.find((b) => b.id === 'BND_MY_ID');
 const comBundle = domainHostingOptions.bundling.find((b) => b.id === 'BND_COM');
 
 export const processSteps = [
@@ -48,7 +49,7 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Belum termasuk dalam harga paket jasa. Domain & hosting wajib ada agar website bisa online: jika belum punya wajib beli terpisah per tahun (Domain .com ${formatRupiah(comDomain?.price ?? 249000)}/tahun, atau paling hemat Bundling .com + Server Basic ${formatRupiah(comBundle?.price ?? 399000)}/tahun). Jika sudah punya sendiri, boleh langsung dipakai.`,
+    a: `Belum termasuk dalam harga paket jasa. Domain & hosting wajib ada agar website bisa online: jika belum punya wajib beli terpisah per tahun (opsi hemat mulai ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun untuk .my.id, Bundling .my.id + Server Basic ${formatRupiah(myIdBundle?.price ?? 249000)}/tahun, atau Bundling .com + Server Basic ${formatRupiah(comBundle?.price ?? 399000)}/tahun). Jika sudah punya sendiri, boleh langsung dipakai.`,
   },
   {
     q: 'Bagaimana sistem pembayaran?',

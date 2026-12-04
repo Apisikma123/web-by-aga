@@ -160,6 +160,7 @@ export const pricingPackages: readonly PricingPackage[] = [
 export const domainHostingOptions = {
   note: 'Domain & hosting wajib dimiliki agar website bisa online (boleh pakai milik sendiri jika sudah punya, atau wajib beli jika belum ada). Sudah termasuk registrasi domain atas nama klien, konfigurasi DNS, SSL HTTPS aktif, serta setup server siap pakai selama 1 tahun.',
   domains: [
+    { id: 'DOM_MY_ID', name: 'Domain .my.id', price: 39000, billing: 'per tahun', description: 'Opsi paling hemat untuk UMKM pemula, portofolio, dan link usaha resmi di Indonesia.' },
     { id: 'DOM_COM', name: 'Domain .com', price: 249000, billing: 'per tahun', description: 'Ekstensi global paling dipercaya untuk bisnis & toko online, termasuk setup DNS.' },
   ] as readonly DomainHostingItem[],
   hosting: [
@@ -167,7 +168,8 @@ export const domainHostingOptions = {
     { id: 'HOST_BISNIS', name: 'Server / Hosting Bisnis', price: 449000, billing: 'per tahun', description: 'Kapasitas server lega + backup berkala untuk trafik tinggi, banyak foto produk, atau aplikasi custom.' },
   ] as readonly DomainHostingItem[],
   bundling: [
-    { id: 'BND_COM', name: 'Bundling .com + Server Basic', price: 399000, billing: 'per tahun', saving: 99000, description: 'Paling hemat: beli satuan Rp498.000, bundling langsung Rp399.000 (alamat .com + server aktif & SSL 1 tahun).' },
+    { id: 'BND_MY_ID', name: 'Bundling .my.id + Server Basic', price: 249000, billing: 'per tahun', saving: 39000, description: 'Paling terjangkau: beli satuan Rp288.000, bundling Rp249.000 (serasa gratis domain .my.id setahun).' },
+    { id: 'BND_COM', name: 'Bundling .com + Server Basic', price: 399000, billing: 'per tahun', saving: 99000, description: 'Paling laris: beli satuan Rp498.000, bundling langsung Rp399.000 (alamat .com + server aktif & SSL 1 tahun).' },
   ] as readonly DomainHostingItem[],
 } as const;
 
