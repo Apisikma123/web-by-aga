@@ -1,25 +1,38 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Cpu, Globe, ShoppingBag, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { portfolioItems } from '../../data/portfolio';
 import { priceLabel, pricingPackages, type PackageGroup } from '../../data/pricing';
 import { Container } from '../ui/Container';
+import { Icon3DBadge } from '../ui/Icon3DBadge';
 
 const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item]));
 
-const groups: readonly { title: string; subtitle: string; members: readonly PackageGroup[] }[] = [
+const groups: readonly {
+  title: string;
+  subtitle: string;
+  icon: LucideIcon;
+  tone: 'ivory' | 'petrol' | 'champagne';
+  members: readonly PackageGroup[];
+}[] = [
   {
     title: 'Mulai tampil online',
     subtitle: 'Untuk usaha yang butuh alamat rapi dan kredibel cepat.',
+    icon: Globe,
+    tone: 'ivory',
     members: ['start'],
   },
   {
     title: 'Jualan dan reservasi',
     subtitle: 'Untuk kafe, toko, rental, klinik, dan jasa dengan alur order.',
+    icon: ShoppingBag,
+    tone: 'petrol',
     members: ['sell'],
   },
   {
     title: 'Menyeluruh dan sistem khusus',
     subtitle: 'Profil bisnis plus Google Maps & SEO, hingga aplikasi custom.',
+    icon: Cpu,
+    tone: 'champagne',
     members: ['complete', 'custom'],
   },
 ];
@@ -46,10 +59,15 @@ export function Services() {
                 gi === 2 ? 'bg-forest text-white' : 'border border-line bg-white text-ink'
               }`}
             >
-              <h3 className="font-display text-lg font-bold tracking-tight">{g.title}</h3>
-              <p className={`mt-1.5 text-sm leading-relaxed ${gi === 2 ? 'text-white/75' : 'text-ink-muted'}`}>
-                {g.subtitle}
-              </p>
+              <div className="flex items-start gap-3.5">
+                <Icon3DBadge icon={g.icon} tone={g.tone} size="md" />
+                <div>
+                  <h3 className="font-display text-lg font-bold tracking-tight">{g.title}</h3>
+                  <p className={`mt-1 text-sm leading-relaxed ${gi === 2 ? 'text-white/75' : 'text-ink-muted'}`}>
+                    {g.subtitle}
+                  </p>
+                </div>
+              </div>
 
               <ul className={`mt-6 space-y-5 border-t pt-5 ${gi === 2 ? 'border-white/15' : 'border-line'}`}>
                 {pricingPackages
