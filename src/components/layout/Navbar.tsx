@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { navLinks, siteConfig, waMessages } from '../../config/site';
@@ -6,25 +7,79 @@ import { Container } from '../ui/Container';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
+export function BrandMark({ light = true, className = 'h-5 w-auto' }: { light?: boolean; className?: string }) {
+  return (
+    <svg viewBox="4 3 56 38" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M20.5 10.5L8.5 22L20.5 33.5"
+        stroke={light ? '#faf9f6' : '#0a343f'}
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M43.5 10.5L55.5 22L43.5 33.5"
+        stroke={light ? '#faf9f6' : '#0a343f'}
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M36 6.5L28 37.5"
+        stroke={light ? '#e7c37e' : '#8d5818'}
+        strokeWidth="4.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span
-      className={`font-display flex shrink-0 items-center whitespace-nowrap text-[17px] font-bold tracking-tight ${
+      className={`font-display inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[17px] font-bold tracking-tight ${
         light ? 'text-white' : 'text-ink'
       }`}
     >
-      {siteConfig.name}
+      <BrandMark light={light} className="h-[20px] w-auto" />
+      <span>{siteConfig.name}</span>
     </span>
   );
 }
 
 export function Navbar() {
   const menu = useDisclosure();
+  const ribbonRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ribbonRef.current;
+    if (!el) return;
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      el.style.transform = `scaleX(${p})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/92 text-white backdrop-blur-md">
       <div
-        className="scroll-progress-ribbon pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#166073] via-[#e7c37e] to-[#9a631f]"
+        ref={ribbonRef}
+        className="scroll-progress-ribbon pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#166073] via-[#e7c37e] to-[#9a631f] will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
         aria-hidden="true"
       />
 

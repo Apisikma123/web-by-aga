@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioItems } from '../../data/portfolio';
 import { formatRupiah, paymentTerms, pricingPackages } from '../../data/pricing';
-import { loadGsap, onFirstInteraction } from '../../lib/gsap';
+import { onFirstInteraction } from '../../lib/gsap';
 import { Container } from '../ui/Container';
 
 const startPrice = formatRupiah(Math.min(...pricingPackages.map((p) => p.price)));
@@ -55,13 +55,15 @@ export function Hero() {
     const frameCount = isMobile ? 64 : 94;
 
     const frames: (HTMLImageElement | null)[] = new Array(frameCount).fill(null);
-    const playhead = { frame: 0 };
     let lastDrawn = -1;
     let alive = true;
     let canvasW = 0;
     let canvasH = 0;
     let pumpTimer: number | null = null;
-    let revertGsap: (() => void) | null = null;
+    let rafId = 0;
+    let targetP = 0;
+    let smoothP = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const syncCanvasSize = () => {
       if (!canvas) return;
@@ -115,12 +117,61 @@ export function Hero() {
       ctx2d.drawImage(img, dx, dy, drawW, drawH);
     };
 
-    const syncCanvas = () => {
-      const idx = Math.round(playhead.frame);
+    const currentFrameIndex = () => Math.round(Math.min(1, smoothP / 0.86) * (frameCount - 1));
+
+    const applyProgress = (p: number) => {
+      const idx = Math.round(Math.min(1, p / 0.86) * (frameCount - 1));
       if (idx !== lastDrawn) {
         lastDrawn = idx;
         drawBestFrame(idx);
       }
+      if (reducedMotion) return;
+      if (scrollMediaRef.current) {
+        scrollMediaRef.current.style.transform = `translate3d(0, ${(-12 * p).toFixed(2)}px, 0) scale(${(1 + 0.025 * p).toFixed(4)})`;
+      }
+      if (scrollRayRef.current) {
+        scrollRayRef.current.style.transform = `translate3d(${(4 * p).toFixed(2)}%, ${(3 * p).toFixed(2)}%, 0) scale(${(1 + 0.1 * p).toFixed(4)})`;
+      }
+      if (scrollParticlesRef.current) {
+        scrollParticlesRef.current.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}%, 0) scale(${(1 + 0.06 * p).toFixed(4)})`;
+      }
+      if (scrollCopyRef.current) {
+        const cp = Math.min(1, Math.max(0, (p - 0.06) / 0.66));
+        scrollCopyRef.current.style.transform = `translate3d(0, ${(-42 * cp).toFixed(2)}px, 0)`;
+        scrollCopyRef.current.style.opacity = (1 - 0.86 * cp).toFixed(3);
+      }
+      if (scrollExitRef.current) {
+        const ep = Math.min(1, Math.max(0, (p - 0.72) / 0.28));
+        scrollExitRef.current.style.opacity = ep.toFixed(3);
+      }
+    };
+
+    const readTargetProgress = () => {
+      const sec = sectionRef.current;
+      if (!sec) return 0;
+      const rect = sec.getBoundingClientRect();
+      const maxScroll = sec.offsetHeight - window.innerHeight;
+      if (maxScroll <= 0) return 0;
+      return Math.min(1, Math.max(0, -rect.top / maxScroll));
+    };
+
+    const tick = () => {
+      rafId = 0;
+      if (!alive) return;
+      const diff = targetP - smoothP;
+      if (Math.abs(diff) < 0.0005 || reducedMotion) {
+        smoothP = targetP;
+        applyProgress(smoothP);
+        return;
+      }
+      smoothP += diff * 0.18;
+      applyProgress(smoothP);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      targetP = readTargetProgress();
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
     };
 
     const loadSingle = (idx: number) => {
@@ -131,8 +182,8 @@ export function Hero() {
       im.onload = () => {
         if (!alive) return;
         frames[idx] = im;
-        const cur = Math.round(playhead.frame);
-        if (idx === cur || lastDrawn === -1) {
+        const cur = currentFrameIndex();
+        if (lastDrawn === -1 || Math.abs(idx - cur) <= 6) {
           lastDrawn = cur;
           drawBestFrame(cur);
         }
@@ -141,88 +192,64 @@ export function Hero() {
 
     // Frame 0 memakai gambar preload instan agar canvas siap tanpa request tambahan
     loadSingle(0);
+    targetP = readTargetProgress();
+    smoothP = targetP;
+    applyProgress(smoothP);
 
     const onResize = () => {
       syncCanvasSize();
-      drawBestFrame(Math.round(playhead.frame));
+      targetP = readTargetProgress();
+      smoothP = targetP;
+      drawBestFrame(currentFrameIndex());
+      applyProgress(smoothP);
     };
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
-    // Tunda unduhan 63/93 frame & inisialisasi GSAP ScrollTrigger sampai interaksi pertama agar LCP/TBT mobile 95-100
+    // Tunda unduhan 63/93 frame sampai interaksi pertama agar LCP/TBT mobile tetap 95-100, sementara scrub aktif 0ms
     const cancelInteract = onFirstInteraction(() => {
       if (!alive) return;
 
-      const loadOrder: number[] = [frameCount - 1];
+      const loadOrder: number[] = [];
       const pushUnique = (idx: number) => {
         if (idx > 0 && idx < frameCount && !loadOrder.includes(idx)) loadOrder.push(idx);
       };
-      for (let i = 6; i < frameCount; i += 6) pushUnique(i);
-      for (let i = 3; i < frameCount; i += 3) pushUnique(i);
-      for (let i = 1; i < frameCount - 1; i++) pushUnique(i);
+      // Prioritaskan keyframe merata dari awal sampai akhir agar swipe pertama langsung mulus
+      const step = Math.max(1, Math.floor(frameCount / 6));
+      for (let i = step; i < frameCount; i += step) pushUnique(i);
+      pushUnique(frameCount - 1);
+      for (let i = 4; i < frameCount; i += 4) pushUnique(i);
+      for (let i = 2; i < frameCount; i += 2) pushUnique(i);
+      for (let i = 1; i < frameCount; i++) pushUnique(i);
 
       let cursor = 0;
       const pumpQueue = () => {
         if (!alive || cursor >= loadOrder.length) return;
-        const batch = Math.min(cursor + 4, loadOrder.length);
+        const batch = Math.min(cursor + 6, loadOrder.length);
         for (; cursor < batch; cursor++) {
           loadSingle(loadOrder[cursor]!);
         }
         if (cursor < loadOrder.length) {
-          pumpTimer = window.setTimeout(pumpQueue, 32);
+          pumpTimer = window.setTimeout(pumpQueue, 24);
         }
       };
       pumpQueue();
-
-      void loadGsap().then(({ gsap }) => {
-        if (!alive || !sectionRef.current) return;
-        const mm = gsap.matchMedia();
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          const ctx = gsap.context(() => {
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top top',
-                end: 'bottom bottom',
-                scrub: 0.75,
-                invalidateOnRefresh: true,
-              },
-            });
-
-            tl.to(
-              playhead,
-              {
-                frame: frameCount - 1,
-                ease: 'none',
-                duration: 0.86,
-                onUpdate: syncCanvas,
-              },
-              0
-            )
-              .to(scrollMediaRef.current, { y: -12, scale: 1.025, ease: 'none', duration: 1, force3D: true }, 0)
-              .to(scrollRayRef.current, { xPercent: 4, yPercent: 3, scale: 1.1, opacity: 1, ease: 'none', duration: 1, force3D: true }, 0)
-              .to(scrollParticlesRef.current, { yPercent: -14, scale: 1.06, ease: 'none', duration: 1, force3D: true }, 0)
-              .to(scrollCopyRef.current, { y: -42, opacity: 0.14, ease: 'none', duration: 0.68, force3D: true }, 0.08)
-              .fromTo(scrollExitRef.current, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.28 }, 0.72);
-          }, sectionRef);
-          return () => ctx.revert();
-        });
-        revertGsap = () => mm.revert();
-      });
     });
 
     return () => {
       alive = false;
       cancelInteract();
       if (pumpTimer !== null) clearTimeout(pumpTimer);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      revertGsap?.();
     };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[220svh] bg-[#041217] sm:h-[245vh]"
+      className="relative h-[185svh] bg-[#041217] sm:h-[235vh]"
       aria-labelledby="hero-title"
     >
       <div className="sticky top-0 isolate flex h-[100svh] w-full flex-col justify-between overflow-hidden pb-6 pt-22 text-white sm:pb-8 sm:pt-26">

@@ -87,7 +87,6 @@
 
   body {
     @apply bg-paper font-sans text-ink;
-    overflow-x: clip;
   }
 
   :focus-visible {
@@ -143,21 +142,6 @@
   @keyframes hero-particle-float {
     from { opacity: 0.28; transform: translate3d(0, 0, 0); }
     to { opacity: 0.9; transform: translate3d(var(--p-dx, 8px), var(--p-dy, -24px), 0); }
-  }
-}
-
-/* Reading progress bar (GPU Scroll-Driven, section choreography ditangani GSAP ScrollTrigger) */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress-ribbon {
-      animation: progress-ribbon linear both;
-      animation-timeline: scroll(root);
-    }
-
-    @keyframes progress-ribbon {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
   }
 }
 
