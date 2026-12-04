@@ -1,4 +1,7 @@
-import { Bag, Cpu, GlobeHemisphereEast, type Icon as PhosphorIcon } from '@phosphor-icons/react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import { Bag } from '@phosphor-icons/react/dist/ssr/Bag';
+import { Cpu } from '@phosphor-icons/react/dist/ssr/Cpu';
+import { GlobeHemisphereEast } from '@phosphor-icons/react/dist/ssr/GlobeHemisphereEast';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { portfolioItems } from '../../data/portfolio';

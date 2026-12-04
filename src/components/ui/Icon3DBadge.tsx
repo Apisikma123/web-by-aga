@@ -1,5 +1,5 @@
 import { useRef, type PointerEvent } from 'react';
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
 
 type BadgeTone = 'petrol' | 'champagne' | 'ivory' | 'obsidian';
 type BadgeSize = 'sm' | 'md' | 'lg';

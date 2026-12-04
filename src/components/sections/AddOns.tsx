@@ -1,13 +1,11 @@
-import {
-  ChartLineUp,
-  MagnifyingGlass,
-  MapPinArea,
-  Megaphone,
-  ShieldCheck,
-  SlidersHorizontal,
-  TrendUp,
-  type Icon as PhosphorIcon,
-} from '@phosphor-icons/react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import { ChartLineUp } from '@phosphor-icons/react/dist/ssr/ChartLineUp';
+import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
+import { MapPinArea } from '@phosphor-icons/react/dist/ssr/MapPinArea';
+import { Megaphone } from '@phosphor-icons/react/dist/ssr/Megaphone';
+import { ShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
+import { SlidersHorizontal } from '@phosphor-icons/react/dist/ssr/SlidersHorizontal';
+import { TrendUp } from '@phosphor-icons/react/dist/ssr/TrendUp';
 import { formatRupiah, pricingAddons } from '../../data/pricing';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';

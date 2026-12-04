@@ -1,4 +1,7 @@
-import { Globe as PhGlobe, HardDrives, Package as PhPackage, type Icon as PhosphorIcon } from '@phosphor-icons/react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import { Globe as PhGlobe } from '@phosphor-icons/react/dist/ssr/Globe';
+import { HardDrives } from '@phosphor-icons/react/dist/ssr/HardDrives';
+import { Package as PhPackage } from '@phosphor-icons/react/dist/ssr/Package';
 import { ArrowUpRight, Calculator, Check, Globe } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';

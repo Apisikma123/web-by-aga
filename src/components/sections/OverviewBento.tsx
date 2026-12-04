@@ -1,4 +1,6 @@
-import { DeviceMobile, ShieldCheck as PhShieldCheck, Storefront } from '@phosphor-icons/react';
+import { DeviceMobile } from '@phosphor-icons/react/dist/ssr/DeviceMobile';
+import { ShieldCheck as PhShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
+import { Storefront } from '@phosphor-icons/react/dist/ssr/Storefront';
 import {
   ArrowUpRight,
   Check,

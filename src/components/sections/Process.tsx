@@ -1,11 +1,9 @@
-import {
-  ChatsCircle,
-  CheckCircle,
-  Handshake,
-  PaintBrushBroad,
-  RocketLaunch,
-  type Icon as PhosphorIcon,
-} from '@phosphor-icons/react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import { ChatsCircle } from '@phosphor-icons/react/dist/ssr/ChatsCircle';
+import { CheckCircle } from '@phosphor-icons/react/dist/ssr/CheckCircle';
+import { Handshake } from '@phosphor-icons/react/dist/ssr/Handshake';
+import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
+import { RocketLaunch } from '@phosphor-icons/react/dist/ssr/RocketLaunch';
 import { CircleCheck } from 'lucide-react';
 import { processSteps, terms } from '../../data/content';
 import { Container } from '../ui/Container';
