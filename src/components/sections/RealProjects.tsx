@@ -127,21 +127,17 @@ export function RealProjects() {
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) => {
-            const lead = active === 'Semua' && idx === 0;
-            return (
-              <article
-                key={item.id}
-                data-proj-card={idx % 6}
-                className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-base hover:-translate-y-0.5 ${
-                  lead ? 'sm:col-span-2 lg:col-span-2 lg:grid lg:grid-cols-[1.15fr_0.85fr]' : ''
+          {items.map((item, idx) => (
+            <article
+              key={item.id}
+              data-proj-card={idx % 6}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-base hover:-translate-y-0.5"
+            >
+              <div
+                className={`aspect-[16/10] w-full overflow-hidden border-b border-line bg-paper ${
+                  item.isMobile ? 'flex items-center justify-center p-3' : ''
                 }`}
               >
-                <div
-                  className={`w-full overflow-hidden bg-paper ${
-                    lead ? 'aspect-[16/10] border-b border-line lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r' : 'aspect-[16/10] border-b border-line'
-                  } ${item.isMobile ? 'flex items-center justify-center p-3' : ''}`}
-                >
                 <div data-proj-media className={item.isMobile ? 'h-full' : 'h-full w-full'}>
                   {item.isMobile ? (
                     <img
@@ -187,10 +183,9 @@ export function RealProjects() {
                     <span className="text-xs font-medium text-ink-muted">{item.status}</span>
                   )}
                 </div>
-                </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </Container>
     </section>
