@@ -32,6 +32,8 @@ export interface DomainHostingItem {
   readonly billing: 'per tahun';
   readonly description: string;
   readonly saving?: number;
+  readonly badge?: string;
+  readonly customPriceLabel?: string;
 }
 
 export const pricingMeta = {
@@ -160,16 +162,87 @@ export const pricingPackages: readonly PricingPackage[] = [
 export const domainHostingOptions = {
   note: 'Domain & hosting wajib dimiliki agar website bisa online (boleh pakai milik sendiri jika sudah punya, atau wajib beli jika belum ada). Sudah termasuk registrasi domain atas nama klien, konfigurasi DNS, SSL HTTPS aktif, serta setup server siap pakai selama 1 tahun.',
   domains: [
-    { id: 'DOM_MY_ID', name: 'Domain .my.id', price: 39000, billing: 'per tahun', description: 'Opsi paling hemat untuk UMKM pemula, portofolio, dan link usaha resmi di Indonesia.' },
-    { id: 'DOM_COM', name: 'Domain .com', price: 249000, billing: 'per tahun', description: 'Ekstensi global paling dipercaya untuk bisnis & toko online, termasuk setup DNS.' },
+    {
+      id: 'DOM_MY_ID',
+      name: 'Domain .my.id',
+      price: 39000,
+      billing: 'per tahun',
+      description: 'Opsi paling hemat untuk UMKM pemula, portofolio personal, dan link usaha resmi Indonesia.',
+    },
+    {
+      id: 'DOM_COM',
+      name: 'Domain .com',
+      price: 249000,
+      billing: 'per tahun',
+      badge: 'Paling Populer',
+      description: 'Ekstensi global paling dipercaya dan mudah diingat calon pelanggan di Google.',
+    },
+    {
+      id: 'DOM_ID',
+      name: 'Domain .id / .co.id',
+      price: 349000,
+      billing: 'per tahun',
+      description: 'Ekstensi resmi Indonesia untuk kredibilitas PT/CV, kontraktor, dan kebutuhan tender (.co.id butuh legalitas).',
+    },
+    {
+      id: 'DOM_CUSTOM',
+      name: 'Ekstensi Lain (.org / .net / .store)',
+      price: 0,
+      billing: 'per tahun',
+      customPriceLabel: 'Cek via WA',
+      description: 'Ingin ekstensi khusus sesuai merek? Harga mengikuti tarif registrar resmi saat cek ketersediaan.',
+    },
   ] as readonly DomainHostingItem[],
   hosting: [
-    { id: 'HOST_BASIC', name: 'Server / Hosting Basic', price: 249000, billing: 'per tahun', description: 'Server cepat + SSL aktif untuk website profil UMKM, menu digital, portofolio, dan katalog.' },
-    { id: 'HOST_BISNIS', name: 'Server / Hosting Bisnis', price: 449000, billing: 'per tahun', description: 'Kapasitas server lega + backup berkala untuk trafik tinggi, banyak foto produk, atau aplikasi custom.' },
+    {
+      id: 'HOST_STARTER',
+      name: 'Server Starter',
+      price: 199000,
+      billing: 'per tahun',
+      description: 'Untuk 1 halaman ringan (Website Mini / Menu QR), kapasitas foto terbatas, tanpa backup otomatis.',
+    },
+    {
+      id: 'HOST_MEDIUM',
+      name: 'Server Medium',
+      price: 349000,
+      billing: 'per tahun',
+      description: 'Untuk profil usaha & portofolio standar, kapasitas sedang, SSL aktif, dan backup bulanan.',
+    },
+    {
+      id: 'HOST_PRO',
+      name: 'Server Pro Bisnis',
+      price: 399000,
+      billing: 'per tahun',
+      badge: 'Cuma +Rp50rb dari Medium',
+      description: 'Kapasitas 2x lebih lega untuk foto HD & katalog banyak, kencang saat trafik iklan, SSL, plus backup mingguan.',
+    },
   ] as readonly DomainHostingItem[],
   bundling: [
-    { id: 'BND_MY_ID', name: 'Bundling .my.id + Server Basic', price: 249000, billing: 'per tahun', saving: 39000, description: 'Paling terjangkau: beli satuan Rp288.000, bundling Rp249.000 (serasa gratis domain .my.id setahun).' },
-    { id: 'BND_COM', name: 'Bundling .com + Server Basic', price: 399000, billing: 'per tahun', saving: 99000, description: 'Paling laris: beli satuan Rp498.000, bundling langsung Rp399.000 (alamat .com + server aktif & SSL 1 tahun).' },
+    {
+      id: 'BND_MY_ID',
+      name: 'Bundling .my.id + Starter',
+      price: 219000,
+      billing: 'per tahun',
+      saving: 19000,
+      description: 'Paket mulai paling ekonomis agar usaha langsung punya alamat web & server aktif 1 tahun.',
+    },
+    {
+      id: 'BND_COM_MED',
+      name: 'Bundling .com + Medium',
+      price: 529000,
+      billing: 'per tahun',
+      saving: 69000,
+      description: 'Alamat .com + Server Medium siap pakai (satuan Rp598.000).',
+    },
+    {
+      id: 'BND_COM_PRO',
+      name: 'Bundling .com + Pro Bisnis',
+      price: 549000,
+      billing: 'per tahun',
+      saving: 99000,
+      badge: 'Paling Worth It · +Rp20rb saja',
+      description: 'Cuma nambah Rp20.000/tahun dari Medium, langsung dapat .com + Server Pro 2x lega + backup mingguan & SSL.',
+    },
   ] as readonly DomainHostingItem[],
 } as const;
 

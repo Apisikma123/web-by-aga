@@ -124,15 +124,30 @@ function InfraColumn({
             <div className="flex items-baseline justify-between gap-3">
               <span className="font-semibold text-ink">{item.name}</span>
               <span className="shrink-0 text-sm font-bold text-forest tabular-nums">
-                {formatRupiah(item.price)}
-                <span className="text-xs font-normal text-ink-muted"> / thn</span>
+                {item.customPriceLabel ? (
+                  item.customPriceLabel
+                ) : (
+                  <>
+                    {formatRupiah(item.price)}
+                    <span className="text-xs font-normal text-ink-muted"> / thn</span>
+                  </>
+                )}
               </span>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-ink-muted">{item.description}</p>
-            {item.saving && (
-              <span className="mt-2 inline-flex rounded-full bg-forest px-2.5 py-0.5 text-[11px] font-semibold text-lime">
-                Hemat {formatRupiah(item.saving)}
-              </span>
+            {(item.saving || item.badge) && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {item.saving && (
+                  <span className="inline-flex rounded-full bg-forest px-2.5 py-0.5 text-[11px] font-semibold text-lime">
+                    Hemat {formatRupiah(item.saving)}
+                  </span>
+                )}
+                {item.badge && (
+                  <span className="inline-flex rounded-full bg-lime/35 px-2.5 py-0.5 text-[11px] font-bold text-forest">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
             )}
           </li>
         ))}
@@ -143,7 +158,7 @@ function InfraColumn({
 
 function PackageEstimator() {
   const [pkgId, setPkgId] = useState(pricingPackages[0]!.id);
-  const [infraId, setInfraId] = useState<string>('BND_COM');
+  const [infraId, setInfraId] = useState<string>('BND_COM_PRO');
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
 
   const selectedPkg = pricingPackages.find((p) => p.id === pkgId) ?? pricingPackages[0]!;
@@ -168,7 +183,11 @@ function PackageEstimator() {
 
   const estimateSummary = [
     `- Paket: ${selectedPkg.name} (${priceLabel(selectedPkg)})`,
-    `- Domain/Hosting: ${selectedInfra ? `${selectedInfra.name} (${formatRupiah(selectedInfra.price)}/thn)` : 'Sudah ada / sediakan sendiri'}`,
+    `- Domain/Hosting: ${
+      selectedInfra
+        ? `${selectedInfra.name} (${selectedInfra.customPriceLabel ?? `${formatRupiah(selectedInfra.price)}/thn`})`
+        : 'Sudah ada / sediakan sendiri'
+    }`,
     activeAddons.length > 0
       ? `- Add-on: ${activeAddons.map((a) => `${a.name} (${formatRupiah(a.price)})`).join(', ')}`
       : '- Add-on: Tidak ada',
@@ -222,7 +241,7 @@ function PackageEstimator() {
             >
               {allInfraChoices.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.name} ({formatRupiah(item.price)}/tahun)
+                  {item.name} ({item.customPriceLabel ?? `${formatRupiah(item.price)}/tahun`})
                 </option>
               ))}
               <option value="NONE">Sudah punya domain & hosting aktif sendiri (Rp0)</option>
@@ -289,7 +308,11 @@ function PackageEstimator() {
               <div className="flex justify-between gap-4 border-t border-white/15 pt-3">
                 <dt className="text-white/80">Domain & Server (tahunan)</dt>
                 <dd className="font-semibold tabular-nums">
-                  {infraAmount > 0 ? `${formatRupiah(infraAmount)}/thn` : 'Rp0 (mandiri)'}
+                  {selectedInfra?.customPriceLabel
+                    ? selectedInfra.customPriceLabel
+                    : infraAmount > 0
+                      ? `${formatRupiah(infraAmount)}/thn`
+                      : 'Rp0 (mandiri)'}
                 </dd>
               </div>
               {monthlyAddonTotal > 0 && (
