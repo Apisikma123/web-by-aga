@@ -9,7 +9,7 @@ const linkClass = 'text-white/70 transition-base hover:text-white';
 
 export function Footer() {
   return (
-    <footer className="bg-forest text-white">
+    <footer className="bg-forest pb-[env(safe-area-inset-bottom)] text-white">
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-4">
           <Logo light />

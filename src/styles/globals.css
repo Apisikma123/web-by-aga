@@ -82,11 +82,21 @@
   html {
     scroll-padding-top: 5.5rem;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
 
   body {
     @apply bg-paper font-sans text-ink;
+    -webkit-tap-highlight-color: transparent;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   :focus-visible {
@@ -142,6 +152,22 @@
   @keyframes hero-particle-float {
     from { opacity: 0.28; transform: translate3d(0, 0, 0); }
     to { opacity: 0.9; transform: translate3d(var(--p-dx, 8px), var(--p-dy, -24px), 0); }
+  }
+}
+
+.ios-preview-frame {
+  scrollbar-width: none;
+}
+
+.ios-preview-frame::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 

@@ -1,6 +1,8 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Monitor, Smartphone, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { waMessages } from '../../config/site';
+import { IPhoneDeviceShell } from './DeviceFrames';
 import { WhatsAppLink } from './WhatsAppLink';
 
 const demoNav = [
@@ -25,73 +27,165 @@ export function DemoBar({ title }: DemoBarProps) {
   const [searchParams] = useSearchParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const [iphoneMode, setIphoneMode] = useState(false);
+
+  const isShotMode = searchParams.get('shot') === '1';
+
+  useEffect(() => {
+    if (!isShotMode) return;
+    document.documentElement.classList.add('ios-preview-frame');
+    return () => document.documentElement.classList.remove('ios-preview-frame');
+  }, [isShotMode]);
+
+  useEffect(() => {
+    setIphoneMode(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!iphoneMode) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIphoneMode(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [iphoneMode]);
 
   if (searchParams.get('shot') === '1') {
     return null;
   }
 
   return (
-    <aside
-      aria-label="Navigasi konsep demo"
-      className="sticky top-0 z-50 border-b border-white/10 bg-[#06181e] text-xs text-white sm:text-sm"
-    >
-      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
-        <Link
-          to="/#contoh"
-          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-white/85 transition-base hover:text-[#e7c37e]"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          <span className="hidden sm:inline">Kembali ke Web by Aga</span>
-          <span className="sm:hidden">Kembali</span>
-        </Link>
+    <>
+      <aside
+        aria-label="Navigasi konsep demo"
+        className="sticky top-0 z-50 border-b border-white/12 bg-[#06181e]/88 pt-[env(safe-area-inset-top)] text-xs text-white backdrop-blur-xl backdrop-saturate-150 sm:text-sm"
+      >
+        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
+          <Link
+            to="/#contoh"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-white/85 transition-base hover:text-[#e7c37e]"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Kembali ke Web by Aga</span>
+            <span className="sm:hidden">Kembali</span>
+          </Link>
 
-        <nav aria-label="Pindah demo jenis usaha" className="no-scrollbar hidden items-center gap-1 overflow-x-auto xl:flex">
-          {demoNav.map((item) => {
-            const active = pathname === item.path;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                aria-current={active ? 'page' : undefined}
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-base ${
-                  active
-                    ? 'bg-white/15 text-[#e7c37e]'
-                    : 'text-white/70 hover:bg-white/8 hover:text-white'
+          <nav
+            aria-label="Pindah demo jenis usaha"
+            className="no-scrollbar hidden items-center gap-1 overflow-x-auto xl:flex"
+          >
+            {demoNav.map((item) => {
+              const active = pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-base ${
+                    active ? 'bg-white/15 text-[#e7c37e]' : 'text-white/70 hover:bg-white/8 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            {/* Desktop / iPhone Live Preview Toggle (md+) */}
+            <div
+              role="group"
+              aria-label="Mode tampilan layar"
+              className="hidden items-center rounded-full border border-white/15 bg-white/8 p-0.5 md:inline-flex"
+            >
+              <button
+                type="button"
+                onClick={() => setIphoneMode(false)}
+                aria-pressed={!iphoneMode}
+                title="Tampilan Desktop"
+                className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-base ${
+                  !iphoneMode ? 'bg-white text-[#06181e]' : 'text-white/75 hover:text-white'
                 }`}
               >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+                <Monitor className="size-3.5" aria-hidden="true" />
+                <span className="hidden lg:inline">Desktop</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setIphoneMode(true)}
+                aria-pressed={iphoneMode}
+                title="Pratinjau iPhone 16 Pro (390px)"
+                className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-base ${
+                  iphoneMode ? 'bg-[#e7c37e] text-[#06181e]' : 'text-white/75 hover:text-white'
+                }`}
+              >
+                <Smartphone className="size-3.5" aria-hidden="true" />
+                <span>iPhone</span>
+              </button>
+            </div>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="demo-switcher" className="sr-only">
-            Pilih demo usaha
-          </label>
-          <select
-            id="demo-switcher"
-            value={pathname}
-            onChange={(e) => navigate(e.target.value)}
-            className="h-8 max-w-[165px] rounded-full border border-white/20 bg-[#0a252e] px-2.5 text-xs font-medium text-white xl:hidden"
-          >
-            {demoNav.map((item) => (
-              <option key={item.path} value={item.path}>
-                {item.label}
-              </option>
-            ))}
-          </select>
+            <label htmlFor="demo-switcher" className="sr-only">
+              Pilih demo usaha
+            </label>
+            <select
+              id="demo-switcher"
+              value={pathname}
+              onChange={(e) => navigate(e.target.value)}
+              className="h-8 max-w-[155px] rounded-full border border-white/20 bg-[#0a252e] px-2.5 text-xs font-medium text-white xl:hidden"
+            >
+              {demoNav.map((item) => (
+                <option key={item.path} value={item.path}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
 
-          <WhatsAppLink
-            previewOnEmpty
-            message={waMessages.demo(title)}
-            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-lime px-3 text-xs font-semibold text-navy transition-base hover:bg-[#f0d195] sm:px-3.5"
-          >
-            <span className="hidden sm:inline">Pesan Konsep Serupa</span>
-            <span className="sm:hidden">Pesan</span>
-          </WhatsAppLink>
+            <WhatsAppLink
+              previewOnEmpty
+              message={waMessages.demo(title)}
+              className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-lime px-3 text-xs font-semibold text-navy transition-base hover:bg-[#f0d195] sm:px-3.5"
+            >
+              <span className="hidden sm:inline">Pesan Konsep Serupa</span>
+              <span className="sm:hidden">Pesan</span>
+            </WhatsAppLink>
+          </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+
+      {/* Interactive iPhone 16 Pro Preview Stage (works across all 11 demo routes) */}
+      {iphoneMode && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Pratinjau iPhone untuk ${title}`}
+          className="fixed inset-x-0 bottom-0 top-12 z-40 flex flex-col items-center justify-center overflow-y-auto bg-[#071419]/92 px-4 py-6 backdrop-blur-xl"
+        >
+          <div className="mb-3 flex w-full max-w-[390px] items-center justify-between text-xs text-white/80">
+            <span className="font-semibold text-white">Pratinjau Interaktif iPhone (390 x 844)</span>
+            <button
+              type="button"
+              onClick={() => setIphoneMode(false)}
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+              Tutup
+            </button>
+          </div>
+
+          <IPhoneDeviceShell>
+            <iframe
+              src={`${pathname}?shot=1`}
+              title={`Simulasi iPhone ${title}`}
+              className="h-full w-full border-0 bg-white"
+            />
+          </IPhoneDeviceShell>
+        </div>
+      )}
+    </>
   );
 }

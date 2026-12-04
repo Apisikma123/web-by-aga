@@ -75,7 +75,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/92 text-white backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/85 pt-[env(safe-area-inset-top)] text-white backdrop-blur-xl backdrop-saturate-150">
       <div
         ref={ribbonRef}
         className="scroll-progress-ribbon pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#166073] via-[#e7c37e] to-[#9a631f] will-change-transform"
