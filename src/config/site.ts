@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
   owner: 'Muhammad Aga Putra',
   tagline: 'Jasa Pembuatan Website',
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') ?? '',
-  whatsappNumber: '',
+  whatsappNumber: '6285169084136',
 };
 
 export const navLinks = [
