@@ -1,0 +1,59 @@
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { RootLayout } from './components/layout/RootLayout';
+import { Home } from './pages/Home';
+
+const demos = {
+  interior: lazy(() => import('./pages/demos/Interior')),
+  photography: lazy(() => import('./pages/demos/Photography')),
+  wedding: lazy(() => import('./pages/demos/Wedding')),
+  contractor: lazy(() => import('./pages/demos/Contractor')),
+  catalog: lazy(() => import('./pages/demos/Catalog')),
+};
+
+function ScrollManager() {
+  const location = useLocation();
+  const isFirst = useRef(true);
+
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      isFirst.current = false;
+      return;
+    }
+    if (isFirst.current) {
+      isFirst.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  return null;
+}
+
+export function AppRoutes() {
+  return (
+    <>
+      <ScrollManager />
+      <Suspense fallback={<div className="min-h-[100dvh]" />}>
+        <Routes>
+          <Route element={<RootLayout />}>
+            <Route index element={<Home />} />
+          </Route>
+          {Object.entries(demos).map(([slug, Demo]) => (
+            <Route key={slug} path={`demo/${slug}`} element={<Demo />} />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  /* Palette Petrol-Teal, Champagne Gold & Pearl Ivory — harmonis dengan Hero Video (WCAG AA >= 4.5:1) */
+  --color-forest: #0a343f;
+  --color-forest-soft: #134a59;
+  --color-navy: #0a343f;
+  --color-navy-soft: #134a59;
+  --color-blue: #0f4f5f;
+  --color-blue-deep: #08333e;
+  --color-sky: #166073;
+  --color-sky-deep: #0a343f;
+  --color-accent: #8d5818;
+  --color-lime: #e7c37e;
+  --color-paper: #faf9f6;
+  --color-mist: #eef3f4;
+  --color-line: #d6e0e2;
+  --color-ink: #0b1e24;
+  --color-ink-muted: #465b62;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-archivo: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-bricolage: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-cormorant: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  --container-site: 76rem;
+
+  --shadow-soft: 0 1px 2px rgb(11 30 36 / 0.05), 0 8px 24px -12px rgb(11 30 36 / 0.14);
+  --shadow-float: 0 4px 12px rgb(11 30 36 / 0.1), 0 24px 48px -18px rgb(10 52 63 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility transition-base {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-soft);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Pure-CSS GPU Hero Idle (0 KB JS, 0ms TBT, 60/120fps instant on First Paint) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-idle-breathe {
+    animation: hero-idle-breathe 9.5s ease-in-out infinite alternate;
+  }
+  .hero-ray-pulse {
+    animation: hero-ray-pulse 6.2s ease-in-out infinite alternate;
+  }
+  .hero-particle-float {
+    animation: hero-particle-float var(--p-dur, 8s) ease-in-out var(--p-delay, 0s) infinite alternate;
+  }
+
+  @keyframes hero-idle-breathe {
+    from { transform: translate3d(0, -4px, 0) scale(1.008); }
+    to { transform: translate3d(0, 5px, 0) scale(1.036); }
+  }
+  @keyframes hero-ray-pulse {
+    from { opacity: 0.42; transform: scale(0.98); }
+    to { opacity: 0.88; transform: scale(1.06); }
+  }
+  @keyframes hero-particle-float {
+    from { opacity: 0.28; transform: translate3d(0, 0, 0); }
+    to { opacity: 0.9; transform: translate3d(var(--p-dx, 8px), var(--p-dy, -24px), 0); }
+  }
+}
+
+/* Reading progress bar (GPU Scroll-Driven, section choreography ditangani GSAP ScrollTrigger) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress-ribbon {
+      animation: progress-ribbon linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @keyframes progress-ribbon {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

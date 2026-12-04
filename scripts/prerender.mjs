@@ -1,0 +1,131 @@
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build } from 'vite';
+
+const root = process.cwd();
+const distDir = join(root, 'dist');
+const ssrDir = join(root, 'dist-ssr');
+const siteUrl = (process.env.VITE_SITE_URL || '').replace(/\/+$/, '');
+
+const routes = [
+  {
+    path: '/',
+    outFile: 'index.html',
+    title: 'Jasa Pembuatan Website UMKM Mulai Rp149.000 | Web by Aga',
+    description:
+      'Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia oleh Muhammad Aga Putra. Harga jasa hemat mulai Rp149.000, ringan di HP, langsung terhubung WhatsApp.',
+  },
+  {
+    path: '/demo/interior',
+    outFile: 'demo/interior/index.html',
+    title: 'Ruang Teduh Studio | Demo Arsitektur & Interior Tropis | Web by Aga',
+    description:
+      'Demo website studio arsitektur dan desain interior tropis dengan katalog proyek, papan material, dan kalkulator estimasi jasa desain.',
+  },
+  {
+    path: '/demo/photography',
+    outFile: 'demo/photography/index.html',
+    title: 'Kala Frame | Demo Fotografi & Videografi Sinematik | Web by Aga',
+    description:
+      'Demo website studio fotografi dan videografi gelap sinematik dengan galeri lightbox, kalkulator paket sesi, dan booking jadwal.',
+  },
+  {
+    path: '/demo/wedding',
+    outFile: 'demo/wedding/index.html',
+    title: 'Sekar Wedding Organizer | Demo Wedding & Event Editorial | Web by Aga',
+    description:
+      'Demo website wedding organizer editorial dengan moodboard interaktif, contoh rundown hari-H, pilihan paket, dan form konsultasi tanggal.',
+  },
+  {
+    path: '/demo/contractor',
+    outFile: 'demo/contractor/index.html',
+    title: 'Pilar Karya Konstruksi | Demo Kontraktor & Simulasi RAB | Web by Aga',
+    description:
+      'Demo website kontraktor bangunan bergaya blueprint industrial dengan kalkulator simulasi RAB, rincian struktur, dan jadwal survei.',
+  },
+  {
+    path: '/demo/catalog',
+    outFile: 'demo/catalog/index.html',
+    title: 'Rotan Lestari | Demo Katalog Produk UMKM & Order WhatsApp | Web by Aga',
+    description:
+      'Demo website katalog produk UMKM lengkap dengan pencarian, sortir harga, quick-view varian finishing, keranjang, dan rekap pesanan WhatsApp.',
+  },
+];
+
+await build({
+  build: {
+    ssr: 'src/entry-server.tsx',
+    outDir: 'dist-ssr',
+    emptyOutDir: true,
+    minify: false,
+  },
+  logLevel: 'silent',
+});
+
+const mod = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const baseTemplate = readFileSync(join(distDir, 'index.html'), 'utf8');
+
+// Inline compiled stylesheet once and move main module script to end of body
+let template = baseTemplate.replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/,
+  (_, href) => {
+    const css = readFileSync(join(distDir, href.slice(1)), 'utf8');
+    return `<style>${css}</style>`;
+  }
+);
+
+let moduleTag = '';
+template = template.replace(/<script type="module"[^>]*src="\/assets\/[^"]+"[^>]*><\/script>\s*/, (m) => {
+  moduleTag = m.trim();
+  return '';
+});
+if (moduleTag) {
+  template = template.replace('</body>', `${moduleTag}</body>`);
+}
+
+for (const route of routes) {
+  const appHtml = mod.render(route.path);
+  let html = template
+    .replace('<div id="root"></div>', `<div id="root" data-prerendered="${route.path}">${appHtml}</div>`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${route.title}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${route.description}$2`)
+    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${route.title}$2`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${route.description}$2`)
+    .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${route.title}$2`)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${route.description}$2`);
+
+  if (siteUrl) {
+    const absUrl = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
+    html = html
+      .replace('</head>', `  <link rel="canonical" href="${absUrl}" />\n    <meta property="og:url" content="${absUrl}" />\n  </head>`)
+      .replace(/content="\/images\/og-cover\.jpg"/g, `content="${siteUrl}/images/og-cover.jpg"`);
+  }
+
+  const dest = join(distDir, route.outFile);
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, html, 'utf8');
+}
+
+if (siteUrl) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urlEntries = routes
+    .map(
+      (r) =>
+        `  <url>\n    <loc>${siteUrl}${r.path === '/' ? '/' : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${r.path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`
+    )
+    .join('\n');
+  writeFileSync(
+    join(distDir, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`,
+    'utf8'
+  );
+  writeFileSync(
+    join(distDir, 'robots.txt'),
+    `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`,
+    'utf8'
+  );
+}
+
+rmSync(ssrDir, { recursive: true, force: true });
+console.log(`Prerendered ${routes.length} routes with inlined CSS${siteUrl ? ` + sitemap.xml (${siteUrl})` : ''}`);
