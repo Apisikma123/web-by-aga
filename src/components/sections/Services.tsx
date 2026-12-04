@@ -1,79 +1,90 @@
-import {
-  Building2,
-  CalendarCheck,
-  Images,
-  KeyRound,
-  MapPinned,
-  PanelTop,
-  QrCode,
-  ShoppingBag,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { pricingPackages, type PackageGroup } from '../../data/pricing';
+import { portfolioItems } from '../../data/portfolio';
+import { priceLabel, pricingPackages, type PackageGroup } from '../../data/pricing';
 import { Container } from '../ui/Container';
 
-const icons: Record<string, LucideIcon> = {
-  PKG_WEB_MINI: PanelTop,
-  PKG_MENU_DIGITAL: QrCode,
-  PKG_PROFIL_USAHA: Building2,
-  PKG_PORTOFOLIO: Images,
-  PKG_KATALOG_PRODUK: ShoppingBag,
-  PKG_KOST_RENTAL: KeyRound,
-  PKG_BOOKING_LITE: CalendarCheck,
-  PKG_DIGITAL_LENGKAP: MapPinned,
-  PKG_CUSTOM_APP: Workflow,
-};
+const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item]));
 
-const groups: { title: string; members: PackageGroup[] }[] = [
-  { title: 'Mulai tampil online', members: ['start'] },
-  { title: 'Jualan dan reservasi', members: ['sell'] },
-  { title: 'Lengkap dan sistem khusus', members: ['complete', 'custom'] },
+const groups: readonly { title: string; subtitle: string; members: readonly PackageGroup[] }[] = [
+  {
+    title: 'Mulai tampil online',
+    subtitle: 'Untuk usaha yang butuh alamat rapi dan kredibel cepat.',
+    members: ['start'],
+  },
+  {
+    title: 'Jualan dan reservasi',
+    subtitle: 'Untuk kafe, toko, rental, klinik, dan jasa dengan alur order.',
+    members: ['sell'],
+  },
+  {
+    title: 'Menyeluruh dan sistem khusus',
+    subtitle: 'Profil bisnis plus Google Maps & SEO, hingga aplikasi custom.',
+    members: ['complete', 'custom'],
+  },
 ];
 
 export function Services() {
   return (
     <section id="layanan" className="overflow-x-clip border-b border-line bg-paper py-20 sm:py-28">
-      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
-            <h2 className="font-display text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
-              Layanan sesuai jenis usaha Anda.
-            </h2>
-            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-              Pilih dari kebutuhan, bukan dari istilah teknis. Detail isi dan harga setiap paket ada di bagian harga.
-            </p>
-            <Link
-              to="/#harga"
-              className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold text-blue underline-offset-4 hover:underline"
-            >
-              Bandingkan harga paket
-            </Link>
-          </div>
+      <Container>
+        <div className="max-w-2xl">
+          <h2 className="font-display text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
+            Pilih format website sesuai cara jualan Anda.
+          </h2>
+          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+            Semua paket disusun dari kebutuhan nyata UMKM, bukan istilah teknis. Klik paket mana pun untuk membuka
+            contoh demonya langsung.
+          </p>
         </div>
 
-        <div className="space-y-10 lg:col-span-8">
-          {groups.map((g) => (
-            <div key={g.title} className="scroll-slide-right">
-              <h3 className="border-b-2 border-navy pb-3 text-sm font-semibold text-ink">{g.title}</h3>
-              <ul className="divide-y divide-line">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {groups.map((g, gi) => (
+            <div
+              key={g.title}
+              className={`scroll-slide-right flex flex-col rounded-3xl p-6 sm:p-7 ${
+                gi === 2 ? 'bg-forest text-white' : 'border border-line bg-white text-ink'
+              }`}
+            >
+              <h3 className="font-display text-lg font-bold tracking-tight">{g.title}</h3>
+              <p className={`mt-1.5 text-sm leading-relaxed ${gi === 2 ? 'text-white/75' : 'text-ink-muted'}`}>
+                {g.subtitle}
+              </p>
+
+              <ul className={`mt-6 space-y-5 border-t pt-5 ${gi === 2 ? 'border-white/15' : 'border-line'}`}>
                 {pricingPackages
                   .filter((p) => g.members.includes(p.group))
                   .map((p) => {
-                    const Icon = icons[p.id] ?? PanelTop;
+                    const demo = demoByPackage.get(p.id);
                     return (
-                      <li key={p.id} className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 py-5 sm:gap-x-5 md:grid-cols-[auto_1fr_13rem]">
-                        <span className="row-span-2 grid size-11 place-items-center rounded-xl bg-mist text-forest ring-1 ring-line md:row-span-1">
-                          <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
-                        </span>
-                        <div>
-                          <p className="text-lg font-semibold tracking-tight">{p.name}</p>
-                          <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">{p.summary}</p>
+                      <li key={p.id} className="space-y-1">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-base font-bold tracking-tight">{p.name}</span>
+                          <span
+                            className={`shrink-0 text-xs font-bold tabular-nums ${
+                              gi === 2 ? 'text-lime' : 'text-forest'
+                            }`}
+                          >
+                            {priceLabel(p)}
+                          </span>
                         </div>
-                        <p className="col-start-2 text-sm text-ink-muted md:col-start-3 md:pt-1.5">
-                          <span className="font-medium text-ink">Cocok untuk:</span> {p.targetNiche}
+                        <p className={`text-sm leading-relaxed ${gi === 2 ? 'text-white/80' : 'text-ink-muted'}`}>
+                          {p.summary}
                         </p>
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                          <span className={gi === 2 ? 'text-white/65' : 'text-ink-muted'}>{p.targetNiche}</span>
+                          {demo && (
+                            <Link
+                              to={demo.demoPath}
+                              className={`inline-flex items-center gap-1 font-bold transition-base ${
+                                gi === 2 ? 'text-lime hover:text-white' : 'text-forest hover:text-accent'
+                              }`}
+                            >
+                              Demo
+                              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                            </Link>
+                          )}
+                        </div>
                       </li>
                     );
                   })}

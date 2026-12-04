@@ -95,12 +95,11 @@ export function RealProjects() {
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Portofolio Proyek Nyata</p>
-            <h2 className="font-display mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
-              Proyek yang Pernah Dikerjakan.
+            <h2 className="font-display text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
+              Proyek Nyata yang Pernah Dikerjakan.
             </h2>
             <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-              Daftar website bisnis, sistem portal, dan aplikasi yang pernah dikerjakan oleh Muhammad Aga Putra.
+              Website bisnis, sistem portal kampus, hingga aplikasi mobile buatan Muhammad Aga Putra.
             </p>
           </div>
 
@@ -128,17 +127,21 @@ export function RealProjects() {
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) => (
-            <article
-              key={item.id}
-              data-proj-card={idx % 6}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-base hover:-translate-y-0.5"
-            >
-              <div
-                className={`aspect-[16/10] w-full overflow-hidden border-b border-line bg-paper ${
-                  item.isMobile ? 'flex items-center justify-center p-3' : ''
+          {items.map((item, idx) => {
+            const lead = active === 'Semua' && idx === 0;
+            return (
+              <article
+                key={item.id}
+                data-proj-card={idx % 6}
+                className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-base hover:-translate-y-0.5 ${
+                  lead ? 'sm:col-span-2 lg:col-span-2 lg:grid lg:grid-cols-[1.15fr_0.85fr]' : ''
                 }`}
               >
+                <div
+                  className={`w-full overflow-hidden bg-paper ${
+                    lead ? 'aspect-[16/10] border-b border-line lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r' : 'aspect-[16/10] border-b border-line'
+                  } ${item.isMobile ? 'flex items-center justify-center p-3' : ''}`}
+                >
                 <div data-proj-media className={item.isMobile ? 'h-full' : 'h-full w-full'}>
                   {item.isMobile ? (
                     <img
@@ -184,9 +187,10 @@ export function RealProjects() {
                     <span className="text-xs font-medium text-ink-muted">{item.status}</span>
                   )}
                 </div>
-              </div>
-            </article>
-          ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </section>

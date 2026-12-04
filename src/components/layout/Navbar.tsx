@@ -114,7 +114,7 @@ export function Navbar() {
                 aria-hidden="true"
                 className="size-3.5"
               />
-              Konsultasi WA
+              Konsultasi WhatsApp
             </WhatsAppLink>
           </div>
           <button

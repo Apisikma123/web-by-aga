@@ -17,6 +17,20 @@ const routes = [
       'Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia oleh Muhammad Aga Putra. Harga jasa hemat mulai Rp149.000, ringan di HP, langsung terhubung WhatsApp.',
   },
   {
+    path: '/demo/mini',
+    outFile: 'demo/mini/index.html',
+    title: 'Hampers & Kado Bu Rina | Demo Website Mini | Web by Aga',
+    description:
+      'Demo Website Mini 1 halaman promo produk tunggal untuk UMKM dengan pilih varian hampers, tombol WhatsApp, dan tautan media sosial.',
+  },
+  {
+    path: '/demo/menu-qr',
+    outFile: 'demo/menu-qr/index.html',
+    title: 'Kedai Kopi Senja | Demo Menu Digital + QR | Web by Aga',
+    description:
+      'Demo Menu Digital + QR untuk kafe dan kedai dengan kategori menu berfoto, kartu QR meja siap cetak, dan order via WhatsApp.',
+  },
+  {
     path: '/demo/interior',
     outFile: 'demo/interior/index.html',
     title: 'Ruang Teduh Studio | Demo Arsitektur & Interior Tropis | Web by Aga',
@@ -33,16 +47,16 @@ const routes = [
   {
     path: '/demo/wedding',
     outFile: 'demo/wedding/index.html',
-    title: 'Sekar Wedding Organizer | Demo Wedding & Event Editorial | Web by Aga',
+    title: 'Sekar Wedding Organizer | Demo Booking WhatsApp Lite & WO | Web by Aga',
     description:
-      'Demo website wedding organizer editorial dengan moodboard interaktif, contoh rundown hari-H, pilihan paket, dan form konsultasi tanggal.',
+      'Demo website booking jasa dan wedding organizer editorial dengan moodboard interaktif, pilihan paket, dan form konsultasi tanggal ke WA.',
   },
   {
     path: '/demo/contractor',
     outFile: 'demo/contractor/index.html',
-    title: 'Pilar Karya Konstruksi | Demo Kontraktor & Simulasi RAB | Web by Aga',
+    title: 'Pilar Karya Konstruksi | Demo Profil Usaha Kontraktor | Web by Aga',
     description:
-      'Demo website kontraktor bangunan bergaya blueprint industrial dengan kalkulator simulasi RAB, rincian struktur, dan jadwal survei.',
+      'Demo website profil usaha kontraktor bergaya blueprint industrial dengan kalkulator simulasi RAB, rincian struktur, dan jadwal survei.',
   },
   {
     path: '/demo/catalog',
@@ -50,6 +64,34 @@ const routes = [
     title: 'Rotan Lestari | Demo Katalog Produk UMKM & Order WhatsApp | Web by Aga',
     description:
       'Demo website katalog produk UMKM lengkap dengan pencarian, sortir harga, quick-view varian finishing, keranjang, dan rekap pesanan WhatsApp.',
+  },
+  {
+    path: '/demo/rental',
+    outFile: 'demo/rental/index.html',
+    title: 'Nusantara Rent & Stay | Demo Kost & Rental | Web by Aga',
+    description:
+      'Demo website kost dan rental armada dengan daftar unit, fasilitas, tarif transparan, status ketersediaan, dan booking via WhatsApp.',
+  },
+  {
+    path: '/demo/booking',
+    outFile: 'demo/booking/index.html',
+    title: 'Klinik Gigi Senyum Prima | Demo Booking WhatsApp Lite | Web by Aga',
+    description:
+      'Demo Booking WhatsApp Lite untuk klinik, salon, dan detailing dengan pilih layanan, tanggal & slot jam, validasi data, dan rekap ke WA.',
+  },
+  {
+    path: '/demo/lengkap',
+    outFile: 'demo/lengkap/index.html',
+    title: 'PT. Gulali Marpaung | Demo Paket Digital Lengkap | Web by Aga',
+    description:
+      'Demo Paket Digital Lengkap mencakup website profil usaha premium, integrasi lokasi Google Maps resmi, dan optimasi SEO lokal dasar.',
+  },
+  {
+    path: '/demo/custom-app',
+    outFile: 'demo/custom-app/index.html',
+    title: 'AgaOps Panel | Demo Custom Web Application | Web by Aga',
+    description:
+      'Simulasi Custom Web Application untuk UMKM: panel dashboard admin, antrean order real-time, input transaksi, dan pantauan stok gudang.',
   },
 ];
 

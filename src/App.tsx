@@ -4,11 +4,17 @@ import { RootLayout } from './components/layout/RootLayout';
 import { Home } from './pages/Home';
 
 const demos = {
+  mini: lazy(() => import('./pages/demos/Mini')),
+  'menu-qr': lazy(() => import('./pages/demos/MenuQr')),
   interior: lazy(() => import('./pages/demos/Interior')),
   photography: lazy(() => import('./pages/demos/Photography')),
   wedding: lazy(() => import('./pages/demos/Wedding')),
   contractor: lazy(() => import('./pages/demos/Contractor')),
   catalog: lazy(() => import('./pages/demos/Catalog')),
+  rental: lazy(() => import('./pages/demos/Rental')),
+  booking: lazy(() => import('./pages/demos/Booking')),
+  lengkap: lazy(() => import('./pages/demos/Lengkap')),
+  'custom-app': lazy(() => import('./pages/demos/CustomApp')),
 };
 
 function ScrollManager() {

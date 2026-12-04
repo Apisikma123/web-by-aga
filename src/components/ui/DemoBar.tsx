@@ -4,11 +4,17 @@ import { waMessages } from '../../config/site';
 import { WhatsAppLink } from './WhatsAppLink';
 
 const demoNav = [
-  { label: 'Interior', path: '/demo/interior' },
-  { label: 'Fotografi', path: '/demo/photography' },
-  { label: 'Wedding', path: '/demo/wedding' },
-  { label: 'Kontraktor', path: '/demo/contractor' },
-  { label: 'Katalog UMKM', path: '/demo/catalog' },
+  { label: 'Mini · Hampers', path: '/demo/mini' },
+  { label: 'Menu QR · Kopi', path: '/demo/menu-qr' },
+  { label: 'Profil · Kontraktor', path: '/demo/contractor' },
+  { label: 'Portofolio · Foto', path: '/demo/photography' },
+  { label: 'Portofolio · Interior', path: '/demo/interior' },
+  { label: 'Portofolio · WO', path: '/demo/wedding' },
+  { label: 'Katalog · Rotan', path: '/demo/catalog' },
+  { label: 'Kost & Rental', path: '/demo/rental' },
+  { label: 'Booking · Klinik', path: '/demo/booking' },
+  { label: 'Lengkap · PT. Gulali', path: '/demo/lengkap' },
+  { label: 'Custom App · AgaOps', path: '/demo/custom-app' },
 ] as const;
 
 interface DemoBarProps {
@@ -39,7 +45,7 @@ export function DemoBar({ title }: DemoBarProps) {
           <span className="sm:hidden">Kembali</span>
         </Link>
 
-        <nav aria-label="Pindah demo jenis usaha" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Pindah demo jenis usaha" className="no-scrollbar hidden items-center gap-1 overflow-x-auto xl:flex">
           {demoNav.map((item) => {
             const active = pathname === item.path;
             return (
@@ -47,7 +53,7 @@ export function DemoBar({ title }: DemoBarProps) {
                 key={item.path}
                 to={item.path}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-base ${
+                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-base ${
                   active
                     ? 'bg-white/15 text-[#e7c37e]'
                     : 'text-white/70 hover:bg-white/8 hover:text-white'
@@ -67,7 +73,7 @@ export function DemoBar({ title }: DemoBarProps) {
             id="demo-switcher"
             value={pathname}
             onChange={(e) => navigate(e.target.value)}
-            className="h-8 max-w-[124px] rounded-full border border-white/20 bg-[#0a252e] px-2.5 text-xs font-medium text-white lg:hidden"
+            className="h-8 max-w-[165px] rounded-full border border-white/20 bg-[#0a252e] px-2.5 text-xs font-medium text-white xl:hidden"
           >
             {demoNav.map((item) => (
               <option key={item.path} value={item.path}>

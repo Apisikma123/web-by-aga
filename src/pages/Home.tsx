@@ -129,13 +129,6 @@ export function Home() {
               start: 'top 95%',
             }));
 
-            scrub('.scroll-progress-line', () => ({
-              from: { scaleX: 0 },
-              to: { scaleX: 1, transformOrigin: 'left center' },
-              start: 'top 90%',
-              end: 'top 42%',
-            }));
-
             scrub('.scroll-process-step', (_, i) => ({
               from: { y: 48, scale: 0.93 },
               to: { y: 0, scale: 1 },

@@ -14,7 +14,7 @@ export function Faq() {
           <details key={f.q} name="faq" className="scroll-faq-item group">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
               {f.q}
-              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line transition-base group-open:rotate-45 group-open:border-blue group-open:bg-blue group-open:text-white">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line transition-base group-open:rotate-45 group-open:border-forest group-open:bg-forest group-open:text-white">
                 <Plus className="size-4" aria-hidden="true" />
               </span>
             </summary>

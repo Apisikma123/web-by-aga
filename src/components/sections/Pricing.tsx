@@ -1,6 +1,8 @@
-import { Calculator, Check, Globe } from 'lucide-react';
+import { ArrowUpRight, Calculator, Check, Globe } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
+import { portfolioItems } from '../../data/portfolio';
 import {
   domainHostingOptions,
   downPaymentAmount,
@@ -18,6 +20,8 @@ import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
 const byGroup = (g: PackageGroup) => pricingPackages.filter((p) => p.group === g);
+
+const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item]));
 
 const allInfraChoices: readonly DomainHostingItem[] = [
   ...domainHostingOptions.bundling,
@@ -41,12 +45,14 @@ function Deliverables({ pkg, dark = false }: { pkg: PricingPackage; dark?: boole
 function ConsultButton({ pkg, variant }: { pkg: PricingPackage; variant: 'outline' | 'lime' | 'forest' }) {
   return (
     <WhatsAppLink message={waMessages.package(pkg.name, priceLabel(pkg))} className={btn(variant, 'min-h-11 px-5 text-sm')}>
-      Konsultasi Paket
+      Pilih Paket
     </WhatsAppLink>
   );
 }
 
 function PackageRow({ pkg }: { pkg: PricingPackage }) {
+  const demo = demoByPackage.get(pkg.id);
+
   return (
     <li className="grid gap-5 py-8 first:pt-2 last:pb-2 lg:grid-cols-[1fr_1.15fr_auto] lg:gap-10">
       <div>
@@ -55,6 +61,15 @@ function PackageRow({ pkg }: { pkg: PricingPackage }) {
         <p className="mt-3 text-sm text-ink-muted">
           <span className="font-medium text-ink">Cocok untuk:</span> {pkg.targetNiche}
         </p>
+        {demo && (
+          <Link
+            to={demo.demoPath}
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-forest transition-base hover:text-accent"
+          >
+            Lihat Contoh: {demo.brand}
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        )}
       </div>
       <div>
         <Deliverables pkg={pkg} />
@@ -77,7 +92,7 @@ function PackageRow({ pkg }: { pkg: PricingPackage }) {
 function GroupPanel({ title, group }: { title: string; group: PackageGroup }) {
   return (
     <div className="scroll-step-rise rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8 lg:p-10">
-      <h3 className="text-sm font-bold uppercase tracking-[0.08em] text-forest">{title}</h3>
+      <h3 className="font-display text-base font-bold text-forest">{title}</h3>
       <ul className="mt-4 divide-y divide-line">
         {byGroup(group).map((p) => (
           <PackageRow key={p.id} pkg={p} />
@@ -102,7 +117,7 @@ function InfraColumn({
         highlight ? 'border-forest bg-mist/70' : 'border-line bg-white'
       }`}
     >
-      <h4 className="text-sm font-bold uppercase tracking-[0.08em] text-forest">{title}</h4>
+      <h4 className="font-display text-sm font-bold text-forest">{title}</h4>
       <ul className="mt-4 divide-y divide-line">
         {items.map((item) => (
           <li key={item.id} className="py-3.5 first:pt-0 last:pb-0">
@@ -164,7 +179,7 @@ function PackageEstimator() {
     <div className="scroll-step-rise rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8 lg:p-10">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
         <div>
-          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-accent">
+          <p className="inline-flex items-center gap-2 text-xs font-bold text-accent">
             <Calculator className="size-4" aria-hidden="true" />
             Simulasi Estimasi Biaya
           </p>
@@ -247,7 +262,7 @@ function PackageEstimator() {
 
         <div className="flex flex-col justify-between rounded-2xl bg-forest p-6 text-white lg:col-span-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-lime">Ringkasan Simulasi</p>
+            <p className="text-xs font-semibold text-lime">Ringkasan Simulasi</p>
             <h4 className="font-display mt-2 text-xl font-bold">{selectedPkg.name}</h4>
             <p className="mt-1 text-xs text-white/75">Cocok untuk: {selectedPkg.targetNiche}</p>
 
@@ -291,7 +306,7 @@ function PackageEstimator() {
               message={waMessages.estimate(estimateSummary)}
               className={btn('lime', 'w-full text-sm font-bold')}
             >
-              Konsultasikan Simulasi via WA
+              Kirim Simulasi ke WA
             </WhatsAppLink>
             <p className="text-[11px] leading-relaxed text-white/70">
               Termasuk {selectedPkg.startingFrom ? 'analisis alur scope' : `DP 50% ${downPaymentLabel(selectedPkg)}`},
@@ -312,8 +327,7 @@ export function Pricing() {
     <section id="harga" className="overflow-x-clip py-20 sm:py-28">
       <Container>
         <div className="max-w-3xl">
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-forest">Daftar harga resmi</p>
-          <h2 className="font-display mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
+          <h2 className="font-display text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
             Harga Website yang Jelas dan Terjangkau.
           </h2>
           <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -335,6 +349,15 @@ export function Pricing() {
                 <p className="mt-3 text-sm text-white/70">
                   <span className="font-medium text-white">Cocok untuk:</span> {complete.targetNiche}
                 </p>
+                {demoByPackage.get(complete.id) && (
+                  <Link
+                    to={demoByPackage.get(complete.id)!.demoPath}
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-lime transition-base hover:text-white"
+                  >
+                    Lihat Contoh: {demoByPackage.get(complete.id)!.brand}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
               <div>
                 <Deliverables pkg={complete} dark />
@@ -361,6 +384,15 @@ export function Pricing() {
                 <p className="mt-3 text-sm text-ink-muted">
                   <span className="font-medium text-ink">Cocok untuk:</span> {custom.targetNiche}
                 </p>
+                {demoByPackage.get(custom.id) && (
+                  <Link
+                    to={demoByPackage.get(custom.id)!.demoPath}
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-forest transition-base hover:text-accent"
+                  >
+                    Lihat Contoh: {demoByPackage.get(custom.id)!.brand}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
               <div>
                 <Deliverables pkg={custom} />
@@ -381,7 +413,7 @@ export function Pricing() {
           <div id="domain-hosting" className="scroll-step-rise rounded-3xl border border-line bg-paper p-6 sm:p-8 lg:p-10">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-forest">
+                <p className="inline-flex items-center gap-2 text-xs font-bold text-forest">
                   <Globe className="size-4" aria-hidden="true" />
                   Domain, Hosting & Bundling
                 </p>

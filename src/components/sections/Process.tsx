@@ -10,11 +10,7 @@ export function Process() {
           Proses pemesanan dan ketentuan resmi yang jelas dari awal.
         </h2>
 
-        <div className="mt-10 h-1 w-full overflow-hidden rounded-full bg-white/15" aria-hidden="true">
-          <div className="scroll-progress-line h-full w-full bg-lime" />
-        </div>
-
-        <ol className="mt-6 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2 lg:grid-cols-5">
           {processSteps.map((s, i) => (
             <li key={s.title} className="scroll-process-step flex flex-col bg-forest p-6 lg:min-h-64 lg:p-7">
               <span className="font-display text-4xl font-bold tracking-tight text-lime">{String(i + 1).padStart(2, '0')}</span>
@@ -25,7 +21,7 @@ export function Process() {
         </ol>
 
         <div className="mt-6 rounded-3xl border border-white/15 bg-forest-soft/35 p-6 sm:p-8">
-          <h3 className="text-sm font-bold uppercase tracking-[0.08em] text-lime">Ketentuan Transaksi, Revisi & Garansi</h3>
+          <h3 className="font-display text-base font-bold text-lime">Ketentuan Transaksi, Revisi & Garansi</h3>
           <div className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {terms.map((t) => (
               <p key={t} className="flex gap-3 text-[15px] leading-relaxed text-white/90">

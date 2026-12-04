@@ -67,7 +67,7 @@ export function OverviewBento() {
                 />
               </div>
               <figcaption className="p-4">
-                <p className="text-xs font-bold uppercase tracking-[0.06em] text-accent">Kuliner & Kedai</p>
+                <p className="text-xs font-bold text-accent">Kuliner & Kedai</p>
                 <p className="mt-1 text-sm font-semibold text-ink">
                   Menu Digital + QR meja agar tamu langsung pilih pesanan tanpa cetak ulang menu.
                 </p>
@@ -89,7 +89,7 @@ export function OverviewBento() {
                 />
               </div>
               <figcaption className="p-4">
-                <p className="text-xs font-bold uppercase tracking-[0.06em] text-forest">Toko, Jasa & Studio</p>
+                <p className="text-xs font-bold text-forest">Toko, Jasa & Studio</p>
                 <p className="mt-1 text-sm font-semibold text-ink">
                   Katalog produk, profil usaha, hingga portofolio karya yang siap dibagikan satu link.
                 </p>

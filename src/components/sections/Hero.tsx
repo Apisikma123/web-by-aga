@@ -1,11 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { portfolioItems } from '../../data/portfolio';
-import { formatRupiah, paymentTerms, pricingPackages } from '../../data/pricing';
 import { onFirstInteraction } from '../../lib/gsap';
 import { Container } from '../ui/Container';
-
-const startPrice = formatRupiah(Math.min(...pricingPackages.map((p) => p.price)));
 
 interface ParticleSpec {
   left: string;
@@ -276,7 +272,7 @@ export function Hero() {
       className="relative h-[270svh] bg-[#041217] sm:h-[245vh]"
       aria-labelledby="hero-title"
     >
-      <div className="sticky top-0 isolate flex h-[100dvh] min-h-[100svh] w-full flex-col justify-between overflow-hidden pb-6 pt-22 text-white sm:pb-8 sm:pt-26">
+      <div className="sticky top-0 isolate flex h-[100dvh] min-h-[100svh] w-full flex-col justify-center overflow-hidden pb-10 pt-20 text-white sm:pb-12 sm:pt-24">
         {/* LAYER 1: HD Scroll-Controlled Canvas (outer GSAP Scroll wrapper + inner CSS GPU Idle wrapper) */}
         <div
           ref={scrollMediaRef}
@@ -360,9 +356,8 @@ export function Hero() {
               untuk Bisnis UMKM
             </h1>
 
-            <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-white/84 sm:mt-5 sm:text-base">
-              Web by Aga membantu UMKM dan bisnis Indonesia tampil lebih meyakinkan lewat website rapi, ringan di HP,
-              dan langsung terhubung ke WhatsApp.
+            <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-white/84 sm:mt-5 sm:text-base">
+              Website rapi, ringan di HP, dan langsung terhubung ke WhatsApp untuk UMKM dan bisnis Indonesia.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
@@ -382,18 +377,7 @@ export function Hero() {
           </Container>
         </div>
 
-        {/* LAYER 5: Bottom Factual Summary Strip */}
-        <div className="relative z-10 w-full">
-          <Container className="flex justify-center">
-            <p className="text-center text-xs font-medium tracking-wide text-white/75 sm:text-[13px]">
-              Mulai {startPrice} &bull; {pricingPackages.length} Paket Resmi &bull; {portfolioItems.length} Contoh Demo
-              Interaktif &bull; DP {paymentTerms.downPaymentPercent}% &bull; Garansi Bug{' '}
-              {paymentTerms.initialWarrantyDays} Hari
-            </p>
-          </Container>
-        </div>
-
-        {/* LAYER 6: Cinematic Exit Veil into Section 2 (#eef3f4) */}
+        {/* LAYER 5: Cinematic Exit Veil into Section 2 (#eef3f4) */}
         <div
           ref={scrollExitRef}
           className="pointer-events-none absolute inset-0 z-20 opacity-0"
