@@ -131,7 +131,7 @@ export const portfolioItems: readonly PortfolioItem[] = [
     demoPath: '/demo/custom-app',
     desktopImage: '/images/screens/custom-app-desktop.webp',
     mobileImage: '/images/screens/custom-app-mobile.webp',
-    tone: 'bg-[#0F1922] text-[#E6EDF3]',
+    tone: 'bg-[#F5F6F8] text-[#16171A]',
   },
 ];
 
