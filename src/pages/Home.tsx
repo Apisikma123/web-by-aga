@@ -15,7 +15,7 @@ export function Home() {
   const homeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = 'Jasa Pembuatan Website UMKM Mulai Rp149.000 | Web by Aga';
+    document.title = 'Jasa Pembuatan Website UMKM Mulai Rp99.000 | Web by Aga';
     let alive = true;
     let revert: (() => void) | null = null;
 

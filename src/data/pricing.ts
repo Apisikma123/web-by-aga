@@ -58,7 +58,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_WEB_MINI',
     name: 'Website Mini',
-    price: 149000,
+    price: 99000,
     group: 'start',
     targetNiche: 'Pemula, promo produk tunggal',
     summary: 'Satu halaman berisi info penting usaha Anda, lengkap dengan tombol WhatsApp dan media sosial.',
@@ -69,7 +69,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_MENU_DIGITAL',
     name: 'Menu Digital + QR',
-    price: 299000,
+    price: 199000,
     group: 'sell',
     targetNiche: 'Kafe, resto, bakery, kedai',
     summary: 'Menu online berfoto yang dibuka pelanggan cukup dengan scan QR di meja.',
@@ -80,7 +80,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_PROFIL_USAHA',
     name: 'Profil Usaha',
-    price: 349000,
+    price: 249000,
     group: 'start',
     targetNiche: 'Bengkel, kontraktor, supplier, B2B',
     summary: 'Website profil usaha: tentang Anda, layanan, galeri, dan lokasi di Google Maps.',
@@ -91,7 +91,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_PORTOFOLIO',
     name: 'Website Portofolio',
-    price: 349000,
+    price: 249000,
     group: 'start',
     targetNiche: 'MUA, fotografer, studio, desainer, WO',
     summary: 'Galeri hasil karya untuk jasa kreatif, lengkap dengan daftar paket dan testimoni.',
@@ -102,7 +102,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_KATALOG_PRODUK',
     name: 'Katalog Produk',
-    price: 449000,
+    price: 299000,
     group: 'sell',
     targetNiche: 'Toko retail, fashion, aksesoris, furniture custom',
     summary: 'Etalase produk per kategori dengan foto, spesifikasi, dan tombol order via WhatsApp.',
@@ -113,7 +113,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_KOST_RENTAL',
     name: 'Kost & Rental',
-    price: 499000,
+    price: 349000,
     group: 'sell',
     targetNiche: 'Rental mobil/motor/alat, kost, homestay',
     summary: 'Daftar kamar atau armada beserta fasilitas, tarif sewa, dan status ketersediaan.',
@@ -124,7 +124,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_BOOKING_LITE',
     name: 'Booking WhatsApp Lite',
-    price: 599000,
+    price: 399000,
     group: 'sell',
     targetNiche: 'Salon, barbershop, klinik gigi, detailing',
     summary: 'Formulir reservasi: pelanggan pilih layanan, tanggal, dan jam, lalu rekap terkirim ke WhatsApp admin.',
@@ -135,7 +135,7 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_DIGITAL_LENGKAP',
     name: 'Paket Digital Lengkap',
-    price: 799000,
+    price: 499000,
     group: 'complete',
     targetNiche: 'Usaha lokal ingin hadir menyeluruh',
     summary: 'Website profil premium yang sudah termasuk integrasi Google Maps dan SEO on-page dasar.',
@@ -146,14 +146,14 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_CUSTOM_APP',
     name: 'Custom Web Application',
-    price: 1250000,
+    price: 999000,
     startingFrom: true,
     group: 'custom',
     targetNiche: 'Kebutuhan sistem/alur khusus',
     summary: 'Aplikasi web dengan alur khusus, database, dan dashboard admin sesuai proses bisnis Anda.',
     benefit: 'Proses bisnis yang selama ini manual bisa berjalan dalam satu sistem yang tertata.',
     scope: ['Analisis alur', 'Database terintegrasi', 'Panel dashboard admin', 'Logika bisnis kustom'],
-    limits: 'Mulai Rp1.250.000 (wajib approval scope).',
+    limits: 'Mulai Rp999.000 (wajib approval scope).',
   },
 ];
 

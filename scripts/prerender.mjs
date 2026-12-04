@@ -6,15 +6,22 @@ import { build } from 'vite';
 const root = process.cwd();
 const distDir = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
-const siteUrl = (process.env.VITE_SITE_URL || '').replace(/\/+$/, '');
+const rawSiteUrl =
+  process.env.VITE_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
+  process.env.URL ||
+  process.env.CF_PAGES_URL ||
+  '';
+const siteUrl = rawSiteUrl.replace(/\/+$/, '');
 
 const routes = [
   {
     path: '/',
     outFile: 'index.html',
-    title: 'Jasa Pembuatan Website UMKM Mulai Rp149.000 | Web by Aga',
+    title: 'Jasa Pembuatan Website UMKM Mulai Rp99.000 | Web by Aga',
     description:
-      'Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia oleh Muhammad Aga Putra. Harga jasa hemat mulai Rp149.000, ringan di HP, langsung terhubung WhatsApp.',
+      'Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia oleh Muhammad Aga Putra. Harga jasa hemat mulai Rp99.000, ringan di HP, langsung terhubung WhatsApp.',
   },
   {
     path: '/demo/mini',
@@ -139,9 +146,13 @@ for (const route of routes) {
 
   if (siteUrl) {
     const absUrl = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
+    const absOg = `${siteUrl}/images/og-cover.jpg?v=2`;
     html = html
-      .replace('</head>', `  <link rel="canonical" href="${absUrl}" />\n    <meta property="og:url" content="${absUrl}" />\n  </head>`)
-      .replace(/content="\/images\/og-cover\.jpg"/g, `content="${siteUrl}/images/og-cover.jpg"`);
+      .replace(
+        '</head>',
+        `  <link rel="canonical" href="${absUrl}" />\n    <meta property="og:url" content="${absUrl}" />\n    <meta property="og:image:secure_url" content="${absOg}" />\n  </head>`
+      )
+      .replace(/content="\/images\/og-cover\.jpg(?:\?v=\d+)?"/g, `content="${absOg}"`);
   }
 
   const dest = join(distDir, route.outFile);
