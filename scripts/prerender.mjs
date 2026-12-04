@@ -19,9 +19,9 @@ const routes = [
   {
     path: '/demo/mini',
     outFile: 'demo/mini/index.html',
-    title: 'Hampers & Kado Bu Rina | Demo Website Mini | Web by Aga',
+    title: 'Senandung Florist | Demo Website Mini | Web by Aga',
     description:
-      'Demo Website Mini 1 halaman promo produk tunggal untuk UMKM dengan pilih varian hampers, tombol WhatsApp, dan tautan media sosial.',
+      'Demo Website Mini 1 halaman penuh untuk toko buket bunga dengan pilihan ukuran, tulis kartu ucapan, order WhatsApp, dan tautan medsos.',
   },
   {
     path: '/demo/menu-qr',

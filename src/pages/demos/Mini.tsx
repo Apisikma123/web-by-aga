@@ -1,171 +1,174 @@
-import { CheckCircle2, Clock, Instagram, MapPin, MessageCircle, ShoppingBag, Store, Truck, Video } from 'lucide-react';
+import { Clock, Flower2, Instagram, MapPin, MessageCircle, Store, Truck, Video } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
-interface Variant {
+interface BouquetTier {
   readonly id: string;
   readonly name: string;
-  readonly weight: string;
-  readonly spice: string;
-  readonly price: number;
+  readonly stems: string;
   readonly note: string;
+  readonly price: number;
 }
 
-const variants: readonly Variant[] = [
+const bouquets: readonly BouquetTier[] = [
   {
-    id: 'hampers-classic',
-    name: 'Hampers Anyaman Classic',
-    weight: 'Isi 4 item',
-    spice: 'Siap Kirim',
+    id: 'petite',
+    name: 'Buket Petite Segar',
+    stems: '7 tangkai mawar + eucalyptus',
+    note: 'Rangkaian ringkas dibalut kertas linen natural, pas untuk wisuda dan ucapan singkat.',
     price: 165000,
-    note: 'Keranjang anyaman tangan, kue kering premium, teh melati, dan kartu ucapan cetak.',
   },
   {
-    id: 'hampers-deluxe',
-    name: 'Hampers Rotan Deluxe',
-    weight: 'Isi 6 item',
-    spice: 'Best Seller',
-    price: 245000,
-    note: 'Tas rotan bundar reusable, 2 toples cookies, madu murni, dan pita satin custom nama.',
+    id: 'signature',
+    name: 'Buket Signature Senandung',
+    stems: '14 tangkai mawar & ranunculus',
+    note: 'Komposisi penuh warna peach-ivory dengan pita sutra mentah dan pengawet kesegaran bunga.',
+    price: 285000,
   },
   {
-    id: 'hampers-korporat',
-    name: 'Paket Parcel Kantor (Min. 10)',
-    weight: 'Custom Logo',
-    spice: 'Harga Grosir',
-    price: 145000,
-    note: 'Bisa pasang logo perusahaan pada kartu ucapan dan stiker segel, pengiriman terjadwal.',
+    id: 'grand',
+    name: 'Standing / Hampers Meja',
+    stems: 'Rangkaian vas keramik + kartu cetak',
+    note: 'Siap dikirim untuk pembukaan toko, syukuran kantor, maupun ucapan belasungkawa rapi.',
+    price: 450000,
   },
 ];
 
 const channels = [
-  { label: 'Instagram @hampersburina', sub: 'Katalog hampers & testimoni pembeli', href: '#pesan', Icon: Instagram },
-  { label: 'TikTok Shop Resmi', sub: 'Video unboxing & promo mingguan', href: '#pesan', Icon: Video },
-  { label: 'Shopee & Tokopedia', sub: 'Packing kardus tebal aman luar kota', href: '#pesan', Icon: Store },
-  { label: 'GrabExpress / GoSend', sub: 'Kirim instan dalam kota hari yang sama', href: '#pesan', Icon: Truck },
+  { label: 'Instagram @senandungflorist', sub: 'Katalog rangkaian harian & real pict kirim', href: '#pesan', Icon: Instagram },
+  { label: 'TikTok @senandungflorist', sub: 'Video proses rangkai & promo hari spesial', href: '#pesan', Icon: Video },
+  { label: 'Tokopedia Official Store', sub: 'Transaksi invoice untuk kebutuhan kantor', href: '#pesan', Icon: Store },
+  { label: 'Kurir Same-Day Dalam Kota', sub: 'Dikirim tegak dengan pengaman wadah air', href: '#pesan', Icon: Truck },
 ] as const;
 
 export default function MiniDemo() {
-  const [selectedId, setSelectedId] = useState<string>(variants[0]!.id);
-  const [qty, setQty] = useState<number>(2);
+  const [selectedId, setSelectedId] = useState<string>(bouquets[1]!.id);
+  const [cardNote, setCardNote] = useState<string>('Selamat atas pencapaian barunya! Semoga lancar selalu.');
+  const [qty, setQty] = useState<number>(1);
 
   useEffect(() => {
-    document.title = 'Hampers & Kado Bu Rina | Demo Website Mini | Web by Aga';
+    document.title = 'Senandung Florist | Demo Website Mini | Web by Aga';
   }, []);
 
-  const current = variants.find((v) => v.id === selectedId) ?? variants[0]!;
+  const current = bouquets.find((b) => b.id === selectedId) ?? bouquets[1]!;
   const total = current.price * qty;
 
+  const waOrder = `Halo Senandung Florist (Demo Website Mini),\nSaya ingin pesan: ${qty}x ${current.name} (Rp${total.toLocaleString(
+    'id-ID'
+  )})\nIsi kartu ucapan: "${cardNote.trim() || '-'}"`;
+
   return (
-    <div className="min-h-screen bg-[#F5F7F4] font-sans text-[#17281F]">
-      <DemoBar title="Hampers & Kado Bu Rina (Website Mini)" />
+    <div className="min-h-screen bg-[#FAF8F6] font-sans text-[#1C161A]">
+      <DemoBar title="Senandung Florist (Website Mini)" />
 
-      <main className="mx-auto max-w-4xl px-4 pb-24 pt-8 sm:px-6 sm:py-12">
-        {/* Compact 1-page hero card */}
-        <section className="overflow-hidden rounded-[28px] border border-[#D7E0D5] bg-white shadow-[0_18px_45px_-24px_rgba(23,40,31,0.18)]">
-          <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative min-h-[260px] bg-[#17281F]">
-              <img
-                src="/images/umkm/umkm-craft.webp"
-                alt="Koleksi Hampers & Kado Anyaman Bu Rina"
-                className="h-full w-full object-cover opacity-92"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#17281F]/85 via-[#17281F]/15 to-transparent" />
-              <div className="absolute inset-x-5 bottom-5 text-white">
-                <p className="font-bricolage text-2xl font-bold leading-tight">Hampers & Kado Bu Rina</p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-white/85">
-                  <MapPin className="size-3.5" aria-hidden="true" />
-                  Workshop Medan & Kirim Seluruh Indonesia
-                </p>
-              </div>
+      {/* Full-Bleed Botanical Editorial Hero (Distinct composition: full-viewport backdrop with left vignette) */}
+      <section className="relative isolate flex min-h-[calc(100dvh-3rem)] w-full items-center overflow-hidden bg-[#1B1519] text-[#FAF8F6]">
+        <img
+          src="/images/demos/mini/florist-hero.webp"
+          alt="Buket mawar taman putih, ranunculus persik, dan eucalyptus di atas batu gelap"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#181115]/92 via-[#181115]/70 to-[#181115]/25"
+          aria-hidden="true"
+        />
+
+        <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#E8B8A2]">
+              <Flower2 className="size-4" aria-hidden="true" />
+              Senandung Florist · Atelier Bunga Segar Medan
+            </p>
+            <h1 className="font-cormorant mt-3 text-balance text-5xl font-medium leading-[1.03] tracking-tight sm:text-6xl lg:text-[4.25rem]">
+              Rangkaian Bunga Segar untuk Setiap Momen Berarti.
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#E7DDE2] sm:text-lg">
+              Pilih ukuran buket, tulis isi kartu ucapan Anda di sini, dan pesan langsung lewat WhatsApp tanpa aplikasi
+              tambahan.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#pesan"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#D1543A] px-7 text-sm font-bold text-white transition-base hover:bg-[#B8432B]"
+              >
+                Pilih Buket & Pesan
+              </a>
+              <a
+                href="#kanal"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 bg-[#181115]/55 px-6 text-sm font-semibold text-white transition-base hover:bg-white/15"
+              >
+                Tautan Resmi Toko
+              </a>
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-8">
-              <div>
-                <p className="text-xs font-bold text-[#2D5A43]">
-                  Paket Website Mini · 1 Halaman Promo
-                </p>
-                <h1 className="font-bricolage mt-2 text-2xl font-bold leading-tight tracking-tight text-[#17281F] sm:text-3xl">
-                  Hampers Anyaman Cantik untuk Hadiah, Acara & Klien Kantor.
-                </h1>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A5E53]">
-                  Dirangkai rapi dengan keranjang rotan natural yang bisa dipakai ulang, gratis kartu ucapan personal.
-                </p>
-
-                <ul className="mt-4 space-y-2 text-xs font-medium text-[#243B2E] sm:text-sm">
-                  {[
-                    'Bisa pesan satuan maupun jumlah besar untuk instansi',
-                    'Gratis cetak kartu ucapan dan pita warna pilihan',
-                    'Packing aman untuk pengiriman dalam dan luar kota',
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2D5A43]" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                <a
-                  href="#pesan"
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#C84B31] px-5 text-sm font-bold text-white transition-base hover:bg-[#A63A23]"
-                >
-                  <ShoppingBag className="size-4" aria-hidden="true" />
-                  Pilih Varian & Pesan
-                </a>
-              </div>
-            </div>
+            <p className="mt-8 flex items-center gap-2 text-xs text-[#D6C8CE]">
+              <MapPin className="size-3.5 text-[#E8B8A2]" aria-hidden="true" />
+              Kirim same-day setiap hari 08.00 - 18.00 WIB · Gratis kartu ucapan cetak
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Quick variant selector + direct WA checkout */}
-        <section id="pesan" className="mt-6 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-[24px] border border-[#D7E0D5] bg-white p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-bricolage text-lg font-bold text-[#17281F]">Pilih Varian Favorit</h2>
-              <span className="text-xs font-semibold text-[#244E39]">Ready Stock</span>
+      {/* Band 2: Concise Full-Width Bouquet Picker + Greeting Note + Official Channels */}
+      <section id="pesan" className="bg-white py-14 pb-28 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-cormorant text-3xl font-medium text-[#1C161A] sm:text-4xl">
+                Pilih Ukuran & Tulis Kartu Ucapan
+              </h2>
+              <span className="text-xs font-semibold text-[#8F3523]">Pesan di hari yang sama tersedia</span>
             </div>
 
-            <div className="mt-4 space-y-2.5">
-              {variants.map((v) => {
-                const active = v.id === current.id;
+            <div className="mt-6 grid gap-3.5">
+              {bouquets.map((b) => {
+                const active = b.id === current.id;
                 return (
                   <button
-                    key={v.id}
+                    key={b.id}
                     type="button"
-                    onClick={() => setSelectedId(v.id)}
-                    className={`w-full rounded-2xl border p-4 text-left transition-base ${
+                    onClick={() => setSelectedId(b.id)}
+                    className={`w-full rounded-2xl border p-5 text-left transition-base ${
                       active
-                        ? 'border-[#2D5A43] bg-[#F4F9F5] ring-1 ring-[#2D5A43]/25'
-                        : 'border-[#E2EAE0] bg-white hover:border-[#B6C7B5]'
+                        ? 'border-[#8F3523] bg-[#FDF7F5] ring-2 ring-[#8F3523]/15'
+                        : 'border-[#EAE2E4] bg-white hover:border-[#C9B7BC]'
                     }`}
                   >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-semibold text-[#17281F]">{v.name}</p>
-                      <span className="shrink-0 font-bold text-[#C84B31] tabular-nums">
-                        Rp{v.price.toLocaleString('id-ID')}
+                    <div className="flex flex-wrap items-baseline justify-between gap-3">
+                      <p className="text-base font-bold text-[#1C161A]">{b.name}</p>
+                      <span className="shrink-0 text-lg font-bold text-[#B8432B] tabular-nums">
+                        Rp{b.price.toLocaleString('id-ID')}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-[#4F6358]">{v.note}</p>
-                    <p className="mt-2 text-[11px] font-semibold text-[#2D5A43]">
-                      {v.weight} · {v.spice}
-                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#594B50]">{b.note}</p>
+                    <p className="mt-2 text-xs font-semibold text-[#7A3224]">{b.stems}</p>
                   </button>
                 );
               })}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F5F7F4] p-4">
-              <div>
-                <p className="text-xs font-medium text-[#4F6358]">Jumlah paket</p>
-                <div className="mt-1.5 inline-flex items-center gap-3 rounded-full border border-[#CAD6C8] bg-white px-2 py-1">
+            <div className="mt-6 rounded-2xl border border-[#EAE2E4] bg-[#FAF8F6] p-5">
+              <label htmlFor="florist-note" className="block text-xs font-bold text-[#1C161A]">
+                Isi Kartu Ucapan Gratis
+              </label>
+              <textarea
+                id="florist-note"
+                rows={2}
+                value={cardNote}
+                onChange={(e) => setCardNote(e.target.value)}
+                placeholder="Tulis ucapan untuk penerima bunga..."
+                className="mt-2 w-full rounded-xl border border-[#D8CCD0] bg-white px-3.5 py-2.5 text-sm text-[#1C161A] placeholder:text-[#78686E]"
+              />
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#EAE2E4] pt-4">
+                <div className="inline-flex items-center gap-3 rounded-full border border-[#D8CCD0] bg-white px-2 py-1">
                   <button
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Kurangi jumlah"
-                    className="grid size-7 place-items-center rounded-full bg-[#F5F7F4] font-bold text-[#17281F] hover:bg-[#E4ECE2]"
+                    className="grid size-8 place-items-center rounded-full bg-[#FAF8F6] font-bold text-[#1C161A] hover:bg-[#EFE7EA]"
                   >
                     -
                   </button>
@@ -174,87 +177,89 @@ export default function MiniDemo() {
                     type="button"
                     onClick={() => setQty((q) => Math.min(20, q + 1))}
                     aria-label="Tambah jumlah"
-                    className="grid size-7 place-items-center rounded-full bg-[#F5F7F4] font-bold text-[#17281F] hover:bg-[#E4ECE2]"
+                    className="grid size-8 place-items-center rounded-full bg-[#FAF8F6] font-bold text-[#1C161A] hover:bg-[#EFE7EA]"
                   >
                     +
                   </button>
                 </div>
-              </div>
 
-              <div className="text-right">
-                <p className="text-xs text-[#4F6358]">Estimasi total</p>
-                <p className="font-bricolage text-2xl font-bold text-[#17281F] tabular-nums">
-                  Rp{total.toLocaleString('id-ID')}
-                </p>
+                <div className="text-right">
+                  <p className="text-xs text-[#594B50]">Total ({qty} rangkaian)</p>
+                  <p className="font-cormorant text-3xl font-medium text-[#1C161A] tabular-nums">
+                    Rp{total.toLocaleString('id-ID')}
+                  </p>
+                </div>
               </div>
             </div>
 
             <WhatsAppLink
-              message={`Halo Hampers & Kado Bu Rina (Demo Website Mini), saya ingin pesan ${qty}x ${current.name} (estimasi Rp${total.toLocaleString('id-ID')}).`}
-              className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1F3A2C] px-5 text-sm font-bold text-white transition-base hover:bg-[#172C21] disabled:opacity-60"
+              previewOnEmpty
+              message={waOrder}
+              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1C161A] px-6 text-sm font-bold text-white transition-base hover:bg-[#33272E]"
             >
-              <MessageCircle className="size-4" aria-hidden="true" />
-              Pesan {qty} Paket via WhatsApp
+              <MessageCircle className="size-4 text-[#E8B8A2]" aria-hidden="true" />
+              Pesan {qty} Buket via WhatsApp
             </WhatsAppLink>
           </div>
 
-          {/* Link-in-bio social & marketplace strip */}
-          <aside className="flex flex-col justify-between gap-4 rounded-[24px] border border-[#D7E0D5] bg-white p-5 sm:p-6">
+          <aside id="kanal" className="flex flex-col justify-between gap-6 rounded-3xl border border-[#EAE2E4] bg-[#FAF8F6] p-6 sm:p-8">
             <div>
-              <h2 className="font-bricolage text-lg font-bold text-[#17281F]">Tautan Resmi & Medsos</h2>
-              <p className="mt-1 text-xs text-[#4F6358]">
-                Semua kanal jualan dalam satu tautan rapi untuk ditaruh di bio Instagram & TikTok.
+              <h2 className="font-cormorant text-2xl font-medium text-[#1C161A]">Tautan Resmi & Medsos</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#594B50]">
+                Satu alamat website ringkas untuk bio Instagram, WhatsApp, dan marketplace.
               </p>
 
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-5 space-y-3">
                 {channels.map((ch) => (
                   <li key={ch.label}>
                     <a
                       href={ch.href}
-                      className="flex min-h-13 items-center justify-between gap-3 rounded-xl border border-[#E2EAE0] bg-[#F7FAF7] px-4 py-3 transition-base hover:border-[#2D5A43]"
+                      className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-[#EAE2E4] bg-white px-4 py-3.5 transition-base hover:border-[#8F3523]"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#17281F]">{ch.label}</p>
-                        <p className="text-xs text-[#4F6358]">{ch.sub}</p>
+                        <p className="text-sm font-bold text-[#1C161A]">{ch.label}</p>
+                        <p className="text-xs text-[#594B50]">{ch.sub}</p>
                       </div>
-                      <ch.Icon className="size-4 shrink-0 text-[#C84B31]" aria-hidden="true" />
+                      <ch.Icon className="size-4 shrink-0 text-[#B8432B]" aria-hidden="true" />
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-[#1F3A2C] p-4 text-white">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-[#F2B89B]">
-                <Clock className="size-3.5" aria-hidden="true" />
-                Jam Kirim Harian
+            <div className="rounded-2xl bg-[#1B1519] p-5 text-white">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-[#E8B8A2]">
+                <Clock className="size-4" aria-hidden="true" />
+                Jadwal Rangkai & Antar
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-white/80">
-                Senin - Sabtu, 08.00 - 17.00 WIB. Pesanan sebelum jam 15.00 langsung ikut pengiriman hari yang sama.
+              <p className="mt-1.5 text-sm leading-relaxed text-white/80">
+                Pemesanan sebelum jam 15.00 WIB bisa langsung dirangkai dan diantar sore hari yang sama.
               </p>
             </div>
           </aside>
-        </section>
+        </div>
+      </section>
 
-        <footer className="mt-8 text-center text-xs text-[#596D62]">
-          Konsep demo Paket Website Mini buatan Web by Aga.
-        </footer>
-      </main>
+      <footer className="border-t border-[#EAE2E4] bg-[#1B1519] py-8 text-white/75">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="font-semibold text-white">Senandung Florist · Studio Bunga Segar</p>
+          <p>Konsep demo Paket Website Mini (1 halaman full) buatan Web by Aga.</p>
+        </div>
+      </footer>
 
       {/* Mobile sticky quick-order bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D7E0D5] bg-white/95 px-4 py-3 backdrop-blur-sm sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#EAE2E4] bg-white/95 px-4 py-3 backdrop-blur-sm sm:hidden">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-medium text-[#4F6358]">
+            <p className="text-[11px] font-medium text-[#594B50]">
               {qty}x {current.name}
             </p>
-            <p className="font-bricolage text-base font-bold text-[#17281F] tabular-nums">
-              Rp{total.toLocaleString('id-ID')}
-            </p>
+            <p className="text-base font-bold text-[#1C161A] tabular-nums">Rp{total.toLocaleString('id-ID')}</p>
           </div>
           <WhatsAppLink
-            message={`Halo Hampers & Kado Bu Rina (Demo Website Mini), saya ingin pesan ${qty}x ${current.name} (estimasi Rp${total.toLocaleString('id-ID')}).`}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#1F3A2C] px-4 text-xs font-bold text-white"
+            previewOnEmpty
+            message={waOrder}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#1C161A] px-4 text-xs font-bold text-white"
           >
             Pesan WA
           </WhatsAppLink>

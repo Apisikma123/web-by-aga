@@ -13,6 +13,7 @@ interface MenuItem {
   readonly desc: string;
   readonly tag?: string;
   readonly image: string;
+  readonly customizable?: boolean;
 }
 
 const menuItems: readonly MenuItem[] = [
@@ -24,6 +25,7 @@ const menuItems: readonly MenuItem[] = [
     desc: 'Espresso house blend Arabika-Robusta dengan gula aren organik dan susu segar.',
     tag: 'Favorit',
     image: '/images/umkm/umkm-cafe.webp',
+    customizable: true,
   },
   {
     id: 'american-citrus',
@@ -32,6 +34,7 @@ const menuItems: readonly MenuItem[] = [
     price: 24000,
     desc: 'Double shot espresso dingin dengan perasan jeruk sunkist segar.',
     image: '/images/umkm/umkm-workspace.webp',
+    customizable: true,
   },
   {
     id: 'caramel-oat',
@@ -41,6 +44,7 @@ const menuItems: readonly MenuItem[] = [
     desc: 'Espresso lembut dipadu susu oat creamy dan saus karamel rumahan.',
     tag: 'Baru',
     image: '/images/umkm/umkm-cafe.webp',
+    customizable: true,
   },
   {
     id: 'matcha-uji',
@@ -49,7 +53,8 @@ const menuItems: readonly MenuItem[] = [
     price: 26000,
     desc: 'Bubuk matcha Jepang murni tanpa perisa buatan, bisa pilih panas atau dingin.',
     tag: 'Favorit',
-    image: '/images/umkm/umkm-cafe.webp',
+    image: '/images/demos/menu-qr/croissant-matcha.webp',
+    customizable: true,
   },
   {
     id: 'lychee-tea',
@@ -57,7 +62,8 @@ const menuItems: readonly MenuItem[] = [
     category: 'Non-Kopi',
     price: 21000,
     desc: 'Teh melati seduh dingin dengan buah leci utuh dan soda ringan.',
-    image: '/images/umkm/umkm-cafe.webp',
+    image: '/images/umkm/umkm-workspace.webp',
+    customizable: true,
   },
   {
     id: 'croissant-butter',
@@ -66,7 +72,7 @@ const menuItems: readonly MenuItem[] = [
     price: 25000,
     desc: 'Dipanggang fresh tiap pagi dengan mentega Prancis berlapis renyah.',
     tag: 'Fresh Oven',
-    image: '/images/umkm/umkm-workspace.webp',
+    image: '/images/demos/menu-qr/croissant-matcha.webp',
   },
   {
     id: 'banana-bread',
@@ -74,7 +80,7 @@ const menuItems: readonly MenuItem[] = [
     category: 'Pastry',
     price: 20000,
     desc: 'Kue pisang lembut aroma kayu manis, teman pas untuk kopi hitam.',
-    image: '/images/umkm/umkm-workspace.webp',
+    image: '/images/umkm/umkm-cafe.webp',
   },
 ];
 
@@ -111,6 +117,8 @@ function TableQrSvg({ table }: { table: string }) {
 export default function MenuQrDemo() {
   const [category, setCategory] = useState<MenuCategory>('Semua');
   const [table, setTable] = useState<string>('Meja 03');
+  const [sugar, setSugar] = useState<'Normal' | 'Less Sugar'>('Normal');
+  const [ice, setIce] = useState<'Dingin' | 'Panas'>('Dingin');
   const [cart, setCart] = useState<Record<string, number>>({ 'es-kopi-senja': 2, 'croissant-butter': 1 });
   const [showQrModal, setShowQrModal] = useState(false);
 
@@ -149,81 +157,130 @@ export default function MenuQrDemo() {
 
   const waOrderText =
     cartLines.length > 0
-      ? `Halo Kedai Kopi Senja (Demo Menu QR), pesanan untuk ${table}: ${cartLines
-          .map((l) => `${l.qty}x ${l.name}`)
-          .join(', ')}. Total Rp${totalPrice.toLocaleString('id-ID')}.`
+      ? `Halo Kedai Kopi Senja (Demo Menu QR),\nPesanan ${table} (${ice}, ${sugar}):\n${cartLines
+          .map((l) => `- ${l.qty}x ${l.name} (Rp${(l.qty * l.price).toLocaleString('id-ID')})`)
+          .join('\n')}\nTotal: Rp${totalPrice.toLocaleString('id-ID')}`
       : `Halo Kedai Kopi Senja (Demo Menu QR), saya ingin pesan untuk ${table}.`;
 
   return (
     <div className="min-h-screen bg-[#F7F3EC] font-manrope text-[#231A15]">
       <DemoBar title="Kedai Kopi Senja (Menu Digital + QR)" />
 
-      {/* Warm Cafe Header */}
-      <header className="border-b border-[#E5DACB] bg-[#231A15] text-[#FAF6EF]">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-8">
+      {/* Roast & Bakehouse Editorial Hero Header */}
+      <header className="border-b border-[#E5DACB] bg-[#1E1612] text-[#FAF6EF]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-12">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#D89A56]">
-              <Coffee className="size-3.5" aria-hidden="true" />
-              Paket Menu Digital + QR · Scan di Meja
+            <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#D89A56]">
+              <Coffee className="size-4" aria-hidden="true" />
+              Kedai Kopi & Bakehouse · Buka 07.30 - 22.00 WIB
             </p>
-            <h1 className="font-cormorant mt-1 text-3xl font-medium tracking-tight sm:text-4xl">Kedai Kopi Senja</h1>
-            <p className="mt-1 text-xs text-[#D7C9BA] sm:text-sm">
-              Buka Setiap Hari 07.30 - 22.00 WIB · Pesan langsung dari meja tanpa antre kasir.
+            <h1 className="font-cormorant mt-2 text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Kedai Kopi Senja
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D7C9BA] sm:text-base">
+              Seduhan Arabika-Robusta harian bersama croissant panggang pagi. Scan QR di meja, atur tingkat gula dan es,
+              lalu kirim pesanan langsung ke kasir.
             </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <label htmlFor="table-select" className="sr-only">
+                Pilih nomor meja
+              </label>
+              <select
+                id="table-select"
+                value={table}
+                onChange={(e) => setTable(e.target.value)}
+                className="min-h-11 rounded-full border border-[#D89A56]/45 bg-[#2E221C] px-5 text-xs font-semibold text-[#FAF6EF] sm:text-sm"
+              >
+                {tables.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => setShowQrModal(true)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#D89A56] px-5 text-xs font-bold text-[#1E1612] transition-base hover:bg-[#E7B172] sm:text-sm"
+              >
+                <QrCode className="size-4" aria-hidden="true" />
+                Preview QR Meja
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <label htmlFor="table-select" className="sr-only">
-              Pilih nomor meja
-            </label>
-            <select
-              id="table-select"
-              value={table}
-              onChange={(e) => setTable(e.target.value)}
-              className="min-h-10 rounded-full border border-[#D89A56]/40 bg-[#32251E] px-4 text-xs font-semibold text-[#FAF6EF]"
-            >
-              {tables.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => setShowQrModal(true)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#D89A56] px-4 text-xs font-bold text-[#231A15] transition-base hover:bg-[#E7B172]"
-            >
-              <QrCode className="size-4" aria-hidden="true" />
-              Preview QR Meja
-            </button>
+          <div className="grid grid-cols-2 gap-3">
+            <img
+              src="/images/demos/menu-qr/croissant-matcha.webp"
+              alt="Croissant hangat dan matcha latte dingin di Kedai Kopi Senja"
+              className="aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover"
+            />
+            <img
+              src="/images/umkm/umkm-cafe.webp"
+              alt="Latte art dan bar seduh kopi Kedai Kopi Senja"
+              className="aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover"
+            />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-5xl gap-6 px-4 pb-24 pt-7 sm:px-8 lg:grid-cols-[1.35fr_0.65fr] lg:pb-10">
-        {/* Category filter + menu cards */}
+      <main className="mx-auto grid max-w-7xl gap-8 px-4 pb-24 pt-8 sm:px-8 lg:grid-cols-[1.45fr_0.55fr] lg:py-12">
+        {/* Category filter + drink customization + menu grid */}
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            {categories.map((cat) => {
-              const active = cat === category;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategory(cat)}
-                  className={`min-h-9 rounded-full px-4 text-xs font-bold transition-base ${
-                    active
-                      ? 'bg-[#231A15] text-[#FAF6EF]'
-                      : 'border border-[#DDD0BF] bg-white text-[#5B483B] hover:border-[#231A15]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {categories.map((cat) => {
+                const active = cat === category;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`min-h-10 rounded-full px-4 text-xs font-bold transition-base ${
+                      active
+                        ? 'bg-[#231A15] text-[#FAF6EF]'
+                        : 'border border-[#DDD0BF] bg-white text-[#5B483B] hover:border-[#231A15]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="inline-flex rounded-full border border-[#DDD0BF] bg-white p-1">
+                {(['Dingin', 'Panas'] as const).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setIce(t)}
+                    className={`rounded-full px-3 py-1 font-semibold transition-base ${
+                      ice === t ? 'bg-[#9A581B] text-white' : 'text-[#5B483B]'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+              <div className="inline-flex rounded-full border border-[#DDD0BF] bg-white p-1">
+                {(['Normal', 'Less Sugar'] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSugar(s)}
+                    className={`rounded-full px-3 py-1 font-semibold transition-base ${
+                      sugar === s ? 'bg-[#9A581B] text-white' : 'text-[#5B483B]'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {visible.map((item) => {
               const qty = cart[item.id] ?? 0;
               return (
@@ -238,11 +295,14 @@ export default function MenuQrDemo() {
                     <div>
                       <div className="flex items-baseline justify-between gap-2">
                         <h2 className="text-base font-bold leading-snug text-[#231A15]">{item.name}</h2>
-                        {item.tag && (
-                          <span className="shrink-0 text-[11px] font-bold text-[#9A581B]">{item.tag}</span>
-                        )}
+                        {item.tag && <span className="shrink-0 text-[11px] font-bold text-[#9A581B]">{item.tag}</span>}
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-[#6E5B4D]">{item.desc}</p>
+                      {item.customizable && (
+                        <p className="mt-2 text-[11px] font-medium text-[#8C6D53]">
+                          Pilihan: {ice} · {sugar}
+                        </p>
+                      )}
                     </div>
 
                     <div className="mt-4 flex items-center justify-between gap-2">
@@ -328,8 +388,9 @@ export default function MenuQrDemo() {
             </div>
 
             <WhatsAppLink
+              previewOnEmpty
               message={waOrderText}
-              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#231A15] px-4 text-xs font-bold text-[#FAF6EF] transition-base hover:bg-[#3A2B23] disabled:opacity-60"
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#231A15] px-4 text-xs font-bold text-[#FAF6EF] transition-base hover:bg-[#3A2B23]"
             >
               <ShoppingBag className="size-4 text-[#D89A56]" aria-hidden="true" />
               Kirim Pesanan ke WA Kasir
@@ -339,8 +400,7 @@ export default function MenuQrDemo() {
           <div className="flex items-center gap-4 rounded-2xl border border-[#E5DACB] bg-[#231A15] p-4 text-[#FAF6EF]">
             <TableQrSvg table={table} />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#D89A56]">Siap Cetak di Meja</p>
-              <p className="mt-1 text-sm font-bold">{table}</p>
+              <p className="text-xs font-bold text-[#D89A56]">Siap Cetak · {table}</p>
               <p className="mt-1 text-xs leading-relaxed text-[#D7C9BA]">
                 Pelanggan scan QR akrilik meja, menu langsung terbuka di HP tanpa install aplikasi.
               </p>
@@ -349,9 +409,16 @@ export default function MenuQrDemo() {
         </aside>
       </main>
 
+      <footer className="border-t border-[#E5DACB] bg-[#1E1612] py-8 text-[#D7C9BA]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="font-semibold text-[#FAF6EF]">Kedai Kopi Senja · Jl. Dr. Mansyur No. 72</p>
+          <p>Konsep demo Paket Menu Digital + QR buatan Web by Aga.</p>
+        </div>
+      </footer>
+
       {/* Mobile sticky table order bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5DACB] bg-[#FAF6EF]/95 px-4 py-3 backdrop-blur-sm lg:hidden">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold text-[#786557]">
               {table} · {totalCount} item
@@ -361,6 +428,7 @@ export default function MenuQrDemo() {
             </p>
           </div>
           <WhatsAppLink
+            previewOnEmpty
             message={waOrderText}
             className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-[#231A15] px-4 text-xs font-bold text-[#FAF6EF]"
           >

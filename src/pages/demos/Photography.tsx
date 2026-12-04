@@ -182,7 +182,7 @@ export default function Photography() {
       <DemoBar title="Kala Frame (Fotografi & Videografi)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#27272A] bg-[#09090B]/95 backdrop-blur-sm`}>
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
           <a href="#top" className="font-grotesk text-lg font-bold tracking-[0.12em]">
             KALA FRAME
           </a>
@@ -228,7 +228,7 @@ export default function Photography() {
       <main>
         {/* Widescreen Cinema Stage Hero with Live Reel Switcher */}
         <section id="top" className="border-b border-[#27272A] pb-12 pt-8 sm:pb-16 sm:pt-10">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#141417]">
               <img
                 src={currentReel.image}
@@ -300,7 +300,7 @@ export default function Photography() {
         </section>
 
         {/* Curated Gallery */}
-        <section id="karya" className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
+        <section id="karya" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="font-grotesk text-3xl font-bold tracking-tight sm:text-4xl">Kurasi Galeri</h2>
@@ -375,7 +375,7 @@ export default function Photography() {
 
         {/* Rate Card + Interactive Add-ons */}
         <section id="paket" className="border-y border-[#27272A] bg-[#141417] py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <h2 className="font-grotesk text-3xl font-bold tracking-tight sm:text-4xl">Rate Card & Tambahan</h2>
             <p className="mt-2 max-w-xl text-sm text-[#A1A1AA]">
               Pilih paket utama lalu centang kebutuhan tambahan untuk melihat estimasi biaya sesi langsung.
@@ -462,7 +462,7 @@ export default function Photography() {
         </section>
 
         {/* Booking Section */}
-        <section id="booking" className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
+        <section id="booking" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
           <div className="grid gap-10 rounded-3xl border border-[#27272A] bg-[#141417] p-6 sm:p-10 lg:grid-cols-2">
             <div>
               <h2 className="font-grotesk text-3xl font-bold tracking-tight">Booking Jadwal Produksi</h2>
@@ -617,7 +617,7 @@ export default function Photography() {
       )}
 
       <footer className="border-t border-[#27272A] py-8 text-sm text-[#A1A1AA]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
           <p className="font-grotesk font-semibold text-[#F4F3EF]">Kala Frame</p>
           <p>Konsep website demo oleh Web by Aga</p>
         </div>

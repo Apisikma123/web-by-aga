@@ -136,7 +136,7 @@ export default function Wedding() {
       <DemoBar title="Sekar Wedding Organizer (Wedding & Event)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#253324]/10 bg-[#F8FAF7]/95 backdrop-blur-sm`}>
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
           <a href="#beranda" className="font-cormorant text-2xl font-medium tracking-tight">
             Sekar Organizer
           </a>
@@ -183,7 +183,7 @@ export default function Wedding() {
 
       <main>
         {/* Centered Editorial Manifesto + Triptych Photo Band */}
-        <section id="beranda" className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
+        <section id="beranda" className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546452]">
               Perencana Pernikahan & Acara Keluarga
@@ -247,7 +247,7 @@ export default function Wedding() {
 
         {/* Interactive Moodboard & Swatches */}
         <section id="galeri" className="bg-[#E6EDE4] py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
                 <h2 className="font-cormorant text-3xl font-medium tracking-tight sm:text-5xl">
@@ -310,7 +310,7 @@ export default function Wedding() {
         </section>
 
         {/* Interactive Sample Rundown */}
-        <section id="rundown" className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
+        <section id="rundown" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
             <div>
               <h2 className="font-cormorant text-3xl font-medium tracking-tight sm:text-5xl">
@@ -355,7 +355,7 @@ export default function Wedding() {
 
         {/* Packages */}
         <section id="paket" className="border-t border-[#253324]/10 bg-white py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <h2 className="font-cormorant text-3xl font-medium tracking-tight sm:text-5xl">
               Pilihan Pendampingan Acara
             </h2>
@@ -389,7 +389,7 @@ export default function Wedding() {
 
         {/* Consultation Form + Compact FAQ */}
         <section id="konsultasi" className="bg-[#E6EDE4] py-16 sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="rounded-3xl bg-white p-6 shadow-soft sm:p-10">
               <h2 className="font-cormorant text-3xl font-medium sm:text-4xl">Konsultasi Rencana Pernikahan</h2>
               <p className="mt-2 text-sm text-[#546452]">
@@ -530,7 +530,7 @@ export default function Wedding() {
       </main>
 
       <footer className="border-t border-[#253324]/10 bg-[#F8FAF7] py-8 text-sm text-[#546452]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
           <p className="font-cormorant text-xl font-medium text-[#253324]">Sekar Wedding Organizer</p>
           <p>Konsep website demo oleh Web by Aga</p>
         </div>

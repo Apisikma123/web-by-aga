@@ -132,7 +132,7 @@ export default function Contractor() {
       <DemoBar title="Pilar Karya Konstruksi (Kontraktor & Jasa Profesional)" />
 
       <header className={`sticky ${headerTop} z-40 border-b-2 border-[#14181D] bg-white`}>
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
           <a href="#utama" className="font-archivo text-lg font-extrabold uppercase tracking-[0.04em]">
             Pilar Karya
           </a>
@@ -180,7 +180,7 @@ export default function Contractor() {
       <main>
         {/* Industrial Blueprint Hero + Specification Ledger */}
         <section id="utama" className="border-b-2 border-[#14181D] bg-[#14181D] text-white">
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
               <div className="flex flex-col justify-between lg:col-span-7">
                 <div>
@@ -249,7 +249,7 @@ export default function Contractor() {
         </section>
 
         {/* Utilitarian 2x2 Capabilities Grid */}
-        <section id="layanan" className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
+        <section id="layanan" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
           <h2 className="font-archivo text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">Bidang Pekerjaan</h2>
           <div className="mt-8 grid border-l border-t border-[#14181D]/20 sm:grid-cols-2">
             {capabilities.map((cap) => {
@@ -272,7 +272,7 @@ export default function Contractor() {
 
         {/* Enhanced Interactive RAB Calculator */}
         <section id="simulasi" className="border-y-2 border-[#14181D] bg-[#14181D] py-16 text-white sm:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div className="space-y-6">
               <div>
                 <h2 className="font-archivo text-3xl font-extrabold uppercase tracking-tight">Kalkulator Simulasi RAB</h2>
@@ -405,7 +405,7 @@ export default function Contractor() {
 
         {/* Filterable Project Documentation + SOP */}
         <section id="hasil" className="bg-[#F1F3F5] py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <h2 className="font-archivo text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
                 Dokumentasi Pekerjaan
@@ -578,7 +578,7 @@ export default function Contractor() {
       </main>
 
       <footer className="bg-[#14181D] py-8 text-sm text-white/70">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
           <p className="font-archivo font-bold uppercase text-white">Pilar Karya Konstruksi</p>
           <p>Konsep website demo oleh Web by Aga</p>
         </div>

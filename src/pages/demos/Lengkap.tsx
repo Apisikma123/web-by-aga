@@ -1,15 +1,4 @@
-import {
-  Award,
-  Building2,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  MapPin,
-  PackageCheck,
-  SearchCheck,
-  Send,
-  Truck,
-} from 'lucide-react';
+import { CheckCircle2, Clock, ExternalLink, MapPin, Send } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
@@ -19,27 +8,47 @@ const productLines = [
     name: 'Gula Aren Cair Organik (Dirigen 5 kg)',
     segment: 'Kafe, Kedai Kopi & Bakery',
     spec: 'Brix 70%, 100% nira murni tanpa pemanis buatan, siap kirim rutin mingguan.',
-    image: '/images/umkm/umkm-cafe.webp',
+    image: '/images/demos/lengkap/aren-hero.webp',
   },
   {
     name: 'Gula Semut Aren Grade A (Karung 25 kg)',
     segment: 'Pabrik Makanan, HoReCa & Ekspor',
     spec: 'Kadar air rendah (< 2%), aroma karamel alami, tersedia kemasan private label.',
-    image: '/images/umkm/umkm-craft.webp',
+    image: '/images/demos/menu-qr/croissant-matcha.webp',
   },
   {
     name: 'Sirup Rempah & Bahan Baku Minuman',
     segment: 'Distributor & Franchise F&B',
     spec: 'Konsistensi rasa teruji batch demi batch, dilengkapi sertifikat Halal & PIRT.',
-    image: '/images/umkm/umkm-workspace.webp',
+    image: '/images/umkm/umkm-cafe.webp',
   },
 ] as const;
 
-const seoHighlights = [
-  'Kata kunci lokal terstruktur (Supplier Gula Aren Medan & Sumatera Utara)',
-  'Heading H1-H3 rapi + deskripsi meta yang siap tampil di hasil pencarian Google',
-  'Integrasi Profil Bisnis Google Maps dengan jam operasional dan pin gudang akurat',
-  'Kecepatan muat ringan di jaringan HP agar calon pembeli B2B tidak kabur',
+const seoTabs = [
+  {
+    id: 'local',
+    label: 'SEO Lokal & Kata Kunci',
+    points: [
+      'Meta title dan heading disusun dengan kata kunci pembeli B2B (Supplier Gula Aren Medan & Sumatera Utara).',
+      'Struktur HTML semantik memudahkan Google memahami katalog produk cair, semut, dan pasokan grosir.',
+    ],
+  },
+  {
+    id: 'maps',
+    label: 'Google Maps Resmi',
+    points: [
+      'Pin koordinat kantor pemasaran dan gudang distribusi terhubung langsung dengan jam operasional.',
+      'Pembeli luar kota atau kurir ekspedisi bisa langsung buka rute arah dari HP.',
+    ],
+  },
+  {
+    id: 'speed',
+    label: 'Kecepatan & Konversi WA',
+    points: [
+      'Foto produk terkompresi WebP agar ringan dibuka lewat jaringan seluler tim purchasing.',
+      'Formulir grosir menyusun nama perusahaan, varian, dan volume kebutuhan langsung ke WhatsApp sales.',
+    ],
+  },
 ] as const;
 
 const locations = [
@@ -66,9 +75,11 @@ export default function LengkapDemo() {
   const [need, setNeed] = useState('Gula Aren Cair 5 kg (Kafe/Kedai)');
   const [volume, setVolume] = useState('50 - 200 kg / bulan');
   const [locId, setLocId] = useState<string>(locations[0].id);
+  const [seoTabId, setSeoTabId] = useState<string>(seoTabs[0].id);
   const [submitted, setSubmitted] = useState(false);
 
   const activeLoc = locations.find((l) => l.id === locId) ?? locations[0];
+  const activeSeo = seoTabs.find((s) => s.id === seoTabId) ?? seoTabs[0];
 
   useEffect(() => {
     document.title = 'PT. Gulali Marpaung | Demo Paket Digital Lengkap | Web by Aga';
@@ -79,118 +90,125 @@ export default function LengkapDemo() {
     setSubmitted(true);
   };
 
-  const waQuote = `Halo tim pemasaran PT. Gulali Marpaung (Demo Paket Digital Lengkap), kami dari ${
-    company.trim() || 'usaha F&B'
-  } ingin minta daftar harga grosir untuk ${need} (kebutuhan ${volume}).`;
+  const waQuote = `Halo tim pemasaran PT. Gulali Marpaung (Demo Paket Digital Lengkap),\nPerusahaan: ${
+    company.trim() || 'Mitra Usaha F&B'
+  }\nProduk diminati: ${need}\nEstimasi kebutuhan: ${volume}\nMohon kirim daftar harga grosir dan informasi pengiriman.`;
 
   return (
     <div className="min-h-screen bg-[#FAF8F4] font-sans text-[#192030]">
       <DemoBar title="PT. Gulali Marpaung (Paket Digital Lengkap)" />
 
-      {/* Top Navigation */}
-      <header className="border-b border-[#E5DEC9] bg-[#161F33] text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8">
+      {/* Heritage Agro-Industrial Header */}
+      <header className="border-b border-white/10 bg-[#141A29] text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8">
           <div className="flex items-center gap-3">
-            <div className="grid size-9 place-items-center rounded-lg bg-[#C9923A] font-cormorant text-xl font-bold text-[#161F33]">
+            <div className="grid size-9 place-items-center rounded-lg bg-[#C9923A] font-cormorant text-xl font-bold text-[#141A29]">
               GM
             </div>
             <div>
               <p className="font-display text-sm font-bold tracking-tight">PT. Gulali Marpaung</p>
-              <p className="text-[11px] text-[#C8D0DF]">Produsen & Distributor Pangan Nusantara</p>
+              <p className="text-xs text-[#C8D0DF]">Produsen & Distributor Pangan Nusantara</p>
             </div>
           </div>
-          <nav aria-label="Navigasi PT Gulali Marpaung" className="hidden items-center gap-6 text-xs font-semibold text-white/80 md:flex">
+          <nav aria-label="Navigasi PT Gulali Marpaung" className="hidden items-center gap-7 text-xs font-semibold text-white/80 md:flex">
             <a href="#profil" className="hover:text-[#E7C37E]">Profil</a>
             <a href="#produk" className="hover:text-[#E7C37E]">Lini Produk</a>
-            <a href="#lokasi" className="hover:text-[#E7C37E]">Google Maps</a>
-            <a href="#penawaran" className="rounded-full bg-[#C9923A] px-4 py-2 text-[#161F33] hover:bg-[#DDA84F]">
+            <a href="#lokasi" className="hover:text-[#E7C37E]">Google Maps & SEO</a>
+            <a href="#penawaran" className="rounded-full bg-[#C9923A] px-5 py-2.5 text-[#141A29] hover:bg-[#DDA84F]">
               Minta Penawaran
             </a>
           </nav>
         </div>
       </header>
 
-      {/* Hero Premium Corporate-UMKM */}
-      <section id="profil" className="relative overflow-hidden bg-[#161F33] text-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      {/* Hero Editorial with Authentic Palm Sugar Visual + Typographic Batch Ledger */}
+      <section id="profil" className="bg-[#141A29] text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16">
           <div>
-            <p className="flex items-center gap-2 text-xs font-semibold text-[#F0C87D]">
-              <Award className="size-3.5" aria-hidden="true" />
-              Paket Digital Lengkap · Profil Premium, Google Maps & SEO Lokal
+            <p className="text-xs font-semibold text-[#F0C87D]">
+              Paket Digital Lengkap · Profil B2B, Pin Google Maps & SEO Lokal
             </p>
-            <h1 className="font-cormorant mt-3 text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="font-cormorant mt-3 text-balance text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.5rem]">
               Pasokan Gula Aren & Bahan Baku Pangan Berkualitas untuk Bisnis Anda.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#CBD3E2] sm:text-base">
               PT. Gulali Marpaung melayani pasokan grosir untuk jaringan kedai kopi, bakery, hotel, dan distributor
-              pangan di Sumatera Utara hingga seluruh Indonesia dengan standar mutu konsisten.
+              pangan di Sumatera Utara hingga antarpulau dengan mutu batch konsisten.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#penawaran"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#C9923A] px-6 text-sm font-bold text-[#161F33] transition-base hover:bg-[#DDA84F]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9923A] px-6 text-sm font-bold text-[#141A29] transition-base hover:bg-[#DDA84F]"
               >
                 Minta Katalog & Sampel
               </a>
               <a
                 href="#lokasi"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-base hover:bg-white/10"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-base hover:bg-white/10"
               >
                 <MapPin className="size-4 text-[#F0C87D]" aria-hidden="true" />
-                Lihat Lokasi Gudang
+                Lokasi Gudang
               </a>
             </div>
           </div>
 
-          <div className="grid gap-3.5 sm:grid-cols-2">
-            {[
-              { icon: Building2, title: 'Legalitas Lengkap', desc: 'Terdaftar NIB, Halal MUI, dan PIRT siap untuk kerja sama korporat & retail.' },
-              { icon: Truck, title: 'Distribusi Terjadwal', desc: 'Armada rutin area Medan, Deli Serdang, dan pengiriman kargo antarpulau.' },
-              { icon: PackageCheck, title: 'Kontrol Kualitas', desc: 'Setiap batch melalui uji kadar air dan kemurnian rasa sebelum dikemas.' },
-              { icon: SearchCheck, title: 'Mudah Dicari di Google', desc: 'Struktur SEO lokal & Google Maps aktif memudahkan pembeli grosir menemukan gudang.' },
-            ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-white/12 bg-white/6 p-5">
-                <item.icon className="size-5 text-[#F0C87D]" aria-hidden="true" />
-                <h2 className="mt-3 text-sm font-bold text-white">{item.title}</h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#CBD3E2]">{item.desc}</p>
+          <div className="overflow-hidden rounded-3xl border border-white/12 bg-[#0D121D]">
+            <img
+              src="/images/demos/lengkap/aren-hero.webp"
+              alt="Produk gula semut aren dan gula aren cair kemasan grosir PT Gulali Marpaung"
+              className="aspect-[16/10] w-full object-cover"
+            />
+            <dl className="grid grid-cols-3 gap-4 border-t border-white/12 px-5 py-4 text-xs">
+              <div>
+                <dt className="text-[#9AA5BA]">Kadar Nira</dt>
+                <dd className="mt-0.5 font-bold text-[#F0C87D]">Brix 70% Murni</dd>
               </div>
-            ))}
+              <div>
+                <dt className="text-[#9AA5BA]">Legalitas</dt>
+                <dd className="mt-0.5 font-bold text-white">NIB · Halal · PIRT</dd>
+              </div>
+              <div>
+                <dt className="text-[#9AA5BA]">Pengiriman</dt>
+                <dd className="mt-0.5 font-bold text-white">Medan & Kargo</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
       {/* Product Lines */}
-      <section id="produk" className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-16">
+      <section id="produk" className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-16">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9A6A1D]">Lini Produk & Pasokan B2B</p>
-          <h2 className="font-cormorant mt-2 text-3xl font-medium text-[#161F33] sm:text-4xl">
+          <h2 className="font-cormorant text-3xl font-medium text-[#141A29] sm:text-4xl">
             Produk Unggulan Siap Pasok Skala UMKM hingga Industri.
           </h2>
+          <p className="mt-2 text-sm text-[#525D70]">
+            Setiap batch diuji kadar air dan kemurnian rasa sebelum dikemas untuk mitra F&B.
+          </p>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {productLines.map((prod) => (
             <article key={prod.name} className="overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-soft">
               <div className="aspect-[16/10] w-full overflow-hidden bg-[#EAE4D8]">
                 <img src={prod.image} alt={prod.name} className="h-full w-full object-cover" loading="lazy" />
               </div>
               <div className="p-5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A6A1D]">{prod.segment}</p>
-                <h3 className="mt-1.5 text-base font-bold text-[#161F33]">{prod.name}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#525D70]">{prod.spec}</p>
+                <p className="text-xs font-bold text-[#9A6A1D]">{prod.segment}</p>
+                <h3 className="mt-1.5 text-base font-bold text-[#141A29]">{prod.name}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#525D70] sm:text-sm">{prod.spec}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Google Maps Integration + On-Page SEO Showcase */}
+      {/* Google Maps Integration + Interactive SEO Checklist & Quote Form */}
       <section id="lokasi" className="border-y border-[#E5DEC9] bg-white py-14 sm:py-16">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-8 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-2">
           {/* Interactive Google Maps Business Profile Card */}
           <div className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E5DEC9] bg-[#FAF8F4]">
-            <div className="relative h-56 overflow-hidden bg-[#DCE6E1] p-5">
-              {/* Clean vector local map visual (zero external tracker, instant load) */}
+            <div className="relative h-60 overflow-hidden bg-[#DCE6E1] p-5">
               <svg viewBox="0 0 600 260" className="absolute inset-0 h-full w-full" aria-hidden="true">
                 <rect width="600" height="260" fill="#E6EFEA" />
                 <path d="M0 95 L600 65 M0 190 L600 170 M180 0 L150 260 M410 0 L440 260" stroke="#FFFFFF" strokeWidth="14" />
@@ -199,11 +217,11 @@ export default function LengkapDemo() {
                 <rect x="460" y="90" width="95" height="60" rx="8" fill="#D5E3DC" />
               </svg>
               <div className="relative flex h-full flex-col items-center justify-center text-center">
-                <div className="flex items-center gap-2 rounded-full bg-[#161F33] px-4 py-2 text-xs font-bold text-white shadow-float">
+                <div className="flex items-center gap-2 rounded-full bg-[#141A29] px-4 py-2 text-xs font-bold text-white shadow-float">
                   <MapPin className="size-4 text-[#F0C87D]" aria-hidden="true" />
                   {activeLoc.label}
                 </div>
-                <span className="mt-2 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#161F33] shadow-xs">
+                <span className="mt-2 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#141A29] shadow-xs">
                   {activeLoc.address}
                 </span>
               </div>
@@ -216,10 +234,10 @@ export default function LengkapDemo() {
                     key={loc.id}
                     type="button"
                     onClick={() => setLocId(loc.id)}
-                    className={`min-h-9 rounded-full px-3.5 text-xs font-bold transition-base ${
+                    className={`min-h-10 rounded-full px-4 text-xs font-bold transition-base ${
                       loc.id === activeLoc.id
-                        ? 'bg-[#161F33] text-white'
-                        : 'border border-[#D7CEB7] bg-white text-[#384357] hover:border-[#161F33]'
+                        ? 'bg-[#141A29] text-white'
+                        : 'border border-[#D7CEB7] bg-white text-[#384357] hover:border-[#141A29]'
                     }`}
                   >
                     {loc.label}
@@ -227,21 +245,18 @@ export default function LengkapDemo() {
                 ))}
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-bold text-[#161F33]">Integrasi Google Maps Resmi</h2>
+                <h2 className="text-lg font-bold text-[#141A29]">Integrasi Google Maps Resmi</h2>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-[#146C43]">
                   <Clock className="size-3.5" aria-hidden="true" />
                   {activeLoc.hours}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#525D70]">{activeLoc.note}</p>
-              <p className="mt-2 text-[11px] font-semibold text-[#9A6A1D]">
-                Area distribusi rutin: Medan, Binjai, Deli Serdang, Pematangsiantar & Pekanbaru.
-              </p>
+              <p className="mt-2 text-xs leading-relaxed text-[#525D70] sm:text-sm">{activeLoc.note}</p>
               <a
                 href={activeLoc.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#161F33] px-4 text-xs font-bold text-[#161F33] transition-base hover:bg-[#161F33] hover:text-white"
+                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#141A29] px-4 text-xs font-bold text-[#141A29] transition-base hover:bg-[#141A29] hover:text-white"
               >
                 Buka Petunjuk Arah Google Maps
                 <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -249,13 +264,28 @@ export default function LengkapDemo() {
             </div>
           </div>
 
-          {/* SEO On-Page & B2B Quote Form */}
+          {/* Interactive SEO Architecture Switcher + Quote Form */}
           <div id="penawaran" className="flex flex-col justify-between gap-6">
             <div className="rounded-3xl border border-[#E5DEC9] bg-[#FAF8F4] p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9A6A1D]">Optimasi SEO On-Page Dasar</p>
-              <h2 className="mt-1.5 text-lg font-bold text-[#161F33]">Struktur Siap Ditemukan Calon Pembeli Lokal</h2>
-              <ul className="mt-3.5 space-y-2.5 text-xs text-[#384357]">
-                {seoHighlights.map((item) => (
+              <h2 className="text-lg font-bold text-[#141A29]">Fondasi Paket Digital Lengkap</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {seoTabs.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setSeoTabId(t.id)}
+                    className={`min-h-9 rounded-full px-3.5 text-xs font-bold transition-base ${
+                      t.id === activeSeo.id
+                        ? 'bg-[#9A6A1D] text-white'
+                        : 'border border-[#D7CEB7] bg-white text-[#384357] hover:border-[#9A6A1D]'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              <ul className="mt-4 space-y-2.5 text-xs text-[#384357] sm:text-sm">
+                {activeSeo.points.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#9A6A1D]" aria-hidden="true" />
                     <span>{item}</span>
@@ -264,7 +294,7 @@ export default function LengkapDemo() {
               </ul>
             </div>
 
-            <form onSubmit={handleSubmit} className="rounded-3xl border border-[#E5DEC9] bg-[#161F33] p-6 text-white">
+            <form onSubmit={handleSubmit} className="rounded-3xl border border-[#E5DEC9] bg-[#141A29] p-6 text-white">
               <h3 className="text-base font-bold">Minta Daftar Harga Grosir / Sampel</h3>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="sm:col-span-2">
@@ -276,8 +306,8 @@ export default function LengkapDemo() {
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Contoh: Kopi Karya Medan"
-                    className="mt-1 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45"
+                    placeholder="Nama usaha atau perusahaan Anda"
+                    className="mt-1 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/50"
                   />
                 </div>
                 <div>
@@ -288,7 +318,7 @@ export default function LengkapDemo() {
                     id="gm-need"
                     value={need}
                     onChange={(e) => setNeed(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-white/15 bg-[#1F2B45] px-3 py-2.5 text-xs font-medium text-white"
+                    className="mt-1 w-full rounded-xl border border-white/15 bg-[#1E273D] px-3 py-2.5 text-xs font-medium text-white"
                   >
                     <option>Gula Aren Cair 5 kg (Kafe/Kedai)</option>
                     <option>Gula Semut Aren 25 kg (Grosir)</option>
@@ -303,7 +333,7 @@ export default function LengkapDemo() {
                     id="gm-vol"
                     value={volume}
                     onChange={(e) => setVolume(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-white/15 bg-[#1F2B45] px-3 py-2.5 text-xs font-medium text-white"
+                    className="mt-1 w-full rounded-xl border border-white/15 bg-[#1E273D] px-3 py-2.5 text-xs font-medium text-white"
                   >
                     <option>20 - 50 kg / bulan</option>
                     <option>50 - 200 kg / bulan</option>
@@ -321,15 +351,17 @@ export default function LengkapDemo() {
                   Simpan Rekap
                 </button>
                 <WhatsAppLink
+                  previewOnEmpty
                   message={waQuote}
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#C9923A] px-5 text-xs font-bold text-[#161F33] transition-base hover:bg-[#DDA84F] disabled:opacity-60"
+                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#C9923A] px-5 text-xs font-bold text-[#141A29] transition-base hover:bg-[#DDA84F]"
                 >
                   Kirim Penawaran via WhatsApp
                 </WhatsAppLink>
               </div>
               {submitted && (
                 <p className="mt-3 text-xs text-[#F0C87D]">
-                  Rekap siap untuk {company.trim() || 'usaha Anda'} ({need}, {volume}). Klik tombol WhatsApp untuk kirim.
+                  Rekap siap untuk {company.trim() || 'usaha Anda'} ({need}, {volume}). Klik Kirim Penawaran via WhatsApp
+                  untuk pratinjau pesan otomatis.
                 </p>
               )}
             </form>
@@ -337,8 +369,11 @@ export default function LengkapDemo() {
         </div>
       </section>
 
-      <footer className="py-6 text-center text-xs text-[#6B7382]">
-        PT. Gulali Marpaung adalah contoh konsep demo Paket Digital Lengkap buatan Web by Aga.
+      <footer className="bg-[#141A29] py-8 text-xs text-[#CBD3E2]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="font-semibold text-white">PT. Gulali Marpaung · Jl. Gatot Subroto Km 6.5, Medan</p>
+          <p>Contoh konsep demo Paket Digital Lengkap buatan Web by Aga.</p>
+        </div>
       </footer>
     </div>
   );

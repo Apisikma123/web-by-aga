@@ -15,13 +15,13 @@ export const portfolioItems: readonly PortfolioItem[] = [
   {
     slug: 'mini',
     packageId: 'PKG_WEB_MINI',
-    brand: 'Hampers & Kado Bu Rina',
+    brand: 'Senandung Florist',
     category: 'Promo Produk & Link Bio',
-    summary: 'Halaman promo ringkas 1 layar: pilih paket hampers, hitung total, langsung order WA + tautan medsos.',
+    summary: 'Halaman toko bunga 1 layar full: pilih ukuran buket, tulis kartu ucapan, order WA, dan tautan medsos.',
     demoPath: '/demo/mini',
     desktopImage: '/images/screens/mini-desktop.webp',
     mobileImage: '/images/screens/mini-mobile.webp',
-    tone: 'bg-[#E5ECE4] text-[#17281F]',
+    tone: 'bg-[#1B1519] text-[#FAF8F6]',
   },
   {
     slug: 'menu-qr',

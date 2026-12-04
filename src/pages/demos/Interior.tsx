@@ -199,7 +199,7 @@ export default function Interior() {
       <DemoBar title="Ruang Teduh Studio (Arsitektur & Interior)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#182924]/12 bg-[#F4F6F4]/95 backdrop-blur-sm`}>
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
           <a href="#awal" className="text-base font-bold uppercase tracking-[0.14em] text-[#182924]">
             Ruang Teduh
           </a>
@@ -257,7 +257,7 @@ export default function Interior() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#101C18]/92 via-[#101C18]/45 to-[#101C18]/20" />
 
-          <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-4 pb-12 pt-24 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:pb-16">
+          <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-4 pb-12 pt-24 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:pb-16">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8D8D1]">
                 Studio Arsitektur & Interior Tropis
@@ -309,7 +309,7 @@ export default function Interior() {
         </section>
 
         {/* Filterable Architectural Portfolio */}
-        <section id="proyek" className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
+        <section id="proyek" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight sm:text-4xl">Arsip Konsep Ruang</h2>
@@ -386,7 +386,7 @@ export default function Interior() {
 
         {/* Interactive Material Board */}
         <section id="material" className="border-y border-[#182924]/12 bg-[#DCE4DF]/65 py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Papan Material Tropis</h2>
             <p className="mt-2 max-w-xl text-sm text-[#4C5E57] sm:text-base">
               Pilih material untuk melihat spesifikasi finishing dan perawatannya di iklim lembap Indonesia.
@@ -449,7 +449,7 @@ export default function Interior() {
         </section>
 
         {/* Interactive Interior Design Fee Estimator */}
-        <section id="kalkulator" className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
+        <section id="kalkulator" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
           <div className="grid gap-10 border border-[#182924]/15 bg-white p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="space-y-6">
               <div>
@@ -536,7 +536,7 @@ export default function Interior() {
 
         {/* Consultation Section */}
         <section id="konsultasi" className="bg-[#182924] py-16 text-[#F4F6F4] sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:gap-14">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:gap-14">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight sm:text-4xl">
                 Rencanakan ruang Anda bersama tim studio.
@@ -713,7 +713,7 @@ export default function Interior() {
       )}
 
       <footer className="border-t border-[#182924]/12 bg-[#F4F6F4] py-8 text-sm text-[#4C5E57]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
           <p className="font-semibold text-[#182924]">Ruang Teduh Studio</p>
           <p>Konsep website demo oleh Web by Aga</p>
         </div>

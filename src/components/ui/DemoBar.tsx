@@ -4,7 +4,7 @@ import { waMessages } from '../../config/site';
 import { WhatsAppLink } from './WhatsAppLink';
 
 const demoNav = [
-  { label: 'Mini · Hampers', path: '/demo/mini' },
+  { label: 'Mini · Florist', path: '/demo/mini' },
   { label: 'Menu QR · Kopi', path: '/demo/menu-qr' },
   { label: 'Profil · Kontraktor', path: '/demo/contractor' },
   { label: 'Portofolio · Foto', path: '/demo/photography' },
@@ -35,7 +35,7 @@ export function DemoBar({ title }: DemoBarProps) {
       aria-label="Navigasi konsep demo"
       className="sticky top-0 z-50 border-b border-white/10 bg-[#06181e] text-xs text-white sm:text-sm"
     >
-      <div className="mx-auto flex h-12 max-w-site items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
+      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
         <Link
           to="/#contoh"
           className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-white/85 transition-base hover:text-[#e7c37e]"
@@ -83,8 +83,9 @@ export function DemoBar({ title }: DemoBarProps) {
           </select>
 
           <WhatsAppLink
+            previewOnEmpty
             message={waMessages.demo(title)}
-            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-lime px-3 text-xs font-semibold text-navy transition-base hover:bg-[#f0d195] disabled:opacity-60 sm:px-3.5"
+            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-lime px-3 text-xs font-semibold text-navy transition-base hover:bg-[#f0d195] sm:px-3.5"
           >
             <span className="hidden sm:inline">Pesan Konsep Serupa</span>
             <span className="sm:hidden">Pesan</span>

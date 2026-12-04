@@ -14,47 +14,46 @@ interface RentalUnit {
   readonly unitLabel: string;
   readonly available: boolean;
   readonly statusNote: string;
-  readonly specs: readonly string[];
-  readonly image?: string;
-  readonly plateTag?: string;
+  readonly summarySpec: string;
+  readonly image: string;
 }
 
 const rentalUnits: readonly RentalUnit[] = [
   {
     id: 'avanza-2024',
     kind: 'armada',
-    name: 'Toyota Avanza 1.5 G CVT',
+    name: 'MPV Keluarga 7-Seater (Matic)',
     subtitle: 'Lepas Kunci atau Dengan Sopir',
     rate: 350000,
     unitLabel: 'hari',
     available: true,
     statusNote: 'Tersedia hari ini',
-    specs: ['7 Penumpang', 'Matic CVT', 'AC Double Blower', 'BBM Irit'],
-    plateTag: 'MPV · UNIT 2024',
+    summarySpec: '7 Penumpang · Transmisi Matic · AC Double Blower · Antar Stasiun/Bandara',
+    image: '/images/demos/rental/mpv.webp',
   },
   {
     id: 'innova-zenix',
     kind: 'armada',
-    name: 'Innova Zenix Hybrid',
+    name: 'MPV Executive Hybrid',
     subtitle: 'Kunjungan Dinas & Keluarga',
     rate: 650000,
     unitLabel: 'hari',
     available: true,
     statusNote: 'Tersedia hari ini',
-    specs: ['7 Penumpang', 'Captain Seat', 'Layanan Bandara', 'Unit 2024'],
-    plateTag: 'EXECUTIVE · HYBRID',
+    summarySpec: '7 Penumpang · Captain Seat · Termasuk Kebersihan Unit Harian · Sopir Opsional',
+    image: '/images/demos/rental/mpv.webp',
   },
   {
-    id: 'nmax-155',
+    id: 'shuttle-bandara',
     kind: 'armada',
-    name: 'Yamaha NMAX 155 Connected',
-    subtitle: 'Sewa Harian & Mingguan',
-    rate: 110000,
-    unitLabel: 'hari',
+    name: 'Paket Sewa Mingguan Korporat',
+    subtitle: 'Fleksibel 7 Hari Pemakaian',
+    rate: 2100000,
+    unitLabel: 'minggu',
     available: false,
     statusNote: 'Terisi sampai besok 14.00',
-    specs: ['2 Helm SNI', 'Jas Hujan', 'Holder HP', 'Antar Stasiun/Hotel'],
-    plateTag: 'MATIC · 155 CC',
+    summarySpec: 'Maintenance Berkala · Asuransi All-Risk · Unit Pengganti Siap',
+    image: '/images/demos/rental/mpv.webp',
   },
   {
     id: 'kost-deluxe',
@@ -65,7 +64,7 @@ const rentalUnits: readonly RentalUnit[] = [
     unitLabel: 'bulan',
     available: true,
     statusNote: 'Sisa 2 kamar kosong',
-    specs: ['AC & Water Heater', 'Wi-Fi 100 Mbps', 'Kamar Mandi Dalam', 'Parkir Mobil'],
+    summarySpec: 'Luas 24 m2 · AC & Water Heater · Wi-Fi 100 Mbps · Kamar Mandi Dalam',
     image: '/images/demos/interior/bedroom.webp',
   },
   {
@@ -77,7 +76,7 @@ const rentalUnits: readonly RentalUnit[] = [
     unitLabel: 'bulan',
     available: true,
     statusNote: 'Sisa 1 kamar kosong',
-    specs: ['Kasur Queen', 'Meja Kerja', 'Dapur Bersama', 'CCTV 24 Jam'],
+    summarySpec: 'Kasur Queen · Meja Kerja · Dapur Bersama Bersih · CCTV 24 Jam',
     image: '/images/demos/interior/kitchen.webp',
   },
   {
@@ -89,7 +88,7 @@ const rentalUnits: readonly RentalUnit[] = [
     unitLabel: 'bulan',
     available: false,
     statusNote: 'Penuh bulan ini',
-    specs: ['Smart TV 43"', 'Kulkas Mini', 'Balkon Pribadi', 'Laundry Mingguan'],
+    summarySpec: 'Smart TV 43" · Kulkas Mini · Balkon Pribadi · Laundry Mingguan Termasuk',
     image: '/images/demos/interior/hero.webp',
   },
 ];
@@ -104,77 +103,82 @@ export default function RentalDemo() {
   }, []);
 
   const units = rentalUnits.filter((u) => u.kind === tab && (!onlyAvailable || u.available));
+  const heroImage = tab === 'armada' ? '/images/demos/rental/mpv.webp' : '/images/demos/interior/bedroom.webp';
+  const heroCaption =
+    tab === 'armada' ? 'Unit MPV terawat siap lepas kunci atau dengan sopir' : 'Kamar bersih dengan akses 24 jam dan Wi-Fi cepat';
 
   return (
     <div className="min-h-screen bg-[#F3F6F8] font-grotesk text-[#0E1E2B]">
       <DemoBar title="Nusantara Rent & Stay (Kost & Rental)" />
 
+      {/* Full-Width Mobility & Stay Split Hero */}
       <header className="bg-[#0E2233] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <div>
-              <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#6EE7B7]">
-                <ShieldCheck className="size-3.5" aria-hidden="true" />
-                Paket Kost & Rental · Status Unit Terbuka
-              </p>
-              <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-                Nusantara Rent & Stay
-              </h1>
-              <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/80 sm:text-base">
-                Lihat daftar armada atau kamar, cek fasilitas, tarif transparan, dan status ketersediaan sebelum
-                menghubungi admin.
-              </p>
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
+          <div>
+            <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#6EE7B7]">
+              <ShieldCheck className="size-4" aria-hidden="true" />
+              Kost Eksklusif & Rental Mobil Medan · Status Unit Terbuka
+            </p>
+            <h1 className="mt-3 text-balance text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
+              Nusantara Rent & Stay
+            </h1>
+            <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/80 sm:text-base">
+              Cek foto asli unit, bandingkan fasilitas dan tarif sewa transparan, lalu langsung booking unit yang masih
+              kosong tanpa tanya harga berulang kali.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-3 font-sans">
+              <button
+                type="button"
+                onClick={() => {
+                  setTab('kost');
+                  setDuration(3);
+                }}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-xs font-bold transition-base sm:text-sm ${
+                  tab === 'kost'
+                    ? 'bg-[#6EE7B7] text-[#0E2233]'
+                    : 'border border-white/25 bg-white/8 text-white hover:bg-white/15'
+                }`}
+              >
+                <BedDouble className="size-4" aria-hidden="true" />
+                Lihat Kamar Kost
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab('armada');
+                  setDuration(2);
+                }}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-xs font-bold transition-base sm:text-sm ${
+                  tab === 'armada'
+                    ? 'bg-[#6EE7B7] text-[#0E2233]'
+                    : 'border border-white/25 bg-white/8 text-white hover:bg-white/15'
+                }`}
+              >
+                <Car className="size-4" aria-hidden="true" />
+                Lihat Armada Mobil
+              </button>
             </div>
-            <div className="grid grid-cols-3 gap-3 rounded-2xl border border-white/12 bg-white/5 p-4 text-center font-sans">
-              <div>
-                <p className="text-xl font-bold text-[#6EE7B7]">24 Jam</p>
-                <p className="mt-0.5 text-[11px] text-white/70">Admin WA</p>
-              </div>
-              <div>
-                <p className="text-xl font-bold text-white">Terawat</p>
-                <p className="mt-0.5 text-[11px] text-white/70">Unit Rutin Cek</p>
-              </div>
-              <div>
-                <p className="text-xl font-bold text-white">Jelas</p>
-                <p className="mt-0.5 text-[11px] text-white/70">Tanpa Biaya Gelap</p>
-              </div>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#081520]">
+            <img src={heroImage} alt={heroCaption} className="aspect-[16/10] w-full object-cover" />
+            <div className="flex items-center justify-between gap-3 px-5 py-3.5 font-sans text-xs text-white/80">
+              <span>{heroCaption}</span>
+              <span className="shrink-0 font-bold text-[#6EE7B7]">Tanpa biaya tersembunyi</span>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
-        {/* Filter & duration toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D8E2E8] bg-white p-4 shadow-soft">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setTab('armada');
-                setDuration(2);
-              }}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-bold transition-base ${
-                tab === 'armada' ? 'bg-[#0E2233] text-white' : 'bg-[#EEF3F6] text-[#354E61] hover:bg-[#E1EBF1]'
-              }`}
-            >
-              <Car className="size-4" aria-hidden="true" />
-              Armada Rental
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab('kost');
-                setDuration(3);
-              }}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-bold transition-base ${
-                tab === 'kost' ? 'bg-[#0E2233] text-white' : 'bg-[#EEF3F6] text-[#354E61] hover:bg-[#E1EBF1]'
-              }`}
-            >
-              <BedDouble className="size-4" aria-hidden="true" />
-              Kamar Kost Eksklusif
-            </button>
-
-            <label className="ml-1 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D8E2E8] px-3.5 py-2 font-sans text-xs font-semibold text-[#2A4152]">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
+        {/* Clean filter & duration toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D8E2E8] pb-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-xl font-bold text-[#0E2233] sm:text-2xl">
+              {tab === 'kost' ? 'Daftar Kamar Kost' : 'Daftar Armada Rental'}
+            </h2>
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#CBD8E0] bg-white px-4 py-2 font-sans text-xs font-semibold text-[#2A4152]">
               <input
                 type="checkbox"
                 checked={onlyAvailable}
@@ -194,7 +198,7 @@ export default function RentalDemo() {
               aria-label="Pilih durasi sewa"
               value={duration}
               onChange={(e) => setDuration(Number(e.target.value))}
-              className="min-h-9 rounded-full border border-[#CBD8E0] bg-[#F8FAFB] px-3 font-bold text-[#0E2233]"
+              className="min-h-10 rounded-full border border-[#CBD8E0] bg-white px-4 font-bold text-[#0E2233]"
             >
               {[1, 2, 3, 6, 12].map((d) => (
                 <option key={d} value={d}>
@@ -221,99 +225,80 @@ export default function RentalDemo() {
             </button>
           </div>
         ) : (
-        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {units.map((unit) => {
-            const est = unit.rate * duration;
-            return (
-              <article
-                key={unit.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#D8E2E8] bg-white shadow-soft"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#DCE5EB]">
-                  {unit.image ? (
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {units.map((unit) => {
+              const est = unit.rate * duration;
+              return (
+                <article
+                  key={unit.id}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#D8E2E8] bg-white shadow-soft"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#DCE5EB]">
                     <img src={unit.image} alt={unit.name} className="h-full w-full object-cover" loading="lazy" />
-                  ) : (
-                    <div className="flex h-full w-full flex-col justify-end bg-gradient-to-br from-[#0E2233] via-[#15354D] to-[#0F4F5F] p-5 text-white">
-                      <Car className="size-10 text-[#6EE7B7]/85" aria-hidden="true" />
-                      <p className="mt-3 font-grotesk text-xs font-bold uppercase tracking-[0.16em] text-[#6EE7B7]">
-                        {unit.plateTag}
-                      </p>
-                      <p className="mt-0.5 text-sm font-semibold text-white/85">{unit.name}</p>
-                    </div>
-                  )}
-                </div>
+                  </div>
 
-                <div className="flex flex-1 flex-col justify-between p-5 font-sans">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="font-grotesk text-lg font-bold text-[#0E1E2B]">{unit.name}</h2>
-                      <span
-                        className={`inline-flex items-center gap-1 text-[11px] font-bold ${
-                          unit.available ? 'text-[#0F766E]' : 'text-[#64748B]'
+                  <div className="flex flex-1 flex-col justify-between p-5 font-sans">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-grotesk text-lg font-bold text-[#0E1E2B]">{unit.name}</h3>
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-bold ${
+                            unit.available ? 'text-[#0F766E]' : 'text-[#64748B]'
+                          }`}
+                        >
+                          {unit.available ? (
+                            <CheckCircle2 className="size-3.5" aria-hidden="true" />
+                          ) : (
+                            <Clock className="size-3.5" aria-hidden="true" />
+                          )}
+                          {unit.statusNote}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs font-medium text-[#546B7D]">{unit.subtitle}</p>
+                      <p className="mt-3 border-t border-[#EDF2F5] pt-3 text-xs leading-relaxed text-[#2A4152]">
+                        {unit.summarySpec}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 border-t border-[#E6EEF2] pt-4">
+                      <p className="font-grotesk text-xl font-bold text-[#0E2233] tabular-nums">
+                        Rp{unit.rate.toLocaleString('id-ID')}
+                        <span className="text-xs font-normal text-[#546B7D]"> / {unit.unitLabel}</span>
+                      </p>
+                      <p className="mt-0.5 text-xs font-semibold text-[#0F766E] tabular-nums">
+                        Estimasi {duration} {unit.unitLabel}: Rp{est.toLocaleString('id-ID')}
+                      </p>
+
+                      <WhatsAppLink
+                        previewOnEmpty
+                        message={`Halo Nusantara Rent & Stay (Demo Kost & Rental),\nSaya ingin menanyakan unit: ${unit.name}\nDurasi: ${duration} ${unit.unitLabel} (estimasi Rp${est.toLocaleString(
+                          'id-ID'
+                        )}).\nApakah unit masih tersedia?`}
+                        className={`mt-3.5 inline-flex min-h-11 w-full items-center justify-center rounded-full px-4 text-xs font-bold transition-base ${
+                          unit.available
+                            ? 'bg-[#0E2233] text-white hover:bg-[#193A54]'
+                            : 'border border-[#CBD8E0] bg-[#F8FAFB] text-[#2A4152] hover:bg-[#EEF3F6]'
                         }`}
                       >
-                        {unit.available ? (
-                          <CheckCircle2 className="size-3.5" aria-hidden="true" />
-                        ) : (
-                          <Clock className="size-3.5" aria-hidden="true" />
-                        )}
-                        {unit.statusNote}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-[#546B7D]">{unit.subtitle}</p>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {unit.specs.map((spec) => (
-                        <span
-                          key={spec}
-                          className="rounded-md bg-[#F1F5F8] px-2.5 py-1 text-[11px] font-medium text-[#2A4152]"
-                        >
-                          {spec}
-                        </span>
-                      ))}
+                        {unit.available ? 'Booking Unit via WA' : 'Tanya Jadwal Kosong via WA'}
+                      </WhatsAppLink>
                     </div>
                   </div>
-
-                  <div className="mt-5 border-t border-[#E6EEF2] pt-4">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div>
-                        <p className="font-grotesk text-xl font-bold text-[#0E2233] tabular-nums">
-                          Rp{unit.rate.toLocaleString('id-ID')}
-                          <span className="text-xs font-normal text-[#546B7D]"> / {unit.unitLabel}</span>
-                        </p>
-                        <p className="mt-0.5 text-[11px] font-semibold text-[#0F766E] tabular-nums">
-                          Estimasi {duration} {unit.unitLabel}: Rp{est.toLocaleString('id-ID')}
-                        </p>
-                      </div>
-                    </div>
-
-                    <WhatsAppLink
-                      message={`Halo Nusantara Rent & Stay (Demo Kost & Rental), saya tertarik booking ${unit.name} untuk ${duration} ${unit.unitLabel} (estimasi Rp${est.toLocaleString('id-ID')}). Apakah masih tersedia?`}
-                      className={`mt-3.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-xs font-bold transition-base disabled:opacity-60 ${
-                        unit.available
-                          ? 'bg-[#0E2233] text-white hover:bg-[#193A54]'
-                          : 'border border-[#CBD8E0] bg-[#F8FAFB] text-[#354E61] hover:bg-[#EEF3F6]'
-                      }`}
-                    >
-                      {unit.available ? 'Booking Unit via WA' : 'Tanya Jadwal Kosong via WA'}
-                    </WhatsAppLink>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
         )}
 
         {/* Location & requirements strip */}
-        <section className="mt-8 grid gap-4 rounded-2xl border border-[#D8E2E8] bg-white p-5 font-sans sm:grid-cols-2 sm:p-6">
+        <section className="mt-10 grid gap-6 border-t border-[#D8E2E8] pt-8 font-sans sm:grid-cols-2">
           <div className="flex items-start gap-3">
             <Users className="mt-0.5 size-5 shrink-0 text-[#0F766E]" aria-hidden="true" />
             <div>
               <h3 className="font-grotesk text-sm font-bold text-[#0E1E2B]">Syarat Sewa Ringkas</h3>
               <p className="mt-1 text-xs leading-relaxed text-[#546B7D]">
-                Cukup KTP aktif (dan SIM A/C untuk armada lepas kunci). Serah terima unit bisa langsung di garasi atau
-                antar ke bandara/stasiun.
+                Cukup KTP aktif (dan SIM A untuk armada lepas kunci). Serah terima unit bisa langsung di lokasi atau
+                diantar ke stasiun dan bandara.
               </p>
             </div>
           </div>
@@ -328,6 +313,13 @@ export default function RentalDemo() {
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-[#D8E2E8] bg-[#0E2233] py-8 text-white/75">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 font-sans text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="font-semibold text-white">Nusantara Rent & Stay · Jl. Ringroad Setia Budi No. 48</p>
+          <p>Konsep demo Paket Kost & Rental buatan Web by Aga.</p>
+        </div>
+      </footer>
     </div>
   );
 }

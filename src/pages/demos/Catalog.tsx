@@ -208,7 +208,7 @@ export default function Catalog() {
       <DemoBar title="Rotan Lestari (Katalog Produk & UMKM)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#13221D]/10 bg-[#F9FBF9]/95 backdrop-blur-sm`}>
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
           <a href="#beranda" className="inline-flex items-center gap-2 font-bricolage text-xl font-bold tracking-tight text-[#145344]">
             <ShoppingBag className="size-5" aria-hidden="true" />
             Rotan Lestari
@@ -257,7 +257,7 @@ export default function Catalog() {
       <main>
         {/* Commerce Storefront Banner + Live Featured Best-Seller Card */}
         <section id="beranda" className="border-b border-[#13221D]/10 bg-[#E8F0EC]">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#145344]">
                 Katalog Langsung dari Bengkel Pengrajin
@@ -328,7 +328,7 @@ export default function Catalog() {
         </section>
 
         {/* Catalog Grid with Search, Category Filter & Price Sort */}
-        <section id="katalog" className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-20">
+        <section id="katalog" className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <h2 className="font-bricolage text-3xl font-bold tracking-tight sm:text-4xl">Katalog Produk</h2>
@@ -456,7 +456,7 @@ export default function Catalog() {
 
         {/* How to Order + Workshop Story */}
         <section id="cara-pesan" className="bg-[#E8F0EC] py-16 sm:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-8 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-2">
             <div>
               <h2 className="font-bricolage text-3xl font-bold tracking-tight">Cara Memesan Produk</h2>
               <ol className="mt-6 space-y-4">
@@ -736,7 +736,7 @@ export default function Catalog() {
       )}
 
       <footer className="bg-[#145344] py-8 text-sm text-white/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">
           <p className="font-bricolage font-bold text-white">Rotan Lestari</p>
           <p>Konsep website demo oleh Web by Aga</p>
         </div>
