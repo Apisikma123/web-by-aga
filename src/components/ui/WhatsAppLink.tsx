@@ -1,6 +1,6 @@
 import { Check, Copy, MessageCircle, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { buildWhatsAppUrl } from '../../config/site';
+import { buildWhatsAppUrl, hasWhatsAppConfigured } from '../../config/site';
 
 interface WhatsAppLinkProps {
   message: string;
@@ -21,7 +21,7 @@ export function WhatsAppLink({
   children,
   previewOnEmpty = false,
 }: WhatsAppLinkProps) {
-  const url = buildWhatsAppUrl(message);
+  const configured = hasWhatsAppConfigured();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -34,7 +34,7 @@ export function WhatsAppLink({
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  if (!url && !previewOnEmpty) {
+  if (!configured && !previewOnEmpty) {
     return (
       <button type="button" disabled title="Nomor WhatsApp belum diatur" className={className}>
         {children}
@@ -42,7 +42,7 @@ export function WhatsAppLink({
     );
   }
 
-  if (!url && previewOnEmpty) {
+  if (!configured && previewOnEmpty) {
     const handleCopy = async () => {
       try {
         await navigator.clipboard.writeText(message);
@@ -117,9 +117,19 @@ export function WhatsAppLink({
     );
   }
 
+  const handleOpenWhatsApp = () => {
+    const targetUrl = buildWhatsAppUrl(message);
+    if (!targetUrl) return;
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+  };
+
   return (
-    <a href={url!} target="_blank" rel="noopener noreferrer" className={className}>
+    <button
+      type="button"
+      onClick={handleOpenWhatsApp}
+      className={className ? `cursor-pointer ${className}` : 'cursor-pointer'}
+    >
       {children}
-    </a>
+    </button>
   );
 }

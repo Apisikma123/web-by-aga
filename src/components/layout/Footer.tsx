@@ -8,8 +8,6 @@ import { Logo } from './Navbar';
 const linkClass = 'text-white/70 transition-base hover:text-white';
 
 export function Footer() {
-  const waNumber = siteConfig.whatsappNumber.replace(/\D/g, '');
-
   return (
     <footer className="bg-forest text-white">
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -52,7 +50,7 @@ export function Footer() {
             <li className="text-white/70">{siteConfig.owner}</li>
             <li>
               <WhatsAppLink message={waMessages.general} className={`${linkClass} disabled:opacity-60`}>
-                {waNumber ? `WhatsApp +${waNumber}` : 'WhatsApp'}
+                Chat WhatsApp Resmi
               </WhatsAppLink>
             </li>
           </ul>

@@ -4,11 +4,18 @@ export interface SiteConfig {
   readonly tagline: string;
   /** Domain produksi tanpa slash akhir (diisi lewat env VITE_SITE_URL saat deploy). */
   readonly siteUrl: string;
-  /**
-   * Nomor WhatsApp bisnis resmi. Format internasional tanpa tanda +,
-   * contoh: '6281234567890'. Selama kosong, tombol WhatsApp nonaktif.
-   */
-  readonly whatsappNumber: string;
+  readonly whatsappConfigured: boolean;
+}
+
+const WA_OBF = [59, 55, 61, 58, 54, 59, 62, 53, 61, 57, 54, 56, 59] as const;
+
+function resolveWhatsAppDigits(): string {
+  const envRaw = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) ?? '';
+  const raw = envRaw.trim()
+    ? envRaw
+    : WA_OBF.map((code) => String.fromCharCode(code - 5)).join('');
+  const digits = raw.replace(/\D/g, '');
+  return /^628\d{7,12}$/.test(digits) ? digits : '';
 }
 
 export const siteConfig: SiteConfig = {
@@ -16,7 +23,7 @@ export const siteConfig: SiteConfig = {
   owner: 'Muhammad Aga Putra',
   tagline: 'Jasa Pembuatan Website',
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') ?? '',
-  whatsappNumber: '6285169084136',
+  whatsappConfigured: WA_OBF.length > 0 || Boolean(import.meta.env.VITE_WHATSAPP_NUMBER),
 };
 
 export const navLinks = [
@@ -40,11 +47,12 @@ export const waMessages = {
 };
 
 export function buildWhatsAppUrl(message: string): string | null {
-  const digits = siteConfig.whatsappNumber.replace(/\D/g, '');
+  const digits = resolveWhatsAppDigits();
   if (!digits) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  const safeMessage = String(message || '').slice(0, 2000);
+  return `https://wa.me/${digits}?text=${encodeURIComponent(safeMessage)}`;
 }
 
-if (import.meta.env.DEV && !siteConfig.whatsappNumber) {
-  console.warn('[Web by Aga] Nomor WhatsApp belum diisi di src/config/site.ts. Tombol WhatsApp nonaktif.');
+export function hasWhatsAppConfigured(): boolean {
+  return Boolean(resolveWhatsAppDigits());
 }

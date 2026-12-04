@@ -13,7 +13,18 @@ const rawSiteUrl =
   process.env.URL ||
   process.env.CF_PAGES_URL ||
   '';
-const siteUrl = rawSiteUrl.replace(/\/+$/, '');
+function normalizeOrigin(candidate) {
+  if (!candidate) return '';
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    return parsed.origin;
+  } catch {
+    return '';
+  }
+}
+
+const siteUrl = normalizeOrigin(rawSiteUrl);
 
 const routes = [
   {
