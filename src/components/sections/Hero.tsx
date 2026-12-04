@@ -164,7 +164,7 @@ export function Hero() {
         applyProgress(smoothP);
         return;
       }
-      smoothP += diff * 0.18;
+      smoothP += diff * (isMobile ? 0.32 : 0.16);
       applyProgress(smoothP);
       rafId = window.requestAnimationFrame(tick);
     };
@@ -206,22 +206,24 @@ export function Hero() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
-    // Tunda unduhan 63/93 frame sampai interaksi pertama agar LCP/TBT mobile tetap 95-100, sementara scrub aktif 0ms
-    const cancelInteract = onFirstInteraction(() => {
+    let sequenceStarted = false;
+    const startSequenceLoad = (full: boolean) => {
       if (!alive) return;
-
       const loadOrder: number[] = [];
       const pushUnique = (idx: number) => {
-        if (idx > 0 && idx < frameCount && !loadOrder.includes(idx)) loadOrder.push(idx);
+        if (idx > 0 && idx < frameCount && !frames[idx] && !loadOrder.includes(idx)) loadOrder.push(idx);
       };
-      // Prioritaskan keyframe merata dari awal sampai akhir agar swipe pertama langsung mulus
-      const step = Math.max(1, Math.floor(frameCount / 6));
+      // Keyframe merata dulu agar swipe pertama di HP langsung animasi tanpa nunggu semua frame
+      const step = Math.max(1, Math.floor(frameCount / 8));
       for (let i = step; i < frameCount; i += step) pushUnique(i);
       pushUnique(frameCount - 1);
-      for (let i = 4; i < frameCount; i += 4) pushUnique(i);
-      for (let i = 2; i < frameCount; i += 2) pushUnique(i);
-      for (let i = 1; i < frameCount; i++) pushUnique(i);
+      if (full) {
+        for (let i = 4; i < frameCount; i += 4) pushUnique(i);
+        for (let i = 2; i < frameCount; i += 2) pushUnique(i);
+        for (let i = 1; i < frameCount; i++) pushUnique(i);
+      }
 
+      if (pumpTimer !== null) clearTimeout(pumpTimer);
       let cursor = 0;
       const pumpQueue = () => {
         if (!alive || cursor >= loadOrder.length) return;
@@ -234,11 +236,33 @@ export function Hero() {
         }
       };
       pumpQueue();
+    };
+
+    // Pre-warm 8 keyframe ringan setelah load agar swipe pertama di HP langsung gerak
+    let warmTimer: number | null = null;
+    const scheduleWarm = () => {
+      warmTimer = window.setTimeout(() => {
+        if (!sequenceStarted) startSequenceLoad(false);
+      }, 600);
+    };
+    if (document.readyState === 'complete') {
+      scheduleWarm();
+    } else {
+      window.addEventListener('load', scheduleWarm, { once: true });
+    }
+
+    // Unduh seluruh 64/94 frame segera saat interaksi pertama
+    const cancelInteract = onFirstInteraction(() => {
+      sequenceStarted = true;
+      if (warmTimer !== null) clearTimeout(warmTimer);
+      startSequenceLoad(true);
     });
 
     return () => {
       alive = false;
       cancelInteract();
+      window.removeEventListener('load', scheduleWarm);
+      if (warmTimer !== null) clearTimeout(warmTimer);
       if (pumpTimer !== null) clearTimeout(pumpTimer);
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
@@ -249,10 +273,10 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[185svh] bg-[#041217] sm:h-[235vh]"
+      className="relative h-[270svh] bg-[#041217] sm:h-[245vh]"
       aria-labelledby="hero-title"
     >
-      <div className="sticky top-0 isolate flex h-[100svh] w-full flex-col justify-between overflow-hidden pb-6 pt-22 text-white sm:pb-8 sm:pt-26">
+      <div className="sticky top-0 isolate flex h-[100dvh] min-h-[100svh] w-full flex-col justify-between overflow-hidden pb-6 pt-22 text-white sm:pb-8 sm:pt-26">
         {/* LAYER 1: HD Scroll-Controlled Canvas (outer GSAP Scroll wrapper + inner CSS GPU Idle wrapper) */}
         <div
           ref={scrollMediaRef}
