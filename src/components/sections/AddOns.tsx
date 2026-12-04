@@ -1,5 +1,26 @@
+import {
+  ChartLineUp,
+  MagnifyingGlass,
+  MapPinArea,
+  Megaphone,
+  ShieldCheck,
+  SlidersHorizontal,
+  TrendUp,
+  type Icon as PhosphorIcon,
+} from '@phosphor-icons/react';
 import { formatRupiah, pricingAddons } from '../../data/pricing';
 import { Container } from '../ui/Container';
+import { Icon3DBadge } from '../ui/Icon3DBadge';
+
+const addonIconMap: Record<string, PhosphorIcon> = {
+  ADD_SEO_DASAR: MagnifyingGlass,
+  ADD_GMAPS_SETUP: MapPinArea,
+  ADD_GOOGLE_ADS: TrendUp,
+  ADD_META_ADS: Megaphone,
+  ADD_SERVER_CARE: ShieldCheck,
+  ADD_ADS_MGMT: ChartLineUp,
+  ADD_EXTRA_REV: SlidersHorizontal,
+};
 
 export function AddOns() {
   return (
@@ -19,6 +40,7 @@ export function AddOns() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {pricingAddons.map((a) => {
             const featured = a.id === 'ADD_SERVER_CARE';
+            const Icon = addonIconMap[a.id] ?? ShieldCheck;
             return (
               <li
                 key={a.id}
@@ -28,21 +50,26 @@ export function AddOns() {
                     : 'border border-line bg-white text-ink'
                 }`}
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3 className="text-[17px] font-bold tracking-tight">{a.name}</h3>
-                  <p className={`text-[15px] font-bold tabular-nums ${featured ? 'text-lime' : 'text-forest'}`}>
-                    {formatRupiah(a.price)}{' '}
-                    <span className={`text-sm font-medium ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
-                      {a.billing}
-                    </span>
-                  </p>
+                <div className="flex items-start gap-3">
+                  <Icon3DBadge icon={Icon} tone={featured ? 'champagne' : 'ivory'} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                      <h3 className="text-[16px] font-bold tracking-tight">{a.name}</h3>
+                      <p className={`text-[15px] font-bold tabular-nums ${featured ? 'text-lime' : 'text-forest'}`}>
+                        {formatRupiah(a.price)}{' '}
+                        <span className={`text-xs font-medium ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
+                          {a.billing}
+                        </span>
+                      </p>
+                    </div>
+                    <p className={`mt-1.5 text-sm leading-relaxed ${featured ? 'text-white/90' : 'text-ink'}`}>
+                      {a.description}
+                    </p>
+                    <p className={`mt-2 text-xs leading-relaxed ${featured ? 'text-white/70' : 'text-ink-muted'}`}>
+                      {a.note}
+                    </p>
+                  </div>
                 </div>
-                <p className={`mt-2 text-[15px] leading-relaxed ${featured ? 'text-white/90' : 'text-ink'}`}>
-                  {a.description}
-                </p>
-                <p className={`mt-2.5 text-sm leading-relaxed ${featured ? 'text-white/70' : 'text-ink-muted'}`}>
-                  {a.note}
-                </p>
               </li>
             );
           })}

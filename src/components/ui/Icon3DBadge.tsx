@@ -1,11 +1,11 @@
 import { useRef, type PointerEvent } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 
 type BadgeTone = 'petrol' | 'champagne' | 'ivory' | 'obsidian';
 type BadgeSize = 'sm' | 'md' | 'lg';
 
 interface Icon3DBadgeProps {
-  icon: LucideIcon;
+  icon: PhosphorIcon;
   tone?: BadgeTone;
   size?: BadgeSize;
   className?: string;
@@ -22,16 +22,16 @@ const toneClasses: Record<BadgeTone, string> = {
     'bg-gradient-to-br from-[#2B3038] via-[#17191E] to-[#0B0C0E] text-[#FAF9F6] border-white/15 shadow-[2px_6px_12px_-3px_rgba(0,0,0,0.42),6px_14px_24px_-10px_rgba(0,0,0,0.45),inset_1px_1px_1px_rgba(255,255,255,0.26),inset_-1px_-2px_4px_rgba(0,0,0,0.6)]',
 };
 
-const sizeClasses: Record<BadgeSize, { box: string; icon: string }> = {
-  sm: { box: 'size-10 rounded-xl', icon: 'size-[18px]' },
-  md: { box: 'size-12 rounded-2xl', icon: 'size-5' },
-  lg: { box: 'size-14 rounded-[18px]', icon: 'size-6' },
+const sizeClasses: Record<BadgeSize, { box: string; icon: number }> = {
+  sm: { box: 'size-9 rounded-xl', icon: 19 },
+  md: { box: 'size-12 rounded-2xl', icon: 24 },
+  lg: { box: 'size-14 rounded-[18px]', icon: 28 },
 };
 
 /**
- * Anti-slop 2.5D Icon System (Option B): crisp Lucide vector inside a
- * multi-layered glass/metallic plate with uniform top-left directional light
- * and cursor-tracking micro-sheen (zero heavy 3D assets, zero React re-renders).
+ * Tactile 2.5D Icon System powered by Phosphor Duotone icons: warm, human,
+ * uniform top-left lighting, multi-layered shadow, and cursor-tracking sheen
+ * without heavy 3D image assets or React state re-renders.
  */
 export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', className = '' }: Icon3DBadgeProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -61,7 +61,6 @@ export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', classNam
       aria-hidden="true"
       className={`group/icon3d relative inline-grid shrink-0 place-items-center overflow-hidden border backdrop-blur-md transition-transform duration-300 ease-out hover:-translate-y-0.5 ${sz.box} ${toneClasses[tone]} ${className}`}
     >
-      {/* Uniform Top-Left Specular Sheen (shifts subtly on hover) */}
       <span
         style={{
           background:
@@ -70,8 +69,9 @@ export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', classNam
         className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-300 group-hover/icon3d:opacity-100"
       />
       <Icon
-        className={`relative z-10 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.22)] ${sz.icon}`}
-        strokeWidth={1.9}
+        size={sz.icon}
+        weight="duotone"
+        className="relative z-10 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.18)]"
       />
     </div>
   );

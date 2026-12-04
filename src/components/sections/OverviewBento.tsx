@@ -1,12 +1,11 @@
+import { DeviceMobile, ShieldCheck as PhShieldCheck, Storefront } from '@phosphor-icons/react';
 import {
   ArrowUpRight,
   Check,
   Coffee,
   LayoutDashboard,
-  ShieldCheck,
   ShoppingBag,
   Smartphone,
-  Store,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -18,19 +17,19 @@ type PhoneScene = 'portal' | 'menu' | 'katalog';
 
 const valueRows = [
   {
-    icon: Store,
+    icon: Storefront,
     tone: 'petrol' as const,
     title: 'Pelanggan langsung lihat layanan dan harga',
     text: 'Tidak perlu membalas chat berulang kali hanya untuk mengirim foto produk, daftar menu, atau daftar tarif.',
   },
   {
-    icon: Smartphone,
+    icon: DeviceMobile,
     tone: 'champagne' as const,
     title: 'Tampil rapi di HP dan terhubung ke WhatsApp',
     text: 'Pengunjung cukup sentuh tombol pesan, lalu isi pesanan atau data booking otomatis rapi ke WhatsApp admin.',
   },
   {
-    icon: ShieldCheck,
+    icon: PhShieldCheck,
     tone: 'ivory' as const,
     title: 'Biaya jelas sekali bayar, tanpa biaya bulanan wajib',
     text: 'Skema DP 50% di awal, 2x revisi minor gratis, garansi perbaikan bug 14 hari, dan biaya domain/hosting transparan.',

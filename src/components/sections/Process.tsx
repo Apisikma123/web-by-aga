@@ -1,6 +1,23 @@
+import {
+  ChatsCircle,
+  CheckCircle,
+  Handshake,
+  PaintBrushBroad,
+  RocketLaunch,
+  type Icon as PhosphorIcon,
+} from '@phosphor-icons/react';
 import { CircleCheck } from 'lucide-react';
 import { processSteps, terms } from '../../data/content';
 import { Container } from '../ui/Container';
+import { Icon3DBadge } from '../ui/Icon3DBadge';
+
+const stepIcons: readonly PhosphorIcon[] = [
+  ChatsCircle,
+  Handshake,
+  PaintBrushBroad,
+  CheckCircle,
+  RocketLaunch,
+];
 
 export function Process() {
   return (
@@ -11,13 +28,25 @@ export function Process() {
         </h2>
 
         <ol className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2 lg:grid-cols-5">
-          {processSteps.map((s, i) => (
-            <li key={s.title} className="scroll-process-step flex flex-col bg-forest p-6 lg:min-h-64 lg:p-7">
-              <span className="font-display text-4xl font-bold tracking-tight text-lime">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="mt-6 text-lg font-semibold leading-snug lg:mt-auto">{s.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/75">{s.text}</p>
-            </li>
-          ))}
+          {processSteps.map((s, i) => {
+            const StepIcon = stepIcons[i] ?? RocketLaunch;
+            return (
+              <li key={s.title} className="scroll-process-step flex flex-col bg-forest p-6 lg:min-h-64 lg:p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-display text-3xl font-bold tracking-tight text-lime">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <Icon3DBadge
+                    icon={StepIcon}
+                    tone={i === processSteps.length - 1 ? 'champagne' : 'petrol'}
+                    size="sm"
+                  />
+                </div>
+                <h3 className="mt-6 text-lg font-semibold leading-snug lg:mt-auto">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/75">{s.text}</p>
+              </li>
+            );
+          })}
         </ol>
 
         <div className="mt-6 rounded-3xl border border-white/15 bg-forest-soft/35 p-6 sm:p-8">

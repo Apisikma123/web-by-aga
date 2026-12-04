@@ -1,3 +1,4 @@
+import { Globe as PhGlobe, HardDrives, Package as PhPackage, type Icon as PhosphorIcon } from '@phosphor-icons/react';
 import { ArrowUpRight, Calculator, Check, Globe } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -16,6 +17,7 @@ import {
   type PricingPackage,
 } from '../../data/pricing';
 import { Container } from '../ui/Container';
+import { Icon3DBadge } from '../ui/Icon3DBadge';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
@@ -105,10 +107,12 @@ function GroupPanel({ title, group }: { title: string; group: PackageGroup }) {
 function InfraColumn({
   title,
   items,
+  icon,
   highlight = false,
 }: {
   title: string;
   items: readonly DomainHostingItem[];
+  icon: PhosphorIcon;
   highlight?: boolean;
 }) {
   return (
@@ -117,7 +121,10 @@ function InfraColumn({
         highlight ? 'border-forest bg-mist/70' : 'border-line bg-white'
       }`}
     >
-      <h4 className="font-display text-sm font-bold text-forest">{title}</h4>
+      <div className="flex items-center gap-3">
+        <Icon3DBadge icon={icon} tone={highlight ? 'champagne' : 'ivory'} size="sm" />
+        <h4 className="font-display text-sm font-bold text-forest">{title}</h4>
+      </div>
       <ul className="mt-4 divide-y divide-line">
         {items.map((item) => (
           <li key={item.id} className="py-3.5 first:pt-0 last:pb-0">
@@ -448,9 +455,9 @@ export function Pricing() {
             </div>
 
             <div className="mt-6 grid gap-4 lg:grid-cols-3">
-              <InfraColumn title="Pilihan Domain" items={domainHostingOptions.domains} />
-              <InfraColumn title="Pilihan Server / Hosting" items={domainHostingOptions.hosting} />
-              <InfraColumn title="Bundling Hemat" items={domainHostingOptions.bundling} highlight />
+              <InfraColumn title="Pilihan Domain" items={domainHostingOptions.domains} icon={PhGlobe} />
+              <InfraColumn title="Pilihan Server / Hosting" items={domainHostingOptions.hosting} icon={HardDrives} />
+              <InfraColumn title="Bundling Hemat" items={domainHostingOptions.bundling} icon={PhPackage} highlight />
             </div>
 
             <p className="mt-5 text-sm leading-relaxed text-ink-muted">{domainHostingOptions.note}</p>

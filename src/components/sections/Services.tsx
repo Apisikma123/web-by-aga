@@ -1,4 +1,5 @@
-import { ArrowUpRight, Cpu, Globe, ShoppingBag, type LucideIcon } from 'lucide-react';
+import { Bag, Cpu, GlobeHemisphereEast, type Icon as PhosphorIcon } from '@phosphor-icons/react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { portfolioItems } from '../../data/portfolio';
 import { priceLabel, pricingPackages, type PackageGroup } from '../../data/pricing';
@@ -10,21 +11,21 @@ const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item
 const groups: readonly {
   title: string;
   subtitle: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
   tone: 'ivory' | 'petrol' | 'champagne';
   members: readonly PackageGroup[];
 }[] = [
   {
     title: 'Mulai tampil online',
     subtitle: 'Untuk usaha yang butuh alamat rapi dan kredibel cepat.',
-    icon: Globe,
+    icon: GlobeHemisphereEast,
     tone: 'ivory',
     members: ['start'],
   },
   {
     title: 'Jualan dan reservasi',
     subtitle: 'Untuk kafe, toko, rental, klinik, dan jasa dengan alur order.',
-    icon: ShoppingBag,
+    icon: Bag,
     tone: 'petrol',
     members: ['sell'],
   },
