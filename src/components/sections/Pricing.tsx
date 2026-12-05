@@ -454,7 +454,7 @@ export function Pricing() {
                   Biaya Alamat Website & Server (Per Tahun)
                 </h3>
               </div>
-              <p className="text-xs font-medium text-ink-muted">Wajib beli jika belum punya (boleh pakai milik sendiri jika sudah ada).</p>
+              <p className="text-xs font-medium text-ink-muted">Bisa mulai Rp0 server statis (bayar domain saja) atau cPanel berbayar.</p>
             </div>
 
             <div className="mt-6 grid gap-4 lg:grid-cols-3">
