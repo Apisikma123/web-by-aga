@@ -8,7 +8,6 @@ import { Portfolio } from '../components/sections/Portfolio';
 import { Pricing } from '../components/sections/Pricing';
 import { Process } from '../components/sections/Process';
 import { RealProjects } from '../components/sections/RealProjects';
-import { Services } from '../components/sections/Services';
 import { loadGsap, onFirstInteraction } from '../lib/gsap';
 
 export function Home() {
@@ -94,7 +93,6 @@ export function Home() {
       <OverviewBento />
       <Portfolio />
       <RealProjects />
-      <Services />
       <Pricing />
       <AddOns />
       <Process />

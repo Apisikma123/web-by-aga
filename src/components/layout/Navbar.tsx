@@ -111,14 +111,12 @@ export function Navbar() {
 
     const obs = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveTo(`/#${visible[0].target.id}`);
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit?.target.id) {
+          setActiveTo(`/#${hit.target.id}`);
         }
       },
-      { rootMargin: '-28% 0px -52% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     );
     targets.forEach((t) => obs.observe(t));
     return () => obs.disconnect();
@@ -148,7 +146,7 @@ export function Navbar() {
                     to={l.to}
                     onClick={(e) => handleNavClick(l.to, e)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`inline-flex min-h-8 items-center rounded-full px-2.5 transition-base xl:px-3 ${
+                    className={`inline-flex min-h-8 items-center rounded-full px-2.5 transition-colors duration-150 xl:px-3 ${
                       isActive
                         ? 'bg-white/12 text-[#e7c37e]'
                         : 'hover:bg-white/6 hover:text-[#e7c37e]'
