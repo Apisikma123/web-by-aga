@@ -80,10 +80,16 @@
 
 @layer base {
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4rem;
     -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
   }
 
   body {
@@ -126,6 +132,17 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@utility section-stage {
+  scroll-margin-top: 4rem;
+  @media (min-width: 1024px) {
+    scroll-margin-top: 4.5rem;
+    min-height: calc(100dvh - 4.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 }
 

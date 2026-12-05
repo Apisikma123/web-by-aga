@@ -28,22 +28,23 @@ export const siteConfig: SiteConfig = {
 
 export const navLinks = [
   { label: 'Beranda', to: '/' },
-  { label: 'Contoh Website', to: '/#contoh' },
+  { label: 'Contoh', to: '/#contoh' },
   { label: 'Proyek', to: '/#proyek' },
   { label: 'Layanan', to: '/#layanan' },
   { label: 'Harga', to: '/#harga' },
+  { label: 'Kalkulator', to: '/#kalkulator' },
+  { label: 'Proses', to: '/#proses' },
   { label: 'FAQ', to: '/#faq' },
 ] as const;
 
 export const waMessages = {
-  general: 'Halo Web by Aga, saya ingin konsultasi pembuatan website untuk usaha saya.',
-  pricing: 'Halo Web by Aga, saya ingin konsultasi untuk memilih paket website yang sesuai.',
+  general: 'Halo Aga, saya ingin konsultasi mengenai pembuatan website untuk bisnis saya.',
+  pricing: 'Halo Aga, saya ingin konsultasi untuk memilih paket website yang sesuai dengan kebutuhan bisnis saya.',
   package: (name: string, price: string) =>
-    `Halo Web by Aga, saya tertarik dengan paket ${name} (${price}). Saya ingin konsultasi lebih lanjut.`,
-  estimate: (summary: string) =>
-    `Halo Web by Aga, saya baru menghitung simulasi paket website:\n${summary}\nMohon arahan langkah selanjutnya.`,
+    `Halo Aga, saya tertarik dengan paket ${name} ${price}. Saya ingin konsultasi mengenai website untuk bisnis saya.`,
+  estimate: (summary: string) => summary,
   demo: (title: string) =>
-    `Halo Web by Aga, saya sudah melihat demo ${title}. Saya ingin website dengan konsep serupa.`,
+    `Halo Aga, saya sudah melihat demo ${title} dan ingin konsultasi pembuatan website dengan konsep serupa untuk usaha saya.`,
 };
 
 export function buildWhatsAppUrl(message: string): string | null {

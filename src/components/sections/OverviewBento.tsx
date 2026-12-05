@@ -7,7 +7,6 @@ import {
   Coffee,
   LayoutDashboard,
   ShoppingBag,
-  Smartphone,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -53,13 +52,16 @@ export function OverviewBento() {
   const activeScene = scenes.find((s) => s.id === scene) ?? scenes[0]!;
 
   return (
-    <section className="overflow-x-clip border-b border-line bg-mist py-16 sm:py-24">
+    <section className="section-stage overflow-x-clip border-b border-line bg-mist py-12 sm:py-16">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Left: Value propositions with 2.5D Icon3DBadge */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Left: Value propositions & Trust commitments */}
           <div className="scroll-bento-left lg:col-span-7">
-            <h2 className="font-display text-balance text-3xl font-bold leading-[1.14] tracking-[-0.025em] text-ink sm:text-[2.45rem]">
-              Kenapa usaha lokal butuh website sendiri, bukan cuma chat bolak-balik.
+            <p className="text-xs font-bold uppercase tracking-wider text-accent">
+              Dikerjakan Langsung oleh Muhammad Aga Putra
+            </p>
+            <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.14] tracking-[-0.025em] text-ink sm:text-[2.45rem]">
+              Website yang disesuaikan dengan kebutuhan bisnis Anda, tanpa biaya bulanan wajib.
             </h2>
 
             <ul className="mt-7 divide-y divide-line border-y border-line">
@@ -74,33 +76,13 @@ export function OverviewBento() {
               ))}
             </ul>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-ink-muted">
-              <span className="inline-flex items-center gap-2">
-                <img
-                  src="/icons/brands/whatsapp-dark.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  aria-hidden="true"
-                  className="size-4"
-                />
-                Integrasi WhatsApp Otomatis
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <img
-                  src="/icons/brands/googlemaps.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  aria-hidden="true"
-                  className="size-4"
-                />
-                Siap Pin Google Maps
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Smartphone className="size-4 text-forest" aria-hidden="true" />
-                Ringan di HP
-              </span>
+            <div className="mt-6 grid grid-cols-2 gap-2.5 text-xs font-semibold text-ink sm:grid-cols-3">
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Konsultasi awal gratis</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Pembayaran DP 50%</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">2x revisi minor gratis</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Garansi bug teknis 14 hari</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Responsif HP & desktop</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Integrasi WhatsApp</span>
             </div>
           </div>
 

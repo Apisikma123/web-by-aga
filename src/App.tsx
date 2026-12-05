@@ -23,7 +23,10 @@ function ScrollManager() {
 
   useEffect(() => {
     if (location.hash) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: isFirst.current ? 'auto' : 'smooth', block: 'start' });
+      }
       isFirst.current = false;
       return;
     }
@@ -31,8 +34,8 @@ function ScrollManager() {
       isFirst.current = false;
       return;
     }
-    window.scrollTo(0, 0);
-  }, [location]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname, location.hash, location.key]);
 
   return null;
 }

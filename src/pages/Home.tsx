@@ -22,7 +22,7 @@ export function Home() {
     const cancelInteract = onFirstInteraction(() => {
       void loadGsap().then(({ gsap }) => {
         if (!alive || !homeRef.current) return;
-        const dx = window.innerWidth < 768 ? 16 : 38;
+        const dx = window.innerWidth < 768 ? 14 : 28;
         const mm = gsap.matchMedia();
 
         mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -37,117 +37,40 @@ export function Home() {
               }
             ) => {
               gsap.utils.toArray<HTMLElement>(selector).forEach((el, idx) => {
-                const { from, to, start = 'top 94%', end = 'top 58%' } = spec(el, idx);
+                const { from, to, start = 'top 94%', end = 'top 62%' } = spec(el, idx);
                 gsap.fromTo(el, from, {
                   ...to,
                   ease: 'none',
                   force3D: true,
-                  scrollTrigger: { trigger: el, start, end, scrub: 0.7, invalidateOnRefresh: true },
+                  scrollTrigger: { trigger: el, start, end, scrub: 0.6, invalidateOnRefresh: true },
                 });
               });
             };
 
             scrub('section:not(:first-child) h2', () => ({
-              from: { y: 26, scale: 0.98 },
+              from: { y: 20, scale: 0.985 },
               to: { y: 0, scale: 1 },
-              end: 'top 66%',
+              end: 'top 68%',
             }));
 
             scrub('.scroll-bento-left', () => ({
-              from: { x: -dx * 0.6, y: 24 },
+              from: { x: -dx * 0.5, y: 18 },
               to: { x: 0, y: 0 },
-              end: 'top 56%',
+              end: 'top 58%',
             }));
 
             scrub('.scroll-stagger-row', (_, i) => ({
-              from: { x: -dx * 0.7 },
+              from: { x: -dx * 0.5 },
               to: { x: 0 },
               start: `top ${94 - i * 4}%`,
-              end: 'top 62%',
-            }));
-
-            scrub('.scroll-photo-a', () => ({
-              from: { y: 44, rotate: -2.4 },
-              to: { y: -22, rotate: 0.8 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            scrub('.scroll-photo-b', () => ({
-              from: { y: 74, rotate: 2.4 },
-              to: { y: -32, rotate: -1.2 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            const demoVariants: readonly { from: gsap.TweenVars; to: gsap.TweenVars }[] = [
-              { from: { x: -dx * 1.15, y: 28, rotate: -1.8, scale: 0.94 }, to: { x: 0, y: 0, rotate: 0, scale: 1 } },
-              { from: { y: 56, scale: 0.91, rotate: 1.5 }, to: { y: 0, scale: 1, rotate: 0 } },
-              { from: { x: -dx * 0.9, y: 46, rotate: -2.2, scale: 0.93 }, to: { x: 0, y: 0, rotate: 0, scale: 1 } },
-              { from: { x: dx * 1.15, y: 28, rotate: 1.8, scale: 0.94 }, to: { x: 0, y: 0, rotate: 0, scale: 1 } },
-              { from: { y: 48, scale: 0.92 }, to: { y: 0, scale: 1 } },
-            ];
-
-            scrub('#contoh [data-demo-idx]', (el) => {
-              const v = demoVariants[Number(el.dataset.demoIdx || 0) % demoVariants.length]!;
-              return { from: v.from, to: v.to, start: 'top 95%', end: 'top 56%' };
-            });
-
-            scrub('.scroll-device-browser', () => ({
-              from: { y: 22 },
-              to: { y: -14 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            scrub('.scroll-device-phone', () => ({
-              from: { y: 52, rotate: 3 },
-              to: { y: -26, rotate: -1.8 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            scrub('.scroll-slide-right', () => ({
-              from: { x: dx, y: 18 },
-              to: { x: 0, y: 0 },
-            }));
-
-            scrub('.scroll-step-rise', () => ({
-              from: { y: 44, scale: 0.95 },
-              to: { y: 0, scale: 1 },
-            }));
-
-            scrub('.scroll-focal-pop', () => ({
-              from: { scale: 0.9, rotate: -1.2, y: 34 },
-              to: { scale: 1, rotate: 0, y: 0 },
-              end: 'top 56%',
-            }));
-
-            scrub('.scroll-addon-card', (_, i) => ({
-              from: { x: (i % 2 === 0 ? -1 : 1) * dx * 0.7, y: 26, rotate: i % 2 === 0 ? -1.6 : 1.6 },
-              to: { x: 0, y: 0, rotate: 0 },
-              start: 'top 95%',
-            }));
-
-            scrub('.scroll-process-step', (_, i) => ({
-              from: { y: 48, scale: 0.93 },
-              to: { y: 0, scale: 1 },
-              start: `top ${95 - i * 3}%`,
-              end: 'top 56%',
-            }));
-
-            scrub('.scroll-faq-item', (_, i) => ({
-              from: { x: (i % 2 === 0 ? -1 : 1) * dx * 0.75 },
-              to: { x: 0 },
-              start: 'top 95%',
-              end: 'top 62%',
+              end: 'top 64%',
             }));
 
             scrub('.scroll-expand-frame', () => ({
-              from: { scale: 0.91, y: 40 },
+              from: { scale: 0.94, y: 28 },
               to: { scale: 1, y: 0 },
               start: 'top 95%',
-              end: 'top 54%',
+              end: 'top 58%',
             }));
           }, homeRef);
 

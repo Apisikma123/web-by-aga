@@ -349,31 +349,34 @@ export function Hero() {
           <Container className="flex flex-col items-center text-center">
             <h1
               id="hero-title"
-              className="font-grotesk max-w-4xl text-balance text-[2.3rem] font-medium leading-[1.06] tracking-[-0.03em] text-white sm:text-[3.5rem] lg:text-[4.35rem]"
+              className="font-grotesk max-w-4xl text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] text-white sm:text-[3.1rem] lg:text-[3.75rem]"
             >
-              Website Profesional
-              <br />
-              untuk Bisnis UMKM
+              Website Profesional untuk Membantu Bisnis Anda Tampil Lebih Meyakinkan.
             </h1>
 
-            <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-white/84 sm:mt-5 sm:text-base">
-              Website rapi, ringan di HP, dan langsung terhubung ke WhatsApp untuk UMKM dan bisnis Indonesia.
+            <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white/86 sm:mt-5 sm:text-base">
+              Mulai dari profil usaha, katalog produk, hingga menu digital. Tampilkan informasi bisnis dengan rapi dan
+              biarkan pelanggan menghubungi Anda langsung melalui WhatsApp.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
               <Link
                 to="/#contoh"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] shadow-[0_10px_28px_-8px_rgba(231,195,126,0.45)] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
               >
                 Lihat Contoh Website
               </Link>
               <Link
                 to="/#harga"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#82c9d6]/30 bg-[#071e26]/70 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/60 hover:bg-[#0c2d38] active:scale-[0.98]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#82c9d6]/35 bg-[#071e26]/75 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/60 hover:bg-[#0c2d38] active:scale-[0.98]"
               >
                 Lihat Harga Paket
               </Link>
             </div>
+
+            <p className="mt-5 text-xs font-medium text-white/75">
+              Dikerjakan oleh Muhammad Aga Putra · Jasa mulai Rp99.000 sekali bayar · Konsultasi awal gratis
+            </p>
           </Container>
         </div>
 

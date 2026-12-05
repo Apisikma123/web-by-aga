@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { navLinks, siteConfig, waMessages } from '../../config/site';
@@ -50,6 +50,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 export function Navbar() {
   const menu = useDisclosure();
   const ribbonRef = useRef<HTMLDivElement>(null);
+  const [activeTo, setActiveTo] = useState<string>('/');
 
   useEffect(() => {
     const el = ribbonRef.current;
@@ -60,6 +61,7 @@ export function Navbar() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       el.style.transform = `scaleX(${p})`;
+      if (window.scrollY < 180) setActiveTo('/');
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(sync);
@@ -74,6 +76,30 @@ export function Navbar() {
     };
   }, []);
 
+  useEffect(() => {
+    const ids = navLinks
+      .map((l) => (l.to.includes('#') ? l.to.split('#')[1] : undefined))
+      .filter((id): id is string => Boolean(id));
+    const targets = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (targets.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveTo(`/#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-28% 0px -52% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    targets.forEach((t) => obs.observe(t));
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/85 pt-[env(safe-area-inset-top)] text-white backdrop-blur-xl backdrop-saturate-150">
       <div
@@ -83,20 +109,32 @@ export function Navbar() {
         aria-hidden="true"
       />
 
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
-        <Link to="/" onClick={menu.close}>
+      <Container className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
+        <Link to="/" onClick={() => { setActiveTo('/'); menu.close(); }}>
           <Logo light />
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex items-center gap-6 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.09em] text-white/85 xl:gap-8">
-            {navLinks.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="transition-base hover:text-[#e7c37e]">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.07em] text-white/80 xl:gap-1.5 xl:text-xs">
+            {navLinks.map((l) => {
+              const isActive = activeTo === l.to;
+              return (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    onClick={() => setActiveTo(l.to)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`inline-flex min-h-8 items-center rounded-full px-2.5 transition-base xl:px-3 ${
+                      isActive
+                        ? 'bg-white/12 text-[#e7c37e]'
+                        : 'hover:bg-white/6 hover:text-[#e7c37e]'
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

@@ -2,103 +2,157 @@ import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types'
 import { Globe as PhGlobe } from '@phosphor-icons/react/dist/ssr/Globe';
 import { HardDrives } from '@phosphor-icons/react/dist/ssr/HardDrives';
 import { Package as PhPackage } from '@phosphor-icons/react/dist/ssr/Package';
-import { ArrowUpRight, Calculator, Check, Globe } from 'lucide-react';
+import { AlertCircle, ArrowDownRight, ArrowUpRight, Calculator, Check, Info } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { portfolioItems } from '../../data/portfolio';
 import {
+  costComparisonRows,
   domainHostingOptions,
-  downPaymentAmount,
   downPaymentLabel,
+  entryPackageIds,
   formatRupiah,
   priceLabel,
   pricingAddons,
   pricingPackages,
-  readyBundles,
+  transparencyDetails,
   type DomainHostingItem,
   type PackageGroup,
   type PricingPackage,
 } from '../../data/pricing';
+import {
+  OWN_DOMAIN_ID,
+  OWN_HOSTING_ID,
+  buildCalculatorWaMessage,
+  computeEstimate,
+  resolveCompatibleHostingId,
+} from '../../lib/calculator';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
+import { SnapCarousel } from '../ui/SnapCarousel';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
-const byGroup = (g: PackageGroup) => pricingPackages.filter((p) => p.group === g);
+type PricingTab = 'entry' | 'groupA' | 'groupB' | 'groupC';
+type EstimatorTab = 'calc' | 'infra' | 'transparency';
 
 const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item]));
 
-function Deliverables({ pkg, dark = false }: { pkg: PricingPackage; dark?: boolean }) {
-  return (
-    <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-      {pkg.scope.map((s) => (
-        <li key={s} className="flex gap-2.5 text-[15px] leading-snug">
-          <Check className={`mt-0.5 size-4 shrink-0 ${dark ? 'text-lime' : 'text-forest'}`} strokeWidth={2.5} aria-hidden="true" />
-          {s}
-        </li>
-      ))}
-    </ul>
-  );
-}
+const byGroups = (groups: readonly PackageGroup[]) =>
+  pricingPackages.filter((p) => groups.includes(p.group));
 
-function ConsultButton({ pkg, variant }: { pkg: PricingPackage; variant: 'outline' | 'lime' | 'forest' }) {
-  return (
-    <WhatsAppLink message={waMessages.package(pkg.name, priceLabel(pkg))} className={btn(variant, 'min-h-11 px-5 text-sm')}>
-      Pilih Paket
-    </WhatsAppLink>
-  );
-}
+const entryPackages = entryPackageIds
+  .map((id) => pricingPackages.find((p) => p.id === id))
+  .filter((p): p is PricingPackage => Boolean(p));
 
-function PackageRow({ pkg }: { pkg: PricingPackage }) {
+const pricingTabs: readonly {
+  id: PricingTab;
+  label: string;
+  count: number;
+  subtitle: string;
+}[] = [
+  {
+    id: 'entry',
+    label: 'Pilihan Awal',
+    count: entryPackages.length,
+    subtitle: 'Tiga paket paling mudah dipahami sebagai pintu masuk untuk UMKM.',
+  },
+  {
+    id: 'groupA',
+    label: 'A. Mulai Tampil Online',
+    count: byGroups(['start']).length,
+    subtitle: 'Website Mini, Profil Usaha, dan Website Portofolio.',
+  },
+  {
+    id: 'groupB',
+    label: 'B. Jualan & Reservasi',
+    count: byGroups(['sell']).length,
+    subtitle: 'Menu Digital + QR, Katalog Produk, Kost & Rental, dan Booking WhatsApp Lite.',
+  },
+  {
+    id: 'groupC',
+    label: 'C. Bisnis & Sistem',
+    count: byGroups(['complete', 'custom']).length,
+    subtitle: 'Paket Digital Lengkap dan Custom Web Application berdatabase.',
+  },
+];
+
+function PackageCard({
+  pkg,
+  emphasized = false,
+  className = '',
+}: {
+  pkg: PricingPackage;
+  emphasized?: boolean;
+  className?: string;
+}) {
   const demo = demoByPackage.get(pkg.id);
 
   return (
-    <li className="grid gap-5 py-8 first:pt-2 last:pb-2 lg:grid-cols-[1fr_1.15fr_auto] lg:gap-10">
+    <article
+      className={`flex flex-col justify-between rounded-2xl p-5 transition-base ${
+        emphasized
+          ? 'border-2 border-forest bg-white text-ink shadow-soft'
+          : 'border border-line bg-white text-ink'
+      } ${className}`}
+    >
       <div>
-        <h4 className="font-display text-xl font-bold tracking-tight">{pkg.name}</h4>
-        <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{pkg.benefit}</p>
-        <p className="mt-3 text-sm text-ink-muted">
-          <span className="font-medium text-ink">Cocok untuk:</span> {pkg.targetNiche}
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="font-display text-lg font-bold tracking-tight text-ink">{pkg.name}</h3>
+          {emphasized && (
+            <span className="shrink-0 rounded-full bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest">
+              Profil umum
+            </span>
+          )}
+        </div>
+
+        <div className="mt-3 border-y border-line py-3">
+          <p className="font-display text-2xl font-bold tracking-tight text-forest tabular-nums sm:text-[1.7rem]">
+            {priceLabel(pkg)}
+          </p>
+          <p className="mt-0.5 text-xs text-ink-muted">
+            Sekali bayar · DP 50% jasa: <strong className="text-ink">{downPaymentLabel(pkg)}</strong>
+          </p>
+        </div>
+
+        <p className="mt-3 text-xs leading-relaxed text-ink sm:text-[13px]">{pkg.benefit}</p>
+        <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+          <strong className="font-semibold text-ink">Cocok untuk:</strong> {pkg.targetNiche}
         </p>
+
+        <ul className="mt-3 space-y-1.5 border-t border-line pt-3">
+          {pkg.scope.map((item) => (
+            <li key={item} className="flex gap-2 text-xs leading-snug text-ink">
+              <Check className="mt-0.5 size-3.5 shrink-0 text-forest" strokeWidth={2.4} aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-3 rounded-xl bg-paper p-2.5 text-[11px] leading-relaxed text-ink-muted">
+          <strong className="font-semibold text-ink">Batasan lingkup:</strong> {pkg.limits}
+        </p>
+      </div>
+
+      <div className="mt-4 flex flex-col gap-2 pt-1">
+        <WhatsAppLink
+          message={waMessages.package(pkg.name, priceLabel(pkg))}
+          className={btn(emphasized ? 'forest' : 'outline', 'min-h-10 w-full text-xs font-semibold')}
+        >
+          Konsultasi {pkg.name}
+        </WhatsAppLink>
         {demo && (
           <Link
             to={demo.demoPath}
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-forest transition-base hover:text-accent"
+            className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-forest transition-base hover:bg-mist"
           >
-            Lihat Contoh: {demo.brand}
+            Lihat Demo: {demo.brand}
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         )}
       </div>
-      <div>
-        <Deliverables pkg={pkg} />
-        <p className="mt-4 text-sm text-ink-muted">Lingkup: {pkg.limits}</p>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-mist p-4 lg:w-56 lg:flex-col lg:items-start lg:justify-start lg:bg-transparent lg:p-0">
-        <div>
-          <p className="font-display text-[1.65rem] font-bold leading-none tracking-tight tabular-nums">{priceLabel(pkg)}</p>
-          <p className="mt-1.5 text-xs font-medium text-forest">
-            DP 50%: {downPaymentLabel(pkg)}
-          </p>
-          <p className="mt-0.5 text-xs text-ink-muted">Biaya jasa sekali bayar</p>
-        </div>
-        <ConsultButton pkg={pkg} variant="outline" />
-      </div>
-    </li>
-  );
-}
-
-function GroupPanel({ title, group }: { title: string; group: PackageGroup }) {
-  return (
-    <div className="scroll-step-rise rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8 lg:p-10">
-      <h3 className="font-display text-base font-bold text-forest">{title}</h3>
-      <ul className="mt-4 divide-y divide-line">
-        {byGroup(group).map((p) => (
-          <PackageRow key={p.id} pkg={p} />
-        ))}
-      </ul>
-    </div>
+    </article>
   );
 }
 
@@ -106,49 +160,43 @@ function InfraColumn({
   title,
   items,
   icon,
-  highlight = false,
 }: {
   title: string;
   items: readonly DomainHostingItem[];
   icon: PhosphorIcon;
-  highlight?: boolean;
 }) {
   return (
-    <div
-      className={`flex flex-col rounded-2xl border p-5 sm:p-6 ${
-        highlight ? 'border-forest bg-mist/70' : 'border-line bg-white'
-      }`}
-    >
-      <div className="flex items-center gap-3">
-        <Icon3DBadge icon={icon} tone={highlight ? 'champagne' : 'ivory'} size="sm" />
-        <h4 className="font-display text-sm font-bold text-forest">{title}</h4>
+    <div className="flex flex-col rounded-2xl border border-line bg-white p-5">
+      <div className="flex items-center gap-2.5">
+        <Icon3DBadge icon={icon} tone="ivory" size="sm" />
+        <h3 className="font-display text-sm font-bold text-forest">{title}</h3>
       </div>
-      <ul className="mt-4 divide-y divide-line">
+      <ul className="mt-3.5 divide-y divide-line">
         {items.map((item) => (
-          <li key={item.id} className="py-3.5 first:pt-0 last:pb-0">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-semibold text-ink">{item.name}</span>
-              <span className="shrink-0 text-sm font-bold text-forest tabular-nums">
+          <li key={item.id} className="py-2.5 first:pt-0 last:pb-0">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-xs font-semibold text-ink sm:text-sm">{item.name}</span>
+              <span className="shrink-0 text-xs font-bold text-forest tabular-nums sm:text-sm">
                 {item.customPriceLabel ? (
                   item.customPriceLabel
                 ) : (
                   <>
                     {formatRupiah(item.price)}
-                    <span className="text-xs font-normal text-ink-muted"> / thn</span>
+                    <span className="text-[11px] font-normal text-ink-muted">/thn</span>
                   </>
                 )}
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-ink-muted">{item.description}</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-ink-muted">{item.description}</p>
             {(item.saving || item.badge) && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {item.saving && (
-                  <span className="inline-flex rounded-full bg-forest px-2.5 py-0.5 text-[11px] font-semibold text-lime">
-                    Hemat {formatRupiah(item.saving)}
+                  <span className="inline-flex rounded-full bg-mist px-2 py-0.5 text-[10px] font-semibold text-forest">
+                    Potongan thn ke-1 {formatRupiah(item.saving)}
                   </span>
                 )}
                 {item.badge && (
-                  <span className="inline-flex rounded-full bg-lime/35 px-2.5 py-0.5 text-[11px] font-bold text-forest">
+                  <span className="inline-flex rounded-full border border-line bg-paper px-2 py-0.5 text-[10px] font-medium text-ink-muted">
                     {item.badge}
                   </span>
                 )}
@@ -161,92 +209,58 @@ function InfraColumn({
   );
 }
 
-function PackageEstimator() {
-  const [pkgId, setPkgId] = useState(pricingPackages[2]!.id);
-  const [domainId, setDomainId] = useState<string>('DOM_COM');
-  const [hostingId, setHostingId] = useState<string>('HOST_PRO');
+function PackageEstimatorPanel() {
+  // Default paling ekonomis & kompatibel: Website Mini (Rp99.000) + .my.id (Rp39.000) + Cloudflare Static (Rp0) = Rp138.000
+  const [pkgId, setPkgId] = useState<string>('PKG_WEB_MINI');
+  const [domainId, setDomainId] = useState<string>('DOM_MY_ID');
+  const [hostingId, setHostingId] = useState<string>('HOST_FREE');
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
 
-  const selectedPkg = pricingPackages.find((p) => p.id === pkgId) ?? pricingPackages[0]!;
-  const selectedDomain = domainHostingOptions.domains.find((d) => d.id === domainId) ?? null;
-  const selectedHosting = domainHostingOptions.hosting.find((h) => h.id === hostingId) ?? null;
-  const activeAddons = pricingAddons.filter((a) => selectedAddons.includes(a.id));
+  const handlePackageChange = (nextPkgId: string) => {
+    setPkgId(nextPkgId);
+    const check = resolveCompatibleHostingId(nextPkgId, hostingId);
+    if (check.adjusted) {
+      setHostingId(check.hostingId);
+      setAutoSwitchNotice(
+        'Pilihan hosting otomatis disesuaikan ke Server Pro Unlimited karena Custom Web Application membutuhkan server pendukung backend & database aktif.'
+      );
+    } else {
+      setAutoSwitchNotice(null);
+    }
+  };
+
+  const handleHostingChange = (nextHostId: string) => {
+    setHostingId(nextHostId);
+    setAutoSwitchNotice(null);
+  };
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const oneTimeAddonTotal = activeAddons
-    .filter((a) => a.billing !== 'per bulan')
-    .reduce((sum, a) => sum + a.price, 0);
-  const monthlyAddonTotal = activeAddons
-    .filter((a) => a.billing === 'per bulan')
-    .reduce((sum, a) => sum + a.price, 0);
+  const estimate = computeEstimate({
+    packageId: pkgId,
+    domainId,
+    hostingId,
+    addonIds: selectedAddons,
+  });
 
-  const serviceTotal = selectedPkg.price + oneTimeAddonTotal;
-  const domainPrice = selectedDomain?.price ?? 0;
-  const hostingPrice = selectedHosting?.price ?? 0;
-  const rawDiscount = selectedHosting?.bundleDiscount ?? 0;
-  const bundleSaving =
-    domainPrice >= 200000 ? rawDiscount : domainPrice > 0 && rawDiscount > 0 ? Math.min(19000, rawDiscount) : 0;
-  const infraAmount = Math.max(0, domainPrice + hostingPrice - bundleSaving);
-  const firstYearAllIn = serviceTotal + infraAmount;
-  const dpAmount = Math.round(firstYearAllIn * 0.5);
-  const finalAmount = firstYearAllIn - dpAmount;
-
-  const domainSummary =
-    domainId === 'OWN_DOMAIN'
-      ? 'Sudah punya domain sendiri (Rp0)'
-      : selectedDomain
-        ? `${selectedDomain.name} (${selectedDomain.customPriceLabel ?? `${formatRupiah(selectedDomain.price)}/thn`})`
-        : '-';
-  const hostingSummary =
-    hostingId === 'OWN_HOSTING'
-      ? 'Sudah punya hosting sendiri (Rp0)'
-      : selectedHosting
-        ? `${selectedHosting.name} (${selectedHosting.customPriceLabel ?? `${formatRupiah(selectedHosting.price)}/thn`})`
-        : '-';
-
-  const estimateSummary = [
-    `- Paket Jasa: ${selectedPkg.name} (${priceLabel(selectedPkg)})`,
-    `- Domain: ${domainSummary}`,
-    `- Server/Hosting: ${hostingSummary}`,
-    bundleSaving > 0 ? `- Diskon Bundling Otomatis: -${formatRupiah(bundleSaving)}` : null,
-    activeAddons.length > 0
-      ? `- Add-on: ${activeAddons.map((a) => `${a.name} (${formatRupiah(a.price)})`).join(', ')}`
-      : '- Add-on: Tidak ada',
-    `- Total terima beres thn ke-1: ${selectedPkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(firstYearAllIn)}`,
-    `- Skema 50:50 -> DP 50% di awal: ${selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(dpAmount)} | Pelunasan 50%: ${selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(finalAmount)}`,
-  ]
-    .filter(Boolean)
-    .join('\n');
+  const waMessage = buildCalculatorWaMessage(estimate);
 
   return (
-    <div className="scroll-step-rise rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8 lg:p-10">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
-        <div>
-          <p className="inline-flex items-center gap-2 text-xs font-bold text-accent">
-            <Calculator className="size-4" aria-hidden="true" />
-            Simulasi Custom Pisah / Gabung
-          </p>
-          <h3 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-ink">
-            Racik Sendiri Paket Website + Domain + Server
-          </h3>
-        </div>
-        <p className="text-xs text-ink-muted">Otomatis potong diskon bundling jika ambil domain & server berbayar.</p>
-      </div>
-
-      <div className="mt-6 grid gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+    <div className="rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-7">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-7">
           <div>
-            <label htmlFor="sim-package" className="block text-sm font-bold text-ink">
+            <label htmlFor="sim-package" className="block text-xs font-bold text-ink sm:text-sm">
               1. Pilih Paket Jasa Website (Sekali Bayar)
             </label>
             <select
               id="sim-package"
               value={pkgId}
-              onChange={(e) => setPkgId(e.target.value)}
-              className="mt-2 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm font-medium text-ink"
+              onChange={(e) => handlePackageChange(e.target.value)}
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm font-medium text-ink"
             >
               {pricingPackages.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -256,55 +270,69 @@ function PackageEstimator() {
             </select>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
-              <label htmlFor="sim-domain" className="block text-sm font-bold text-ink">
-                2. Pilih Domain (Alamat Web)
+              <label htmlFor="sim-domain" className="block text-xs font-bold text-ink sm:text-sm">
+                2. Pilih Domain (Tahunan)
               </label>
               <select
                 id="sim-domain"
                 value={domainId}
                 onChange={(e) => setDomainId(e.target.value)}
-                className="mt-2 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm font-medium text-ink"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm font-medium text-ink"
               >
                 {domainHostingOptions.domains.map((d) => (
                   <option key={d.id} value={d.id}>
-                    {d.name} ({d.customPriceLabel ?? `${formatRupiah(d.price)}/thn`})
+                    {d.name} ({d.customPriceLabel ?? `${formatRupiah(d.price)}/tahun`})
                   </option>
                 ))}
-                <option value="OWN_DOMAIN">Sudah punya domain sendiri (Rp0)</option>
+                <option value={OWN_DOMAIN_ID}>Sudah punya domain sendiri (Rp0)</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="sim-hosting" className="block text-sm font-bold text-ink">
-                3. Pilih Server / Hosting
+              <label htmlFor="sim-hosting" className="block text-xs font-bold text-ink sm:text-sm">
+                3. Pilih Hosting / Server
               </label>
               <select
                 id="sim-hosting"
-                value={hostingId}
-                onChange={(e) => setHostingId(e.target.value)}
-                className="mt-2 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm font-medium text-ink"
+                value={estimate.effectiveHostingId}
+                onChange={(e) => handleHostingChange(e.target.value)}
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm font-medium text-ink"
               >
-                {domainHostingOptions.hosting.map((h) => (
-                  <option key={h.id} value={h.id}>
-                    {h.name} ({h.customPriceLabel ?? `${formatRupiah(h.price)}/thn`})
-                  </option>
-                ))}
-                <option value="OWN_HOSTING">Sudah punya hosting sendiri (Rp0)</option>
+                {domainHostingOptions.hosting.map((h) => {
+                  const incompatible = Boolean(estimate.pkg.requiresBackend && h.id === 'HOST_FREE');
+                  return (
+                    <option key={h.id} value={h.id} disabled={incompatible}>
+                      {h.name} ({h.customPriceLabel ?? `${formatRupiah(h.price)}/tahun`})
+                      {incompatible ? ' - Tidak kompatibel untuk aplikasi backend' : ''}
+                    </option>
+                  );
+                })}
+                <option value={OWN_HOSTING_ID}>Sudah punya hosting sendiri (Rp0)</option>
               </select>
             </div>
           </div>
 
+          {(autoSwitchNotice || estimate.backendWarning) && (
+            <div
+              role="status"
+              className="flex items-start gap-2 rounded-xl border border-forest/25 bg-mist p-3 text-xs leading-relaxed text-ink"
+            >
+              <AlertCircle className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
+              <p>{autoSwitchNotice ?? estimate.backendWarning}</p>
+            </div>
+          )}
+
           <div>
-            <p className="text-sm font-bold text-ink">4. Tambah Add-on Opsional (Tidak Wajib)</p>
-            <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
+            <p className="text-xs font-bold text-ink sm:text-sm">4. Layanan Tambahan Opsional (Tidak Wajib)</p>
+            <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
               {pricingAddons.map((addon) => {
                 const checked = selectedAddons.includes(addon.id);
                 return (
                   <label
                     key={addon.id}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition-base ${
+                    className={`flex cursor-pointer items-start gap-2 rounded-xl border p-2.5 text-xs transition-base ${
                       checked ? 'border-forest bg-mist/80' : 'border-line bg-paper hover:border-ink/30'
                     }`}
                   >
@@ -314,9 +342,9 @@ function PackageEstimator() {
                       onChange={() => toggleAddon(addon.id)}
                       className="mt-0.5 size-4 accent-forest"
                     />
-                    <span className="flex-1">
+                    <span className="flex-1 leading-snug">
                       <span className="block font-semibold text-ink">{addon.name}</span>
-                      <span className="text-ink-muted">
+                      <span className="text-[11px] text-ink-muted">
                         {formatRupiah(addon.price)} ({addon.billing})
                       </span>
                     </span>
@@ -327,84 +355,128 @@ function PackageEstimator() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-2xl bg-forest p-6 text-white lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-2xl bg-forest p-5 text-white lg:col-span-5">
           <div>
-            <p className="text-xs font-semibold text-lime">Ringkasan Simulasi Custom</p>
-            <h4 className="font-display mt-2 text-xl font-bold">{selectedPkg.name}</h4>
-            <p className="mt-1 text-xs text-white/75">Cocok untuk: {selectedPkg.targetNiche}</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-lime">Rincian Perhitungan Biaya</p>
+              <span className="text-[11px] text-white/70">Real-time</span>
+            </div>
+            <h3 className="font-display mt-1 text-lg font-bold">{estimate.pkg.name}</h3>
+            <p className="text-xs text-white/75">Cocok untuk: {estimate.pkg.targetNiche}</p>
 
-            <dl className="mt-6 space-y-2.5 border-t border-white/15 pt-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-white/80">Jasa pembuatan website</dt>
-                <dd className="font-bold tabular-nums">
-                  {selectedPkg.startingFrom ? 'Mulai ' : ''}
-                  {formatRupiah(serviceTotal)}
-                </dd>
+            {/* Bagian A: Biaya Jasa Sekali Bayar & DP 50% Jasa */}
+            <div className="mt-3.5 border-t border-white/15 pt-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/65">
+                A. Biaya Jasa Pembuatan (Sekali Bayar)
+              </p>
+              <dl className="mt-2 space-y-1.5 text-xs sm:text-[13px]">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/85">Harga paket jasa</dt>
+                  <dd className="font-semibold tabular-nums">{priceLabel(estimate.pkg)}</dd>
+                </div>
+                {estimate.oneTimeAddonTotal > 0 && (
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-white/85">Add-on sekali bayar</dt>
+                    <dd className="font-semibold tabular-nums">{formatRupiah(estimate.oneTimeAddonTotal)}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between gap-3 text-lime">
+                  <dt className="font-semibold">DP 50% biaya jasa (di awal)</dt>
+                  <dd className="font-bold tabular-nums" data-testid="calc-dp-jasa">
+                    {estimate.pkg.startingFrom
+                      ? '50% dari kesepakatan jasa'
+                      : formatRupiah(estimate.serviceDpAmount)}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3 text-xs text-white/75">
+                  <dt>Pelunasan 50% sisa jasa (sebelum live)</dt>
+                  <dd className="font-semibold tabular-nums">
+                    {estimate.pkg.startingFrom
+                      ? '50% dari kesepakatan jasa'
+                      : formatRupiah(estimate.serviceFinalAmount)}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Bagian B: Biaya Domain & Hosting (Tahunan) */}
+            <div className="mt-3 border-t border-white/15 pt-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/65">
+                B. Domain & Hosting (Tahunan, Terpisah)
+              </p>
+              <dl className="mt-2 space-y-1.5 text-xs sm:text-[13px]">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/85">
+                    Domain ({estimate.domain ? estimate.domain.name : 'Milik sendiri'})
+                  </dt>
+                  <dd className="font-semibold tabular-nums" data-testid="calc-domain">
+                    {estimate.domain?.customPriceLabel
+                      ? estimate.domain.customPriceLabel
+                      : estimate.domainFirstYear > 0
+                        ? `${formatRupiah(estimate.domainFirstYear)}/thn`
+                        : 'Rp0'}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/85">
+                    Hosting ({estimate.hosting ? estimate.hosting.name : 'Milik sendiri'})
+                  </dt>
+                  <dd className="font-semibold tabular-nums" data-testid="calc-hosting">
+                    {estimate.hosting?.customPriceLabel
+                      ? estimate.hosting.customPriceLabel
+                      : estimate.hostingFirstYear > 0
+                        ? `${formatRupiah(estimate.hostingFirstYear)}/thn`
+                        : 'Rp0'}
+                  </dd>
+                </div>
+                {estimate.bundleDiscount > 0 && (
+                  <div className="flex justify-between gap-3 text-lime">
+                    <dt className="font-semibold">Diskon bundling tahun ke-1</dt>
+                    <dd className="font-bold tabular-nums" data-testid="calc-discount">
+                      -{formatRupiah(estimate.bundleDiscount)}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+
+            {/* Bagian C: Total Tahun Pertama & Perpanjangan Tahun Berikutnya */}
+            <div className="mt-3.5 rounded-xl bg-white/10 p-3">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-xs font-semibold text-white sm:text-sm">Total biaya tahun pertama</span>
+                <span
+                  className="font-display text-xl font-bold text-lime tabular-nums sm:text-2xl"
+                  data-testid="calc-first-year"
+                >
+                  {estimate.pkg.startingFrom ? 'Mulai ' : ''}
+                  {formatRupiah(estimate.firstYearTotal)}
+                </span>
               </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-white/80">Domain ({selectedDomain?.name ?? 'Mandiri'})</dt>
-                <dd className="font-semibold tabular-nums">
-                  {selectedDomain?.customPriceLabel
-                    ? selectedDomain.customPriceLabel
-                    : domainPrice > 0
-                      ? `${formatRupiah(domainPrice)}/thn`
-                      : 'Rp0'}
-                </dd>
+              <div className="mt-1.5 flex items-baseline justify-between gap-3 border-t border-white/12 pt-1.5 text-xs text-white/85">
+                <span>Estimasi perpanjangan tahun berikutnya</span>
+                <span className="font-semibold tabular-nums" data-testid="calc-renewal">
+                  {estimate.hasCustomDomainQuote
+                    ? 'Menyesuaikan tarif domain'
+                    : `${formatRupiah(estimate.renewalAnnualEstimate)}/tahun`}
+                </span>
               </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-white/80">Server ({selectedHosting?.name ?? 'Mandiri'})</dt>
-                <dd className="font-semibold tabular-nums">
-                  {selectedHosting?.customPriceLabel
-                    ? selectedHosting.customPriceLabel
-                    : hostingPrice > 0
-                      ? `${formatRupiah(hostingPrice)}/thn`
-                      : 'Rp0'}
-                </dd>
-              </div>
-              {bundleSaving > 0 && (
-                <div className="flex justify-between gap-4 text-lime">
-                  <dt className="font-semibold">Diskon bundling otomatis</dt>
-                  <dd className="font-bold tabular-nums">-{formatRupiah(bundleSaving)}</dd>
+              {estimate.monthlyAddonTotal > 0 && (
+                <div className="mt-1 flex items-baseline justify-between gap-3 text-xs text-white/80">
+                  <span>Add-on bulanan opsional</span>
+                  <span className="font-semibold tabular-nums">
+                    {formatRupiah(estimate.monthlyAddonTotal)}/bulan
+                  </span>
                 </div>
               )}
-              <div className="flex justify-between gap-4 border-t border-white/15 pt-3">
-                <dt className="font-semibold text-white">Total terima beres thn ke-1</dt>
-                <dd className="font-display text-lg font-bold text-white tabular-nums">
-                  {selectedPkg.startingFrom ? 'Mulai ' : ''}
-                  {formatRupiah(firstYearAllIn)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4 text-lime">
-                <dt className="font-semibold">DP 50% di awal</dt>
-                <dd className="font-bold tabular-nums">
-                  {selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(dpAmount)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4 text-white/85">
-                <dt>Pelunasan 50% sebelum live</dt>
-                <dd className="font-semibold tabular-nums">
-                  {selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(finalAmount)}
-                </dd>
-              </div>
-              {monthlyAddonTotal > 0 && (
-                <div className="flex justify-between gap-4 text-xs text-white/80">
-                  <dt>Add-on bulanan</dt>
-                  <dd className="font-semibold tabular-nums">{formatRupiah(monthlyAddonTotal)}/bln</dd>
-                </div>
-              )}
-            </dl>
+            </div>
           </div>
 
-          <div className="mt-6 space-y-2.5 border-t border-white/15 pt-5">
-            <WhatsAppLink
-              message={waMessages.estimate(estimateSummary)}
-              className={btn('lime', 'w-full text-sm font-bold')}
-            >
-              Kirim Simulasi ke WA
+          <div className="mt-4 space-y-2">
+            <WhatsAppLink message={waMessage} className={btn('lime', 'min-h-11 w-full text-xs font-bold sm:text-sm')}>
+              Konsultasi Rincian Ini via WhatsApp
             </WhatsAppLink>
-            <p className="text-[11px] leading-relaxed text-white/70">
-              Skema 50:50 ({selectedPkg.startingFrom ? 'sesuai scope' : `${formatRupiah(dpAmount)} + ${formatRupiah(finalAmount)}`}),
-              2x revisi minor gratis, dan garansi bug teknis 14 hari.
+            <p className="text-[11px] leading-relaxed text-white/75">
+              DP 50% hanya dihitung dari biaya jasa website. Biaya domain/hosting tahunan terpisah saat aktivasi domain.
             </p>
           </div>
         </div>
@@ -414,210 +486,229 @@ function PackageEstimator() {
 }
 
 export function Pricing() {
-  const [complete] = byGroup('complete');
-  const [custom] = byGroup('custom');
+  const [activePricingTab, setActivePricingTab] = useState<PricingTab>('entry');
+  const [activeEstimatorTab, setActiveEstimatorTab] = useState<EstimatorTab>('calc');
+
+  const currentTabMeta = pricingTabs.find((t) => t.id === activePricingTab) ?? pricingTabs[0]!;
+  const groupAPackages = byGroups(['start']);
+  const groupBPackages = byGroups(['sell']);
+  const groupCPackages = byGroups(['complete', 'custom']);
 
   return (
-    <section id="harga" className="overflow-x-clip py-20 sm:py-28">
-      <Container>
-        <div className="max-w-3xl">
-          <h2 className="font-display text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
-            Harga Website yang Jelas dan Terjangkau.
-          </h2>
-          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-            Semua harga paket adalah biaya jasa sekali bayar dengan sistem DP 50% di awal dan pelunasan 50% setelah desain
-            disetujui. Domain dan hosting wajib dimiliki (beli terpisah per tahun jika belum punya).
-          </p>
-        </div>
-
-        <div className="mt-12 space-y-6">
-          {/* 3 Paket Terima Beres (Website + Domain + Server) sesuai Target Market */}
-          <div className="rounded-3xl border border-line bg-mist p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-xs font-bold text-accent">Paket Terima Beres (Web + Domain + Server)</p>
-                <h3 className="font-display mt-1 text-2xl font-bold tracking-tight text-ink">
-                  Tinggal Pilih, Langsung Online Setahun Penuh
-                </h3>
-              </div>
-              <p className="text-xs text-ink-muted">Mau pisah domain & server sendiri? Gunakan daftar & kalkulator di bawah.</p>
+    <>
+      {/* SECTION 1: DAFTAR PAKET (1-LAYAR VIA TAB & CAROUSEL) */}
+      <section id="harga" className="section-stage overflow-x-clip border-b border-line bg-paper py-12 sm:py-16">
+        <Container>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-balance text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+                Daftar Harga Paket yang Jelas dan Transparan.
+              </h2>
+              <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+                Harga jasa website dibayar sekali bayar. Domain dan hosting terpisah sesuai kebutuhan, tersedia opsi
+                hosting statis gratis.
+              </p>
             </div>
 
-            <div className="mt-6 grid gap-5 lg:grid-cols-3">
-              {readyBundles.map((b) => {
-                const dpBundle = Math.round(b.bundlePrice * 0.5);
-                return (
-                  <div
-                    key={b.id}
-                    className={`flex flex-col justify-between rounded-2xl p-6 transition-base ${
-                      b.featured
-                        ? 'bg-forest text-white shadow-float ring-2 ring-lime'
-                        : 'border border-line bg-white text-ink shadow-soft'
+            <a
+              href="#kalkulator"
+              className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full border border-forest/25 bg-white px-4 text-xs font-semibold text-forest transition-base hover:bg-forest hover:text-white"
+            >
+              <Calculator className="size-3.5" aria-hidden="true" />
+              Hitung di Kalkulator
+              <ArrowDownRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Kelompok paket harga website"
+            className="mt-5 flex flex-wrap gap-2"
+          >
+            {pricingTabs.map((tab) => {
+              const selected = activePricingTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActivePricingTab(tab.id)}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-base sm:text-sm ${
+                    selected
+                      ? 'bg-forest text-white shadow-soft'
+                      : 'border border-line bg-white text-ink-muted hover:border-forest hover:text-ink'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                      selected ? 'bg-white/18 text-lime' : 'bg-mist text-forest'
                     }`}
                   >
-                    <div>
-                      {b.badge && (
-                        <span
-                          className={`inline-flex rounded-full px-3 py-1 text-[11px] font-bold ${
-                            b.featured ? 'bg-lime text-forest' : 'bg-mist text-forest'
-                          }`}
-                        >
-                          {b.badge}
-                        </span>
-                      )}
-                      <h4 className="font-display mt-3 text-xl font-bold tracking-tight">{b.name}</h4>
-                      <p className={`mt-1.5 text-sm leading-relaxed ${b.featured ? 'text-white/80' : 'text-ink-muted'}`}>
-                        {b.tagline}
-                      </p>
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-                      <div className="mt-5 border-y border-current/12 py-4">
-                        {b.normalPrice > b.bundlePrice && (
-                          <p className={`text-xs line-through tabular-nums ${b.featured ? 'text-white/55' : 'text-ink-muted'}`}>
-                            Harga satuan {formatRupiah(b.normalPrice)}
-                          </p>
-                        )}
-                        <p className="font-display text-3xl font-bold tracking-tight tabular-nums">
-                          {formatRupiah(b.bundlePrice)}
-                        </p>
-                        <p className={`mt-1 text-xs font-semibold ${b.featured ? 'text-lime' : 'text-forest'}`}>
-                          Mulai pengerjaan cukup DP 50%: {formatRupiah(dpBundle)}
-                        </p>
-                      </div>
+          <p className="mt-3 text-xs font-medium text-ink-muted">{currentTabMeta.subtitle}</p>
 
-                      <ul className="mt-4 space-y-2.5">
-                        {b.includes.map((inc) => (
-                          <li key={inc} className="flex gap-2.5 text-sm leading-snug">
-                            <Check
-                              className={`mt-0.5 size-4 shrink-0 ${b.featured ? 'text-lime' : 'text-forest'}`}
-                              strokeWidth={2.5}
-                              aria-hidden="true"
-                            />
-                            <span>{inc}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+          <div className="mt-4">
+            {activePricingTab === 'entry' && (
+              <div className="grid gap-4 lg:grid-cols-3">
+                {entryPackages.map((pkg) => (
+                  <PackageCard key={pkg.id} pkg={pkg} emphasized={pkg.id === 'PKG_PROFIL_USAHA'} />
+                ))}
+              </div>
+            )}
 
-                    <div className="mt-6 pt-2">
-                      <p className={`mb-3 text-xs ${b.featured ? 'text-white/70' : 'text-ink-muted'}`}>
-                        Cocok untuk: {b.targetNiche}
-                      </p>
-                      <WhatsAppLink
-                        message={waMessages.package(
-                          `${b.name} (Terima Beres)`,
-                          `${formatRupiah(b.bundlePrice)} · DP 50% ${formatRupiah(dpBundle)}`
-                        )}
-                        className={btn(b.featured ? 'lime' : 'forest', 'w-full text-sm font-bold')}
-                      >
-                        Ambil Paket Ini
-                      </WhatsAppLink>
-                    </div>
-                  </div>
+            {activePricingTab === 'groupA' && (
+              <div className="grid gap-4 lg:grid-cols-3">
+                {groupAPackages.map((pkg) => (
+                  <PackageCard key={pkg.id} pkg={pkg} emphasized={pkg.id === 'PKG_PROFIL_USAHA'} />
+                ))}
+              </div>
+            )}
+
+            {activePricingTab === 'groupB' && (
+              <SnapCarousel label="Paket Kelompok B: Jualan dan Reservasi" count={groupBPackages.length}>
+                {groupBPackages.map((pkg) => (
+                  <PackageCard
+                    key={pkg.id}
+                    pkg={pkg}
+                    className="w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-[calc(33.333%-11px)]"
+                  />
+                ))}
+              </SnapCarousel>
+            )}
+
+            {activePricingTab === 'groupC' && (
+              <div className="grid gap-4 lg:grid-cols-2">
+                {groupCPackages.map((pkg) => (
+                  <PackageCard key={pkg.id} pkg={pkg} emphasized={pkg.id === 'PKG_LENGKAP'} />
+                ))}
+              </div>
+            )}
+          </div>
+        </Container>
+      </section>
+
+      {/* SECTION 2: KALKULATOR, DOMAIN/HOSTING & TRANSPARANSI (1-LAYAR VIA TAB) */}
+      <section id="kalkulator" className="section-stage overflow-x-clip border-b border-line bg-mist py-12 sm:py-16">
+        <Container>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-balance text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+                Hitung Total Biaya & Perpanjangan Secara Transparan.
+              </h2>
+              <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+                Default menggunakan opsi paling ekonomis yang kompatibel (Website Mini + .my.id + Cloudflare Static =
+                Rp138.000 tahun pertama).
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Rincian kalkulator, domain hosting, dan transparansi"
+              className="flex flex-wrap gap-1.5"
+            >
+              {(
+                [
+                  { id: 'calc', label: 'Kalkulator Biaya' },
+                  { id: 'infra', label: 'Domain & Hosting' },
+                  { id: 'transparency', label: 'Transparansi & Kepemilikan' },
+                ] as const
+              ).map((tab) => {
+                const selected = activeEstimatorTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveEstimatorTab(tab.id)}
+                    className={`min-h-10 rounded-full px-4 text-xs font-semibold transition-base sm:text-sm ${
+                      selected
+                        ? 'bg-forest text-white shadow-soft'
+                        : 'border border-line bg-white text-ink-muted hover:border-forest hover:text-ink'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          <GroupPanel title="Jasa Pembuatan Saja: Mulai tampil online" group="start" />
-          <GroupPanel title="Jasa Pembuatan Saja: Jualan dan reservasi" group="sell" />
+          <div className="mt-6">
+            {activeEstimatorTab === 'calc' && <PackageEstimatorPanel />}
 
-          {complete && (
-            <div className="scroll-focal-pop grid gap-8 rounded-3xl bg-forest p-6 text-white sm:p-8 lg:grid-cols-[1fr_1.15fr_auto] lg:gap-10 lg:p-10">
-              <div>
-                <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-bold text-forest">Paling lengkap</span>
-                <h3 className="font-display mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{complete.name}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/80">{complete.benefit}</p>
-                <p className="mt-3 text-sm text-white/70">
-                  <span className="font-medium text-white">Cocok untuk:</span> {complete.targetNiche}
-                </p>
-                {demoByPackage.get(complete.id) && (
-                  <Link
-                    to={demoByPackage.get(complete.id)!.demoPath}
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-lime transition-base hover:text-white"
-                  >
-                    Lihat Contoh: {demoByPackage.get(complete.id)!.brand}
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
-              <div>
-                <Deliverables pkg={complete} dark />
-                <p className="mt-4 text-sm text-white/70">Lingkup: {complete.limits}</p>
-              </div>
-              <div className="flex flex-col items-start gap-4 lg:w-56">
-                <div>
-                  <p className="font-display text-4xl font-bold leading-none tracking-tight tabular-nums">{priceLabel(complete)}</p>
-                  <p className="mt-2 text-xs font-semibold text-lime">
-                    DP 50%: {downPaymentLabel(complete)} (pelunasan {formatRupiah(downPaymentAmount(complete))})
-                  </p>
-                  <p className="mt-0.5 text-xs text-white/70">Biaya jasa sekali bayar</p>
+            {activeEstimatorTab === 'infra' && (
+              <div id="domain-hosting" className="rounded-3xl border border-line bg-paper p-5 sm:p-6">
+                <div className="grid gap-4 lg:grid-cols-3">
+                  <InfraColumn title="Pilihan Domain (Tahunan)" items={domainHostingOptions.domains} icon={PhGlobe} />
+                  <InfraColumn title="Pilihan Hosting / Server" items={domainHostingOptions.hosting} icon={HardDrives} />
+                  <InfraColumn
+                    title="Contoh Kombinasi Bundling"
+                    items={domainHostingOptions.bundling}
+                    icon={PhPackage}
+                  />
                 </div>
-                <ConsultButton pkg={complete} variant="lime" />
+                <p className="mt-4 text-xs leading-relaxed text-ink-muted">{domainHostingOptions.note}</p>
               </div>
-            </div>
-          )}
+            )}
 
-          {custom && (
-            <div className="scroll-step-rise grid gap-8 rounded-3xl border-2 border-dashed border-forest/35 bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1.15fr_auto] lg:gap-10 lg:p-10">
-              <div>
-                <h3 className="font-display text-2xl font-bold tracking-tight">{custom.name}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{custom.benefit}</p>
-                <p className="mt-3 text-sm text-ink-muted">
-                  <span className="font-medium text-ink">Cocok untuk:</span> {custom.targetNiche}
-                </p>
-                {demoByPackage.get(custom.id) && (
-                  <Link
-                    to={demoByPackage.get(custom.id)!.demoPath}
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-forest transition-base hover:text-accent"
-                  >
-                    Lihat Contoh: {demoByPackage.get(custom.id)!.brand}
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
-              <div>
-                <Deliverables pkg={custom} />
-                <p className="mt-4 text-sm text-ink-muted">Harga final mengikuti lingkup kerja yang disetujui bersama.</p>
-              </div>
-              <div className="flex flex-col items-start gap-4 lg:w-56">
-                <div>
-                  <p className="font-display text-[1.65rem] font-bold leading-none tracking-tight tabular-nums">{priceLabel(custom)}</p>
-                  <p className="mt-2 text-xs font-semibold text-forest">DP {downPaymentLabel(custom)}</p>
-                  <p className="mt-0.5 text-xs text-ink-muted">Wajib approval scope</p>
+            {activeEstimatorTab === 'transparency' && (
+              <div
+                id="transparansi-biaya"
+                className="rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-7"
+              >
+                <div className="grid gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-5">
+                    <div className="flex items-start gap-2.5">
+                      <Info className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
+                      <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
+                        Harga jasa website merupakan pembayaran sekali bayar. Domain dan hosting dapat dibeli terpisah
+                        sesuai kebutuhan. Tersedia opsi hosting statis gratis untuk website yang kompatibel.
+                      </p>
+                    </div>
+
+                    <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+                      <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                        <thead>
+                          <tr className="border-b border-line bg-mist text-[11px] font-bold uppercase tracking-wider text-forest">
+                            <th className="px-3.5 py-2.5">Komponen</th>
+                            <th className="px-3.5 py-2.5">Skema Pembayaran</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-line bg-white">
+                          {costComparisonRows.map((row) => (
+                            <tr key={row.component}>
+                              <td className="px-3.5 py-2.5 font-semibold text-ink">{row.component}</td>
+                              <td className="px-3.5 py-2.5 text-ink-muted">{row.payment}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+                    {transparencyDetails.map((item) => (
+                      <div key={item.title} className="rounded-2xl border border-line bg-paper p-3.5">
+                        <h3 className="text-xs font-bold text-ink sm:text-sm">{item.title}</h3>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-muted">{item.text}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <ConsultButton pkg={custom} variant="forest" />
               </div>
-            </div>
-          )}
-
-          {/* Domain, Server/Hosting & Bundling Hemat (Tahunan) */}
-          <div id="domain-hosting" className="scroll-step-rise rounded-3xl border border-line bg-paper p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="inline-flex items-center gap-2 text-xs font-bold text-forest">
-                  <Globe className="size-4" aria-hidden="true" />
-                  Domain, Hosting & Bundling
-                </p>
-                <h3 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-ink">
-                  Biaya Alamat Website & Server (Per Tahun)
-                </h3>
-              </div>
-              <p className="text-xs font-medium text-ink-muted">Bisa mulai Rp0 server statis (bayar domain saja) atau cPanel berbayar.</p>
-            </div>
-
-            <div className="mt-6 grid gap-4 lg:grid-cols-3">
-              <InfraColumn title="Pilihan Domain" items={domainHostingOptions.domains} icon={PhGlobe} />
-              <InfraColumn title="Pilihan Server / Hosting" items={domainHostingOptions.hosting} icon={HardDrives} />
-              <InfraColumn title="Bundling Hemat" items={domainHostingOptions.bundling} icon={PhPackage} highlight />
-            </div>
-
-            <p className="mt-5 text-sm leading-relaxed text-ink-muted">{domainHostingOptions.note}</p>
+            )}
           </div>
-
-          {/* Simulasi Kalkulator UMKM */}
-          <PackageEstimator />
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 }

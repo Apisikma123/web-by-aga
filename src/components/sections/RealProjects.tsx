@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { realProjects, type ProjectCategory } from '../../data/portfolio';
-import { loadGsap, onFirstInteraction } from '../../lib/gsap';
 import { Container } from '../ui/Container';
+import { SnapCarousel } from '../ui/SnapCarousel';
 
 type FilterTab = 'Semua' | ProjectCategory;
 
@@ -10,100 +10,27 @@ const tabs: readonly FilterTab[] = ['Semua', 'Website Bisnis', 'Sistem & Portal'
 
 export function RealProjects() {
   const [active, setActive] = useState<FilterTab>('Semua');
-  const sectionRef = useRef<HTMLElement>(null);
 
   const items = active === 'Semua' ? realProjects : realProjects.filter((p) => p.category === active);
 
-  useEffect(() => {
-    let alive = true;
-    let revert: (() => void) | null = null;
-
-    const cancelInteract = onFirstInteraction(() => {
-      void loadGsap().then(({ gsap, ScrollTrigger }) => {
-        if (!alive || !sectionRef.current) return;
-        const dx = window.innerWidth < 768 ? 16 : 38;
-        const mm = gsap.matchMedia();
-
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          const ctx = gsap.context(() => {
-            const variants: readonly gsap.TweenVars[] = [
-              { x: -dx, y: 30, rotate: -2.2, scale: 0.95 },
-              { y: 48, scale: 0.91 },
-              { x: dx, y: 30, rotate: 2.2, scale: 0.95 },
-              { x: -dx * 0.7, y: 38, rotate: -1.4, scale: 0.94 },
-              { y: 54, scale: 0.89 },
-              { x: dx * 0.7, y: 38, rotate: 1.4, scale: 0.94 },
-            ];
-
-            gsap.utils.toArray<HTMLElement>('[data-proj-card]').forEach((card) => {
-              const variant = Number(card.dataset.projCard || 0) % 6;
-              const fromVars = variants[variant]!;
-              gsap.fromTo(card, fromVars, {
-                x: 0,
-                y: 0,
-                rotate: 0,
-                scale: 1,
-                ease: 'none',
-                force3D: true,
-                scrollTrigger: {
-                  trigger: card,
-                  start: 'top 95%',
-                  end: 'top 55%',
-                  scrub: 0.7,
-                  invalidateOnRefresh: true,
-                },
-              });
-            });
-
-            gsap.utils.toArray<HTMLElement>('[data-proj-media]').forEach((media) => {
-              gsap.fromTo(
-                media,
-                { scale: 1.07, yPercent: -4 },
-                {
-                  scale: 1,
-                  yPercent: 4,
-                  ease: 'none',
-                  force3D: true,
-                  scrollTrigger: {
-                    trigger: media,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 0.7,
-                  },
-                }
-              );
-            });
-          }, sectionRef);
-
-          ScrollTrigger.refresh();
-          return () => ctx.revert();
-        });
-
-        revert = () => mm.revert();
-      });
-    });
-
-    return () => {
-      alive = false;
-      cancelInteract();
-      revert?.();
-    };
-  }, [active]);
-
   return (
-    <section ref={sectionRef} id="proyek" className="overflow-x-clip border-y border-line bg-mist py-20 sm:py-28">
+    <section id="proyek" className="section-stage overflow-x-clip border-b border-line bg-mist py-12 sm:py-16">
       <Container>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h2 className="font-display text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
+            <p className="inline-flex rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-forest">
+              Proyek Nyata
+            </p>
+            <h2 className="font-display mt-2.5 text-balance text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
               Proyek Nyata yang Pernah Dikerjakan.
             </h2>
-            <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-              Website bisnis, sistem portal kampus, hingga aplikasi mobile buatan Muhammad Aga Putra.
+            <p className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+              Website bisnis, sistem portal kampus, dan aplikasi yang benar-benar pernah dikerjakan Muhammad Aga Putra
+              (terpisah dari Demo Konsep).
             </p>
           </div>
 
-          <div role="tablist" aria-label="Filter kategori proyek" className="flex flex-wrap gap-2">
+          <div role="tablist" aria-label="Filter kategori proyek" className="flex flex-wrap gap-1.5">
             {tabs.map((tab) => {
               const selected = active === tab;
               return (
@@ -113,10 +40,10 @@ export function RealProjects() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActive(tab)}
-                  className={`min-h-10 rounded-full px-4 text-sm font-medium transition-base ${
+                  className={`min-h-9 rounded-full px-3.5 text-xs font-semibold transition-base ${
                     selected
-                      ? 'bg-forest text-white'
-                      : 'border border-line bg-white text-ink hover:bg-paper'
+                      ? 'bg-forest text-white shadow-soft'
+                      : 'border border-line bg-white text-ink hover:border-forest'
                   }`}
                 >
                   {tab}
@@ -126,55 +53,54 @@ export function RealProjects() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) => (
+        <SnapCarousel label="Proyek nyata Web by Aga" count={items.length} resetKey={active} className="mt-6">
+          {items.map((item) => (
             <article
               key={item.id}
-              data-proj-card={idx % 6}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-base hover:-translate-y-0.5"
+              className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-base hover:-translate-y-0.5 sm:w-[48%] lg:w-[calc(33.333%-11px)]"
             >
               <div
                 className={`aspect-[16/10] w-full overflow-hidden border-b border-line bg-paper ${
                   item.isMobile ? 'flex items-center justify-center p-3' : ''
                 }`}
               >
-                <div data-proj-media className={item.isMobile ? 'h-full' : 'h-full w-full'}>
-                  {item.isMobile ? (
-                    <img
-                      src={item.image}
-                      alt={`Tampilan proyek ${item.title}`}
-                      width={320}
-                      height={640}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-auto rounded-xl bg-navy object-contain shadow-soft ring-4 ring-navy"
-                    />
-                  ) : (
-                    <img
-                      src={item.image}
-                      alt={`Tampilan proyek ${item.title}`}
-                      width={1200}
-                      height={750}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-base group-hover:scale-[1.02]"
-                    />
-                  )}
-                </div>
+                {item.isMobile ? (
+                  <img
+                    src={item.image}
+                    alt={`Tampilan proyek ${item.title}`}
+                    width={320}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-auto rounded-xl bg-navy object-contain shadow-soft ring-4 ring-navy"
+                  />
+                ) : (
+                  <img
+                    src={item.image}
+                    alt={`Tampilan proyek ${item.title}`}
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top transition-base group-hover:scale-[1.02]"
+                  />
+                )}
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-semibold text-forest">{item.category}</p>
-                <h3 className="mt-1.5 text-lg font-bold tracking-tight text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
+                <h3 className="mt-1 text-base font-bold tracking-tight text-ink">{item.title}</h3>
+                <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  {item.summary}
+                </p>
 
-                <div className="mt-auto pt-5">
+                <div className="mt-auto pt-4">
                   {item.liveUrl ? (
                     <a
                       href={item.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest transition-base hover:text-accent"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-forest transition-base hover:text-accent sm:text-sm"
                     >
                       Kunjungi Website
                       <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -186,6 +112,19 @@ export function RealProjects() {
               </div>
             </article>
           ))}
+        </SnapCarousel>
+
+        <div className="mt-5 flex flex-col gap-2 rounded-2xl border border-dashed border-forest/30 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="font-display text-sm font-bold text-ink">Ulasan Klien Terverifikasi</h3>
+            <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+              Ruang ini khusus menampilkan ulasan asli dari klien yang telah selesai pengerjaan (kami tidak memasang
+              testimoni atau rating buatan).
+            </p>
+          </div>
+          <span className="shrink-0 rounded-full bg-mist px-3 py-1 text-[11px] font-semibold text-forest">
+            Terverifikasi manual
+          </span>
         </div>
       </Container>
     </section>

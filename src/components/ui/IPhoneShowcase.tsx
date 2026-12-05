@@ -67,10 +67,10 @@ export function IPhoneShowcase({
       onPointerLeave={handlePointerLeave}
       className={`group/iphone relative mx-auto select-none ${className}`}
     >
-      {/* Ambient Theme Glow */}
+      {/* Subtle Ambient Shadow (clean, non-excessive) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -inset-6 -z-10 rounded-[64px] bg-gradient-to-br opacity-80 blur-3xl transition-opacity duration-500 group-hover/iphone:opacity-100 ${glowMap[glow]}`}
+        className={`pointer-events-none absolute -inset-3 -z-10 rounded-[56px] bg-gradient-to-br opacity-30 blur-2xl ${glowMap[glow]}`}
       />
 
       {/* 3D Hardware-Accelerated Chassis (Top-Left Directional Light) */}
