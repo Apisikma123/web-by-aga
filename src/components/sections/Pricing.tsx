@@ -85,8 +85,8 @@ const quickPresets = [
     id: 'preset-bisnis',
     label: 'Bisnis .com + cPanel',
     priceTag: 'Rp798.000',
-    sub: 'Profil Usaha + .com + Server Pro cPanel (Hemat Rp99rb)',
-    note: 'Dapat email bisnis & akses cPanel',
+    sub: 'Profil Usaha + .com + Server Pro cPanel (Potongan Rp99rb)',
+    note: 'Total tahunan sama dengan Server Medium, tapi spek Pro + cPanel + email bisnis',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_COM',
     hostingId: 'HOST_PRO',
@@ -96,8 +96,8 @@ const quickPresets = [
     id: 'preset-katalog',
     label: 'Katalog .com + cPanel',
     priceTag: 'Rp848.000',
-    sub: 'Katalog Produk + .com + Server Pro cPanel (Hemat Rp99rb)',
-    note: 'Order WA otomatis + email bisnis & cPanel',
+    sub: 'Katalog Produk + .com + Server Pro cPanel (Potongan Rp99rb)',
+    note: 'Order WA otomatis + email bisnis @namadomain.com & akses cPanel',
     pkgId: 'PKG_KATALOG_PRODUK',
     domainId: 'DOM_COM',
     hostingId: 'HOST_PRO',
@@ -400,17 +400,29 @@ export function Pricing() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setActiveEstimatorTab('calc');
-                scrollSmoothTo('kalkulator');
-              }}
-              className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full border border-forest/25 bg-white px-4 text-xs font-semibold text-forest shadow-xs transition-base hover:bg-forest hover:text-white"
-            >
-              <Calculator className="size-3.5" aria-hidden="true" />
-              Lihat Paket Terima Beres
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveEstimatorTab('infra');
+                  scrollSmoothTo('kalkulator');
+                }}
+                className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full border border-ink/16 bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition-base hover:border-forest hover:text-forest"
+              >
+                Paket Domain & Hosting
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveEstimatorTab('calc');
+                  scrollSmoothTo('kalkulator');
+                }}
+                className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full border border-forest/25 bg-white px-4 text-xs font-semibold text-forest shadow-xs transition-base hover:bg-forest hover:text-white"
+              >
+                <Calculator className="size-3.5" aria-hidden="true" />
+                Hitung di Kalkulator
+              </button>
+            </div>
           </div>
 
           <div
@@ -487,7 +499,7 @@ export function Pricing() {
               {(
                 [
                   { id: 'calc', label: 'Hitung Biaya' },
-                  { id: 'infra', label: 'Daftar Domain & Server' },
+                  { id: 'infra', label: 'Paket Domain & Hosting' },
                   { id: 'transparency', label: 'Aturan & Kepemilikan' },
                 ] as const
               ).map((tab) => {
@@ -840,7 +852,17 @@ export function Pricing() {
             )}
 
             {activeEstimatorTab === 'infra' && (
-              <div id="domain-hosting">
+              <div id="domain-hosting" className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
+                  <span>
+                    <strong>Perbandingan Nilai Server:</strong> Bundling{' '}
+                    <strong className="text-forest">.com + Server cPanel Medium</strong> ={' '}
+                    <span className="tabular-nums">Rp549.000</span> (potongan Rp49rb), sedangkan{' '}
+                    <strong className="text-forest">.com + Server Pro cPanel</strong> juga{' '}
+                    <strong className="tabular-nums text-forest">Rp549.000</strong> (potongan Rp99rb) dengan spek
+                    lebih tinggi & dukungan backend.
+                  </span>
+                </div>
                 <SnapCarousel label="Pilihan domain, hosting, dan bundling" count={3}>
                   <InfraColumn
                     title="Pilihan Nama Web (Domain)"
