@@ -23,38 +23,58 @@ const addonIconMap: Record<string, PhosphorIcon> = {
 
 export function AddOns() {
   return (
-    <section id="add-on" className="section-stage overflow-x-clip border-b border-ink/12 bg-mist py-6 sm:py-8">
+    <section id="add-on" className="section-stage overflow-x-clip border-b border-ink/12 bg-paper py-6 sm:py-8">
       <Container>
         <div className="max-w-xl">
           <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
             Layanan tambahan, hanya jika dibutuhkan.
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-            Semua add-on bersifat opsional. Website dari paket mana pun tetap berfungsi lengkap tanpa add-on.
+            Semua layanan tambahan ini opsional dan tidak wajib dibeli. Website tetap berfungsi lengkap tanpanya.
           </p>
         </div>
 
-        <SnapCarousel label="Layanan tambahan opsional" count={pricingAddons.length} className="scroll-step-rise mt-6">
+        <SnapCarousel label="Layanan tambahan opsional" count={pricingAddons.length} className="scroll-step-rise mt-5">
           {pricingAddons.map((a) => {
             const featured = a.id === 'ADD_SERVER_CARE';
             const Icon = addonIconMap[a.id] ?? ShieldCheck;
             return (
               <article
                 key={a.id}
-                className="flex w-[86%] shrink-0 snap-start flex-col justify-between border-t-2 border-forest pt-4 sm:w-[48%] lg:w-[calc(33.333%-11px)]"
+                className={`flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-2xl p-5 transition-base duration-300 hover:-translate-y-0.5 sm:w-[48%] lg:w-[calc(33.333%-11px)] ${
+                  featured
+                    ? 'bg-forest text-white shadow-float'
+                    : 'border border-forest/14 bg-white text-ink shadow-soft hover:border-forest/35'
+                }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <Icon3DBadge icon={Icon} tone={featured ? 'champagne' : 'ivory'} size="sm" />
-                    <p className="font-display shrink-0 text-right text-sm font-bold text-forest tabular-nums">
+                    <p
+                      className={`font-display shrink-0 text-right text-sm font-bold tabular-nums ${
+                        featured ? 'text-lime' : 'text-forest'
+                      }`}
+                    >
                       {formatRupiah(a.price)}
-                      <span className="block font-sans text-[11px] font-normal text-ink-muted">{a.billing}</span>
+                      <span
+                        className={`block font-sans text-[11px] font-normal ${
+                          featured ? 'text-white/75' : 'text-ink-muted'
+                        }`}
+                      >
+                        {a.billing}
+                      </span>
                     </p>
                   </div>
-                  <h3 className="font-display mt-3 text-base font-bold tracking-[-0.02em] text-ink">{a.name}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink">{a.description}</p>
+                  <h3 className="font-display mt-3.5 text-base font-bold tracking-[-0.02em]">{a.name}</h3>
+                  <p className={`mt-1.5 text-xs leading-relaxed ${featured ? 'text-white/90' : 'text-ink'}`}>
+                    {a.description}
+                  </p>
                 </div>
-                <p className="mt-3 border-t border-ink/10 pt-2.5 text-[11px] leading-relaxed text-ink-muted">
+                <p
+                  className={`mt-3 border-t pt-2.5 text-[11px] leading-relaxed ${
+                    featured ? 'border-white/15 text-white/75' : 'border-ink/10 text-ink-muted'
+                  }`}
+                >
                   {a.note}
                 </p>
               </article>

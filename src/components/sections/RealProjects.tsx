@@ -16,7 +16,7 @@ export function RealProjects() {
   return (
     <section id="proyek" className="section-stage overflow-x-clip border-b border-ink/12 bg-paper py-6 sm:py-8">
       <Container>
-        <div className="flex flex-col gap-4 border-b border-ink/12 pb-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
               Proyek nyata yang pernah dikerjakan.
@@ -29,7 +29,7 @@ export function RealProjects() {
           <div
             role="tablist"
             aria-label="Filter kategori proyek"
-            className="no-scrollbar flex gap-5 overflow-x-auto pb-1 lg:overflow-visible"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:overflow-visible"
           >
             {tabs.map((tab) => {
               const selected = active === tab;
@@ -40,12 +40,13 @@ export function RealProjects() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActive(tab)}
-                  className={`relative shrink-0 whitespace-nowrap pb-1.5 text-xs font-semibold transition-base ${
-                    selected ? 'text-forest' : 'text-ink-muted hover:text-ink'
+                  className={`min-h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-base ${
+                    selected
+                      ? 'bg-forest text-white shadow-soft'
+                      : 'border border-ink/14 bg-white text-ink-muted hover:border-forest hover:text-ink'
                   }`}
                 >
                   {tab}
-                  {selected && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-forest" aria-hidden="true" />}
                 </button>
               );
             })}
@@ -56,10 +57,10 @@ export function RealProjects() {
           {items.map((item, idx) => (
             <article
               key={item.id}
-              className="group flex w-[86%] shrink-0 snap-start flex-col sm:w-[48%] lg:w-[calc(33.333%-11px)]"
+              className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-forest/14 bg-white shadow-soft transition-base duration-300 hover:-translate-y-0.5 hover:border-forest/35 sm:w-[48%] lg:w-[calc(33.333%-11px)]"
             >
               <div
-                className={`aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-mist ring-1 ring-ink/10 ${
+                className={`aspect-[16/10] w-full overflow-hidden border-b border-ink/10 bg-mist ${
                   item.isMobile ? 'flex items-center justify-center p-3' : ''
                 }`}
               >
@@ -88,16 +89,16 @@ export function RealProjects() {
                 </div>
               </div>
 
-              <div className="mt-3.5 flex flex-1 flex-col">
-                <div className="flex items-baseline justify-between gap-2 text-[11px] font-semibold text-ink-muted">
+              <div className="flex flex-1 flex-col p-4">
+                <div className="flex items-baseline justify-between gap-2 text-[11px] font-semibold text-forest">
                   <span>{item.category}</span>
-                  <span>{item.liveUrl ? 'Aktif' : item.status}</span>
+                  <span className="text-ink-muted">{item.liveUrl ? 'Website aktif' : item.status}</span>
                 </div>
-                <h3 className="font-display mt-1 text-lg font-bold tracking-[-0.02em] text-ink">{item.title}</h3>
+                <h3 className="font-display mt-1 text-base font-bold tracking-[-0.02em] text-ink">{item.title}</h3>
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">{item.summary}</p>
 
                 {item.liveUrl && (
-                  <div className="mt-3">
+                  <div className="mt-auto pt-3">
                     <a
                       href={item.liveUrl}
                       target="_blank"
