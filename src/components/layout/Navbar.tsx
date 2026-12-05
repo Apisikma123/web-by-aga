@@ -70,10 +70,12 @@ export function Navbar() {
     if (!target) return;
     e.preventDefault();
     window.history.pushState(null, '', `/#${id}`);
-    const header = document.querySelector('header');
-    const offset = header ? header.getBoundingClientRect().height : window.innerWidth >= 1024 ? 72 : 64;
-    const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - offset));
-    window.scrollTo({ top, behavior: 'smooth' });
+    window.requestAnimationFrame(() => {
+      const header = document.querySelector('header');
+      const offset = header ? header.getBoundingClientRect().height : window.innerWidth >= 1024 ? 72 : 64;
+      const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - offset));
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
   };
 
   useEffect(() => {

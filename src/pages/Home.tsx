@@ -19,8 +19,9 @@ export function Home() {
     let revert: (() => void) | null = null;
 
     const cancelInteract = onFirstInteraction(() => {
-      void loadGsap().then(({ gsap }) => {
+      void loadGsap().then(({ gsap, ScrollTrigger }) => {
         if (!alive || !homeRef.current) return;
+        ScrollTrigger.config({ ignoreMobileResize: true });
         const dx = window.innerWidth < 768 ? 14 : 32;
         const mm = gsap.matchMedia();
 
