@@ -10,7 +10,7 @@ export function Faq() {
   const rightFaqs = faqs.slice(half);
 
   const renderItem = (f: (typeof faqs)[number]) => (
-    <details key={f.q} name="faq" className="group border-b border-ink/12">
+    <details key={f.q} name="faq" className="scroll-faq-item group border-b border-ink/12">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-[13px] font-semibold tracking-tight text-ink transition-base hover:text-forest sm:text-sm [&::-webkit-details-marker]:hidden">
         <span>{f.q}</span>
         <span className="grid size-7 shrink-0 place-items-center rounded-full text-forest transition-base group-open:rotate-45 group-open:bg-forest group-open:text-lime">

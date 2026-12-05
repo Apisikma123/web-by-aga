@@ -1,3 +1,7 @@
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import { Globe as PhGlobe } from '@phosphor-icons/react/dist/ssr/Globe';
+import { HardDrives } from '@phosphor-icons/react/dist/ssr/HardDrives';
+import { Package as PhPackage } from '@phosphor-icons/react/dist/ssr/Package';
 import { AlertCircle, ArrowDownRight, ArrowUpRight, Calculator, Check } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -25,6 +29,7 @@ import {
   resolveCompatibleHostingId,
 } from '../../lib/calculator';
 import { Container } from '../ui/Container';
+import { Icon3DBadge } from '../ui/Icon3DBadge';
 import { SnapCarousel } from '../ui/SnapCarousel';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
@@ -124,15 +129,20 @@ function PackageColumn({
 function InfraColumn({
   title,
   items,
+  icon,
   className = '',
 }: {
   title: string;
   items: readonly DomainHostingItem[];
+  icon: PhosphorIcon;
   className?: string;
 }) {
   return (
     <div className={`flex flex-col border-t-2 border-forest pt-3.5 ${className}`}>
-      <h3 className="font-display text-sm font-bold text-ink">{title}</h3>
+      <div className="flex items-center gap-2.5">
+        <Icon3DBadge icon={icon} tone="ivory" size="sm" />
+        <h3 className="font-display text-sm font-bold text-ink">{title}</h3>
+      </div>
       <ul className="mt-3 divide-y divide-ink/10">
         {items.map((item) => (
           <li key={item.id} className="py-2.5 first:pt-0 last:pb-0">
@@ -309,7 +319,7 @@ function PackageEstimatorPanel() {
       </div>
 
       {/* Kanan: Panel Ringkasan Datar Presisi (Zero Nested Box, Zero Gradient Bar) */}
-      <div className="rounded-[14px] bg-forest p-5 text-white lg:col-span-5 sm:p-6">
+      <div className="scroll-focal-pop rounded-[14px] bg-forest p-5 text-white lg:col-span-5 sm:p-6">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{estimate.pkg.name}</h3>
           <span className="text-xs text-white/65">Rincian biaya</span>
@@ -515,7 +525,7 @@ export function Pricing() {
             label={`Paket harga ${activePricingTab}`}
             count={activePackages.length}
             resetKey={activePricingTab}
-            className="mt-4"
+            className="scroll-step-rise mt-4"
           >
             {activePackages.map((pkg) => (
               <PackageColumn
@@ -583,16 +593,19 @@ export function Pricing() {
                   <InfraColumn
                     title="Pilihan Domain (Tahunan)"
                     items={domainHostingOptions.domains}
+                    icon={PhGlobe}
                     className="w-[88%] shrink-0 snap-start sm:w-[68%] lg:w-[calc(33.333%-11px)]"
                   />
                   <InfraColumn
                     title="Pilihan Hosting / Server"
                     items={domainHostingOptions.hosting}
+                    icon={HardDrives}
                     className="w-[88%] shrink-0 snap-start sm:w-[68%] lg:w-[calc(33.333%-11px)]"
                   />
                   <InfraColumn
                     title="Contoh Kombinasi Bundling"
                     items={domainHostingOptions.bundling}
+                    icon={PhPackage}
                     className="w-[88%] shrink-0 snap-start sm:w-[68%] lg:w-[calc(33.333%-11px)]"
                   />
                 </SnapCarousel>

@@ -1,8 +1,25 @@
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import { ChatsCircle } from '@phosphor-icons/react/dist/ssr/ChatsCircle';
+import { CheckCircle } from '@phosphor-icons/react/dist/ssr/CheckCircle';
+import { ClipboardText } from '@phosphor-icons/react/dist/ssr/ClipboardText';
+import { Handshake } from '@phosphor-icons/react/dist/ssr/Handshake';
+import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
+import { RocketLaunch } from '@phosphor-icons/react/dist/ssr/RocketLaunch';
 import { CircleCheck } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { processSteps, terms } from '../../data/content';
 import { loadGsap } from '../../lib/gsap';
 import { Container } from '../ui/Container';
+import { Icon3DBadge } from '../ui/Icon3DBadge';
+
+const stepIcons: readonly PhosphorIcon[] = [
+  ChatsCircle,
+  ClipboardText,
+  Handshake,
+  PaintBrushBroad,
+  CheckCircle,
+  RocketLaunch,
+];
 
 export function Process() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -119,28 +136,40 @@ export function Process() {
               style={{ transform: 'scaleY(0)' }}
             />
 
-            {processSteps.map((s, i) => (
-              <li
-                key={s.title}
-                ref={(el) => {
-                  stepRefs.current[i] = el;
-                }}
-                data-reached={i === 0 ? 'true' : 'false'}
-                className="group relative border-b border-white/12 py-5 first:pt-2 last:border-b-0"
-              >
-                <span
-                  aria-hidden="true"
-                  className="font-display absolute -left-11 top-4 grid size-9 place-items-center rounded-full border border-white/25 bg-forest text-xs font-bold text-white/60 transition-base duration-300 group-data-[reached=true]:border-lime group-data-[reached=true]:bg-lime group-data-[reached=true]:text-forest sm:-left-14 sm:size-11 sm:text-sm"
+            {processSteps.map((s, i) => {
+              const StepIcon = stepIcons[i] ?? RocketLaunch;
+              return (
+                <li
+                  key={s.title}
+                  ref={(el) => {
+                    stepRefs.current[i] = el;
+                  }}
+                  data-reached={i === 0 ? 'true' : 'false'}
+                  className="scroll-process-step group relative border-b border-white/12 py-5 first:pt-2 last:border-b-0"
                 >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-display absolute -left-11 top-4 grid size-9 place-items-center rounded-full border border-white/25 bg-forest text-xs font-bold text-white/60 transition-base duration-300 group-data-[reached=true]:border-lime group-data-[reached=true]:bg-lime group-data-[reached=true]:text-forest sm:-left-14 sm:size-11 sm:text-sm"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
 
-                <h3 className="font-display text-base font-bold leading-snug text-white/75 transition-base group-data-[reached=true]:text-white sm:text-lg">
-                  {s.title}
-                </h3>
-                <p className="mt-1 max-w-[54ch] text-xs leading-relaxed text-white/72 sm:text-sm">{s.text}</p>
-              </li>
-            ))}
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="font-display text-base font-bold leading-snug text-white/75 transition-base group-data-[reached=true]:text-white sm:text-lg">
+                        {s.title}
+                      </h3>
+                      <p className="mt-1 max-w-[54ch] text-xs leading-relaxed text-white/72 sm:text-sm">{s.text}</p>
+                    </div>
+                    <Icon3DBadge
+                      icon={StepIcon}
+                      tone={i === processSteps.length - 1 ? 'champagne' : 'petrol'}
+                      size="sm"
+                    />
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </Container>

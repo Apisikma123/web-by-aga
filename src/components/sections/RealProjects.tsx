@@ -63,27 +63,29 @@ export function RealProjects() {
                   item.isMobile ? 'flex items-center justify-center p-3' : ''
                 }`}
               >
-                {item.isMobile ? (
-                  <img
-                    src={item.image}
-                    alt={`Tampilan proyek ${item.title}`}
-                    width={320}
-                    height={640}
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="h-full w-auto rounded-xl bg-navy object-contain ring-4 ring-navy transition-base duration-500 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <img
-                    src={item.image}
-                    alt={`Tampilan proyek ${item.title}`}
-                    width={1200}
-                    height={750}
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="h-full w-full object-cover object-top transition-base duration-500 group-hover:scale-[1.03]"
-                  />
-                )}
+                <div className={`scroll-proj-media ${item.isMobile ? 'h-full' : 'h-full w-full'}`}>
+                  {item.isMobile ? (
+                    <img
+                      src={item.image}
+                      alt={`Tampilan proyek ${item.title}`}
+                      width={320}
+                      height={640}
+                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="h-full w-auto rounded-xl bg-navy object-contain ring-4 ring-navy transition-base duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <img
+                      src={item.image}
+                      alt={`Tampilan proyek ${item.title}`}
+                      width={1200}
+                      height={750}
+                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition-base duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
+                </div>
               </div>
 
               <div className="mt-3.5 flex flex-1 flex-col">

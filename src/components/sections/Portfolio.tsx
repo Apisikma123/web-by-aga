@@ -52,10 +52,10 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
 
       <div className="relative mt-auto px-5">
         <div className="relative mx-auto max-w-[400px] pb-4 transition-base duration-500 group-hover:-translate-y-1">
-          <div className="w-[82%]">
+          <div className="scroll-device-browser w-[82%]">
             <BrowserFrame src={item.desktopImage} alt={`Tampilan desktop demo ${item.brand}`} eager={eager} />
           </div>
-          <div className="absolute bottom-2.5 right-0 w-[22%]">
+          <div className="scroll-device-phone absolute bottom-2.5 right-0 w-[22%]">
             <PhoneFrame src={item.mobileImage} alt={`Tampilan mobile demo ${item.brand}`} eager={eager} />
           </div>
         </div>
