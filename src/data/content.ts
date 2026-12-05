@@ -35,7 +35,7 @@ export const processSteps = [
   },
   {
     title: 'Pelunasan dan serah terima',
-    text: 'Setelah tampilan disetujui dan pelunasan selesai, website dipublikasikan ke domain aktif. Akses cPanel diberikan khusus untuk paket hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
+    text: 'Setelah tampilan disetujui dan pelunasan selesai, website dipublikasikan ke domain aktif serta file website dan source code sesuai paket diserahkan. Akses cPanel diberikan khusus untuk paket hosting cPanel; untuk Cloudflare Static tanpa cPanel dan akses akun Cloudflare internal.',
   },
 ] as const;
 
@@ -52,7 +52,7 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Harga paket hanya mencakup biaya jasa pembuatan sekali bayar. Domain dibayar terpisah per tahun dengan estimasi mulai ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun untuk .my.id atau ${formatRupiah(comDomain?.price ?? 249000)}/tahun untuk .com (tarif perpanjangan mengikuti harga resmi registrar yang berlaku). Untuk hosting, tersedia Cloudflare Static Gratis (Rp0, tanpa cPanel) bagi website statis, atau hosting cPanel tahunan mulai Rp199.000/tahun.`,
+    a: `Harga paket hanya mencakup biaya jasa pembuatan sekali bayar. Biaya domain dan hosting merupakan komponen terpisah yang dibayar penuh di awal sebelum aktivasi domain dan server. Estimasi domain mulai ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun (.my.id) atau ${formatRupiah(comDomain?.price ?? 249000)}/tahun (.com); tarif perpanjangan dapat berubah sesuai penyedia. Hosting tersedia Cloudflare Static Gratis (Rp0, tanpa cPanel) atau hosting cPanel mulai Rp199.000/tahun.`,
   },
   {
     q: 'Apakah saya bisa menggunakan domain sendiri?',
@@ -64,7 +64,7 @@ export const faqs = [
   },
   {
     q: 'Apakah website menjadi milik saya?',
-    a: 'Ya. Setelah pelunasan selesai, file website diserahkan kepada Anda. Akses cPanel diberikan khusus apabila Anda memilih paket hosting cPanel; untuk Cloudflare Static diserahkan file website beserta pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
+    a: 'Ya. Domain didaftarkan untuk usaha Anda dan bebas dipindahkan. Setelah pelunasan selesai, file website dan source code sesuai paket diserahkan sehingga Anda bebas memindahkan website ke server lain. Akses cPanel diberikan khusus apabila memilih paket hosting cPanel; untuk Cloudflare Static tanpa cPanel dan tanpa akses akun Cloudflare internal.',
   },
   {
     q: 'Bagaimana jika saya tidak membeli hosting?',
@@ -84,6 +84,6 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa meminta fitur tambahan?',
-    a: 'Bisa. Anda dapat memilih layanan tambahan opsional (seperti SEO Dasar atau Google Maps Setup) maupun mendiskusikan fitur khusus sebelum pengerjaan dimulai agar biayanya dihitung jelas sejak awal.',
+    a: 'Bisa. Anda dapat memilih layanan tambahan opsional (seperti SEO Dasar, Google Business Profile Setup, atau Website Care Lite) maupun mendiskusikan fitur khusus sebelum pengerjaan dimulai agar biayanya dihitung jelas sejak awal.',
   },
 ] as const;

@@ -129,6 +129,15 @@ export function Portfolio() {
             <DemoCard key={item.slug} item={item} idx={i} />
           ))}
         </SnapCarousel>
+
+        <p
+          data-testid="demo-scope-disclaimer"
+          className="mt-3 border-t border-white/10 pt-2.5 text-[11px] leading-relaxed text-white/70"
+        >
+          Demo merupakan contoh konsep dan kemampuan pengembangan Web by Aga. Fitur yang tersedia pada setiap pesanan
+          mengikuti cakupan paket yang dipilih. Fitur tambahan pada demo dapat memerlukan penyesuaian biaya dan
+          kesepakatan tersendiri.
+        </p>
       </Container>
     </section>
   );

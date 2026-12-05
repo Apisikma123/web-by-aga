@@ -168,7 +168,7 @@ export const pricingPackages: readonly PricingPackage[] = [
 ];
 
 export const domainHostingOptions = {
-  note: 'Harga jasa pembuatan website dibayar sekali. Harga domain dan hosting di bawah merupakan estimasi biaya tahunan; tarif perpanjangan tahun berikutnya mengikuti harga resmi registrar/server yang berlaku. Untuk hosting statis Cloudflare Static (Rp0), penyerahan berupa file website dan pengaturan/akses layanan statis yang tersedia (tanpa cPanel). Akses cPanel hanya diberikan apabila Anda memilih paket hosting cPanel.',
+  note: 'Biaya jasa pembuatan website dibayar 1x (DP 50% di awal, pelunasan 50% sebelum live). Biaya domain & hosting dibayar terpisah penuh di awal sebelum aktivasi domain dan server. Tarif perpanjangan tahun berikutnya mengikuti harga resmi penyedia (registrar/server) yang dapat berubah.',
   domains: [
     {
       id: 'DOM_MY_ID',
@@ -235,7 +235,7 @@ export const domainHostingOptions = {
       billing: 'per tahun',
       bundleDiscount: 49000,
       supportsBackend: false,
-      description: 'Penyimpanan lebih lega sesuai ketentuan resource penyedia server, akses cPanel, email bisnis @namadomain.com, dan backup berkala sesuai jadwal provider.',
+      description: 'Penyimpanan lebih lega sesuai ketentuan resource penyedia server, akses cPanel, dan email bisnis @namadomain.com.',
     },
     {
       id: 'HOST_PRO',
@@ -245,7 +245,7 @@ export const domainHostingOptions = {
       bundleDiscount: 99000,
       badge: 'Mendukung Backend & Email Bisnis',
       supportsBackend: true,
-      description: 'Kapasitas cloud lebih tinggi sesuai ketentuan fair usage penyedia server, akses cPanel, email bisnis, dukungan Node.js/Python & database untuk sistem web, SSL, dan backup berkala sesuai provider.',
+      description: 'Kapasitas cloud lebih tinggi sesuai ketentuan fair usage penyedia server, akses cPanel, email bisnis, dukungan Node.js/Python & database untuk sistem web, serta SSL.',
     },
     {
       id: 'HOST_MAX',
@@ -255,7 +255,7 @@ export const domainHostingOptions = {
       bundleDiscount: 120000,
       badge: 'Resource Cloud Prioritas',
       supportsBackend: true,
-      description: 'Resource cloud prioritas sesuai ketentuan penyedia server untuk aplikasi kustom & trafik lebih padat, akses cPanel, email bisnis, dukungan Node.js/database, dan backup berkala.',
+      description: 'Resource cloud prioritas sesuai ketentuan penyedia server untuk aplikasi kustom & trafik lebih padat, akses cPanel, email bisnis, serta dukungan Node.js/database.',
     },
   ] as readonly DomainHostingItem[],
   bundling: [
@@ -287,24 +287,24 @@ export const domainHostingOptions = {
 
 export const costComparisonRows = [
   { component: 'Jasa pembuatan website', payment: 'Sekali bayar (DP 50% di awal, pelunasan 50% sebelum live)' },
-  { component: 'Domain (.my.id / .com / .id / .co.id)', payment: 'Estimasi per tahun (tarif perpanjangan mengikuti registrar berlaku)' },
-  { component: 'Hosting statis Cloudflare', payment: 'Gratis (Rp0) sesuai batas layanan untuk website statis (tanpa cPanel)' },
-  { component: 'Hosting cPanel (Starter s/d Bisnis Max)', payment: 'Estimasi per tahun (khusus bila butuh cPanel, email bisnis, atau backend)' },
-  { component: 'Maintenance & update berkala', payment: 'Opsional (tidak wajib berlangganan)' },
+  { component: 'Domain (.my.id / .com / .id / .co.id)', payment: 'Terpisah per tahun, dibayar penuh sebelum aktivasi (tarif renewal sesuai registrar)' },
+  { component: 'Hosting statis Cloudflare', payment: 'Gratis (Rp0) sesuai batas layanan Cloudflare Pages (tanpa cPanel)' },
+  { component: 'Hosting cPanel (Starter s/d Bisnis Max)', payment: 'Terpisah per tahun, dibayar penuh sebelum aktivasi (termasuk akses cPanel & email)' },
+  { component: 'Website Care Lite', payment: 'Opsional Rp99.000/bulan (tidak wajib berlangganan)' },
 ] as const;
 
 export const transparencyDetails = [
   {
-    title: 'Kepemilikan domain',
-    text: 'Domain didaftarkan untuk nama usaha Anda. Anda dapat memakai domain yang sudah dimiliki sendiri atau meminta bantuan registrasi dan pengaturan DNS sejak awal.',
+    title: 'Kepemilikan domain & hak pindah',
+    text: 'Domain didaftarkan untuk nama usaha Anda (atau memakai domain milik Anda sendiri) dan bebas dipindahkan/ditransfer kapan saja. File website dan source code sesuai paket menjadi hak usaha Anda setelah pelunasan 50%, sehingga Anda bebas memindahkan website ke server lain.',
   },
   {
-    title: 'Akses setelah serah terima',
-    text: 'Setelah pelunasan selesai, file website diserahkan. Akses cPanel diberikan khusus apabila Anda memilih paket hosting cPanel; sedangkan untuk Cloudflare Static, diserahkan file website beserta pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
+    title: 'Akses cPanel vs Cloudflare Static',
+    text: 'Jika memilih paket hosting cPanel, akses login cPanel dan file website diserahkan setelah pelunasan. Jika memilih Cloudflare Static (Rp0), file website dan source code diserahkan serta DNS diarahkan ke domain Anda; tidak ada cPanel dan akses akun Cloudflare internal tidak diserahkan (kecuali memakai akun Cloudflare Anda sendiri).',
   },
   {
-    title: 'Apa saja yang Anda terima',
-    text: 'Website siap online sesuai rincian fitur paket, desain responsif HP & desktop, integrasi tombol/form WhatsApp, maksimal 2 putaran revisi minor gratis (di luar penambahan fitur/perubahan scope besar), dan garansi bug teknis 14 hari.',
+    title: 'Pembayaran jasa vs domain & hosting',
+    text: 'DP 50% dan pelunasan 50% berlaku khusus untuk biaya jasa pembuatan website. Biaya domain dan hosting berbayar merupakan komponen terpisah yang dibayar penuh di awal sebelum aktivasi domain dan server.',
   },
   {
     title: 'Kapan ada biaya tambahan',
@@ -312,7 +312,7 @@ export const transparencyDetails = [
   },
   {
     title: 'Estimasi perpanjangan tahunan',
-    text: 'Domain (dan hosting cPanel jika memilih paket berbayar) diperpanjang tiap 12 bulan. Tarif perpanjangan tidak bersifat tetap dan mengikuti harga resmi registrar/server yang berlaku saat perpanjangan.',
+    text: 'Domain (dan hosting cPanel jika memilih paket berbayar) diperpanjang tiap 12 bulan. Tarif perpanjangan tidak bersifat tetap dan dapat berubah mengikuti harga resmi registrar atau penyedia server yang berlaku.',
   },
   {
     title: 'Jika layanan tahunan tidak diperpanjang',
@@ -331,43 +331,43 @@ export const pricingAddons: readonly PricingAddon[] = [
   },
   {
     id: 'ADD_GMAPS_SETUP',
-    name: 'Google Maps Setup',
+    name: 'Google Business Profile Setup',
     price: 249000,
     billing: 'sekali bayar',
-    description: 'Membantu penyiapan titik Profil Bisnis Google lengkap dengan kategori, deskripsi, dan jam buka.',
-    note: 'Proses verifikasi akhir tetap mengikuti ketentuan resmi dari pihak Google Business Profile.',
+    description: 'Penyiapan profil bisnis usaha di Google Business Profile (nama usaha, kategori, alamat, deskripsi, jam buka) agar muncul di Google & Google Maps.',
+    note: 'Berbeda dengan penyematan peta Google Maps pada website (yang sudah termasuk di paket Profil Usaha/Lengkap). Verifikasi akhir mengikuti ketentuan Google.',
   },
   {
     id: 'ADD_GOOGLE_ADS',
     name: 'Google Ads Setup',
     price: 249000,
     billing: 'sekali bayar',
-    description: 'Penyiapan awal 1 kampanye iklan pencarian Google agar mengarah ke website dan kontak usaha.',
-    note: 'Biaya jasa setup sekali bayar; saldo tayangan iklan dibayar langsung oleh klien ke akun Google Ads.',
+    description: 'Setup awal 1 kampanye iklan pencarian Google Ads yang mengarah ke website dan tombol WhatsApp usaha.',
+    note: 'Teks iklan disusun dari materi usaha klien; saldo tayangan iklan dibayar langsung klien ke akun Google Ads. Tunduk pada persetujuan platform; tidak menjamin jumlah klik, leads, atau penjualan.',
   },
   {
     id: 'ADD_META_ADS',
     name: 'Meta Ads Setup',
     price: 249000,
     billing: 'sekali bayar',
-    description: 'Penyiapan awal 1 kampanye iklan Instagram dan Facebook yang mengarahkan calon pembeli ke website/WhatsApp.',
-    note: 'Biaya jasa setup sekali bayar; saldo iklan dibayar langsung oleh klien di akun Meta.',
+    description: 'Setup awal 1 kampanye iklan Instagram & Facebook yang mengarahkan calon pembeli ke website atau WhatsApp.',
+    note: 'Materi visual & copy dasar disiapkan oleh klien; saldo iklan dibayar langsung klien ke akun Meta Ads. Tunduk pada peninjauan Meta; tidak menjamin jumlah leads atau penjualan.',
   },
   {
     id: 'ADD_SERVER_CARE',
-    name: 'Maintenance & Backup Server',
+    name: 'Website Care Lite',
     price: 99000,
     billing: 'per bulan',
-    description: 'Layanan opsional perawatan rutin, pengecekan SSL, backup berkala, dan pembaruan teks/foto ringan.',
-    note: 'Sepenuhnya opsional, mencakup pemantauan dasar serta hingga 2x pembaruan konten ringan per bulan.',
+    description: 'Layanan opsional pemeriksaan website berkala, pengecekan tautan & tombol WhatsApp, pemeriksaan SSL, serta hingga 2 pembaruan konten ringan per bulan.',
+    note: 'Sepenuhnya opsional dan tidak termasuk biaya saldo pihak ketiga maupun layanan backup server khusus.',
   },
   {
     id: 'ADD_ADS_MGMT',
     name: 'Pengelolaan Iklan Bulanan',
     price: 499000,
     billing: 'per bulan',
-    description: 'Pemantauan dan penyesuaian berkala kampanye iklan yang sedang berjalan setiap bulan.',
-    note: 'Mencakup evaluasi kata kunci/materi, penyesuaian penawaran klik, dan ringkasan laporan bulanan (belum termasuk saldo iklan).',
+    description: 'Pemantauan dan penyesuaian berkala untuk 1 kampanye iklan aktif (Google Ads atau Meta Ads) beserta 1 ringkasan laporan performa per bulan.',
+    note: 'Materi visual baru disiapkan klien; belum termasuk saldo tayangan iklan. Penyesuaian mengikuti batas aturan Google/Meta dan tidak menjamin hasil penjualan atau jumlah leads.',
   },
   {
     id: 'ADD_EXTRA_REV',
@@ -381,11 +381,11 @@ export const pricingAddons: readonly PricingAddon[] = [
 
 export const pricingPolicies = [
   'Konsultasi awal gratis melalui WhatsApp untuk menentukan paket yang paling sesuai sebelum Anda memutuskan memesan.',
-  'Skema pembayaran jasa website: DP 50% dari biaya jasa sebelum pengerjaan dimulai, dan pelunasan 50% sisa jasa setelah desain disetujui sebelum dipublikasikan.',
-  'Setelah pelunasan selesai, file website diserahkan. Akses cPanel diberikan khusus jika memakai paket hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
+  'Skema pembayaran DP 50% di awal dan pelunasan 50% sebelum publikasi berlaku khusus untuk biaya jasa pembuatan website.',
+  'Biaya domain dan hosting tahunan (bila memesan melalui Web by Aga) dibayar terpisah penuh di awal sebelum aktivasi domain dan server.',
+  'Setelah pelunasan selesai, file website dan source code sesuai paket diserahkan sehingga Anda bebas memindahkannya. Akses cPanel diberikan khusus jika memilih hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan DNS ke domain Anda (tanpa cPanel).',
   'Setiap paket jasa mendapat maksimal 2 putaran revisi minor gratis (tidak mencakup penambahan fitur baru atau perubahan scope besar). Revisi minor tambahan Rp50.000/putaran.',
-  'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong kuota revisi).',
-  'Biaya jasa pembuatan website sekali bayar tanpa kewajiban bulanan. Harga domain/hosting merupakan estimasi; tarif perpanjangan tahun berikutnya mengikuti harga resmi registrar/server yang berlaku.',
+  'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong kuota revisi). Tarif perpanjangan tahunan dapat berubah sesuai penyedia.',
 ] as const;
 
 export function formatRupiah(amount: number): string {

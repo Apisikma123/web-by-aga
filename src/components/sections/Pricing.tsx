@@ -51,7 +51,7 @@ const pricingTabs: readonly {
   label: string;
   count: number;
 }[] = [
-  { id: 'entry', label: 'Paling Sering Dipilih', count: entryPackages.length },
+  { id: 'entry', label: 'Pilihan Paket Utama', count: entryPackages.length },
   { id: 'groupA', label: 'Profil & Portofolio', count: byGroups(['start']).length },
   { id: 'groupB', label: 'Menu, Katalog & Booking', count: byGroups(['sell']).length },
   { id: 'groupC', label: 'Lengkap & Aplikasi', count: byGroups(['complete', 'custom']).length },
@@ -703,7 +703,9 @@ export function Pricing() {
                     </div>
 
                     <div className="mt-2.5 border-t border-white/15 pt-2.5">
-                      <p className="text-[11px] font-semibold text-white/70">B. Estimasi domain & hosting (per tahun)</p>
+                      <p className="text-[11px] font-semibold text-white/70">
+                        B. Domain & hosting (tahunan, dibayar penuh sebelum aktivasi)
+                      </p>
                       <dl className="mt-1.5 space-y-1 text-xs">
                         <div className="flex justify-between gap-3">
                           <dt className="truncate text-white/85">
@@ -743,8 +745,8 @@ export function Pricing() {
                     {/* Perbandingan Benefit Nyata Gratis vs Berbayar */}
                     {estimate.hostingFirstYear === 0 && estimate.hosting && (
                       <div className="mt-2.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-[11px] leading-snug text-white/85">
-                        Cloudflare Static menyerahkan file website & akses layanan statis yang tersedia (tanpa cPanel &
-                        email bisnis).{' '}
+                        Cloudflare Static menyerahkan file website & source code sesuai paket (tanpa cPanel & akses akun
+                        Cloudflare internal).{' '}
                         <button
                           type="button"
                           onClick={() => {
@@ -799,13 +801,14 @@ export function Pricing() {
                       Kirim Rincian Ini ke WhatsApp
                     </WhatsAppLink>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
-                      Maksimal 2 putaran revisi minor gratis (di luar tambah fitur/scope besar; ekstra Rp50.000/putaran).{' '}
+                      DP 50% hanya untuk jasa; domain & hosting dibayar penuh sebelum aktivasi. Maksimal 2 putaran revisi
+                      minor gratis (di luar tambah fitur/scope besar).{' '}
                       {estimate.hosting && estimate.hostingFirstYear > 0
-                        ? 'Lunas: file website & akses cPanel diserahkan.'
+                        ? 'Lunas: file website, source code & akses cPanel diserahkan.'
                         : estimate.hosting
-                          ? 'Lunas: file website & pengaturan/akses layanan statis diserahkan (tanpa cPanel).'
-                          : 'Lunas: file website diserahkan untuk dipasang di hosting Anda.'}{' '}
-                      Tarif perpanjangan mengikuti harga registrar/server yang berlaku.
+                          ? 'Lunas: file website & source code sesuai paket diserahkan (tanpa cPanel).'
+                          : 'Lunas: file website & source code diserahkan untuk hosting Anda.'}{' '}
+                      Tarif perpanjangan dapat berubah sesuai penyedia.
                     </p>
                   </div>
                 </div>

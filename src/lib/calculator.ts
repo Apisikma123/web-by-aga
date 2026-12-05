@@ -183,13 +183,13 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
     }`
   );
   lines.push(
-    `DP 50% biaya jasa: ${res.pkg.startingFrom ? '50% dari kesepakatan jasa' : formatRupiah(res.serviceDpAmount)}`
+    `DP 50% biaya jasa: ${res.pkg.startingFrom ? '50% dari kesepakatan jasa' : formatRupiah(res.serviceDpAmount)} (biaya domain & hosting dibayar penuh sebelum aktivasi)`
   );
   lines.push(
     `Estimasi perpanjangan tahun berikutnya: ${
       res.hasCustomDomainQuote
         ? 'Menyesuaikan tarif registrar'
-        : `${formatRupiah(res.renewalAnnualEstimate)}/tahun (mengikuti tarif registrar/server yang berlaku)`
+        : `${formatRupiah(res.renewalAnnualEstimate)}/tahun (tarif dapat berubah sesuai penyedia)`
     }`
   );
   lines.push('');
