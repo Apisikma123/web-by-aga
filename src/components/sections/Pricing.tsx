@@ -184,15 +184,15 @@ function PackageEstimator() {
     .reduce((sum, a) => sum + a.price, 0);
 
   const serviceTotal = selectedPkg.price + oneTimeAddonTotal;
-  const dpAmount = Math.round(serviceTotal * 0.5);
-  const finalAmount = serviceTotal - dpAmount;
-
   const domainPrice = selectedDomain?.price ?? 0;
   const hostingPrice = selectedHosting?.price ?? 0;
-  const hasPaidDomain = Boolean(selectedDomain && selectedDomain.price > 0);
-  const bundleSaving = hasPaidDomain ? (selectedHosting?.bundleDiscount ?? 0) : 0;
+  const rawDiscount = selectedHosting?.bundleDiscount ?? 0;
+  const bundleSaving =
+    domainPrice >= 200000 ? rawDiscount : domainPrice > 0 && rawDiscount > 0 ? Math.min(19000, rawDiscount) : 0;
   const infraAmount = Math.max(0, domainPrice + hostingPrice - bundleSaving);
   const firstYearAllIn = serviceTotal + infraAmount;
+  const dpAmount = Math.round(firstYearAllIn * 0.5);
+  const finalAmount = firstYearAllIn - dpAmount;
 
   const domainSummary =
     domainId === 'OWN_DOMAIN'
@@ -215,7 +215,8 @@ function PackageEstimator() {
     activeAddons.length > 0
       ? `- Add-on: ${activeAddons.map((a) => `${a.name} (${formatRupiah(a.price)})`).join(', ')}`
       : '- Add-on: Tidak ada',
-    `- Estimasi terima beres tahun ke-1: ${selectedPkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(firstYearAllIn)} (DP 50% jasa ${selectedPkg.startingFrom ? 'sesuai scope' : formatRupiah(dpAmount)})`,
+    `- Total terima beres thn ke-1: ${selectedPkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(firstYearAllIn)}`,
+    `- Skema 50:50 -> DP 50% di awal: ${selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(dpAmount)} | Pelunasan 50%: ${selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(finalAmount)}`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -368,15 +369,21 @@ function PackageEstimator() {
               )}
               <div className="flex justify-between gap-4 border-t border-white/15 pt-3">
                 <dt className="font-semibold text-white">Total terima beres thn ke-1</dt>
-                <dd className="font-display text-lg font-bold text-lime tabular-nums">
+                <dd className="font-display text-lg font-bold text-white tabular-nums">
                   {selectedPkg.startingFrom ? 'Mulai ' : ''}
                   {formatRupiah(firstYearAllIn)}
                 </dd>
               </div>
-              <div className="flex justify-between gap-4 text-xs text-white/80">
-                <dt>DP 50% jasa untuk mulai pengerjaan</dt>
-                <dd className="font-bold text-white tabular-nums">
-                  {selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(dpAmount)} (sisa {formatRupiah(finalAmount)})
+              <div className="flex justify-between gap-4 text-lime">
+                <dt className="font-semibold">DP 50% di awal</dt>
+                <dd className="font-bold tabular-nums">
+                  {selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(dpAmount)}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4 text-white/85">
+                <dt>Pelunasan 50% sebelum live</dt>
+                <dd className="font-semibold tabular-nums">
+                  {selectedPkg.startingFrom ? '50% kesepakatan' : formatRupiah(finalAmount)}
                 </dd>
               </div>
               {monthlyAddonTotal > 0 && (
@@ -396,7 +403,7 @@ function PackageEstimator() {
               Kirim Simulasi ke WA
             </WhatsAppLink>
             <p className="text-[11px] leading-relaxed text-white/70">
-              Termasuk {selectedPkg.startingFrom ? 'analisis alur scope' : `DP 50% ${downPaymentLabel(selectedPkg)}`},
+              Skema 50:50 ({selectedPkg.startingFrom ? 'sesuai scope' : `${formatRupiah(dpAmount)} + ${formatRupiah(finalAmount)}`}),
               2x revisi minor gratis, dan garansi bug teknis 14 hari.
             </p>
           </div>
