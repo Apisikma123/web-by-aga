@@ -6,10 +6,13 @@ import { Megaphone } from '@phosphor-icons/react/dist/ssr/Megaphone';
 import { ShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
 import { SlidersHorizontal } from '@phosphor-icons/react/dist/ssr/SlidersHorizontal';
 import { TrendUp } from '@phosphor-icons/react/dist/ssr/TrendUp';
+import { useState } from 'react';
 import { formatRupiah, pricingAddons } from '../../data/pricing';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
 import { SnapCarousel } from '../ui/SnapCarousel';
+
+type AddonGroup = 'all' | 'seo-gbp' | 'care' | 'ads';
 
 const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_SEO_DASAR: MagnifyingGlass,
@@ -21,21 +24,90 @@ const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_EXTRA_REV: SlidersHorizontal,
 };
 
+const addonGroupById: Record<string, Exclude<AddonGroup, 'all'>> = {
+  ADD_SEO_DASAR: 'seo-gbp',
+  ADD_GMAPS_SETUP: 'seo-gbp',
+  ADD_SERVER_CARE: 'care',
+  ADD_EXTRA_REV: 'care',
+  ADD_GOOGLE_ADS: 'ads',
+  ADD_META_ADS: 'ads',
+  ADD_ADS_MGMT: 'ads',
+};
+
+const addonTabs: readonly { id: AddonGroup; label: string }[] = [
+  { id: 'all', label: 'Semua' },
+  { id: 'seo-gbp', label: 'SEO & Google Business Profile' },
+  { id: 'care', label: 'Website Care' },
+  { id: 'ads', label: 'Advertising' },
+];
+
 export function AddOns() {
+  const [activeGroup, setActiveGroup] = useState<AddonGroup>('all');
+
+  const visibleAddons =
+    activeGroup === 'all'
+      ? pricingAddons
+      : pricingAddons.filter((a) => addonGroupById[a.id] === activeGroup);
+
   return (
     <section id="add-on" className="section-stage overflow-x-clip border-b border-ink/12 bg-paper py-6 sm:py-8">
       <Container>
-        <div className="max-w-xl">
-          <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-            Layanan tambahan, hanya jika dibutuhkan.
-          </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-            Semua layanan tambahan ini opsional dan tidak wajib dibeli. Website tetap berfungsi lengkap tanpanya.
-          </p>
+        <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
+              Layanan tambahan, hanya jika dibutuhkan.
+            </h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Semua add-on bersifat <strong>opsional</strong>. Website utama tetap berfungsi penuh sesuai cakupan paket
+              tanpa membeli layanan tambahan.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Kelompok layanan tambahan opsional"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:overflow-visible"
+          >
+            {addonTabs.map((t) => {
+              const selected = activeGroup === t.id;
+              const count =
+                t.id === 'all'
+                  ? pricingAddons.length
+                  : pricingAddons.filter((a) => addonGroupById[a.id] === t.id).length;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveGroup(t.id)}
+                  className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-base ${
+                    selected
+                      ? 'bg-forest text-white shadow-soft'
+                      : 'border border-ink/14 bg-white text-ink-muted hover:border-forest hover:text-ink'
+                  }`}
+                >
+                  <span>{t.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                      selected ? 'bg-white/18 text-lime' : 'bg-mist text-forest'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <SnapCarousel label="Layanan tambahan opsional" count={pricingAddons.length} className="scroll-step-rise mt-5">
-          {pricingAddons.map((a) => {
+        <SnapCarousel
+          label="Layanan tambahan opsional"
+          count={visibleAddons.length}
+          resetKey={activeGroup}
+          className="scroll-step-rise mt-5"
+        >
+          {visibleAddons.map((a) => {
             const featured = a.id === 'ADD_SERVER_CARE';
             const Icon = addonIconMap[a.id] ?? ShieldCheck;
             return (

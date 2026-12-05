@@ -77,12 +77,12 @@ export function OverviewBento() {
             </ul>
 
             <div className="mt-6 grid grid-cols-2 gap-2.5 text-xs font-semibold text-ink sm:grid-cols-3">
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Konsultasi awal gratis</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Pembayaran DP 50%</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Demo interaktif & proyek nyata</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Batas pekerjaan jelas</span>
               <span className="rounded-xl border border-line bg-white px-3 py-2">Maksimal 2 putaran revisi minor gratis</span>
               <span className="rounded-xl border border-line bg-white px-3 py-2">Garansi bug teknis 14 hari</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Responsif HP & desktop</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Integrasi WhatsApp</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Serah terima file & akses sesuai server</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Tanpa biaya bulanan wajib</span>
             </div>
           </div>
 

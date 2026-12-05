@@ -161,23 +161,22 @@ function PackageCard({
               {priceLabel(pkg)}
             </p>
             <span className={`text-[11px] font-semibold ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
-              Sekali bayar
+              Jasa sekali bayar
             </span>
           </div>
-          <p className={`mt-1.5 text-xs ${featured ? 'text-white/90' : 'text-ink'}`}>
-            Mulai pengerjaan cukup DP{' '}
-            <strong className={featured ? 'text-lime' : 'text-forest'}>{downPaymentLabel(pkg)}</strong>
+          <p className={`mt-1.5 text-[11px] ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
+            Ketentuan DP 50% jasa ({downPaymentLabel(pkg)}) berlaku setelah scope disepakati
           </p>
-          {valueCue && (
-            <p className={`mt-1 text-[11px] font-medium leading-snug ${featured ? 'text-lime/95' : 'text-accent'}`}>
-              {valueCue}
-            </p>
-          )}
         </div>
 
-        <p className={`mt-2.5 text-xs leading-snug ${featured ? 'text-white/90' : 'text-ink'}`}>{pkg.benefit}</p>
-        <p className={`mt-1 text-[11px] leading-snug ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
-          <strong className={`font-semibold ${featured ? 'text-white' : 'text-ink'}`}>Untuk siapa:</strong>{' '}
+        <p className={`mt-2.5 text-xs font-medium leading-snug ${featured ? 'text-white/95' : 'text-ink'}`}>
+          {pkg.benefit}
+        </p>
+        {valueCue && (
+          <p className={`mt-1 text-[11px] leading-snug ${featured ? 'text-lime/90' : 'text-accent'}`}>{valueCue}</p>
+        )}
+        <p className={`mt-1.5 text-[11px] leading-snug ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
+          <strong className={`font-semibold ${featured ? 'text-white' : 'text-ink'}`}>Cocok untuk:</strong>{' '}
           {pkg.targetNiche}
         </p>
 
@@ -202,7 +201,8 @@ function PackageCard({
             featured ? 'border-white/15 text-white/75' : 'border-ink/10 text-ink-muted'
           }`}
         >
-          <strong className={`font-semibold ${featured ? 'text-white' : 'text-ink'}`}>Catatan:</strong> {pkg.limits}
+          <strong className={`font-semibold ${featured ? 'text-white' : 'text-ink'}`}>Batasan paket:</strong>{' '}
+          {pkg.limits}
         </p>
       </div>
 
@@ -211,7 +211,7 @@ function PackageCard({
           message={waMessages.package(pkg.name, priceLabel(pkg))}
           className={btn(featured ? 'lime' : 'forest', 'min-h-10 flex-1 px-3 text-xs font-semibold')}
         >
-          Mulai DP {downPaymentLabel(pkg).replace('50% kesepakatan', '50%')}
+          Konsultasi Paket
         </WhatsAppLink>
         {demo && (
           <Link

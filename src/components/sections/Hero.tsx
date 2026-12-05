@@ -374,8 +374,24 @@ export function Hero() {
               </Link>
             </div>
 
-            <p className="mt-5 text-xs font-medium text-white/75">
-              Dikerjakan oleh Muhammad Aga Putra · Jasa mulai Rp99.000 sekali bayar · Konsultasi awal gratis
+            <div className="mt-6 flex w-full max-w-2xl flex-wrap items-center justify-center gap-2 text-xs text-white/90">
+              <span className="rounded-full border border-white/15 bg-[#071e26]/75 px-3 py-1 tabular-nums">
+                Website Mini <strong className="text-[#e7c37e]">Rp99.000</strong>
+              </span>
+              <span className="rounded-full border border-white/15 bg-[#071e26]/75 px-3 py-1 tabular-nums">
+                Menu Digital + QR <strong className="text-[#e7c37e]">Rp199.000</strong>
+              </span>
+              <span className="rounded-full border border-white/15 bg-[#071e26]/75 px-3 py-1 tabular-nums">
+                Profil Usaha <strong className="text-[#e7c37e]">Rp249.000</strong>
+              </span>
+              <span className="rounded-full border border-white/15 bg-[#071e26]/75 px-3 py-1 tabular-nums">
+                Katalog Produk <strong className="text-[#e7c37e]">Rp299.000</strong>
+              </span>
+            </div>
+
+            <p className="mt-3 text-xs font-medium text-white/75">
+              Harga di atas adalah biaya jasa sekali bayar (dikerjakan oleh Muhammad Aga Putra). Domain dan hosting
+              menyesuaikan kebutuhan.
             </p>
           </Container>
         </div>
