@@ -113,19 +113,6 @@ export function RealProjects() {
             </article>
           ))}
         </SnapCarousel>
-
-        <div className="mt-5 flex flex-col gap-2 rounded-2xl border border-dashed border-forest/30 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="font-display text-sm font-bold text-ink">Ulasan Klien Terverifikasi</h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-              Ruang ini khusus menampilkan ulasan asli dari klien yang telah selesai pengerjaan (kami tidak memasang
-              testimoni atau rating buatan).
-            </p>
-          </div>
-          <span className="shrink-0 rounded-full bg-mist px-3 py-1 text-[11px] font-semibold text-forest">
-            Terverifikasi manual
-          </span>
-        </div>
       </Container>
     </section>
   );

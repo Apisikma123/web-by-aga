@@ -31,11 +31,11 @@ export const processSteps = [
   },
   {
     title: 'Revisi sesuai ketentuan',
-    text: `Anda mendapatkan ${revisionTerms.includedMinorRounds} putaran revisi minor gratis untuk merapikan teks, foto, atau detail tampilan.`,
+    text: `Setiap jasa mendapat maksimal ${revisionTerms.includedMinorRounds}x revisi minor gratis untuk merapikan teks, foto, atau detail tampilan; selebihnya dikenakan biaya tambahan ${formatRupiah(revisionTerms.additionalMinorRevisionFee)}/putaran.`,
   },
   {
     title: 'Pelunasan dan serah terima',
-    text: 'Setelah tampilan disetujui dan sisa pelunasan 50% jasa diselesaikan, website dipublikasikan ke domain aktif dan diserahterimakan.',
+    text: 'Setelah tampilan disetujui dan pelunasan selesai, website dipublikasikan ke domain aktif lalu akses cPanel (untuk paket server cPanel) dan file website diserahkan ke Anda.',
   },
 ] as const;
 
@@ -64,7 +64,7 @@ export const faqs = [
   },
   {
     q: 'Apakah website menjadi milik saya?',
-    a: 'Setelah pelunasan 50% selesai, file hasil pembuatan website sesuai paket menjadi hak pakai usaha Anda dan dapat diserahterimakan, termasuk domain yang didaftarkan untuk usaha Anda.',
+    a: 'Ya. Setelah pelunasan selesai, file website dan akses cPanel (untuk paket server cPanel) diserahkan langsung kepada Anda, termasuk domain yang didaftarkan untuk usaha Anda.',
   },
   {
     q: 'Bagaimana jika saya tidak membeli hosting?',
@@ -76,7 +76,7 @@ export const faqs = [
   },
   {
     q: 'Berapa kali revisi gratis?',
-    a: `Setiap paket sudah termasuk ${revisionTerms.includedMinorRounds} putaran revisi minor gratis saat tahap peninjauan desain (seperti penyesuaian teks, foto, atau warna). Jika membutuhkan revisi minor tambahan setelah itu, biayanya ${formatRupiah(revisionTerms.additionalMinorRevisionFee)} per putaran.`,
+    a: `Setiap paket jasa maksimal ${revisionTerms.includedMinorRounds}x revisi minor gratis saat tahap peninjauan desain (penyesuaian teks, foto, atau warna). Revisi tambahan setelah kuota tersebut dikenakan biaya ${formatRupiah(revisionTerms.additionalMinorRevisionFee)} per putaran.`,
   },
   {
     q: 'Bagaimana jika website mengalami error?',

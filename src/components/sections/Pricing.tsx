@@ -476,7 +476,8 @@ function PackageEstimatorPanel() {
               Konsultasi Rincian Ini via WhatsApp
             </WhatsAppLink>
             <p className="text-[11px] leading-relaxed text-white/75">
-              DP 50% hanya dihitung dari biaya jasa website. Biaya domain/hosting tahunan terpisah saat aktivasi domain.
+              DP 50% hanya dari biaya jasa. Maksimal 2x revisi minor gratis (ekstra Rp50.000/putaran). Setelah lunas,
+              akses cPanel & file website diserahkan. Perpanjangan tahun ke-2 mengikuti tarif registrar/server.
             </p>
           </div>
         </div>

@@ -300,19 +300,19 @@ export const transparencyDetails = [
   },
   {
     title: 'Akses setelah serah terima',
-    text: 'Setelah pelunasan 50% selesai, website dipublikasikan ke domain tujuan. File hasil build/kode sesuai paket serta akses layanan yang dibeli atas nama Anda diserahterimakan.',
+    text: 'Setelah pelunasan selesai, website dipublikasikan ke domain aktif lalu akses cPanel (untuk paket server cPanel) dan file website diserahkan langsung kepada Anda.',
   },
   {
     title: 'Apa saja yang Anda terima',
-    text: 'Website siap online sesuai rincian fitur paket, desain responsif HP & desktop, integrasi tombol/form WhatsApp, 2x putaran revisi minor gratis, dan garansi bug teknis 14 hari.',
+    text: 'Website siap online sesuai rincian fitur paket, desain responsif HP & desktop, integrasi tombol/form WhatsApp, maksimal 2x revisi minor gratis, dan garansi bug teknis 14 hari.',
   },
   {
     title: 'Kapan ada biaya tambahan',
-    text: 'Tidak ada tagihan bulanan wajib untuk jasa pembuatan. Biaya tambahan hanya berlaku jika Anda memesan add-on opsional, revisi di luar kuota gratis (Rp50.000/putaran), atau fitur baru di luar paket.',
+    text: 'Tidak ada tagihan bulanan wajib untuk jasa pembuatan. Biaya tambahan hanya berlaku jika Anda memesan add-on opsional, revisi setelah kuota maksimal 2x gratis habis (Rp50.000/putaran), atau fitur baru di luar paket.',
   },
   {
     title: 'Waktu perpanjangan tahunan',
-    text: 'Domain (dan hosting cPanel jika memilih paket berbayar) diperpanjang setiap 12 bulan sekali. Estimasi biaya tahun berikutnya ditampilkan transparan di kalkulator.',
+    text: 'Domain (dan hosting cPanel jika memilih paket berbayar) diperpanjang setiap 12 bulan sekali. Tarif perpanjangan tahun berikutnya mengikuti tarif resmi registrar/server yang berlaku saat perpanjangan.',
   },
   {
     title: 'Jika layanan tahunan tidak diperpanjang',
@@ -382,10 +382,10 @@ export const pricingAddons: readonly PricingAddon[] = [
 export const pricingPolicies = [
   'Konsultasi awal gratis melalui WhatsApp untuk menentukan paket yang paling sesuai sebelum Anda memutuskan memesan.',
   'Skema pembayaran jasa website: DP 50% dari biaya jasa sebelum pengerjaan dimulai, dan pelunasan 50% sisa jasa setelah desain disetujui sebelum dipublikasikan.',
-  'Jika membeli domain atau hosting berbayar melalui Web by Aga, biaya registrasi tahunan dibayarkan sesuai pilihan saat aktivasi alamat domain (atau Anda dapat memakai domain/hosting sendiri).',
-  'Setiap paket sudah termasuk 2 putaran revisi minor gratis pada tahap peninjauan desain. Revisi minor tambahan Rp50.000/putaran.',
+  'Setelah pelunasan selesai, website dipublikasikan ke domain aktif serta akses cPanel (untuk paket server cPanel) dan file website diserahkan kepada Anda.',
+  'Setiap paket jasa mendapat maksimal 2x revisi minor gratis pada tahap peninjauan desain. Revisi di luar kuota tersebut dikenakan biaya tambahan Rp50.000/putaran.',
   'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong jatah revisi).',
-  'Biaya jasa pembuatan website bersifat sekali bayar tanpa kewajiban langganan bulanan.',
+  'Biaya jasa pembuatan website sekali bayar tanpa kewajiban bulanan. Perpanjangan domain/hosting tahun berikutnya mengikuti tarif resmi registrar/server yang berlaku.',
 ] as const;
 
 export function formatRupiah(amount: number): string {
