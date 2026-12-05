@@ -374,8 +374,8 @@ export function Hero() {
               </Link>
             </div>
 
-            <p className="mt-5 text-xs font-medium text-white/75">
-              Dikerjakan oleh Muhammad Aga Putra · Jasa mulai Rp99.000 sekali bayar · Konsultasi awal gratis
+            <p className="mt-5 text-xs font-medium text-white/80">
+              Jasa pembuatan website mulai Rp99.000. Tersedia paket langsung online mulai Rp138.000.
             </p>
           </Container>
         </div>

@@ -60,20 +60,21 @@ const pricingTabs: readonly {
 
 /** Catatan nilai perbandingan faktual (bukan klaim palsu) untuk membantu keputusan pembeli. */
 const valueCueByPackage: Record<string, string> = {
-  PKG_WEB_MINI: 'Langkah tercepat punya link resmi usaha. Bayar 1x, tanpa biaya bulanan.',
+  PKG_WEB_MINI:
+    'Harga jasa pembuatan website saja, belum termasuk domain. Opsi bundling Paket Mulai Online (+ .my.id + Cloudflare Static): Rp138.000.',
   PKG_PROFIL_USAHA: 'Tambah Rp150rb dari Mini: langsung dapat profil lengkap, galeri proyek, & Google Maps.',
   PKG_KATALOG_PRODUK: 'Hemat waktu balas chat: pembeli pilih produk sendiri, pesanan masuk WA sudah rapi.',
   PKG_DIGITAL_LENGKAP: 'Sudah termasuk pengaturan SEO On-Page dasar (senilai Rp199rb) & integrasi peta lokasi.',
 };
 
-/** 3 Preset Terima Beres (Good / Better / Best) untuk 1-klik simulasi di Kalkulator. */
+/** 3 Pilihan Bundling / Terima Beres (bukan paket website terpisah) untuk 1-klik simulasi di Kalkulator. */
 const quickPresets = [
   {
     id: 'preset-hemat',
-    label: 'Hemat Mulai Online',
+    label: 'Paket Mulai Online',
     priceTag: 'Rp138.000',
-    sub: 'Web Mini + .my.id + Hosting Gratis',
-    note: 'Tanpa email bisnis & cPanel',
+    sub: 'Bundling: Website Mini Rp99.000 + .my.id Rp39.000/thn + Cloudflare Static Rp0',
+    note: 'DP 50% jasa Rp49.500 · Domain dibayar terpisah sebelum aktivasi',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -450,8 +451,8 @@ export function Pricing() {
                 Pilih paket terima beres atau hitung sendiri.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Estimasi mulai Rp138.000 dengan hosting statis gratis (tanpa cPanel), atau bundling{' '}
-                <strong>.com + cPanel (hemat Rp99.000)</strong> bila butuh email bisnis & akses cPanel.
+                Website Mini (jasa saja) Rp99.000, atau pilih bundling <strong>Paket Mulai Online Rp138.000</strong>{' '}
+                (Web Mini + .my.id + Cloudflare Static Rp0) maupun <strong>.com + cPanel (hemat Rp99.000)</strong>.
               </p>
             </div>
 
@@ -496,8 +497,8 @@ export function Pricing() {
                   <div className="space-y-3">
                     <div>
                       <p className="text-xs font-bold text-ink">
-                        Pilih cepat paket terima beres{' '}
-                        <span className="font-normal text-ink-muted">(atau atur manual di bawah)</span>
+                        Pilihan bundling / terima beres{' '}
+                        <span className="font-normal text-ink-muted">(gabungan jasa + domain + hosting, bukan paket terpisah)</span>
                       </p>
                       <div className="mt-2 grid gap-2 sm:grid-cols-3">
                         {quickPresets.map((p) => {

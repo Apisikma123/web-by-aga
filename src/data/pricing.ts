@@ -261,10 +261,10 @@ export const domainHostingOptions = {
   bundling: [
     {
       id: 'BND_MY_ID_FREE',
-      name: 'Domain .my.id + Cloudflare Static',
-      price: 39000,
+      name: 'Paket Mulai Online (Web Mini + .my.id + Cloudflare Static)',
+      price: 138000,
       billing: 'per tahun',
-      description: 'Estimasi registrasi domain .my.id tahunan; file website statis dijalankan di Cloudflare Static (Rp0, tanpa cPanel & tanpa email bisnis).',
+      description: 'Bundling terima beres tahun ke-1: jasa Website Mini Rp99.000 (1x bayar, DP 50% Rp49.500) + domain .my.id Rp39.000/thn (dibayar terpisah sebelum aktivasi) + Cloudflare Static Rp0.',
     },
     {
       id: 'BND_COM_PRO',
