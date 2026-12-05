@@ -44,7 +44,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Biaya jasa pembuatan website sekali bayar mulai dari ${formatRupiah(Math.min(...prices))} untuk Website Mini hingga ${formatRupiah(Math.max(...prices))} untuk Paket Digital Lengkap, serta mulai ${formatRupiah(custom?.price ?? 999000)} untuk Custom Web Application sesuai lingkup fitur. Dengan estimasi domain .my.id (${formatRupiah(myIdDomain?.price ?? 39000)}/tahun) dan Cloudflare Static (Rp0), estimasi total tahun pertama Website Mini mulai ${formatRupiah((Math.min(...prices)) + (myIdDomain?.price ?? 39000))}.`,
+    a: `Harga paket siap online tahun pertama (jasa pembuatan + domain .my.id ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun + Cloudflare Static Rp0) mulai ${formatRupiah(Math.min(...prices) + (myIdDomain?.price ?? 39000))} untuk Website Mini hingga ${formatRupiah(Math.max(...prices) + (myIdDomain?.price ?? 39000))} untuk Paket Digital Lengkap. Custom Web Application mulai ${formatRupiah((custom?.price ?? 999000) + (myIdDomain?.price ?? 39000) + 399000)} karena memakai Server Pro cPanel.`,
   },
   {
     q: 'Apakah biaya website dibayar sekali atau bulanan?',
@@ -52,7 +52,7 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Harga paket hanya mencakup biaya jasa pembuatan sekali bayar. Biaya domain dan hosting merupakan komponen terpisah yang dibayar penuh di awal sebelum aktivasi domain dan server. Estimasi domain mulai ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun (.my.id) atau ${formatRupiah(comDomain?.price ?? 249000)}/tahun (.com); tarif perpanjangan dapat berubah sesuai penyedia. Hosting tersedia Cloudflare Static Gratis (Rp0, tanpa cPanel) atau hosting cPanel mulai Rp199.000/tahun.`,
+    a: `Harga paket bundling standar di kartu sudah mencakup jasa pembuatan (1x bayar) + domain bawaan .my.id (${formatRupiah(myIdDomain?.price ?? 39000)}/tahun) + Cloudflare Static (Rp0) untuk paket statis, atau Server Pro cPanel (Rp399.000/tahun) untuk Custom Web Application. Anda tetap bisa upgrade ke .com (${formatRupiah(comDomain?.price ?? 249000)}/tahun) atau cPanel di kalkulator. DP 50% hanya dari jasa; domain & hosting dibayar terpisah sebelum aktivasi.`,
   },
   {
     q: 'Apakah saya bisa menggunakan domain sendiri?',

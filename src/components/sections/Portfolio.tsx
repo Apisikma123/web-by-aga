@@ -1,8 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getStandardBundle, standardBundlePriceLabel } from '../../lib/calculator';
 import { portfolioItems, type PortfolioItem } from '../../data/portfolio';
-import { priceLabel, pricingPackages, type PackageGroup } from '../../data/pricing';
+import { pricingPackages, type PackageGroup } from '../../data/pricing';
 import { Container } from '../ui/Container';
 import { BrowserFrame, PhoneFrame } from '../ui/DeviceFrames';
 import { SnapCarousel } from '../ui/SnapCarousel';
@@ -21,6 +22,7 @@ const filters: readonly { id: DemoFilter; label: string }[] = [
 
 function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   const pkg = packageById.get(item.packageId);
+  const bundle = pkg ? getStandardBundle(pkg.id) : null;
   const eager = idx < 3;
 
   return (
@@ -32,9 +34,11 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
         <div className="flex items-baseline justify-between gap-3">
           <div className="min-w-0">
             <h3 className="font-display text-xl font-bold tracking-[-0.02em] sm:text-[1.4rem]">{item.brand}</h3>
-            {pkg && (
+            {pkg && bundle && (
               <p className="mt-0.5 text-xs font-medium opacity-80">
-                {pkg.name} · <span className="tabular-nums font-semibold">{priceLabel(pkg)}</span> · {item.category}
+                {pkg.name} ·{' '}
+                <span className="tabular-nums font-semibold">{standardBundlePriceLabel(bundle)}</span> ·{' '}
+                {item.category}
               </p>
             )}
           </div>

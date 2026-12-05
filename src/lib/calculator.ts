@@ -141,6 +141,19 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
   };
 }
 
+export function getStandardBundle(packageId: string): CalculatorResult {
+  return computeEstimate({
+    packageId,
+    domainId: 'DOM_MY_ID',
+    hostingId: 'HOST_FREE',
+    addonIds: [],
+  });
+}
+
+export function standardBundlePriceLabel(res: CalculatorResult): string {
+  return `${res.pkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(res.firstYearTotal)}`;
+}
+
 export function buildCalculatorWaMessage(res: CalculatorResult): string {
   const domainLabel = res.domain
     ? res.hasCustomDomainQuote

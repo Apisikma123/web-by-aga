@@ -5,7 +5,6 @@ import { Package as PhPackage } from '@phosphor-icons/react/dist/ssr/Package';
 import { AlertCircle, ArrowUpRight, Calculator, Check } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { waMessages } from '../../config/site';
 import { portfolioItems } from '../../data/portfolio';
 import {
   costComparisonRows,
@@ -26,7 +25,9 @@ import {
   OWN_HOSTING_ID,
   buildCalculatorWaMessage,
   computeEstimate,
+  getStandardBundle,
   resolveCompatibleHostingId,
+  standardBundlePriceLabel,
 } from '../../lib/calculator';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
@@ -126,6 +127,8 @@ function PackageCard({
 }) {
   const demo = demoByPackage.get(pkg.id);
   const valueCue = valueCueByPackage[pkg.id];
+  const bundle = getStandardBundle(pkg.id);
+  const waFullMessage = buildCalculatorWaMessage(bundle);
 
   return (
     <article
@@ -148,7 +151,7 @@ function PackageCard({
             }`}
           >
             <Calculator className="size-3" aria-hidden="true" />
-            Hitung
+            Ubah Domain/Server
           </button>
         </div>
 
@@ -159,14 +162,34 @@ function PackageCard({
                 featured ? 'text-lime' : 'text-forest'
               }`}
             >
-              {priceLabel(pkg)}
+              {standardBundlePriceLabel(bundle)}
             </p>
             <span className={`text-[11px] font-semibold ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
-              Jasa sekali bayar
+              Total paket thn ke-1
             </span>
           </div>
-          <p className={`mt-1.5 text-[11px] ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
-            Ketentuan DP 50% jasa ({downPaymentLabel(pkg)}) berlaku setelah scope disepakati
+          <dl className={`mt-2 space-y-0.5 text-[11px] ${featured ? 'text-white/85' : 'text-ink-muted'}`}>
+            <div className="flex justify-between gap-2">
+              <dt>Jasa buat (DP 50%: {downPaymentLabel(pkg)})</dt>
+              <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
+                {priceLabel(pkg)}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt>Domain bawaan ({bundle.domain?.name ?? 'Domain .my.id'})</dt>
+              <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
+                {formatRupiah(bundle.domainFirstYear)}/thn
+              </dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt>Hosting bawaan ({bundle.hosting?.name ?? 'Cloudflare Static'})</dt>
+              <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
+                {bundle.hostingFirstYear === 0 ? 'Rp0/thn' : `${formatRupiah(bundle.hostingFirstYear)}/thn`}
+              </dd>
+            </div>
+          </dl>
+          <p className={`mt-1.5 text-[10px] ${featured ? 'text-white/70' : 'text-ink-muted'}`}>
+            DP 50% hanya dari biaya jasa. Domain & hosting dibayar terpisah sebelum aktivasi.
           </p>
         </div>
 
@@ -209,7 +232,7 @@ function PackageCard({
 
       <div className="mt-3.5 flex items-center gap-2 pt-1">
         <WhatsAppLink
-          message={waMessages.package(pkg.name, priceLabel(pkg))}
+          message={waFullMessage}
           className={btn(featured ? 'lime' : 'forest', 'min-h-10 flex-1 px-3 text-xs font-semibold')}
         >
           Konsultasi Paket
@@ -369,11 +392,11 @@ export function Pricing() {
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Pilih paket website sesuai usaha Anda.
+                Paket Website Siap Online untuk Bisnis Anda.
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Bayar jasa <strong>1x saja</strong> (mulai DP 50%, tanpa biaya bulanan wajib). Klik{' '}
-                <strong>Semua Paket (9)</strong> untuk melihat seluruh pilihan sekaligus.
+                Jasa website, domain, dan hosting dalam satu paket dengan biaya transparan. Pilih paket yang sesuai
+                kebutuhan usaha Anda.
               </p>
             </div>
 
