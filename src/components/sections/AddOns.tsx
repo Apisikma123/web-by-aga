@@ -3,8 +3,8 @@ import { ChartLineUp } from '@phosphor-icons/react/dist/ssr/ChartLineUp';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
 import { MapPinArea } from '@phosphor-icons/react/dist/ssr/MapPinArea';
 import { Megaphone } from '@phosphor-icons/react/dist/ssr/Megaphone';
+import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
 import { ShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
-import { SlidersHorizontal } from '@phosphor-icons/react/dist/ssr/SlidersHorizontal';
 import { TrendUp } from '@phosphor-icons/react/dist/ssr/TrendUp';
 import { useState } from 'react';
 import { formatRupiah, pricingAddons } from '../../data/pricing';
@@ -12,23 +12,23 @@ import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
 import { SnapCarousel } from '../ui/SnapCarousel';
 
-type AddonGroup = 'all' | 'seo-gbp' | 'care' | 'ads';
+type AddonGroup = 'all' | 'brand' | 'seo-gbp' | 'care' | 'ads';
 
 const addonIconMap: Record<string, PhosphorIcon> = {
+  ADD_LOGO_SIMPLE: PaintBrushBroad,
   ADD_SEO_DASAR: MagnifyingGlass,
   ADD_GMAPS_SETUP: MapPinArea,
   ADD_GOOGLE_ADS: TrendUp,
   ADD_META_ADS: Megaphone,
   ADD_SERVER_CARE: ShieldCheck,
   ADD_ADS_MGMT: ChartLineUp,
-  ADD_EXTRA_REV: SlidersHorizontal,
 };
 
 const addonGroupById: Record<string, Exclude<AddonGroup, 'all'>> = {
+  ADD_LOGO_SIMPLE: 'brand',
   ADD_SEO_DASAR: 'seo-gbp',
   ADD_GMAPS_SETUP: 'seo-gbp',
   ADD_SERVER_CARE: 'care',
-  ADD_EXTRA_REV: 'care',
   ADD_GOOGLE_ADS: 'ads',
   ADD_META_ADS: 'ads',
   ADD_ADS_MGMT: 'ads',
@@ -36,6 +36,7 @@ const addonGroupById: Record<string, Exclude<AddonGroup, 'all'>> = {
 
 const addonTabs: readonly { id: AddonGroup; label: string }[] = [
   { id: 'all', label: 'Semua' },
+  { id: 'brand', label: 'Brand & Visual' },
   { id: 'seo-gbp', label: 'SEO & Google Business Profile' },
   { id: 'care', label: 'Website Care' },
   { id: 'ads', label: 'Advertising' },

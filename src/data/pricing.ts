@@ -322,20 +322,28 @@ export const transparencyDetails = [
 
 export const pricingAddons: readonly PricingAddon[] = [
   {
+    id: 'ADD_LOGO_SIMPLE',
+    name: 'Logo Simple',
+    price: 49000,
+    billing: 'sekali bayar',
+    description: '1 konsep logo sederhana beserta 1 revisi minor dalam format file PNG transparan, JPG, dan SVG.',
+    note: 'Harga Rp49.000 khusus add-on pembelian website (pesanan mandiri Rp99.000). Tidak termasuk ilustrasi kompleks atau brand guideline.',
+  },
+  {
     id: 'ADD_SEO_DASAR',
     name: 'SEO Dasar',
     price: 199000,
     billing: 'sekali bayar',
     description: 'Merapikan struktur teknis halaman agar lebih mudah dibaca dan diindeks mesin pencari Google.',
-    note: 'Mencakup struktur heading, meta title/description, sitemap, dan pendaftaran Google Search Console. Tidak menjamin posisi peringkat tertentu.',
+    note: 'Mencakup struktur heading, meta title/description, sitemap, dan pendaftaran Google Search Console. Tidak menjanjikan hasil atau peringkat tertentu di Google.',
   },
   {
     id: 'ADD_GMAPS_SETUP',
     name: 'Google Business Profile Setup',
-    price: 249000,
+    price: 149000,
     billing: 'sekali bayar',
     description: 'Penyiapan profil bisnis usaha di Google Business Profile (nama usaha, kategori, alamat, deskripsi, jam buka) agar muncul di Google & Google Maps.',
-    note: 'Berbeda dengan penyematan peta Google Maps pada website (yang sudah termasuk di paket Profil Usaha/Lengkap). Verifikasi akhir mengikuti ketentuan Google.',
+    note: 'Berbeda dengan penyematan peta Google Maps pada website (yang sudah termasuk di paket Profil Usaha/Lengkap). Verifikasi akhir mengikuti ketentuan Google; tidak menjanjikan peringkat tertentu.',
   },
   {
     id: 'ADD_GOOGLE_ADS',
@@ -343,7 +351,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     price: 249000,
     billing: 'sekali bayar',
     description: 'Setup awal 1 kampanye iklan pencarian Google Ads yang mengarah ke website dan tombol WhatsApp usaha.',
-    note: 'Teks iklan disusun dari materi usaha klien; saldo tayangan iklan dibayar langsung klien ke akun Google Ads. Tunduk pada persetujuan platform; tidak menjamin jumlah klik, leads, atau penjualan.',
+    note: 'Teks iklan disusun dari materi usaha klien; saldo tayangan iklan tidak termasuk dan dibayar langsung klien ke akun Google Ads. Tidak menjanjikan jumlah klik, leads, atau penjualan.',
   },
   {
     id: 'ADD_META_ADS',
@@ -351,31 +359,23 @@ export const pricingAddons: readonly PricingAddon[] = [
     price: 249000,
     billing: 'sekali bayar',
     description: 'Setup awal 1 kampanye iklan Instagram & Facebook yang mengarahkan calon pembeli ke website atau WhatsApp.',
-    note: 'Materi visual & copy dasar disiapkan oleh klien; saldo iklan dibayar langsung klien ke akun Meta Ads. Tunduk pada peninjauan Meta; tidak menjamin jumlah leads atau penjualan.',
+    note: 'Materi visual & copy dasar disediakan pelanggan; saldo iklan tidak termasuk dan dibayar langsung klien ke akun Meta Ads. Tidak menjanjikan jumlah leads atau penjualan.',
   },
   {
     id: 'ADD_SERVER_CARE',
     name: 'Website Care Lite',
     price: 99000,
     billing: 'per bulan',
-    description: 'Layanan opsional pemeriksaan website berkala, pengecekan tautan & tombol WhatsApp, pemeriksaan SSL, serta hingga 2 pembaruan konten ringan per bulan.',
-    note: 'Sepenuhnya opsional dan tidak termasuk biaya saldo pihak ketiga maupun layanan backup server khusus.',
+    description: 'Pemeriksaan website berkala, pemeriksaan tautan dan tombol WhatsApp, pemeriksaan SSL, serta hingga 2 pembaruan konten ringan per bulan.',
+    note: 'Batas pekerjaan: hanya pengecekan status halaman, tautan, SSL, dan maksimal 2 pembaruan teks/foto ringan per bulan (bukan pembuatan halaman baru atau fitur baru).',
   },
   {
     id: 'ADD_ADS_MGMT',
-    name: 'Pengelolaan Iklan Bulanan',
-    price: 499000,
+    name: 'Pengelolaan Iklan Lite',
+    price: 599000,
     billing: 'per bulan',
-    description: 'Pemantauan dan penyesuaian berkala untuk 1 kampanye iklan aktif (Google Ads atau Meta Ads) beserta 1 ringkasan laporan performa per bulan.',
-    note: 'Materi visual baru disiapkan klien; belum termasuk saldo tayangan iklan. Penyesuaian mengikuti batas aturan Google/Meta dan tidak menjamin hasil penjualan atau jumlah leads.',
-  },
-  {
-    id: 'ADD_EXTRA_REV',
-    name: 'Revisi Minor Ekstra',
-    price: 50000,
-    billing: 'per putaran',
-    description: 'Tambahan perubahan ringan teks, foto, atau warna setelah maksimal 2 putaran revisi minor gratis selesai dipakai.',
-    note: 'Khusus penyesuaian minor tampilan/konten; tidak mencakup penambahan fitur baru atau perubahan scope besar.',
+    description: 'Pemantauan dan penyesuaian berkala untuk 1 platform dan 1 kampanye iklan aktif (Google Ads atau Meta Ads) beserta 1 ringkasan laporan performa per bulan.',
+    note: 'Materi iklan disediakan pelanggan; biaya saldo iklan tidak termasuk. Penyesuaian mengikuti batas platform Google/Meta dan tidak menjanjikan hasil penjualan atau jumlah leads.',
   },
 ];
 
@@ -384,7 +384,7 @@ export const pricingPolicies = [
   'Skema pembayaran DP 50% di awal dan pelunasan 50% sebelum publikasi berlaku khusus untuk biaya jasa pembuatan website.',
   'Biaya domain dan hosting tahunan (bila memesan melalui Web by Aga) dibayar terpisah penuh di awal sebelum aktivasi domain dan server.',
   'Setelah pelunasan selesai, file website dan source code sesuai paket diserahkan sehingga Anda bebas memindahkannya. Akses cPanel diberikan khusus jika memilih hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan DNS ke domain Anda (tanpa cPanel).',
-  'Setiap paket jasa mendapat maksimal 2 putaran revisi minor gratis (tidak mencakup penambahan fitur baru atau perubahan scope besar). Revisi minor tambahan Rp50.000/putaran.',
+  'Setiap paket jasa mendapat maksimal 2 putaran revisi minor gratis (tidak mencakup penambahan fitur baru atau perubahan scope besar). Revisi Minor Ekstra dikenakan biaya Rp50.000/putaran.',
   'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong kuota revisi). Tarif perpanjangan tahunan dapat berubah sesuai penyedia.',
 ] as const;
 
