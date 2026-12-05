@@ -30,7 +30,8 @@ export function Faq() {
               Pertanyaan yang sering ditanyakan.
             </h2>
             <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-              Jawaban langsung soal biaya, domain, hosting, revisi maksimal 2x, dan penyerahan cPanel.
+              Jawaban langsung soal biaya, estimasi domain, hosting, maksimal 2 putaran revisi minor gratis, dan serah
+              terima akses.
             </p>
           </div>
 

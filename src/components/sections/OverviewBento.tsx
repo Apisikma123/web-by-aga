@@ -33,7 +33,7 @@ const valueRows = [
     icon: PhShieldCheck,
     tone: 'ivory' as const,
     title: 'Biaya jelas sekali bayar, tanpa biaya bulanan wajib',
-    text: 'Skema DP 50% di awal, 2x revisi minor gratis, garansi perbaikan bug 14 hari, dan biaya domain/hosting transparan.',
+    text: 'Skema DP 50% di awal, maksimal 2 putaran revisi minor gratis, garansi perbaikan bug 14 hari, dan estimasi domain/hosting transparan.',
   },
 ] as const;
 
@@ -79,7 +79,7 @@ export function OverviewBento() {
             <div className="mt-6 grid grid-cols-2 gap-2.5 text-xs font-semibold text-ink sm:grid-cols-3">
               <span className="rounded-xl border border-line bg-white px-3 py-2">Konsultasi awal gratis</span>
               <span className="rounded-xl border border-line bg-white px-3 py-2">Pembayaran DP 50%</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">2x revisi minor gratis</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2">Maksimal 2 putaran revisi minor gratis</span>
               <span className="rounded-xl border border-line bg-white px-3 py-2">Garansi bug teknis 14 hari</span>
               <span className="rounded-xl border border-line bg-white px-3 py-2">Responsif HP & desktop</span>
               <span className="rounded-xl border border-line bg-white px-3 py-2">Integrasi WhatsApp</span>

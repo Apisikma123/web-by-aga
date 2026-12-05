@@ -168,7 +168,7 @@ export const pricingPackages: readonly PricingPackage[] = [
 ];
 
 export const domainHostingOptions = {
-  note: 'Harga jasa website dibayar sekali. Domain dibayar per tahun jika belum memiliki domain sendiri. Untuk hosting, website statis dapat menggunakan Cloudflare Static (Rp0) atau memilih hosting cPanel tahunan jika membutuhkan email bisnis @namadomain.com dan pengelolaan cPanel.',
+  note: 'Harga jasa pembuatan website dibayar sekali. Harga domain dan hosting di bawah merupakan estimasi biaya tahunan; tarif perpanjangan tahun berikutnya mengikuti harga resmi registrar/server yang berlaku. Untuk hosting statis Cloudflare Static (Rp0), penyerahan berupa file website dan pengaturan/akses layanan statis yang tersedia (tanpa cPanel). Akses cPanel hanya diberikan apabila Anda memilih paket hosting cPanel.',
   domains: [
     {
       id: 'DOM_MY_ID',
@@ -217,7 +217,7 @@ export const domainHostingOptions = {
       customPriceLabel: 'Gratis (Rp0)',
       badge: 'Kompatibel untuk website statis',
       supportsBackend: false,
-      description: 'Hosting statis cepat dengan SSL HTTPS sesuai batas layanan Cloudflare Pages. Tanpa email @namadomain.com, tanpa cPanel, dan tidak mendukung proses server/database aktif.',
+      description: 'Hosting statis cepat dengan SSL HTTPS sesuai batas layanan Cloudflare Pages. Penyerahan berupa file website & akses layanan statis yang tersedia; tanpa cPanel, tanpa email @namadomain.com, dan tidak mendukung backend/database aktif.',
     },
     {
       id: 'HOST_STARTER',
@@ -226,7 +226,7 @@ export const domainHostingOptions = {
       billing: 'per tahun',
       bundleDiscount: 29000,
       supportsBackend: false,
-      description: 'Kapasitas 1 GB cPanel, SSL HTTPS, dan akun email domain dasar untuk website profil atau katalog statis.',
+      description: 'Kapasitas 1 GB dengan akses cPanel, SSL HTTPS, dan akun email domain dasar sesuai kuota paket penyedia server. Cocok untuk website profil atau katalog statis.',
     },
     {
       id: 'HOST_MEDIUM',
@@ -235,17 +235,17 @@ export const domainHostingOptions = {
       billing: 'per tahun',
       bundleDiscount: 49000,
       supportsBackend: false,
-      description: 'Ruang penyimpanan lebih lega untuk banyak foto produk/portofolio, cPanel, email domain bisnis, dan backup berkala.',
+      description: 'Penyimpanan lebih lega sesuai ketentuan resource penyedia server, akses cPanel, email bisnis @namadomain.com, dan backup berkala sesuai jadwal provider.',
     },
     {
       id: 'HOST_PRO',
-      name: 'Server Pro Unlimited',
+      name: 'Server Pro cPanel',
       price: 399000,
       billing: 'per tahun',
       bundleDiscount: 99000,
-      badge: 'Mendukung Node.js & Email Bisnis',
+      badge: 'Mendukung Backend & Email Bisnis',
       supportsBackend: true,
-      description: 'Ruang penyimpanan lega, akun email bisnis di domain sendiri, dukungan Node.js/Python untuk sistem web, SSL, dan backup mingguan.',
+      description: 'Kapasitas cloud lebih tinggi sesuai ketentuan fair usage penyedia server, akses cPanel, email bisnis, dukungan Node.js/Python & database untuk sistem web, SSL, dan backup berkala sesuai provider.',
     },
     {
       id: 'HOST_MAX',
@@ -253,9 +253,9 @@ export const domainHostingOptions = {
       price: 599000,
       billing: 'per tahun',
       bundleDiscount: 120000,
-      badge: 'Resource Cloud Besar',
+      badge: 'Resource Cloud Prioritas',
       supportsBackend: true,
-      description: 'Kapasitas resource cloud lebih tinggi untuk aplikasi kustom, trafik lebih padat, dukungan Node.js/database, dan backup lebih rutin.',
+      description: 'Resource cloud prioritas sesuai ketentuan penyedia server untuk aplikasi kustom & trafik lebih padat, akses cPanel, email bisnis, dukungan Node.js/database, dan backup berkala.',
     },
   ] as readonly DomainHostingItem[],
   bundling: [
@@ -264,15 +264,15 @@ export const domainHostingOptions = {
       name: 'Domain .my.id + Cloudflare Static',
       price: 39000,
       billing: 'per tahun',
-      description: 'Cukup membayar registrasi domain .my.id tahunan; file website statis dijalankan di Cloudflare Static (Rp0).',
+      description: 'Estimasi registrasi domain .my.id tahunan; file website statis dijalankan di Cloudflare Static (Rp0, tanpa cPanel & tanpa email bisnis).',
     },
     {
       id: 'BND_COM_PRO',
-      name: 'Domain .com + Server Pro Unlimited',
+      name: 'Domain .com + Server Pro cPanel',
       price: 549000,
       billing: 'per tahun',
       saving: 99000,
-      description: 'Potongan bundling tahun pertama Rp99.000 dari harga satuan Rp648.000 (termasuk email bisnis & cPanel).',
+      description: 'Potongan bundling tahun pertama Rp99.000 dari estimasi satuan Rp648.000 (termasuk email bisnis & akses cPanel sesuai ketentuan provider).',
     },
     {
       id: 'BND_COM_MAX',
@@ -280,16 +280,16 @@ export const domainHostingOptions = {
       price: 728000,
       billing: 'per tahun',
       saving: 120000,
-      description: 'Potongan bundling tahun pertama Rp120.000 dari harga satuan Rp848.000 untuk kebutuhan resource tinggi.',
+      description: 'Potongan bundling tahun pertama Rp120.000 dari estimasi satuan Rp848.000 untuk kebutuhan resource cloud prioritas & cPanel.',
     },
   ] as readonly DomainHostingItem[],
 } as const;
 
 export const costComparisonRows = [
   { component: 'Jasa pembuatan website', payment: 'Sekali bayar (DP 50% di awal, pelunasan 50% sebelum live)' },
-  { component: 'Domain (.my.id / .com / .id / .co.id)', payment: 'Per tahun (mengikuti masa aktif 12 bulan)' },
-  { component: 'Hosting statis Cloudflare', payment: 'Gratis (Rp0) sesuai batas layanan untuk website statis' },
-  { component: 'Hosting cPanel (Starter s/d Bisnis Max)', payment: 'Per tahun (opsional bila butuh email domain / cPanel / backend)' },
+  { component: 'Domain (.my.id / .com / .id / .co.id)', payment: 'Estimasi per tahun (tarif perpanjangan mengikuti registrar berlaku)' },
+  { component: 'Hosting statis Cloudflare', payment: 'Gratis (Rp0) sesuai batas layanan untuk website statis (tanpa cPanel)' },
+  { component: 'Hosting cPanel (Starter s/d Bisnis Max)', payment: 'Estimasi per tahun (khusus bila butuh cPanel, email bisnis, atau backend)' },
   { component: 'Maintenance & update berkala', payment: 'Opsional (tidak wajib berlangganan)' },
 ] as const;
 
@@ -300,23 +300,23 @@ export const transparencyDetails = [
   },
   {
     title: 'Akses setelah serah terima',
-    text: 'Setelah pelunasan selesai, website dipublikasikan ke domain aktif lalu akses cPanel (untuk paket server cPanel) dan file website diserahkan langsung kepada Anda.',
+    text: 'Setelah pelunasan selesai, file website diserahkan. Akses cPanel diberikan khusus apabila Anda memilih paket hosting cPanel; sedangkan untuk Cloudflare Static, diserahkan file website beserta pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
   },
   {
     title: 'Apa saja yang Anda terima',
-    text: 'Website siap online sesuai rincian fitur paket, desain responsif HP & desktop, integrasi tombol/form WhatsApp, maksimal 2x revisi minor gratis, dan garansi bug teknis 14 hari.',
+    text: 'Website siap online sesuai rincian fitur paket, desain responsif HP & desktop, integrasi tombol/form WhatsApp, maksimal 2 putaran revisi minor gratis (di luar penambahan fitur/perubahan scope besar), dan garansi bug teknis 14 hari.',
   },
   {
     title: 'Kapan ada biaya tambahan',
-    text: 'Tidak ada tagihan bulanan wajib untuk jasa pembuatan. Biaya tambahan hanya berlaku jika Anda memesan add-on opsional, revisi setelah kuota maksimal 2x gratis habis (Rp50.000/putaran), atau fitur baru di luar paket.',
+    text: 'Tidak ada tagihan bulanan wajib untuk jasa pembuatan. Biaya tambahan hanya berlaku jika Anda memesan add-on opsional, revisi minor tambahan setelah maksimal 2 putaran revisi minor gratis habis (Rp50.000/putaran), atau penambahan fitur/perubahan scope besar.',
   },
   {
-    title: 'Waktu perpanjangan tahunan',
-    text: 'Domain (dan hosting cPanel jika memilih paket berbayar) diperpanjang setiap 12 bulan sekali. Tarif perpanjangan tahun berikutnya mengikuti tarif resmi registrar/server yang berlaku saat perpanjangan.',
+    title: 'Estimasi perpanjangan tahunan',
+    text: 'Domain (dan hosting cPanel jika memilih paket berbayar) diperpanjang tiap 12 bulan. Tarif perpanjangan tidak bersifat tetap dan mengikuti harga resmi registrar/server yang berlaku saat perpanjangan.',
   },
   {
     title: 'Jika layanan tahunan tidak diperpanjang',
-    text: 'Apabila masa aktif domain habis dan tidak diperpanjang, alamat domain akan berhenti mengarah ke website hingga diperpanjang kembali. Jika memakai Cloudflare Static, hosting tetap Rp0 selama domain Anda masih aktif.',
+    text: 'Apabila masa aktif domain habis dan tidak diperpanjang, alamat domain akan berhenti mengarah ke website hingga diperpanjang kembali. Jika memakai Cloudflare Static, hosting tetap Rp0 sesuai ketentuan Cloudflare Pages selama domain Anda aktif.',
   },
 ] as const;
 
@@ -374,18 +374,18 @@ export const pricingAddons: readonly PricingAddon[] = [
     name: 'Revisi Minor Ekstra',
     price: 50000,
     billing: 'per putaran',
-    description: 'Tambahan perubahan ringan teks atau gambar setelah 2 putaran revisi gratis selesai dipakai.',
-    note: 'Khusus penyesuaian minor tampilan/konten, di luar penambahan halaman atau fitur sistem baru.',
+    description: 'Tambahan perubahan ringan teks, foto, atau warna setelah maksimal 2 putaran revisi minor gratis selesai dipakai.',
+    note: 'Khusus penyesuaian minor tampilan/konten; tidak mencakup penambahan fitur baru atau perubahan scope besar.',
   },
 ];
 
 export const pricingPolicies = [
   'Konsultasi awal gratis melalui WhatsApp untuk menentukan paket yang paling sesuai sebelum Anda memutuskan memesan.',
   'Skema pembayaran jasa website: DP 50% dari biaya jasa sebelum pengerjaan dimulai, dan pelunasan 50% sisa jasa setelah desain disetujui sebelum dipublikasikan.',
-  'Setelah pelunasan selesai, website dipublikasikan ke domain aktif serta akses cPanel (untuk paket server cPanel) dan file website diserahkan kepada Anda.',
-  'Setiap paket jasa mendapat maksimal 2x revisi minor gratis pada tahap peninjauan desain. Revisi di luar kuota tersebut dikenakan biaya tambahan Rp50.000/putaran.',
-  'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong jatah revisi).',
-  'Biaya jasa pembuatan website sekali bayar tanpa kewajiban bulanan. Perpanjangan domain/hosting tahun berikutnya mengikuti tarif resmi registrar/server yang berlaku.',
+  'Setelah pelunasan selesai, file website diserahkan. Akses cPanel diberikan khusus jika memakai paket hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
+  'Setiap paket jasa mendapat maksimal 2 putaran revisi minor gratis (tidak mencakup penambahan fitur baru atau perubahan scope besar). Revisi minor tambahan Rp50.000/putaran.',
+  'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong kuota revisi).',
+  'Biaya jasa pembuatan website sekali bayar tanpa kewajiban bulanan. Harga domain/hosting merupakan estimasi; tarif perpanjangan tahun berikutnya mengikuti harga resmi registrar/server yang berlaku.',
 ] as const;
 
 export function formatRupiah(amount: number): string {

@@ -110,7 +110,7 @@ export function Process() {
             </div>
 
             <div className="mt-6 border-t border-white/15 pt-5">
-              <h3 className="font-display text-sm font-bold text-lime">Ketentuan Pembayaran, Revisi & cPanel</h3>
+              <h3 className="font-display text-sm font-bold text-lime">Ketentuan Pembayaran, Revisi & Serah Terima</h3>
               <ul className="mt-3 space-y-2.5">
                 {terms.map((t) => (
                   <li key={t} className="flex gap-2.5 text-xs leading-relaxed text-white/85">

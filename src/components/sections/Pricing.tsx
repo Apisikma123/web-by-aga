@@ -63,7 +63,7 @@ const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI: 'Langkah tercepat punya link resmi usaha. Bayar 1x, tanpa biaya bulanan.',
   PKG_PROFIL_USAHA: 'Tambah Rp150rb dari Mini: langsung dapat profil lengkap, galeri proyek, & Google Maps.',
   PKG_KATALOG_PRODUK: 'Hemat waktu balas chat: pembeli pilih produk sendiri, pesanan masuk WA sudah rapi.',
-  PKG_LENGKAP: 'Sudah termasuk SEO Dasar (senilai Rp199rb) + Setup Google Maps (senilai Rp249rb).',
+  PKG_DIGITAL_LENGKAP: 'Sudah termasuk pengaturan SEO On-Page dasar (senilai Rp199rb) & integrasi peta lokasi.',
 };
 
 /** 3 Preset Terima Beres (Good / Better / Best) untuk 1-klik simulasi di Kalkulator. */
@@ -83,8 +83,8 @@ const quickPresets = [
     id: 'preset-bisnis',
     label: 'Bisnis .com + cPanel',
     priceTag: 'Rp798.000',
-    sub: 'Profil Usaha + .com + Server Pro (Hemat Rp99rb)',
-    note: 'Dapat email bisnis & akses cPanel penuh',
+    sub: 'Profil Usaha + .com + Server Pro cPanel (Hemat Rp99rb)',
+    note: 'Dapat email bisnis & akses cPanel',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_COM',
     hostingId: 'HOST_PRO',
@@ -94,7 +94,7 @@ const quickPresets = [
     id: 'preset-katalog',
     label: 'Katalog .com + cPanel',
     priceTag: 'Rp848.000',
-    sub: 'Katalog Produk + .com + Server Pro (Hemat Rp99rb)',
+    sub: 'Katalog Produk + .com + Server Pro cPanel (Hemat Rp99rb)',
     note: 'Order WA otomatis + email bisnis & cPanel',
     pkgId: 'PKG_KATALOG_PRODUK',
     domainId: 'DOM_COM',
@@ -301,7 +301,7 @@ export function Pricing() {
     if (check.adjusted) {
       setHostingId(check.hostingId);
       setAutoSwitchNotice(
-        'Tempat simpan website otomatis dipindah ke Server Pro Unlimited karena aplikasi web custom butuh server & database aktif.'
+        'Tempat simpan website otomatis dipindah ke Server Pro cPanel karena Custom Web Application membutuhkan infrastruktur backend & database aktif.'
       );
     } else {
       setAutoSwitchNotice(null);
@@ -432,7 +432,7 @@ export function Pricing() {
               <PackageCard
                 key={pkg.id}
                 pkg={pkg}
-                featured={pkg.id === 'PKG_PROFIL_USAHA' || pkg.id === 'PKG_LENGKAP'}
+                featured={pkg.id === 'PKG_PROFIL_USAHA' || pkg.id === 'PKG_DIGITAL_LENGKAP'}
                 onSelectForCalculator={handleSelectForCalculator}
                 className={cardWidthClass}
               />
@@ -450,8 +450,8 @@ export function Pricing() {
                 Pilih paket terima beres atau hitung sendiri.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Bisa mulai Rp138.000 dengan hosting gratis, atau bundling <strong>.com + cPanel (hemat Rp99.000)</strong>{' '}
-                agar langsung dapat email bisnis & akses penuh cPanel.
+                Estimasi mulai Rp138.000 dengan hosting statis gratis (tanpa cPanel), atau bundling{' '}
+                <strong>.com + cPanel (hemat Rp99.000)</strong> bila butuh email bisnis & akses cPanel.
               </p>
             </div>
 
@@ -576,7 +576,7 @@ export function Pricing() {
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
                         <label htmlFor="sim-domain" className="block text-xs font-bold text-ink">
-                          2. Nama Website (Domain)
+                          2. Estimasi Nama Website / Domain (Tahunan)
                         </label>
                         <select
                           id="sim-domain"
@@ -586,7 +586,7 @@ export function Pricing() {
                         >
                           {domainHostingOptions.domains.map((d) => (
                             <option key={d.id} value={d.id}>
-                              {d.name} ({d.customPriceLabel ?? `${formatRupiah(d.price)}/tahun`})
+                              {d.name} ({d.customPriceLabel ?? `est. ${formatRupiah(d.price)}/tahun`})
                             </option>
                           ))}
                           <option value={OWN_DOMAIN_ID}>Sudah punya domain sendiri (Rp0)</option>
@@ -604,11 +604,11 @@ export function Pricing() {
                           className="mt-1 min-h-10 w-full rounded-xl border border-ink/18 bg-paper px-3 text-sm font-medium text-ink transition-base focus:border-forest"
                         >
                           {domainHostingOptions.hosting.map((h) => {
-                            const incompatible = Boolean(estimate.pkg.requiresBackend && h.id === 'HOST_FREE');
+                            const incompatible = Boolean(estimate.pkg.requiresBackend && !h.supportsBackend);
                             return (
                               <option key={h.id} value={h.id} disabled={incompatible}>
-                                {h.name} ({h.customPriceLabel ?? `${formatRupiah(h.price)}/tahun`})
-                                {incompatible ? ' - Tidak cocok untuk aplikasi backend' : ''}
+                                {h.name} ({h.customPriceLabel ?? `est. ${formatRupiah(h.price)}/tahun`})
+                                {incompatible ? ' - Butuh server pendukung backend' : ''}
                               </option>
                             );
                           })}
@@ -703,7 +703,7 @@ export function Pricing() {
                     </div>
 
                     <div className="mt-2.5 border-t border-white/15 pt-2.5">
-                      <p className="text-[11px] font-semibold text-white/70">B. Nama web & hosting (per tahun)</p>
+                      <p className="text-[11px] font-semibold text-white/70">B. Estimasi domain & hosting (per tahun)</p>
                       <dl className="mt-1.5 space-y-1 text-xs">
                         <div className="flex justify-between gap-3">
                           <dt className="truncate text-white/85">
@@ -743,7 +743,8 @@ export function Pricing() {
                     {/* Perbandingan Benefit Nyata Gratis vs Berbayar */}
                     {estimate.hostingFirstYear === 0 && estimate.hosting && (
                       <div className="mt-2.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-[11px] leading-snug text-white/85">
-                        Hosting Gratis belum termasuk email bisnis & akses cPanel.{' '}
+                        Cloudflare Static menyerahkan file website & akses layanan statis yang tersedia (tanpa cPanel &
+                        email bisnis).{' '}
                         <button
                           type="button"
                           onClick={() => {
@@ -752,20 +753,20 @@ export function Pricing() {
                           }}
                           className="font-semibold text-lime underline hover:text-white"
                         >
-                          Pakai .com + cPanel (hemat Rp99rb)
+                          Pilih .com + cPanel (hemat Rp99rb)
                         </button>
                       </div>
                     )}
                     {estimate.bundleDiscount > 0 && (
                       <p className="mt-2.5 rounded-xl border border-lime/35 bg-lime/12 px-3 py-2 text-[11px] font-semibold text-lime">
-                        Anda langsung hemat {formatRupiah(estimate.bundleDiscount)} di tahun ke-1 + dapat email bisnis
-                        & akses penuh cPanel saat lunas.
+                        Potongan bundling {formatRupiah(estimate.bundleDiscount)} di tahun ke-1. Karena memakai hosting
+                        cPanel, akses cPanel & file website diserahkan saat lunas.
                       </p>
                     )}
 
                     <div className="mt-3 border-t border-white/20 pt-2.5">
                       <div className="flex items-baseline justify-between gap-3">
-                        <span className="text-xs font-semibold text-white">Total tahun pertama</span>
+                        <span className="text-xs font-semibold text-white">Estimasi total tahun pertama</span>
                         <span
                           className="font-display text-2xl font-bold tracking-tight text-lime tabular-nums"
                           data-testid="calc-first-year"
@@ -775,7 +776,7 @@ export function Pricing() {
                         </span>
                       </div>
                       <div className="mt-1 flex items-baseline justify-between gap-3 text-xs text-white/85">
-                        <span>Perpanjangan tahun ke-2 (jasa tidak bayar lagi)</span>
+                        <span>Estimasi perpanjangan thn ke-2 (tarif registrar/server)</span>
                         <span className="shrink-0 font-semibold tabular-nums" data-testid="calc-renewal">
                           {estimate.hasCustomDomainQuote
                             ? 'Menyesuaikan tarif domain'
@@ -797,9 +798,14 @@ export function Pricing() {
                     <WhatsAppLink message={waMessage} className={btn('lime', 'min-h-11 w-full text-xs font-bold')}>
                       Kirim Rincian Ini ke WhatsApp
                     </WhatsAppLink>
-                    <p className="mt-2 text-[10px] leading-snug text-white/75">
-                      Maksimal 2x revisi minor gratis (ekstra Rp50.000/putaran). Setelah lunas, akses cPanel & file web
-                      diserahkan. Perpanjangan mengikuti tarif registrar/server.
+                    <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
+                      Maksimal 2 putaran revisi minor gratis (di luar tambah fitur/scope besar; ekstra Rp50.000/putaran).{' '}
+                      {estimate.hosting && estimate.hostingFirstYear > 0
+                        ? 'Lunas: file website & akses cPanel diserahkan.'
+                        : estimate.hosting
+                          ? 'Lunas: file website & pengaturan/akses layanan statis diserahkan (tanpa cPanel).'
+                          : 'Lunas: file website diserahkan untuk dipasang di hosting Anda.'}{' '}
+                      Tarif perpanjangan mengikuti harga registrar/server yang berlaku.
                     </p>
                   </div>
                 </div>

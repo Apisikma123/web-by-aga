@@ -50,15 +50,18 @@ export interface CalculatorResult {
 
 /**
  * Memastikan pilihan hosting kompatibel secara teknis dengan paket website.
- * Paket yang membutuhkan backend/database aktif tidak bisa memakai Cloudflare Static.
+ * Paket yang membutuhkan backend/database aktif wajib memakai server pendukung backend (atau server milik klien sendiri).
  */
 export function resolveCompatibleHostingId(packageId: string, requestedHostingId: string): {
   hostingId: string;
   adjusted: boolean;
 } {
   const pkg = pricingPackages.find((p) => p.id === packageId) ?? pricingPackages[0]!;
-  if (pkg.requiresBackend && requestedHostingId === 'HOST_FREE') {
-    return { hostingId: 'HOST_PRO', adjusted: true };
+  if (pkg.requiresBackend && requestedHostingId !== OWN_HOSTING_ID) {
+    const requested = domainHostingOptions.hosting.find((h) => h.id === requestedHostingId);
+    if (!requested || !requested.supportsBackend) {
+      return { hostingId: 'HOST_PRO', adjusted: true };
+    }
   }
   return { hostingId: requestedHostingId, adjusted: false };
 }
@@ -108,10 +111,10 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
   if (pkg.requiresBackend) {
     if (hosting && !hosting.supportsBackend) {
       backendWarning =
-        'Paket Custom Web Application umumnya membutuhkan dukungan Node.js/database aktif (disarankan minimal Server Pro Unlimited atau server khusus Anda sendiri).';
+        'Paket Custom Web Application membutuhkan server pendukung backend & database aktif (minimal Server Pro cPanel atau server khusus Anda sendiri).';
     } else {
       backendWarning =
-        'Custom Web Application memerlukan proses backend & database aktif, sehingga hosting statis murni tidak kompatibel tanpa layanan backend terpisah.';
+        'Custom Web Application memerlukan proses backend & database aktif, sehingga opsi statis/tanpa backend tidak tersedia kecuali memakai infrastruktur pendukung sendiri.';
     }
   }
 
@@ -142,13 +145,13 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
   const domainLabel = res.domain
     ? res.hasCustomDomainQuote
       ? `${res.domain.name} (cek tarif registrar)`
-      : `${res.domain.name} (${formatRupiah(res.domainFirstYear)}/tahun)`
+      : `${res.domain.name} (estimasi ${formatRupiah(res.domainFirstYear)}/tahun)`
     : 'Menggunakan domain sendiri (Rp0)';
 
   const hostingLabel = res.hosting
     ? res.hostingFirstYear === 0
-      ? `${res.hosting.name} (Gratis Rp0)`
-      : `${res.hosting.name} (${formatRupiah(res.hostingFirstYear)}/tahun)`
+      ? `${res.hosting.name} (Gratis Rp0, tanpa cPanel)`
+      : `${res.hosting.name} (estimasi ${formatRupiah(res.hostingFirstYear)}/tahun)`
     : 'Menggunakan hosting sendiri (Rp0)';
 
   const lines: string[] = [
@@ -184,7 +187,9 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
   );
   lines.push(
     `Estimasi perpanjangan tahun berikutnya: ${
-      res.hasCustomDomainQuote ? 'Menyesuaikan tarif domain' : `${formatRupiah(res.renewalAnnualEstimate)}/tahun`
+      res.hasCustomDomainQuote
+        ? 'Menyesuaikan tarif registrar'
+        : `${formatRupiah(res.renewalAnnualEstimate)}/tahun (mengikuti tarif registrar/server yang berlaku)`
     }`
   );
   lines.push('');

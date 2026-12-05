@@ -31,11 +31,11 @@ export const processSteps = [
   },
   {
     title: 'Revisi sesuai ketentuan',
-    text: `Setiap jasa mendapat maksimal ${revisionTerms.includedMinorRounds}x revisi minor gratis untuk merapikan teks, foto, atau detail tampilan; selebihnya dikenakan biaya tambahan ${formatRupiah(revisionTerms.additionalMinorRevisionFee)}/putaran.`,
+    text: `Setiap jasa mendapat maksimal ${revisionTerms.includedMinorRounds} putaran revisi minor gratis (tidak mencakup penambahan fitur baru atau perubahan scope besar); revisi minor tambahan ${formatRupiah(revisionTerms.additionalMinorRevisionFee)}/putaran.`,
   },
   {
     title: 'Pelunasan dan serah terima',
-    text: 'Setelah tampilan disetujui dan pelunasan selesai, website dipublikasikan ke domain aktif lalu akses cPanel (untuk paket server cPanel) dan file website diserahkan ke Anda.',
+    text: 'Setelah tampilan disetujui dan pelunasan selesai, website dipublikasikan ke domain aktif. Akses cPanel diberikan khusus untuk paket hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
   },
 ] as const;
 
@@ -44,7 +44,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Biaya jasa pembuatan website mulai dari ${formatRupiah(Math.min(...prices))} untuk Website Mini hingga ${formatRupiah(Math.max(...prices))} untuk Paket Digital Lengkap, serta mulai ${formatRupiah(custom?.price ?? 999000)} untuk Custom Web Application sesuai lingkup fitur. Dengan domain .my.id (${formatRupiah(myIdDomain?.price ?? 39000)}/tahun) dan Cloudflare Static (Rp0), total tahun pertama Website Mini mulai ${formatRupiah((Math.min(...prices)) + (myIdDomain?.price ?? 39000))}.`,
+    a: `Biaya jasa pembuatan website sekali bayar mulai dari ${formatRupiah(Math.min(...prices))} untuk Website Mini hingga ${formatRupiah(Math.max(...prices))} untuk Paket Digital Lengkap, serta mulai ${formatRupiah(custom?.price ?? 999000)} untuk Custom Web Application sesuai lingkup fitur. Dengan estimasi domain .my.id (${formatRupiah(myIdDomain?.price ?? 39000)}/tahun) dan Cloudflare Static (Rp0), estimasi total tahun pertama Website Mini mulai ${formatRupiah((Math.min(...prices)) + (myIdDomain?.price ?? 39000))}.`,
   },
   {
     q: 'Apakah biaya website dibayar sekali atau bulanan?',
@@ -52,7 +52,7 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Harga paket hanya mencakup biaya jasa pembuatan agar Anda bebas menyesuaikan kebutuhan. Domain dibayar terpisah per tahun (mulai ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun untuk .my.id atau ${formatRupiah(comDomain?.price ?? 249000)}/tahun untuk .com). Untuk hosting, tersedia opsi Cloudflare Static Gratis (Rp0) bagi website statis, atau hosting cPanel berbayar mulai Rp199.000/tahun.`,
+    a: `Harga paket hanya mencakup biaya jasa pembuatan sekali bayar. Domain dibayar terpisah per tahun dengan estimasi mulai ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun untuk .my.id atau ${formatRupiah(comDomain?.price ?? 249000)}/tahun untuk .com (tarif perpanjangan mengikuti harga resmi registrar yang berlaku). Untuk hosting, tersedia Cloudflare Static Gratis (Rp0, tanpa cPanel) bagi website statis, atau hosting cPanel tahunan mulai Rp199.000/tahun.`,
   },
   {
     q: 'Apakah saya bisa menggunakan domain sendiri?',
@@ -64,11 +64,11 @@ export const faqs = [
   },
   {
     q: 'Apakah website menjadi milik saya?',
-    a: 'Ya. Setelah pelunasan selesai, file website dan akses cPanel (untuk paket server cPanel) diserahkan langsung kepada Anda, termasuk domain yang didaftarkan untuk usaha Anda.',
+    a: 'Ya. Setelah pelunasan selesai, file website diserahkan kepada Anda. Akses cPanel diberikan khusus apabila Anda memilih paket hosting cPanel; untuk Cloudflare Static diserahkan file website beserta pengaturan/akses layanan statis yang tersedia (tanpa cPanel).',
   },
   {
     q: 'Bagaimana jika saya tidak membeli hosting?',
-    a: 'Untuk paket website statis (Website Mini, Menu QR, Profil Usaha, Portofolio, Katalog, Kost & Rental, Booking WA Lite, dan Paket Digital Lengkap), website tetap dapat dijalankan menggunakan Cloudflare Static tanpa biaya sewa hosting (Rp0) selama Anda memiliki domain aktif. Hanya Custom Web Application berdatabase yang wajib memakai server backend.',
+    a: 'Untuk paket website statis (Website Mini, Menu QR, Profil Usaha, Portofolio, Katalog, Kost & Rental, Booking WA Lite, dan Paket Digital Lengkap), website dapat dijalankan menggunakan Cloudflare Static tanpa biaya sewa hosting (Rp0, tanpa cPanel & tanpa email bisnis) selama domain aktif. Hanya sistem dinamis seperti Custom Web Application berdatabase yang wajib memakai infrastruktur backend pendukung.',
   },
   {
     q: 'Berapa lama pengerjaan?',
@@ -76,7 +76,7 @@ export const faqs = [
   },
   {
     q: 'Berapa kali revisi gratis?',
-    a: `Setiap paket jasa maksimal ${revisionTerms.includedMinorRounds}x revisi minor gratis saat tahap peninjauan desain (penyesuaian teks, foto, atau warna). Revisi tambahan setelah kuota tersebut dikenakan biaya ${formatRupiah(revisionTerms.additionalMinorRevisionFee)} per putaran.`,
+    a: `Setiap paket jasa mendapat maksimal ${revisionTerms.includedMinorRounds} putaran revisi minor gratis saat tahap peninjauan desain (penyesuaian teks, foto, atau warna). Revisi minor tidak mencakup penambahan fitur baru atau perubahan scope besar; revisi minor tambahan dikenakan ${formatRupiah(revisionTerms.additionalMinorRevisionFee)} per putaran.`,
   },
   {
     q: 'Bagaimana jika website mengalami error?',
