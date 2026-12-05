@@ -34,6 +34,20 @@ export interface DomainHostingItem {
   readonly saving?: number;
   readonly badge?: string;
   readonly customPriceLabel?: string;
+  /** Potongan otomatis jika digabung dengan pembelian domain berbayar. */
+  readonly bundleDiscount?: number;
+}
+
+export interface ReadyBundle {
+  readonly id: string;
+  readonly name: string;
+  readonly tagline: string;
+  readonly targetNiche: string;
+  readonly normalPrice: number;
+  readonly bundlePrice: number;
+  readonly badge?: string;
+  readonly featured?: boolean;
+  readonly includes: readonly string[];
 }
 
 export const pricingMeta = {
@@ -159,8 +173,57 @@ export const pricingPackages: readonly PricingPackage[] = [
   },
 ];
 
+export const readyBundles: readonly ReadyBundle[] = [
+  {
+    id: 'RDY_PEMULA',
+    name: 'Paket Mulai Online (.my.id)',
+    tagline: 'Paling ringan buat pecah telor online tanpa biaya server tahunan.',
+    targetNiche: 'UMKM pemula, bio link usaha, kuliner rumahan',
+    normalPrice: 138000,
+    bundlePrice: 138000,
+    badge: 'DP Awal Cuma Rp69.000',
+    includes: [
+      'Jasa Website Mini siap pakai',
+      'Domain resmi .my.id aktif 1 tahun',
+      'Server Cloud Statis Gratis (Rp0/tahun) + SSL HTTPS',
+      'Tombol chat order langsung ke WhatsApp',
+    ],
+  },
+  {
+    id: 'RDY_PRO_USAHA',
+    name: 'Paket Usaha & Portofolio (.com)',
+    tagline: 'Pilihan utama kontraktor, WO, interior & studio agar langsung punya .com resmi.',
+    targetNiche: 'Kontraktor, arsitek, interior, WO, fotografi, katalog',
+    normalPrice: 498000,
+    bundlePrice: 449000,
+    badge: 'Paling Laris · Hemat Rp49.000',
+    featured: true,
+    includes: [
+      'Bebas pilih: Profil Usaha atau Website Portofolio',
+      'Domain .com atas nama klien aktif 1 tahun',
+      'Server Cloud Cepat Gratis (Rp0/tahun) + SSL HTTPS',
+      'Galeri karya/proyek + CTA konsultasi WhatsApp',
+    ],
+  },
+  {
+    id: 'RDY_KORPORAT_MAX',
+    name: 'Paket Korporat Lengkap (.com + Email)',
+    tagline: 'Terima beres untuk PT/CV, katering & EO yang butuh email @usaha.com + SEO.',
+    targetNiche: 'PT/CV, EO korporat, katering, supplier B2B',
+    normalPrice: 1147000,
+    bundlePrice: 949000,
+    badge: 'Worth It · Hemat Rp198.000',
+    includes: [
+      'Paket Digital Lengkap (Profil Premium + Maps + SEO Dasar)',
+      'Domain .com resmi aktif 1 tahun',
+      'Server Pro Unlimited + Unlimited Email Bisnis (@usaha.com)',
+      'Backup mingguan otomatis + garansi bug 14 hari',
+    ],
+  },
+];
+
 export const domainHostingOptions = {
-  note: 'Domain wajib dimiliki agar alamat website aktif (mulai Rp39.000/thn untuk .my.id, atau pakai domain milik sendiri). Untuk server: bisa pilih Server Cloud Statis Rp0 (cukup bayar domain saja, tanpa email bisnis) atau Server Berbayar cPanel untuk dapat email @namadomain.com, backup rutin, dan kapasitas besar.',
+  note: 'Bebas pilih terpisah sesuai kebutuhan: bisa kombinasikan domain mana pun (.my.id / .com / .id / .co.id) dengan Server Gratis Rp0 maupun Server Bisnis Max termahal. Pembelian Domain berbayar + Server berbayar mana pun otomatis mendapat potongan diskon bundling di kalkulator bawah.',
   domains: [
     {
       id: 'DOM_MY_ID',
@@ -180,10 +243,17 @@ export const domainHostingOptions = {
     },
     {
       id: 'DOM_ID',
-      name: 'Domain .id / .co.id',
+      name: 'Domain .id',
+      price: 299000,
+      billing: 'per tahun',
+      description: 'Ekstensi singkat resmi Indonesia untuk studio kreatif, brand lokal, WO, dan agensi.',
+    },
+    {
+      id: 'DOM_CO_ID',
+      name: 'Domain .co.id',
       price: 349000,
       billing: 'per tahun',
-      description: 'Ekstensi resmi Indonesia untuk kredibilitas PT/CV, kontraktor, dan kebutuhan tender (.co.id butuh legalitas).',
+      description: 'Khusus badan usaha PT/CV resmi untuk kredibilitas korporat & tender (butuh dokumen legalitas).',
     },
     {
       id: 'DOM_CUSTOM',
@@ -201,50 +271,70 @@ export const domainHostingOptions = {
       price: 0,
       billing: 'per tahun',
       customPriceLabel: 'Gratis (Rp0)',
-      badge: 'Khusus Web Statis · Tanpa Email Bisnis',
-      description: 'SSL HTTPS + CDN cepat untuk profil/katalog statis. Cukup bayar domain saja, namun tanpa email @namadomain.com, tanpa cPanel, tanpa backup otomatis, dan tidak support database.',
+      badge: 'Web Statis · Tanpa Email Bisnis',
+      description: 'SSL HTTPS + CDN cepat untuk profil/katalog statis. Cukup bayar domain saja; tanpa email @usaha.com, tanpa cPanel, tanpa backup otomatis.',
+    },
+    {
+      id: 'HOST_STARTER',
+      name: 'Server Starter cPanel',
+      price: 199000,
+      billing: 'per tahun',
+      bundleDiscount: 29000,
+      description: 'Kapasitas 1 GB cPanel + 2 akun Email Bisnis (@usaha.com) & SSL untuk landing page sederhana.',
     },
     {
       id: 'HOST_MEDIUM',
-      name: 'Server cPanel Medium + Email',
+      name: 'Server cPanel Medium',
       price: 349000,
       billing: 'per tahun',
-      description: 'Dapat cPanel, hingga 10 akun Email Bisnis (@usaha.com), kapasitas sedang untuk foto produk, serta backup bulanan.',
+      bundleDiscount: 49000,
+      description: 'Kapasitas sedang, hingga 10 akun Email Bisnis (@usaha.com), SSL aktif, serta backup bulanan.',
     },
     {
       id: 'HOST_PRO',
-      name: 'Server Pro Bisnis + Unlimited Email',
+      name: 'Server Pro Unlimited',
       price: 399000,
       billing: 'per tahun',
-      badge: 'Cuma +Rp50rb · Benefit Terlengkap',
-      description: 'Unlimited Email Bisnis (@usaha.com), kapasitas 2x lebih lega untuk foto HD, akses Node.js/database, kecepatan ekstra saat trafik iklan, plus backup mingguan otomatis.',
+      bundleDiscount: 99000,
+      badge: 'Cuma +Rp50rb dari Medium · Terlaris',
+      description: 'Unlimited Email Bisnis (@usaha.com), ruang lega untuk foto HD/katalog, Node.js ready, cepat saat trafik iklan, plus backup mingguan.',
+    },
+    {
+      id: 'HOST_MAX',
+      name: 'Server Bisnis Max Prioritas',
+      price: 599000,
+      billing: 'per tahun',
+      bundleDiscount: 120000,
+      badge: 'Performa Tertinggi · Backup Harian',
+      description: 'Resource Cloud tertinggi untuk portal custom, trafik ramai, keamanan ekstra Monarx, Unlimited Email, prioritas teknis, & backup harian.',
     },
   ] as readonly DomainHostingItem[],
   bundling: [
     {
       id: 'BND_MY_ID_FREE',
-      name: 'Paket Hemat (.my.id + Server Gratis)',
+      name: '.my.id + Server Cloud Gratis',
       price: 39000,
       billing: 'per tahun',
-      badge: 'Bayar Domain Saja · Web Statis',
-      description: 'Paling ringan buat mulai cepat: website statis langsung online pakai domain .my.id tanpa biaya server tahunan (tanpa email bisnis).',
-    },
-    {
-      id: 'BND_COM_MED',
-      name: 'Bundling .com + Medium cPanel',
-      price: 529000,
-      billing: 'per tahun',
-      saving: 69000,
-      description: 'Alamat .com + cPanel + 10 Email Bisnis @usaha.com & backup bulanan (satuan Rp598.000).',
+      badge: 'Bayar Domain Saja',
+      description: 'Solusi paling hemat: domain .my.id aktif setahun + server statis cepat Rp0.',
     },
     {
       id: 'BND_COM_PRO',
-      name: 'Bundling .com + Pro Bisnis + Unlimited Email',
+      name: '.com + Server Pro Unlimited',
       price: 549000,
       billing: 'per tahun',
       saving: 99000,
-      badge: 'Paling Worth It · +Rp20rb saja',
-      description: 'Cuma nambah Rp20.000/thn dari Medium, langsung dapat .com + Server Pro 2x lega + Unlimited Email Bisnis + backup mingguan & SSL.',
+      badge: 'Paling Worth It (Satuan Rp648rb)',
+      description: 'Favorit UMKM serius: domain .com + Server Pro Unlimited Email + backup mingguan.',
+    },
+    {
+      id: 'BND_COM_MAX',
+      name: '.com + Server Bisnis Max (Termahal)',
+      price: 728000,
+      billing: 'per tahun',
+      saving: 120000,
+      badge: 'Paket Sultan / Korporat (Satuan Rp848rb)',
+      description: 'Kombinasi domain .com + Server Bisnis Max resource tertinggi, backup harian & support prioritas.',
     },
   ] as readonly DomainHostingItem[],
 } as const;
