@@ -137,12 +137,13 @@
 
 @utility section-stage {
   scroll-margin-top: 4rem;
+  min-height: calc(100svh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   @media (min-width: 1024px) {
     scroll-margin-top: 4.5rem;
     min-height: calc(100dvh - 4.5rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
   }
 }
 

@@ -17,16 +17,24 @@ const demos = {
   'custom-app': lazy(() => import('./pages/demos/CustomApp')),
 };
 
+function scrollToHashTarget(hash: string, smooth: boolean) {
+  const id = hash.replace(/^#/, '');
+  const target = document.getElementById(id);
+  if (!target) return;
+  const header = document.querySelector('header');
+  const offset = header ? header.getBoundingClientRect().height : window.innerWidth >= 1024 ? 72 : 64;
+  const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - offset));
+  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+}
+
 function ScrollManager() {
   const location = useLocation();
   const isFirst = useRef(true);
 
   useEffect(() => {
     if (location.hash) {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: isFirst.current ? 'auto' : 'smooth', block: 'start' });
-      }
+      const smooth = !isFirst.current;
+      window.requestAnimationFrame(() => scrollToHashTarget(location.hash, smooth));
       isFirst.current = false;
       return;
     }

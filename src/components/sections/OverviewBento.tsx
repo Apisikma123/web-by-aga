@@ -52,9 +52,9 @@ export function OverviewBento() {
   const activeScene = scenes.find((s) => s.id === scene) ?? scenes[0]!;
 
   return (
-    <section className="section-stage overflow-x-clip border-b border-line bg-mist py-12 sm:py-16">
+    <section className="section-stage overflow-x-clip border-b border-line bg-mist py-8 sm:py-10">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Left: Value propositions & Trust commitments */}
           <div className="scroll-bento-left lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-accent">

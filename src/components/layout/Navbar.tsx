@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { navLinks, siteConfig, waMessages } from '../../config/site';
 import { useDisclosure } from '../../hooks/useDisclosure';
 import { Container } from '../ui/Container';
@@ -49,8 +49,32 @@ export function Logo({ light = false }: { light?: boolean }) {
 
 export function Navbar() {
   const menu = useDisclosure();
+  const location = useLocation();
   const ribbonRef = useRef<HTMLDivElement>(null);
   const [activeTo, setActiveTo] = useState<string>('/');
+
+  const handleNavClick = (to: string, e: MouseEvent<HTMLAnchorElement>) => {
+    setActiveTo(to);
+    menu.close();
+    if (location.pathname !== '/') return;
+    if (to === '/') {
+      e.preventDefault();
+      window.history.pushState(null, '', '/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const hashIdx = to.indexOf('#');
+    if (hashIdx === -1) return;
+    const id = to.slice(hashIdx + 1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    window.history.pushState(null, '', `/#${id}`);
+    const header = document.querySelector('header');
+    const offset = header ? header.getBoundingClientRect().height : window.innerWidth >= 1024 ? 72 : 64;
+    const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - offset));
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const el = ribbonRef.current;
@@ -110,7 +134,7 @@ export function Navbar() {
       />
 
       <Container className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
-        <Link to="/" onClick={() => { setActiveTo('/'); menu.close(); }}>
+        <Link to="/" onClick={(e) => handleNavClick('/', e)}>
           <Logo light />
         </Link>
 
@@ -122,7 +146,7 @@ export function Navbar() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    onClick={() => setActiveTo(l.to)}
+                    onClick={(e) => handleNavClick(l.to, e)}
                     aria-current={isActive ? 'location' : undefined}
                     className={`inline-flex min-h-8 items-center rounded-full px-2.5 transition-base xl:px-3 ${
                       isActive
@@ -180,8 +204,10 @@ export function Navbar() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    onClick={menu.close}
-                    className="flex min-h-13 items-center text-base font-semibold text-white/90 hover:text-[#e7c37e]"
+                    onClick={(e) => handleNavClick(l.to, e)}
+                    className={`flex min-h-11 items-center text-sm font-semibold transition-base ${
+                      activeTo === l.to ? 'text-[#e7c37e]' : 'text-white/90 hover:text-[#e7c37e]'
+                    }`}
                   >
                     {l.label}
                   </Link>

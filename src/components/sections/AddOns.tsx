@@ -23,27 +23,26 @@ const addonIconMap: Record<string, PhosphorIcon> = {
 
 export function AddOns() {
   return (
-    <section id="add-on" className="section-stage overflow-x-clip border-b border-line bg-paper py-12 sm:py-16">
+    <section id="add-on" className="section-stage overflow-x-clip border-b border-line bg-paper py-6 sm:py-8">
       <Container>
-        <div className="rounded-3xl border border-line bg-mist p-6 sm:p-8 lg:p-10">
+        <div className="rounded-3xl border border-line bg-mist p-5 sm:p-7">
           <div className="max-w-2xl">
-            <h2 className="font-display text-balance text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
+            <h2 className="font-display text-balance text-xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
               Layanan tambahan, hanya jika dibutuhkan.
             </h2>
-            <p className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-ink-muted sm:text-base">
-              Semua add-on bersifat opsional dan tidak wajib dibeli di awal. Website dari paket mana pun tetap berfungsi
-              lengkap tanpa add-on.
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Semua add-on bersifat opsional dan tidak wajib dibeli di awal. Website tetap berfungsi lengkap tanpa add-on.
             </p>
           </div>
 
-          <SnapCarousel label="Layanan tambahan opsional" count={pricingAddons.length} className="mt-6">
+          <SnapCarousel label="Layanan tambahan opsional" count={pricingAddons.length} className="mt-5">
             {pricingAddons.map((a) => {
               const featured = a.id === 'ADD_SERVER_CARE';
               const Icon = addonIconMap[a.id] ?? ShieldCheck;
               return (
                 <article
                   key={a.id}
-                  className={`flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-2xl p-5 sm:w-[48%] lg:w-[calc(33.333%-11px)] ${
+                  className={`flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-2xl p-4 sm:w-[48%] sm:p-5 lg:w-[calc(33.333%-11px)] ${
                     featured
                       ? 'bg-forest text-white'
                       : 'border border-line bg-white text-ink'
@@ -59,12 +58,12 @@ export function AddOns() {
                         </span>
                       </p>
                     </div>
-                    <h3 className="mt-4 text-base font-bold tracking-tight">{a.name}</h3>
-                    <p className={`mt-1.5 text-xs leading-relaxed sm:text-sm ${featured ? 'text-white/90' : 'text-ink'}`}>
+                    <h3 className="mt-3 text-base font-bold tracking-tight">{a.name}</h3>
+                    <p className={`mt-1 text-xs leading-relaxed ${featured ? 'text-white/90' : 'text-ink'}`}>
                       {a.description}
                     </p>
                   </div>
-                  <p className={`mt-4 border-t pt-3 text-xs leading-relaxed ${featured ? 'border-white/15 text-white/75' : 'border-line text-ink-muted'}`}>
+                  <p className={`mt-3 border-t pt-2.5 text-[11px] leading-relaxed ${featured ? 'border-white/15 text-white/75' : 'border-line text-ink-muted'}`}>
                     {a.note}
                   </p>
                 </article>

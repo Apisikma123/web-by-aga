@@ -21,12 +21,15 @@ export function SnapCarousel({
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(count > 1);
+  const [overflows, setOverflows] = useState(count > 1);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const syncScrollState = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
     const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const hasOverflow = maxScroll > 8;
+    setOverflows(hasOverflow);
     setCanPrev(el.scrollLeft > 8);
     setCanNext(el.scrollLeft < maxScroll - 8);
     const firstItem = el.firstElementChild as HTMLElement | null;
@@ -85,15 +88,15 @@ export function SnapCarousel({
       <div
         ref={trackRef}
         tabIndex={0}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 focus-visible:outline-2"
+        className="no-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth pb-1 focus-visible:outline-2 sm:gap-4"
       >
         {children}
       </div>
 
-      {count > 1 && (
-        <div className="mt-4 flex items-center justify-between gap-4">
+      {overflows && count > 1 && (
+        <div className="mt-3 flex items-center justify-between gap-4">
           <p className={`text-xs font-semibold tabular-nums ${dark ? 'text-white/75' : 'text-ink-muted'}`}>
-            Geser atau klik panah · Slide {Math.min(activeIndex + 1, count)} / {count}
+            Geser · {Math.min(activeIndex + 1, count)} / {count}
           </p>
 
           <div className="flex items-center gap-2">
@@ -102,7 +105,7 @@ export function SnapCarousel({
               onClick={() => slideBy(-1)}
               disabled={!canPrev}
               aria-label={`Sebelumnya di ${label}`}
-              className={`grid size-10 place-items-center rounded-full border transition-base active:scale-[0.96] disabled:cursor-not-allowed ${btnBase}`}
+              className={`grid size-9 place-items-center rounded-full border transition-base active:scale-[0.96] disabled:cursor-not-allowed ${btnBase}`}
             >
               <ChevronLeft className="size-4" aria-hidden="true" />
             </button>
@@ -111,7 +114,7 @@ export function SnapCarousel({
               onClick={() => slideBy(1)}
               disabled={!canNext}
               aria-label={`Berikutnya di ${label}`}
-              className={`grid size-10 place-items-center rounded-full border transition-base active:scale-[0.96] disabled:cursor-not-allowed ${btnBase}`}
+              className={`grid size-9 place-items-center rounded-full border transition-base active:scale-[0.96] disabled:cursor-not-allowed ${btnBase}`}
             >
               <ChevronRight className="size-4" aria-hidden="true" />
             </button>

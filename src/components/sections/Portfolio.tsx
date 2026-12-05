@@ -13,9 +13,9 @@ const packageById = new Map(pricingPackages.map((p) => [p.id, p]));
 
 const filters: readonly { id: DemoFilter; label: string }[] = [
   { id: 'all', label: 'Semua' },
-  { id: 'start', label: 'Mini, Profil & Portofolio' },
-  { id: 'sell', label: 'Menu QR, Katalog & Booking' },
-  { id: 'complete', label: 'Paket Lengkap' },
+  { id: 'start', label: 'Mini & Profil' },
+  { id: 'sell', label: 'Menu, Katalog & Booking' },
+  { id: 'complete', label: 'Lengkap' },
   { id: 'custom', label: 'Custom App' },
 ];
 
@@ -25,35 +25,37 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   return (
     <article
       data-demo-idx={idx}
-      className={`group relative flex w-[88%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl sm:w-[72%] lg:w-[calc(50%-8px)] ${item.tone}`}
+      className={`group relative flex w-[88%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl sm:w-[70%] lg:w-[calc(50%-8px)] ${item.tone}`}
     >
-      <div className="flex flex-col gap-2.5 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-2">
-          {pkg && (
-            <span className="inline-flex items-center rounded-full bg-white/92 px-3 py-1 text-[11px] font-bold tracking-tight text-navy shadow-xs">
-              {pkg.name} · {priceLabel(pkg)}
-            </span>
-          )}
-          <span className="text-xs font-medium opacity-80">{item.category}</span>
+      <div className="flex flex-col gap-1.5 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {pkg && (
+              <span className="inline-flex items-center rounded-full bg-white/92 px-2.5 py-0.5 text-[11px] font-bold tracking-tight text-navy shadow-xs">
+                {pkg.name} · {priceLabel(pkg)}
+              </span>
+            )}
+            <span className="text-[11px] font-medium opacity-80">{item.category}</span>
+          </div>
+          <Link
+            to={item.demoPath}
+            className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-navy transition-base after:absolute after:inset-0 group-hover:gap-2"
+          >
+            Lihat Demo
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            <span className="sr-only">{item.brand}</span>
+          </Link>
         </div>
-        <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{item.brand}</h3>
-        <p className="line-clamp-2 max-w-md text-sm leading-relaxed opacity-90">{item.summary}</p>
-        <Link
-          to={item.demoPath}
-          className="mt-1 inline-flex min-h-10 w-fit items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-navy transition-base after:absolute after:inset-0 group-hover:gap-2.5 sm:text-sm"
-        >
-          Lihat Demo
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-          <span className="sr-only">{item.brand}</span>
-        </Link>
+        <h3 className="text-lg font-bold tracking-tight sm:text-xl">{item.brand}</h3>
+        <p className="line-clamp-2 max-w-lg text-xs leading-relaxed opacity-90 sm:text-[13px]">{item.summary}</p>
       </div>
 
-      <div className="relative mt-auto px-5 sm:px-6">
-        <div className="relative pb-5 transition-base group-hover:-translate-y-1">
-          <div className="w-[84%]">
+      <div className="relative mt-auto px-4 sm:px-5">
+        <div className="relative mx-auto max-w-[390px] pb-3 transition-base group-hover:-translate-y-1">
+          <div className="w-[82%]">
             <BrowserFrame src={item.desktopImage} alt={`Tampilan desktop demo ${item.brand}`} />
           </div>
-          <div className="absolute bottom-2.5 right-0 w-[23%] sm:bottom-3">
+          <div className="absolute bottom-2 right-0 w-[22%]">
             <PhoneFrame src={item.mobileImage} alt={`Tampilan mobile demo ${item.brand}`} />
           </div>
         </div>
@@ -71,23 +73,28 @@ export function Portfolio() {
       : portfolioItems.filter((item) => packageById.get(item.packageId)?.group === filter);
 
   return (
-    <section id="contoh" className="section-stage overflow-x-clip border-b border-line py-12 sm:py-16">
+    <section id="contoh" className="section-stage overflow-x-clip border-b border-line py-6 sm:py-8">
       <Container>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="inline-flex rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-forest">
-              Demo Konsep Interaktif
-            </p>
-            <h2 className="font-display mt-2.5 text-balance text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-bold text-forest">
+                Demo Konsep Interaktif
+              </span>
+            </div>
+            <h2 className="font-display mt-1.5 text-balance text-xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
               Contoh Konsep Website untuk Setiap Paket.
             </h2>
-            <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-ink-muted sm:text-base">
-              Seluruh contoh di bagian ini adalah <strong>Demo Konsep</strong> buatan Web by Aga untuk melihat tampilan
-              desktop, mobile, dan alur fitur tiap paket sebelum memesan.
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Simulasi tampilan desktop & mobile tiap paket buatan Web by Aga sebelum memesan.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter contoh berdasarkan kelompok paket">
+          <div
+            className="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5 lg:flex-wrap lg:overflow-visible"
+            role="tablist"
+            aria-label="Filter contoh berdasarkan kelompok paket"
+          >
             {filters.map((f) => {
               const active = filter === f.id;
               const count =
@@ -101,7 +108,7 @@ export function Portfolio() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-base ${
+                  className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-base ${
                     active
                       ? 'bg-forest text-white shadow-soft'
                       : 'border border-line bg-white text-ink-muted hover:border-forest hover:text-ink'
@@ -125,7 +132,7 @@ export function Portfolio() {
           label="Demo konsep website"
           count={visibleItems.length}
           resetKey={filter}
-          className="mt-6"
+          className="mt-4"
         >
           {visibleItems.map((item, i) => (
             <DemoCard key={item.slug} item={item} idx={i} />
