@@ -147,6 +147,17 @@
   }
 }
 
+.studio-grain {
+  background-image: radial-gradient(rgba(10, 52, 63, 0.55) 0.55px, transparent 0.55px);
+  background-size: 4px 4px;
+}
+
+.card-gallery {
+  box-shadow:
+    0 1px 2px rgb(10 52 63 / 0.05),
+    0 18px 38px -24px rgb(10 52 63 / 0.24);
+}
+
 /* Pure-CSS GPU Hero Idle (0 KB JS, 0ms TBT, 60/120fps instant on First Paint) */
 @media (prefers-reduced-motion: no-preference) {
   .hero-idle-breathe {

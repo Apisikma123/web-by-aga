@@ -10,10 +10,14 @@ export function Faq() {
   const rightFaqs = faqs.slice(half);
 
   const renderItem = (f: (typeof faqs)[number]) => (
-    <details key={f.q} name="faq" className="group border-b border-line">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2.5 text-left text-[13px] font-semibold tracking-tight text-ink sm:text-sm [&::-webkit-details-marker]:hidden">
+    <details
+      key={f.q}
+      name="faq"
+      className="group border-b border-forest/12 transition-base open:border-l-2 open:border-l-forest open:pl-3"
+    >
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2.5 text-left text-[13px] font-semibold tracking-tight text-ink transition-base hover:text-forest sm:text-sm [&::-webkit-details-marker]:hidden">
         <span>{f.q}</span>
-        <span className="grid size-7 shrink-0 place-items-center rounded-full border border-line transition-base group-open:rotate-45 group-open:border-forest group-open:bg-forest group-open:text-white">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full border border-forest/20 bg-white text-forest transition-base group-open:rotate-45 group-open:border-forest group-open:bg-forest group-open:text-lime">
           <Plus className="size-3.5" aria-hidden="true" />
         </span>
       </summary>
@@ -22,15 +26,15 @@ export function Faq() {
   );
 
   return (
-    <section id="faq" className="section-stage overflow-x-clip py-6 sm:py-8">
+    <section id="faq" className="section-stage overflow-x-clip bg-paper py-6 sm:py-8">
       <Container>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-forest/12 pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <h2 className="font-display text-balance text-xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
-              Pertanyaan yang sering ditanyakan.
+            <h2 className="font-grotesk text-balance text-xl font-medium leading-[1.12] tracking-[-0.03em] text-ink sm:text-3xl">
+              Pertanyaan yang <span className="italic text-forest">sering ditanyakan.</span>
             </h2>
             <p className="mt-1 text-xs text-ink-muted sm:text-sm">
-              Jawaban singkat mengenai biaya, domain, hosting, revisi, dan akses cPanel.
+              Jawaban langsung soal biaya, domain, hosting, revisi maksimal 2x, dan penyerahan cPanel.
             </p>
           </div>
 
@@ -64,11 +68,11 @@ export function Faq() {
           </div>
         </div>
 
-        <div className="mt-5 grid gap-x-8 lg:grid-cols-2">
-          <div className={`border-t border-line ${mobileGroup === 'biaya' ? 'block' : 'hidden lg:block'}`}>
+        <div className="mt-4 grid gap-x-8 lg:grid-cols-2">
+          <div className={`border-t border-forest/12 ${mobileGroup === 'biaya' ? 'block' : 'hidden lg:block'}`}>
             {leftFaqs.map(renderItem)}
           </div>
-          <div className={`border-t border-line ${mobileGroup === 'proses' ? 'block' : 'hidden lg:block'}`}>
+          <div className={`border-t border-forest/12 ${mobileGroup === 'proses' ? 'block' : 'hidden lg:block'}`}>
             {rightFaqs.map(renderItem)}
           </div>
         </div>

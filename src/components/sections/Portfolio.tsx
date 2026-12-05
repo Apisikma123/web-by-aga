@@ -25,7 +25,7 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   return (
     <article
       data-demo-idx={idx}
-      className={`group relative flex w-[88%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl sm:w-[70%] lg:w-[calc(50%-8px)] ${item.tone}`}
+      className={`group relative flex w-[88%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[1.5rem] ring-1 ring-white/12 transition-base hover:ring-[#e7c37e]/45 sm:w-[70%] lg:w-[calc(50%-8px)] ${item.tone}`}
     >
       <div className="flex flex-col gap-1.5 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -39,23 +39,23 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
           </div>
           <Link
             to={item.demoPath}
-            className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-navy transition-base after:absolute after:inset-0 group-hover:gap-2"
+            className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-navy shadow-soft transition-base after:absolute after:inset-0 group-hover:bg-[#e7c37e] group-hover:gap-2"
           >
             Lihat Demo
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
             <span className="sr-only">{item.brand}</span>
           </Link>
         </div>
-        <h3 className="text-lg font-bold tracking-tight sm:text-xl">{item.brand}</h3>
-        <p className="line-clamp-2 max-w-lg text-xs leading-relaxed opacity-90 sm:text-[13px]">{item.summary}</p>
+        <h3 className="font-grotesk text-lg font-semibold tracking-[-0.02em] sm:text-xl">{item.brand}</h3>
+        <p className="line-clamp-2 max-w-lg text-xs leading-relaxed opacity-88 sm:text-[13px]">{item.summary}</p>
       </div>
 
       <div className="relative mt-auto px-4 sm:px-5">
-        <div className="relative mx-auto max-w-[390px] pb-3 transition-base group-hover:-translate-y-1">
-          <div className="w-[82%]">
+        <div className="relative mx-auto max-w-[390px] pb-3.5 transition-base duration-500 group-hover:-translate-y-1.5">
+          <div className="w-[82%] transition-base duration-500 group-hover:scale-[1.015]">
             <BrowserFrame src={item.desktopImage} alt={`Tampilan desktop demo ${item.brand}`} />
           </div>
-          <div className="absolute bottom-2 right-0 w-[22%]">
+          <div className="absolute bottom-2 right-0 w-[22%] transition-base duration-500 group-hover:-translate-y-1 group-hover:rotate-[1.5deg]">
             <PhoneFrame src={item.mobileImage} alt={`Tampilan mobile demo ${item.brand}`} />
           </div>
         </div>
@@ -73,20 +73,27 @@ export function Portfolio() {
       : portfolioItems.filter((item) => packageById.get(item.packageId)?.group === filter);
 
   return (
-    <section id="contoh" className="section-stage overflow-x-clip border-b border-line py-6 sm:py-8">
-      <Container>
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+    <section
+      id="contoh"
+      className="section-stage relative overflow-x-clip border-b border-white/10 bg-[#06181e] py-6 text-white sm:py-8"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(22,96,115,0.34),transparent_48%),radial-gradient(circle_at_84%_82%,rgba(231,195,126,0.12),transparent_44%)]"
+      />
+
+      <Container className="relative z-10">
+        <div className="flex flex-col gap-3 border-b border-white/12 pb-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-bold text-forest">
-                Demo Konsep Interaktif
-              </span>
-            </div>
-            <h2 className="font-display mt-1.5 text-balance text-xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
-              Contoh Konsep Website untuk Setiap Paket.
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e7c37e]/35 bg-[#e7c37e]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#e7c37e]">
+              <span className="size-1.5 rounded-full bg-[#e7c37e]" aria-hidden="true" />
+              Demo Konsep Interaktif
+            </span>
+            <h2 className="font-grotesk mt-2 text-balance text-xl font-medium leading-[1.12] tracking-[-0.03em] text-white sm:text-3xl">
+              Eksplorasi <em className="not-italic text-[#e7c37e]">konsep live</em> untuk setiap paket.
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Simulasi tampilan desktop & mobile tiap paket buatan Web by Aga sebelum memesan.
+            <p className="mt-1 text-xs leading-relaxed text-white/70 sm:text-sm">
+              Buka simulasi desktop & mobile langsung di browser untuk merasakan alur paket sebelum memesan.
             </p>
           </div>
 
@@ -110,14 +117,14 @@ export function Portfolio() {
                   onClick={() => setFilter(f.id)}
                   className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-base ${
                     active
-                      ? 'bg-forest text-white shadow-soft'
-                      : 'border border-line bg-white text-ink-muted hover:border-forest hover:text-ink'
+                      ? 'bg-[#e7c37e] text-[#06181e] shadow-soft'
+                      : 'border border-white/15 bg-white/[0.05] text-white/80 hover:border-[#e7c37e]/50 hover:text-white'
                   }`}
                 >
                   <span>{f.label}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-                      active ? 'bg-white/18 text-lime' : 'bg-mist text-forest'
+                      active ? 'bg-[#06181e]/15 text-[#06181e]' : 'bg-white/10 text-[#e7c37e]'
                     }`}
                   >
                     {count}
@@ -132,6 +139,7 @@ export function Portfolio() {
           label="Demo konsep website"
           count={visibleItems.length}
           resetKey={filter}
+          dark
           className="mt-4"
         >
           {visibleItems.map((item, i) => (
