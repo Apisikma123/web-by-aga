@@ -150,6 +150,15 @@ export interface RealProject {
 
 export const realProjects: readonly RealProject[] = [
   {
+    id: 'fastclean',
+    title: 'Fastclean Cleaning Service',
+    category: 'Website Bisnis',
+    summary:
+      'Website profil dan pemesanan layanan cleaning service panggilan di Semarang dan sekitarnya untuk rumah, kost, apartemen, hingga perkantoran dengan tombol WhatsApp langsung.',
+    image: '/images/projects/fastclean.webp',
+    liveUrl: 'https://fastclean.my.id/',
+  },
+  {
     id: 'pratama-tehnik',
     title: 'Pratama Tehnik Service',
     category: 'Website Bisnis',
