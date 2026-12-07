@@ -105,7 +105,9 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
   const firstYearTotal = serviceTotal + annualFirstYearNet;
 
   // Estimasi perpanjangan tahun berikutnya (tanpa biaya jasa web & tanpa diskon tahun pertama)
-  const renewalAnnualEstimate = domainFirstYear + hostingFirstYear;
+  const domainRenewal = domain?.renewalPrice ?? domainFirstYear;
+  const hostingRenewal = hosting?.renewalPrice ?? hostingFirstYear;
+  const renewalAnnualEstimate = domainRenewal + hostingRenewal;
 
   let backendWarning: string | null = null;
   if (pkg.requiresBackend) {

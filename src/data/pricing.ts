@@ -29,6 +29,8 @@ export interface DomainHostingItem {
   readonly id: string;
   readonly name: string;
   readonly price: number;
+  /** Estimasi tarif perpanjangan tahun ke-2+ jika berbeda dari promo tahun pertama. */
+  readonly renewalPrice?: number;
   readonly billing: 'per tahun';
   readonly description: string;
   readonly saving?: number;
@@ -173,33 +175,37 @@ export const domainHostingOptions = {
     {
       id: 'DOM_MY_ID',
       name: 'Domain .my.id',
-      price: 59000,
+      price: 39000,
+      renewalPrice: 59000,
       billing: 'per tahun',
-      description: 'Ekstensi ekonomis Indonesia untuk mulai online, katalog ringkas, atau halaman profil usaha.',
+      badge: 'Promo Tahun Ke-1',
+      description: 'Ekstensi ekonomis untuk mulai online (tahun ke-1 Rp39.000; estimasi perpanjangan thn ke-2 Rp59.000).',
+    },
+    {
+      id: 'DOM_COM',
+      name: 'Domain .com',
+      price: 249000,
+      renewalPrice: 279000,
+      billing: 'per tahun',
+      badge: 'Paling Masuk Akal untuk Bisnis',
+      description: 'Ekstensi komersial paling familier; lebih hemat dari .id & .co.id (estimasi perpanjangan thn ke-2 Rp279.000).',
     },
     {
       id: 'DOM_ID',
       name: 'Domain .id',
-      price: 249000,
+      price: 269000,
+      renewalPrice: 299000,
       billing: 'per tahun',
-      badge: 'Paling Masuk Akal untuk Bisnis',
-      description: 'Ekstensi identitas Indonesia profesional tanpa syarat PT/CV; hemat Rp80.000 dari .co.id dan Rp100.000 dari .com.',
+      description: 'Ekstensi identitas Indonesia singkat untuk brand lokal (estimasi perpanjangan thn ke-2 Rp299.000).',
     },
     {
       id: 'DOM_CO_ID',
       name: 'Domain .co.id',
       price: 329000,
+      renewalPrice: 349000,
       billing: 'per tahun',
-      badge: 'Wajib PT/CV · Dekat Harga .com',
-      description: 'Ekstensi perusahaan berbadan hukum (wajib dokumen PT/CV); selisih tipis Rp20.000 dari .com.',
-    },
-    {
-      id: 'DOM_COM',
-      name: 'Domain .com',
-      price: 349000,
-      billing: 'per tahun',
-      badge: 'Ekstensi Global Premium',
-      description: 'Ekstensi komersial global yang paling familier untuk brand nasional maupun internasional.',
+      badge: 'Wajib dokumen badan usaha',
+      description: 'Ekstensi perusahaan berbadan hukum PT/CV (estimasi perpanjangan thn ke-2 Rp349.000).',
     },
     {
       id: 'DOM_CUSTOM',
@@ -264,25 +270,25 @@ export const domainHostingOptions = {
     {
       id: 'BND_MY_ID_FREE',
       name: 'Paket Mulai Online (Web Mini + .my.id + Cloudflare Static)',
-      price: 158000,
+      price: 138000,
       billing: 'per tahun',
-      description: 'Bundling terima beres tahun ke-1: jasa Website Mini Rp99.000 (1x bayar, DP 50% Rp49.500) + domain .my.id Rp59.000/thn (dibayar terpisah sebelum aktivasi) + Cloudflare Static Rp0.',
+      description: 'Bundling terima beres tahun ke-1: jasa Website Mini Rp99.000 (1x bayar, DP 50% Rp49.500) + domain .my.id promo thn ke-1 Rp39.000 (perpanjangan est. Rp59.000/thn) + Cloudflare Static Rp0.',
     },
     {
       id: 'BND_COM_PRO',
       name: 'Domain .com + Server Pro cPanel',
-      price: 649000,
+      price: 549000,
       billing: 'per tahun',
       saving: 99000,
-      description: 'Potongan bundling tahun pertama Rp99.000 dari estimasi satuan Rp748.000 (termasuk email bisnis & akses cPanel sesuai ketentuan provider).',
+      description: 'Potongan bundling tahun pertama Rp99.000 dari estimasi satuan Rp648.000 (termasuk email bisnis & akses cPanel sesuai ketentuan provider).',
     },
     {
       id: 'BND_COM_MAX',
       name: 'Domain .com + Server Bisnis Max',
-      price: 828000,
+      price: 728000,
       billing: 'per tahun',
       saving: 120000,
-      description: 'Potongan bundling tahun pertama Rp120.000 dari estimasi satuan Rp948.000 untuk kebutuhan resource cloud prioritas & cPanel.',
+      description: 'Potongan bundling tahun pertama Rp120.000 dari estimasi satuan Rp848.000 untuk kebutuhan resource cloud prioritas & cPanel.',
     },
   ] as readonly DomainHostingItem[],
 } as const;
