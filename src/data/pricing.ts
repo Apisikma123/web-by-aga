@@ -173,23 +173,25 @@ export const domainHostingOptions = {
     {
       id: 'DOM_MY_ID',
       name: 'Domain .my.id',
-      price: 39000,
+      price: 59000,
       billing: 'per tahun',
-      description: 'Ekstensi ekonomis Indonesia untuk UMKM pemula, katalog ringkas, atau halaman profil usaha.',
+      description: 'Ekstensi ekonomis Indonesia untuk mulai online, katalog ringkas, atau halaman profil usaha.',
     },
     {
       id: 'DOM_COM',
       name: 'Domain .com',
       price: 249000,
       billing: 'per tahun',
-      description: 'Ekstensi komersial umum yang paling familier bagi pelanggan bisnis dan ritel.',
+      badge: 'Paling Masuk Akal untuk Bisnis',
+      description: 'Ekstensi komersial paling familier; hemat Rp80.000 dibanding .id dan Rp100.000 dibanding .co.id.',
     },
     {
       id: 'DOM_ID',
       name: 'Domain .id',
-      price: 299000,
+      price: 329000,
       billing: 'per tahun',
-      description: 'Ekstensi identitas Indonesia yang singkat untuk brand lokal, studio, dan penyedia jasa.',
+      badge: 'Selisih Rp20rb dari .co.id',
+      description: 'Ekstensi identitas Indonesia singkat untuk brand lokal; hanya selisih Rp20.000 dari .co.id.',
     },
     {
       id: 'DOM_CO_ID',
@@ -262,9 +264,9 @@ export const domainHostingOptions = {
     {
       id: 'BND_MY_ID_FREE',
       name: 'Paket Mulai Online (Web Mini + .my.id + Cloudflare Static)',
-      price: 138000,
+      price: 158000,
       billing: 'per tahun',
-      description: 'Bundling terima beres tahun ke-1: jasa Website Mini Rp99.000 (1x bayar, DP 50% Rp49.500) + domain .my.id Rp39.000/thn (dibayar terpisah sebelum aktivasi) + Cloudflare Static Rp0.',
+      description: 'Bundling terima beres tahun ke-1: jasa Website Mini Rp99.000 (1x bayar, DP 50% Rp49.500) + domain .my.id Rp59.000/thn (dibayar terpisah sebelum aktivasi) + Cloudflare Static Rp0.',
     },
     {
       id: 'BND_COM_PRO',

@@ -62,7 +62,7 @@ const pricingTabs: readonly {
 /** Catatan nilai perbandingan faktual (bukan klaim palsu) untuk membantu keputusan pembeli. */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Harga jasa pembuatan website saja, belum termasuk domain. Opsi bundling Paket Mulai Online (+ .my.id + Cloudflare Static): Rp138.000.',
+    'Harga jasa pembuatan website saja, belum termasuk domain. Opsi bundling Paket Mulai Online (+ .my.id + Cloudflare Static): Rp158.000.',
   PKG_PROFIL_USAHA: 'Tambah Rp150rb dari Mini: langsung dapat profil lengkap, galeri proyek, & Google Maps.',
   PKG_KATALOG_PRODUK: 'Hemat waktu balas chat: pembeli pilih produk sendiri, pesanan masuk WA sudah rapi.',
   PKG_DIGITAL_LENGKAP: 'Sudah termasuk pengaturan SEO On-Page dasar (senilai Rp199rb) & integrasi peta lokasi.',
@@ -73,8 +73,8 @@ const quickPresets = [
   {
     id: 'preset-hemat',
     label: 'Paket Mulai Online',
-    priceTag: 'Rp138.000',
-    sub: 'Bundling: Website Mini Rp99.000 + .my.id Rp39.000/thn + Cloudflare Static Rp0',
+    priceTag: 'Rp158.000',
+    sub: 'Bundling: Website Mini Rp99.000 + .my.id Rp59.000/thn + Cloudflare Static Rp0',
     note: 'DP 50% jasa Rp49.500 · Domain dibayar terpisah sebelum aktivasi',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
@@ -853,15 +853,22 @@ export function Pricing() {
 
             {activeEstimatorTab === 'infra' && (
               <div id="domain-hosting" className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
-                  <span>
+                <div className="grid gap-2.5 lg:grid-cols-2">
+                  <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
+                    <strong>Perbandingan Nilai Domain:</strong> <strong className="text-forest">.my.id</strong> ={' '}
+                    <span className="tabular-nums">Rp59.000</span> (ekonomis), <strong className="text-forest">.com</strong>{' '}
+                    = <strong className="tabular-nums text-forest">Rp249.000</strong> (paling masuk akal, hemat Rp80rb
+                    dari .id), sedangkan <span className="tabular-nums">.id Rp329.000</span> selisih tipis Rp20rb dari{' '}
+                    <span className="tabular-nums">.co.id Rp349.000</span>.
+                  </div>
+                  <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
                     <strong>Perbandingan Nilai Server:</strong> Bundling{' '}
                     <strong className="text-forest">.com + Server cPanel Medium</strong> ={' '}
                     <span className="tabular-nums">Rp549.000</span> (potongan Rp49rb), sedangkan{' '}
                     <strong className="text-forest">.com + Server Pro cPanel</strong> juga{' '}
                     <strong className="tabular-nums text-forest">Rp549.000</strong> (potongan Rp99rb) dengan spek
                     lebih tinggi & dukungan backend.
-                  </span>
+                  </div>
                 </div>
                 <SnapCarousel label="Pilihan domain, hosting, dan bundling" count={3}>
                   <InfraColumn
