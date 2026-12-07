@@ -84,7 +84,7 @@ const quickPresets = [
   {
     id: 'preset-bisnis',
     label: 'Bisnis .com + cPanel',
-    priceTag: 'Rp798.000',
+    priceTag: 'Rp898.000',
     sub: 'Profil Usaha + .com + Server Pro cPanel (Potongan Rp99rb)',
     note: 'Total tahunan sama dengan Server Medium, tapi spek Pro + cPanel + email bisnis',
     pkgId: 'PKG_PROFIL_USAHA',
@@ -95,7 +95,7 @@ const quickPresets = [
   {
     id: 'preset-katalog',
     label: 'Katalog .com + cPanel',
-    priceTag: 'Rp848.000',
+    priceTag: 'Rp948.000',
     sub: 'Katalog Produk + .com + Server Pro cPanel (Potongan Rp99rb)',
     note: 'Order WA otomatis + email bisnis @namadomain.com & akses cPanel',
     pkgId: 'PKG_KATALOG_PRODUK',
@@ -856,17 +856,17 @@ export function Pricing() {
                 <div className="grid gap-2.5 lg:grid-cols-2">
                   <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
                     <strong>Perbandingan Nilai Domain:</strong> <strong className="text-forest">.my.id</strong> ={' '}
-                    <span className="tabular-nums">Rp59.000</span> (ekonomis), <strong className="text-forest">.com</strong>{' '}
+                    <span className="tabular-nums">Rp59.000</span> (ekonomis), <strong className="text-forest">.id</strong>{' '}
                     = <strong className="tabular-nums text-forest">Rp249.000</strong> (paling masuk akal, hemat Rp80rb
-                    dari .id), sedangkan <span className="tabular-nums">.id Rp329.000</span> selisih tipis Rp20rb dari{' '}
-                    <span className="tabular-nums">.co.id Rp349.000</span>.
+                    dari .co.id & Rp100rb dari .com), sedangkan <span className="tabular-nums">.co.id Rp329.000</span>{' '}
+                    selisih tipis Rp20rb dari <span className="tabular-nums">.com Rp349.000</span>.
                   </div>
                   <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
                     <strong>Perbandingan Nilai Server:</strong> Bundling{' '}
                     <strong className="text-forest">.com + Server cPanel Medium</strong> ={' '}
-                    <span className="tabular-nums">Rp549.000</span> (potongan Rp49rb), sedangkan{' '}
+                    <span className="tabular-nums">Rp649.000</span> (potongan Rp49rb), sedangkan{' '}
                     <strong className="text-forest">.com + Server Pro cPanel</strong> juga{' '}
-                    <strong className="tabular-nums text-forest">Rp549.000</strong> (potongan Rp99rb) dengan spek
+                    <strong className="tabular-nums text-forest">Rp649.000</strong> (potongan Rp99rb) dengan spek
                     lebih tinggi & dukungan backend.
                   </div>
                 </div>
