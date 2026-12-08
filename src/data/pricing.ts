@@ -346,6 +346,14 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Mencakup struktur heading, meta title/description, sitemap, dan pendaftaran Google Search Console. Tidak menjanjikan hasil atau peringkat tertentu di Google.',
   },
   {
+    id: 'ADD_PIN_GMAPS',
+    name: 'Google Maps Setup',
+    price: 99000,
+    billing: 'sekali bayar',
+    description: 'Pemasangan titik pin lokasi usaha di Google Maps agar alamat akurat, mudah dicari, dan siap dibagikan ke pelanggan.',
+    note: 'Fokus pada titik koordinat, alamat, dan link arah Google Maps. Berbeda dari pengisian profil lengkap di Google Business Profile.',
+  },
+  {
     id: 'ADD_GMAPS_SETUP',
     name: 'Google Business Profile Setup',
     price: 149000,

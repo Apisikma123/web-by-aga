@@ -17,6 +17,7 @@ type AddonGroup = 'all' | 'brand' | 'seo-gbp' | 'care' | 'ads';
 const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_LOGO_SIMPLE: PaintBrushBroad,
   ADD_SEO_DASAR: MagnifyingGlass,
+  ADD_PIN_GMAPS: MapPinArea,
   ADD_GMAPS_SETUP: MapPinArea,
   ADD_GOOGLE_ADS: TrendUp,
   ADD_META_ADS: Megaphone,
@@ -27,6 +28,7 @@ const addonIconMap: Record<string, PhosphorIcon> = {
 const addonGroupById: Record<string, Exclude<AddonGroup, 'all'>> = {
   ADD_LOGO_SIMPLE: 'brand',
   ADD_SEO_DASAR: 'seo-gbp',
+  ADD_PIN_GMAPS: 'seo-gbp',
   ADD_GMAPS_SETUP: 'seo-gbp',
   ADD_SERVER_CARE: 'care',
   ADD_GOOGLE_ADS: 'ads',
