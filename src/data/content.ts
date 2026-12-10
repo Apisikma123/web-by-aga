@@ -44,7 +44,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Harga paket siap online tahun pertama (jasa pembuatan + domain .my.id ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun + Cloudflare Static Rp0) mulai ${formatRupiah(Math.min(...prices) + (myIdDomain?.price ?? 39000))} untuk Website Mini hingga ${formatRupiah(Math.max(...prices) + (myIdDomain?.price ?? 39000))} untuk Paket Digital Lengkap. Custom Web Application mulai ${formatRupiah((custom?.price ?? 999000) + (myIdDomain?.price ?? 39000) + 399000)} karena memakai Server Pro cPanel.`,
+    a: `Harga paket siap online tahun pertama dengan Cloudflare Static Rp0: Website Mini mulai ${formatRupiah(Math.min(...prices) + (myIdDomain?.price ?? 39000))} (jasa + .my.id), Profil Usaha Rp600.000 (jasa Rp350.000 + .com ${formatRupiah(comDomain?.price ?? 250000)}), hingga Paket Digital Lengkap Rp650.000 (jasa Rp400.000 + .com + SEO On-Page lengkap). Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 39000) + 400000)} karena memakai Server Pro cPanel.`,
   },
   {
     q: 'Apakah biaya website dibayar sekali atau bulanan?',
@@ -52,7 +52,7 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Harga paket bundling standar di kartu sudah mencakup jasa pembuatan (1x bayar) + domain bawaan .my.id (${formatRupiah(myIdDomain?.price ?? 39000)}/tahun) + Cloudflare Static (Rp0) untuk paket statis, atau Server Pro cPanel (Rp399.000/tahun) untuk Custom Web Application. Anda tetap bisa upgrade ke .com (${formatRupiah(comDomain?.price ?? 249000)}/tahun) atau cPanel di kalkulator. DP 50% hanya dari jasa; domain & hosting dibayar terpisah sebelum aktivasi.`,
+    a: `Harga paket bundling standar di kartu sudah mencakup jasa pembuatan (1x bayar) + domain bawaan (.my.id ${formatRupiah(myIdDomain?.price ?? 39000)}/tahun untuk Website Mini & paket dasar, atau .com ${formatRupiah(comDomain?.price ?? 250000)}/tahun untuk Profil Usaha & Paket Digital Lengkap) + Cloudflare Static (Rp0) untuk paket statis, atau Server Pro cPanel (Rp400.000/tahun) untuk Custom Web Application. Anda tetap bisa ganti domain atau upgrade ke cPanel di kalkulator. DP 50% hanya dari jasa; domain & hosting dibayar terpisah sebelum aktivasi.`,
   },
   {
     q: 'Apakah saya bisa menggunakan domain sendiri?',

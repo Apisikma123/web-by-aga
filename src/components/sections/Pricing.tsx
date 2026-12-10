@@ -75,7 +75,7 @@ const quickPresets = [
     id: 'preset-hemat',
     label: 'Paket Mulai Online',
     priceTag: 'Rp138.000',
-    sub: 'Bundling: Website Mini Rp99.000 + .my.id Rp39.000 (promo thn ke-1) + Cloudflare Static Rp0',
+    sub: 'Website Mini Rp99.000 + .my.id Rp39.000 + Cloudflare Static Rp0',
     note: 'DP 50% jasa Rp49.500 · Perpanjangan .my.id thn ke-2 est. Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
@@ -84,24 +84,24 @@ const quickPresets = [
   },
   {
     id: 'preset-bisnis',
-    label: 'Bisnis .com + cPanel',
-    priceTag: 'Rp900.000',
-    sub: 'Profil Usaha + .com + Server Pro cPanel (Potongan Rp100rb)',
-    note: 'Company profile tanpa SEO lengkap (selisih Rp50rb saja ke Paket Lengkap)',
+    label: 'Profil Usaha .com (Medium)',
+    priceTag: 'Rp600.000',
+    sub: 'Profil Usaha Rp350.000 + .com Rp250.000 + Cloudflare Static Rp0',
+    note: 'Company profile statis tanpa SEO lengkap (selisih Rp50rb ke Paket Lengkap)',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_COM',
-    hostingId: 'HOST_PRO',
+    hostingId: 'HOST_FREE',
     highlight: false,
   },
   {
     id: 'preset-lengkap',
-    label: 'Lengkap .com + SEO + cPanel',
-    priceTag: 'Rp950.000',
-    sub: 'Paket Digital Lengkap + .com + Server Pro cPanel (Potongan Rp100rb)',
-    note: 'Paling worth it: beda Rp50rb sudah dapat SEO On-Page lengkap & struktur penuh',
+    label: 'Paket Digital Lengkap .com',
+    priceTag: 'Rp650.000',
+    sub: 'Paket Digital Lengkap Rp400.000 + .com Rp250.000 + Cloudflare Static Rp0',
+    note: 'Paling worth it: beda Rp50rb sudah dapat SEO On-Page lengkap & struktur multi-bagian',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_COM',
-    hostingId: 'HOST_PRO',
+    hostingId: 'HOST_FREE',
     highlight: true,
   },
 ] as const;
@@ -487,8 +487,9 @@ export function Pricing() {
                 Pilih paket terima beres atau hitung sendiri.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Website Mini (jasa saja) Rp99.000, atau pilih bundling <strong>Paket Mulai Online Rp138.000</strong>{' '}
-                (Web Mini + .my.id + Cloudflare Static Rp0) maupun <strong>.com + cPanel (hemat Rp100.000)</strong>.
+                Pilih preset siap online: <strong>Website Mini Rp138.000</strong> (.my.id),{' '}
+                <strong>Profil Usaha Rp600.000</strong> (.com), atau{' '}
+                <strong>Paket Digital Lengkap Rp650.000</strong> (.com + SEO On-Page) — semua sudah termasuk Cloudflare Static Rp0.
               </p>
             </div>
 
