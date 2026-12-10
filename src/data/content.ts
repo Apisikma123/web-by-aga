@@ -43,7 +43,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Paket siap online tahun ke-1 (gratis Cloudflare Static Rp0 & Gratis Logo Simple): Website Mini Rp200.000 (jasa Rp99.000 + Pin Maps & QR Rp61.000 + .my.id ${formatRupiah(myIdDomain?.price ?? 40000)}, tanpa SEO), Profil Usaha Rp600.000 (jasa Rp350.000 + .com ${formatRupiah(comDomain?.price ?? 250000)}), hingga Paket Digital Lengkap Rp650.000 (jasa Rp400.000 + .com + SEO On-Page lengkap). Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
+    a: `Paket siap online tahun ke-1 (gratis Cloudflare Static Rp0 & Gratis Logo Simple): Website Mini Rp200.000 (jasa Rp99.000 + Pin Maps & QR Rp61.000 + .my.id ${formatRupiah(myIdDomain?.price ?? 40000)}, tanpa Pencarian Google / SEO), Profil Usaha Rp600.000 (jasa Rp350.000 + .com ${formatRupiah(comDomain?.price ?? 250000)}), hingga Paket Digital Lengkap Rp650.000 (jasa Rp400.000 + .com + Pencarian Google / SEO lengkap). Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
   },
   {
     q: 'Apakah biaya website dibayar sekali atau bulanan?',
@@ -83,6 +83,6 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa meminta fitur tambahan?',
-    a: 'Bisa. Anda dapat memilih layanan tambahan opsional (seperti Logo Simple, SEO Dasar, Google Business Profile Setup, atau Website Care Lite) maupun mendiskusikan fitur khusus sebelum pengerjaan dimulai agar biayanya dihitung jelas sejak awal.',
+    a: 'Bisa. Anda dapat memilih layanan tambahan opsional (seperti Pencarian Google (SEO) Dasar, Google Business Profile Setup, atau Website Care Lite) maupun mendiskusikan fitur khusus sebelum pengerjaan dimulai agar biayanya dihitung jelas sejak awal.',
   },
 ] as const;
