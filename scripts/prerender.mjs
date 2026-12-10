@@ -30,9 +30,9 @@ const routes = [
   {
     path: '/',
     outFile: 'index.html',
-    title: 'Jasa Pembuatan Website UMKM Mulai Rp99.000 | Web by Aga',
+    title: 'Jasa Pembuatan Website UMKM Siap Online Rp200.000 | Web by Aga',
     description:
-      'Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia oleh Muhammad Aga Putra. Harga jasa hemat mulai Rp99.000, ringan di HP, langsung terhubung WhatsApp.',
+      'Jasa pembuatan website responsif untuk UMKM oleh Muhammad Aga Putra. Jasa mulai Rp160.000, paket siap online Rp200.000, rapi di HP & laptop, langsung ke WhatsApp.',
   },
   {
     path: '/demo/mini',

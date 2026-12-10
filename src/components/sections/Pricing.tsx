@@ -62,11 +62,11 @@ const pricingTabs: readonly {
 /** Catatan nilai perbandingan faktual (bukan klaim palsu) untuk membantu keputusan pembeli. */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Harga jasa pembuatan website saja, belum termasuk domain. Opsi bundling Paket Mulai Online (+ .my.id + Cloudflare Static): Rp138.000.',
-  PKG_PROFIL_USAHA: 'Company profile statis tanpa CMS & tanpa SEO (hanya beda Rp50rb dari Paket Digital Lengkap).',
-  PKG_KATALOG_PRODUK: 'Hemat waktu balas chat: pembeli pilih produk sendiri, pesanan masuk WA sudah rapi.',
+    'Jasa saja Rp160.000. Paket siap online (.my.id + Cloudflare Static Rp0) jadi Rp200.000, sudah responsif di HP & laptop.',
+  PKG_PROFIL_USAHA: 'Company profile statis & responsif tanpa CMS & tanpa SEO (beda Rp50rb dari Paket Digital Lengkap).',
+  PKG_KATALOG_PRODUK: 'Pembeli pilih produk sendiri, pesanan masuk WhatsApp sudah rapi & responsif di HP.',
   PKG_DIGITAL_LENGKAP:
-    'Paling worth it: tambah Rp50rb saja dari Profil Usaha sudah dapat .com + SEO On-Page lengkap & struktur multi-bagian.',
+    'Paling untung: tambah Rp50rb dari Profil Usaha sudah dapat .com + SEO On-Page lengkap & responsif di semua layar.',
 };
 
 /** 3 Pilihan Bundling / Terima Beres: Medium sebagai decoy agar paket paling mahal terasa paling worth it. */
@@ -74,9 +74,9 @@ const quickPresets = [
   {
     id: 'preset-hemat',
     label: 'Paket Mulai Online',
-    priceTag: 'Rp138.000',
-    sub: 'Website Mini Rp99.000 + .my.id Rp39.000 + Cloudflare Static Rp0',
-    note: 'DP 50% jasa Rp49.500 · Perpanjangan .my.id thn ke-2 est. Rp60.000/thn',
+    priceTag: 'Rp200.000',
+    sub: 'Website Mini Rp160.000 + .my.id Rp40.000 + Cloudflare Static Rp0',
+    note: 'DP 50% jasa Rp80.000 · Responsif HP & laptop · Perpanjangan .my.id est. Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -313,7 +313,7 @@ export function Pricing() {
   const [activePricingTab, setActivePricingTab] = useState<PricingTab>('entry');
   const [activeEstimatorTab, setActiveEstimatorTab] = useState<EstimatorTab>('calc');
 
-  // Default paling ekonomis & kompatibel: Website Mini (Rp99.000) + .my.id (Rp39.000) + Cloudflare Static (Rp0) = Rp138.000
+  // Default paling ekonomis & kompatibel: Website Mini (Rp160.000) + .my.id (Rp40.000) + Cloudflare Static (Rp0) = Rp200.000
   const [pkgId, setPkgId] = useState<string>('PKG_WEB_MINI');
   const [domainId, setDomainId] = useState<string>('DOM_MY_ID');
   const [hostingId, setHostingId] = useState<string>('HOST_FREE');
@@ -487,9 +487,9 @@ export function Pricing() {
                 Pilih paket terima beres atau hitung sendiri.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Pilih preset siap online: <strong>Website Mini Rp138.000</strong> (.my.id),{' '}
+                Pilih paket siap online: <strong>Website Mini Rp200.000</strong> (.my.id),{' '}
                 <strong>Profil Usaha Rp600.000</strong> (.com), atau{' '}
-                <strong>Paket Digital Lengkap Rp650.000</strong> (.com + SEO On-Page) — semua sudah termasuk Cloudflare Static Rp0.
+                <strong>Paket Digital Lengkap Rp650.000</strong> (.com + SEO On-Page) — semua responsif di HP & gratis Cloudflare Static Rp0.
               </p>
             </div>
 
@@ -858,7 +858,7 @@ export function Pricing() {
                 <div className="grid gap-2.5 lg:grid-cols-2">
                   <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
                     <strong>Perbandingan Nilai Domain:</strong> <strong className="text-forest">.my.id</strong> promo
-                    thn ke-1 <span className="tabular-nums">Rp39.000</span> (perpanjangan est. Rp60.000),{' '}
+                    thn ke-1 <span className="tabular-nums">Rp40.000</span> (perpanjangan est. Rp60.000),{' '}
                     <strong className="text-forest">.com</strong> ={' '}
                     <strong className="tabular-nums text-forest">Rp250.000</strong> (paling masuk akal untuk bisnis,
                     lebih hemat dari <span className="tabular-nums">.id Rp270.000</span> &{' '}

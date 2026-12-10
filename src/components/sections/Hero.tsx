@@ -351,12 +351,12 @@ export function Hero() {
               id="hero-title"
               className="font-grotesk max-w-4xl text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] text-white sm:text-[3.1rem] lg:text-[3.75rem]"
             >
-              Website Profesional untuk Membantu Bisnis Anda Tampil Lebih Meyakinkan.
+              Website Rapi agar Bisnis Anda Lebih Dipercaya Pembeli.
             </h1>
 
             <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white/86 sm:mt-5 sm:text-base">
-              Mulai dari profil usaha, katalog produk, hingga menu digital. Tampilkan informasi bisnis dengan rapi dan
-              biarkan pelanggan menghubungi Anda langsung melalui WhatsApp.
+              Tampilkan profil usaha, daftar layanan, atau katalog produk dengan tampilan responsif di HP dan laptop,
+              langsung terhubung ke WhatsApp.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
@@ -375,7 +375,7 @@ export function Hero() {
             </div>
 
             <p className="mt-5 text-xs font-medium text-white/80">
-              Jasa pembuatan website mulai Rp99.000. Tersedia paket langsung online mulai Rp138.000.
+              Jasa web mulai Rp160.000. Paket siap online mulai Rp200.000 — sudah responsif di HP &amp; laptop.
             </p>
           </Container>
         </div>
