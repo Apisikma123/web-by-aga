@@ -146,11 +146,12 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
 export function getStandardBundle(packageId: string): CalculatorResult {
   const defaultDomainId =
     packageId === 'PKG_PROFIL_USAHA' || packageId === 'PKG_DIGITAL_LENGKAP' ? 'DOM_COM' : 'DOM_MY_ID';
+  const defaultAddonIds = packageId === 'PKG_WEB_MINI' ? ['ADD_PIN_QR_BUNDLE'] : [];
   return computeEstimate({
     packageId,
     domainId: defaultDomainId,
     hostingId: 'HOST_FREE',
-    addonIds: [],
+    addonIds: defaultAddonIds,
   });
 }
 

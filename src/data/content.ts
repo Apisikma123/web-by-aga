@@ -7,7 +7,6 @@ import {
   revisionTerms,
 } from './pricing';
 
-const prices = pricingPackages.filter((p) => !p.startingFrom).map((p) => p.price);
 const custom = pricingPackages.find((p) => p.startingFrom);
 const myIdDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_MY_ID');
 const comDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_COM');
@@ -44,7 +43,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Paket siap online tahun ke-1 (gratis Cloudflare Static Rp0): Website Mini ${formatRupiah(Math.min(...prices) + (myIdDomain?.price ?? 40000))} (jasa + .my.id), Profil Usaha Rp600.000 (jasa Rp350.000 + .com ${formatRupiah(comDomain?.price ?? 250000)}), hingga Paket Digital Lengkap Rp650.000 (jasa Rp400.000 + .com + SEO On-Page lengkap). Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
+    a: `Paket siap online tahun ke-1 (gratis Cloudflare Static Rp0 & Gratis Logo Simple): Website Mini Rp200.000 (jasa Rp99.000 + Pin Maps & QR Rp61.000 + .my.id ${formatRupiah(myIdDomain?.price ?? 40000)}, tanpa SEO), Profil Usaha Rp600.000 (jasa Rp350.000 + .com ${formatRupiah(comDomain?.price ?? 250000)}), hingga Paket Digital Lengkap Rp650.000 (jasa Rp400.000 + .com + SEO On-Page lengkap). Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
   },
   {
     q: 'Apakah biaya website dibayar sekali atau bulanan?',

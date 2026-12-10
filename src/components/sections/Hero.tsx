@@ -375,7 +375,7 @@ export function Hero() {
             </div>
 
             <p className="mt-5 text-xs font-medium text-white/80">
-              Jasa web mulai Rp160.000. Paket siap online mulai Rp200.000 — sudah responsif di HP &amp; laptop.
+              Jasa web mulai Rp99.000. Paket siap online mulai Rp200.000 — responsif di HP &amp; gratis Logo Simple.
             </p>
           </Container>
         </div>

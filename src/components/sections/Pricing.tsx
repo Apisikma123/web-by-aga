@@ -62,11 +62,12 @@ const pricingTabs: readonly {
 /** Catatan nilai perbandingan faktual (bukan klaim palsu) untuk membantu keputusan pembeli. */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Jasa saja Rp160.000. Paket siap online (.my.id + Cloudflare Static Rp0) jadi Rp200.000, sudah responsif di HP & laptop.',
-  PKG_PROFIL_USAHA: 'Company profile statis & responsif tanpa CMS & tanpa SEO (beda Rp50rb dari Paket Digital Lengkap).',
-  PKG_KATALOG_PRODUK: 'Pembeli pilih produk sendiri, pesanan masuk WhatsApp sudah rapi & responsif di HP.',
+    'Jasa Rp99.000 (tanpa SEO) + Pin Google Maps & QR Rp61.000 + .my.id Rp40.000 = Rp200.000 siap online. Bonus Gratis Logo Simple.',
+  PKG_PROFIL_USAHA:
+    'Hanya 1 halaman profil dasar (tanpa Maps, galeri & SEO). Tambah Rp50rb ke Paket Digital Lengkap jauh lebih lengkap.',
+  PKG_KATALOG_PRODUK: 'Pembeli pilih produk sendiri, pesanan masuk WhatsApp sudah rapi & responsif di HP + Gratis Logo Simple.',
   PKG_DIGITAL_LENGKAP:
-    'Paling untung: tambah Rp50rb dari Profil Usaha sudah dapat .com + SEO On-Page lengkap & responsif di semua layar.',
+    'Paling worth it: beda Rp50rb saja sudah dapat multi-bagian, galeri proyek, Google Maps, SEO On-Page lengkap & Gratis Logo.',
 };
 
 /** 3 Pilihan Bundling / Terima Beres: Medium sebagai decoy agar paket paling mahal terasa paling worth it. */
@@ -75,11 +76,12 @@ const quickPresets = [
     id: 'preset-hemat',
     label: 'Paket Mulai Online',
     priceTag: 'Rp200.000',
-    sub: 'Website Mini Rp160.000 + .my.id Rp40.000 + Cloudflare Static Rp0',
-    note: 'DP 50% jasa Rp80.000 · Responsif HP & laptop · Perpanjangan .my.id est. Rp60.000/thn',
+    sub: 'Website Mini Rp99.000 + Pin Maps & QR Rp61.000 + .my.id Rp40.000 + Cloudflare Rp0',
+    note: 'Tanpa SEO · Gratis Logo Simple · Responsif HP & laptop',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
+    addonIds: ['ADD_PIN_QR_BUNDLE'],
     highlight: false,
   },
   {
@@ -87,10 +89,11 @@ const quickPresets = [
     label: 'Profil Usaha .com (Medium)',
     priceTag: 'Rp600.000',
     sub: 'Profil Usaha Rp350.000 + .com Rp250.000 + Cloudflare Static Rp0',
-    note: 'Company profile statis tanpa SEO lengkap (selisih Rp50rb ke Paket Lengkap)',
+    note: '1 halaman tanpa Maps, galeri & SEO (selisih Rp50rb ke Paket Lengkap)',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_COM',
     hostingId: 'HOST_FREE',
+    addonIds: [],
     highlight: false,
   },
   {
@@ -98,10 +101,11 @@ const quickPresets = [
     label: 'Paket Digital Lengkap .com',
     priceTag: 'Rp650.000',
     sub: 'Paket Digital Lengkap Rp400.000 + .com Rp250.000 + Cloudflare Static Rp0',
-    note: 'Paling worth it: beda Rp50rb sudah dapat SEO On-Page lengkap & struktur multi-bagian',
+    note: 'Paling worth it: multi-bagian, galeri, Google Maps, SEO On-Page & Gratis Logo',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_COM',
     hostingId: 'HOST_FREE',
+    addonIds: [],
     highlight: true,
   },
 ] as const;
@@ -181,6 +185,18 @@ function PackageCard({
               <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
                 {formatRupiah(bundle.domainFirstYear)}/thn
               </dd>
+            </div>
+            {bundle.oneTimeAddonTotal > 0 && (
+              <div className="flex justify-between gap-2">
+                <dt>Pin Google Maps + QR Code</dt>
+                <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
+                  {formatRupiah(bundle.oneTimeAddonTotal)}
+                </dd>
+              </div>
+            )}
+            <div className="flex justify-between gap-2">
+              <dt>Bonus Logo Simple</dt>
+              <dd className={`font-semibold ${featured ? 'text-lime' : 'text-forest'}`}>Gratis (Rp0)</dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt>Hosting bawaan ({bundle.hosting?.name ?? 'Cloudflare Static'})</dt>
@@ -313,11 +329,11 @@ export function Pricing() {
   const [activePricingTab, setActivePricingTab] = useState<PricingTab>('entry');
   const [activeEstimatorTab, setActiveEstimatorTab] = useState<EstimatorTab>('calc');
 
-  // Default paling ekonomis & kompatibel: Website Mini (Rp160.000) + .my.id (Rp40.000) + Cloudflare Static (Rp0) = Rp200.000
+  // Default paling ekonomis & kompatibel: Website Mini (Rp99.000) + Pin Maps & QR (Rp61.000) + .my.id (Rp40.000) + Cloudflare Static (Rp0) = Rp200.000
   const [pkgId, setPkgId] = useState<string>('PKG_WEB_MINI');
   const [domainId, setDomainId] = useState<string>('DOM_MY_ID');
   const [hostingId, setHostingId] = useState<string>('HOST_FREE');
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const [selectedAddons, setSelectedAddons] = useState<string[]>(['ADD_PIN_QR_BUNDLE']);
   const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
 
   const handlePackageChange = (nextPkgId: string) => {
