@@ -144,9 +144,11 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
 }
 
 export function getStandardBundle(packageId: string): CalculatorResult {
+  const defaultDomainId =
+    packageId === 'PKG_PROFIL_USAHA' || packageId === 'PKG_DIGITAL_LENGKAP' ? 'DOM_COM' : 'DOM_MY_ID';
   return computeEstimate({
     packageId,
-    domainId: 'DOM_MY_ID',
+    domainId: defaultDomainId,
     hostingId: 'HOST_FREE',
     addonIds: [],
   });

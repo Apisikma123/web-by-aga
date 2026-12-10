@@ -63,19 +63,20 @@ const pricingTabs: readonly {
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
     'Harga jasa pembuatan website saja, belum termasuk domain. Opsi bundling Paket Mulai Online (+ .my.id + Cloudflare Static): Rp138.000.',
-  PKG_PROFIL_USAHA: 'Tambah Rp150rb dari Mini: langsung dapat profil lengkap, galeri proyek, & Google Maps.',
+  PKG_PROFIL_USAHA: 'Company profile statis tanpa CMS & tanpa SEO (hanya beda Rp50rb dari Paket Digital Lengkap).',
   PKG_KATALOG_PRODUK: 'Hemat waktu balas chat: pembeli pilih produk sendiri, pesanan masuk WA sudah rapi.',
-  PKG_DIGITAL_LENGKAP: 'Sudah termasuk pengaturan SEO On-Page dasar (senilai Rp199rb) & integrasi peta lokasi.',
+  PKG_DIGITAL_LENGKAP:
+    'Paling worth it: tambah Rp50rb saja dari Profil Usaha sudah dapat .com + SEO On-Page lengkap & struktur multi-bagian.',
 };
 
-/** 3 Pilihan Bundling / Terima Beres (bukan paket website terpisah) untuk 1-klik simulasi di Kalkulator. */
+/** 3 Pilihan Bundling / Terima Beres: Medium sebagai decoy agar paket paling mahal terasa paling worth it. */
 const quickPresets = [
   {
     id: 'preset-hemat',
     label: 'Paket Mulai Online',
     priceTag: 'Rp138.000',
     sub: 'Bundling: Website Mini Rp99.000 + .my.id Rp39.000 (promo thn ke-1) + Cloudflare Static Rp0',
-    note: 'DP 50% jasa Rp49.500 · Perpanjangan .my.id thn ke-2 est. Rp59.000/thn',
+    note: 'DP 50% jasa Rp49.500 · Perpanjangan .my.id thn ke-2 est. Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -84,24 +85,24 @@ const quickPresets = [
   {
     id: 'preset-bisnis',
     label: 'Bisnis .com + cPanel',
-    priceTag: 'Rp798.000',
-    sub: 'Profil Usaha + .com + Server Pro cPanel (Potongan Rp99rb)',
-    note: 'Total tahunan sama dengan Server Medium, tapi spek Pro + cPanel + email bisnis',
+    priceTag: 'Rp900.000',
+    sub: 'Profil Usaha + .com + Server Pro cPanel (Potongan Rp100rb)',
+    note: 'Company profile tanpa SEO lengkap (selisih Rp50rb saja ke Paket Lengkap)',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_COM',
     hostingId: 'HOST_PRO',
-    highlight: true,
+    highlight: false,
   },
   {
-    id: 'preset-katalog',
-    label: 'Katalog .com + cPanel',
-    priceTag: 'Rp848.000',
-    sub: 'Katalog Produk + .com + Server Pro cPanel (Potongan Rp99rb)',
-    note: 'Order WA otomatis + email bisnis @namadomain.com & akses cPanel',
-    pkgId: 'PKG_KATALOG_PRODUK',
+    id: 'preset-lengkap',
+    label: 'Lengkap .com + SEO + cPanel',
+    priceTag: 'Rp950.000',
+    sub: 'Paket Digital Lengkap + .com + Server Pro cPanel (Potongan Rp100rb)',
+    note: 'Paling worth it: beda Rp50rb sudah dapat SEO On-Page lengkap & struktur penuh',
+    pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_COM',
     hostingId: 'HOST_PRO',
-    highlight: false,
+    highlight: true,
   },
 ] as const;
 
@@ -468,7 +469,7 @@ export function Pricing() {
               <PackageCard
                 key={pkg.id}
                 pkg={pkg}
-                featured={pkg.id === 'PKG_PROFIL_USAHA' || pkg.id === 'PKG_DIGITAL_LENGKAP'}
+                featured={pkg.id === 'PKG_DIGITAL_LENGKAP'}
                 onSelectForCalculator={handleSelectForCalculator}
                 className={cardWidthClass}
               />
@@ -487,7 +488,7 @@ export function Pricing() {
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
                 Website Mini (jasa saja) Rp99.000, atau pilih bundling <strong>Paket Mulai Online Rp138.000</strong>{' '}
-                (Web Mini + .my.id + Cloudflare Static Rp0) maupun <strong>.com + cPanel (hemat Rp99.000)</strong>.
+                (Web Mini + .my.id + Cloudflare Static Rp0) maupun <strong>.com + cPanel (hemat Rp100.000)</strong>.
               </p>
             </div>
 
@@ -791,7 +792,7 @@ export function Pricing() {
                           }}
                           className="font-semibold text-lime underline hover:text-white"
                         >
-                          Pilih .com + cPanel (hemat Rp99rb)
+                          Pilih .com + cPanel (hemat Rp100rb)
                         </button>
                       </div>
                     )}
@@ -856,18 +857,18 @@ export function Pricing() {
                 <div className="grid gap-2.5 lg:grid-cols-2">
                   <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
                     <strong>Perbandingan Nilai Domain:</strong> <strong className="text-forest">.my.id</strong> promo
-                    thn ke-1 <span className="tabular-nums">Rp39.000</span> (perpanjangan est. Rp59.000),{' '}
+                    thn ke-1 <span className="tabular-nums">Rp39.000</span> (perpanjangan est. Rp60.000),{' '}
                     <strong className="text-forest">.com</strong> ={' '}
-                    <strong className="tabular-nums text-forest">Rp249.000</strong> (paling masuk akal untuk bisnis,
-                    lebih hemat dari <span className="tabular-nums">.id Rp269.000</span> &{' '}
-                    <span className="tabular-nums">.co.id Rp329.000</span>).
+                    <strong className="tabular-nums text-forest">Rp250.000</strong> (paling masuk akal untuk bisnis,
+                    lebih hemat dari <span className="tabular-nums">.id Rp270.000</span> &{' '}
+                    <span className="tabular-nums">.co.id Rp330.000</span>).
                   </div>
                   <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
                     <strong>Perbandingan Nilai Server:</strong> Bundling{' '}
                     <strong className="text-forest">.com + Server cPanel Medium</strong> ={' '}
-                    <span className="tabular-nums">Rp549.000</span> (potongan Rp49rb), sedangkan{' '}
+                    <span className="tabular-nums">Rp550.000</span> (potongan Rp50rb), sedangkan{' '}
                     <strong className="text-forest">.com + Server Pro cPanel</strong> juga{' '}
-                    <strong className="tabular-nums text-forest">Rp549.000</strong> (potongan Rp99rb) dengan spek
+                    <strong className="tabular-nums text-forest">Rp550.000</strong> (potongan Rp100rb) dengan spek
                     lebih tinggi & dukungan backend.
                   </div>
                 </div>
