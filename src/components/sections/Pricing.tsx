@@ -62,12 +62,12 @@ const pricingTabs: readonly {
 /** Catatan nilai perbandingan faktual (bukan klaim palsu) untuk membantu keputusan pembeli. */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Jasa Rp99.000 (tanpa Pencarian Google / SEO) + Pin Google Maps & QR Rp61.000 + .my.id Rp40.000 = Rp200.000 siap online. Bonus Gratis Logo Simple.',
+    'Jasa Rp99.000 (tanpa SEO / Pencarian Google) + Pin Google Maps & QR Rp61.000 + .my.id Rp40.000 = Rp200.000 siap online. Bonus Gratis Logo Simple.',
   PKG_PROFIL_USAHA:
-    'Hanya 1 halaman profil dasar (tanpa Maps, galeri & Pencarian Google / SEO). Tambah Rp50rb ke Paket Digital Lengkap jauh lebih lengkap.',
+    'Hanya 1 halaman profil dasar (tanpa Maps, galeri & SEO / Pencarian Google). Tambah Rp50rb ke Paket Digital Lengkap jauh lebih lengkap.',
   PKG_KATALOG_PRODUK: 'Pembeli pilih produk sendiri, pesanan masuk WhatsApp sudah rapi & responsif di HP + Gratis Logo Simple.',
   PKG_DIGITAL_LENGKAP:
-    'Paling worth it: beda Rp50rb saja sudah dapat multi-bagian, galeri proyek, Google Maps, Pencarian Google (SEO) lengkap & Gratis Logo.',
+    'Paling worth it: beda Rp50rb saja sudah dapat multi-bagian, galeri proyek, Google Maps, SEO (Pencarian Google) lengkap & Gratis Logo.',
 };
 
 /** 3 Pilihan Bundling / Terima Beres: Medium sebagai decoy agar paket paling mahal terasa paling worth it. */
@@ -77,7 +77,7 @@ const quickPresets = [
     label: 'Paket Mulai Online',
     priceTag: 'Rp200.000',
     sub: 'Website Mini Rp99.000 + Pin Maps & QR Rp61.000 + .my.id Rp40.000 + Cloudflare Rp0',
-    note: 'Tanpa Pencarian Google (SEO) · Gratis Logo Simple · Responsif HP & laptop',
+    note: 'Tanpa SEO (Pencarian Google) · Gratis Logo Simple · Responsif HP & laptop',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -89,7 +89,7 @@ const quickPresets = [
     label: 'Profil Usaha .com (Medium)',
     priceTag: 'Rp600.000',
     sub: 'Profil Usaha Rp350.000 + .com Rp250.000 + Cloudflare Static Rp0',
-    note: '1 halaman tanpa Maps, galeri & Pencarian Google / SEO (selisih Rp50rb ke Paket Lengkap)',
+    note: '1 halaman tanpa Maps, galeri & SEO / Pencarian Google (selisih Rp50rb ke Paket Lengkap)',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_COM',
     hostingId: 'HOST_FREE',
@@ -101,7 +101,7 @@ const quickPresets = [
     label: 'Paket Digital Lengkap .com',
     priceTag: 'Rp650.000',
     sub: 'Paket Digital Lengkap Rp400.000 + .com Rp250.000 + Cloudflare Static Rp0',
-    note: 'Paling worth it: multi-bagian, galeri, Google Maps, Pencarian Google (SEO) & Gratis Logo',
+    note: 'Paling worth it: multi-bagian, galeri, Google Maps, SEO (Pencarian Google) & Gratis Logo',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_COM',
     hostingId: 'HOST_FREE',
@@ -505,7 +505,7 @@ export function Pricing() {
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
                 Pilih paket siap online: <strong>Website Mini Rp200.000</strong> (.my.id),{' '}
                 <strong>Profil Usaha Rp600.000</strong> (.com), atau{' '}
-                <strong>Paket Digital Lengkap Rp650.000</strong> (.com + Pencarian Google / SEO) — semua responsif di HP & gratis Cloudflare Static Rp0.
+                <strong>Paket Digital Lengkap Rp650.000</strong> (.com + SEO / Pencarian Google) — semua responsif di HP & gratis Cloudflare Static Rp0.
               </p>
             </div>
 

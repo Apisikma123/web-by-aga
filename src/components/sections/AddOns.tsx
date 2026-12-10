@@ -39,7 +39,7 @@ const addonGroupById: Record<string, Exclude<AddonGroup, 'all'>> = {
 const addonTabs: readonly { id: AddonGroup; label: string }[] = [
   { id: 'all', label: 'Semua' },
   { id: 'brand', label: 'Brand & Visual' },
-  { id: 'seo-gbp', label: 'Pencarian Google (SEO) & Profil Bisnis' },
+  { id: 'seo-gbp', label: 'SEO (Pencarian Google) & Profil Bisnis' },
   { id: 'care', label: 'Website Care' },
   { id: 'ads', label: 'Advertising' },
 ];
