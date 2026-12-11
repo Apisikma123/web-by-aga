@@ -13,9 +13,10 @@ export function Footer() {
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-4">
           <Logo light />
-          <p className="max-w-xs text-[15px] leading-relaxed text-white/70">
-            {siteConfig.tagline} untuk UMKM dan bisnis Indonesia oleh {siteConfig.owner}.
+          <p className="max-w-xs text-[15px] leading-relaxed text-white/75">
+            {siteConfig.brandMessage} Studio pengembangan website bisnis oleh {siteConfig.owner}.
           </p>
+          <p className="text-xs font-semibold tracking-wide text-lime/90">{siteConfig.tagline}</p>
         </div>
 
         <nav aria-label="Navigasi footer">
@@ -60,7 +61,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-2 py-6 text-sm text-white/55 sm:flex-row sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. {siteConfig.tagline}.
+            &copy; {new Date().getFullYear()} {siteConfig.name} · Studio Pengembangan Website Bisnis.
           </p>
           <p>Contoh website adalah konsep demo; daftar proyek merupakan karya Muhammad Aga Putra.</p>
         </Container>

@@ -555,6 +555,8 @@ export interface RealProject {
   readonly category: ProjectCategory;
   readonly projectType: PortfolioClassification;
   readonly publicationStatus: PublicationStatus;
+  readonly businessContext?: string;
+  readonly initialNeed?: string;
   readonly summary: string;
   readonly features: readonly string[];
   readonly image: string;
@@ -571,6 +573,8 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    businessContext: 'Penyedia jasa cleaning service hunian & komersial di Semarang.',
+    initialNeed: 'Merangkum jenis layanan bersih-bersih, wilayah pengerjaan Semarang, dan jalur pemesanan langsung ke WhatsApp.',
     summary:
       'Website profil dan pemesanan layanan cleaning service panggilan di Semarang dan sekitarnya untuk rumah, kost, apartemen, hingga perkantoran dengan tombol WhatsApp langsung.',
     features: ['Daftar layanan kebersihan komersial & hunian', 'Cakupan area pengerjaan Semarang', 'Tombol pemesanan WhatsApp langsung'],
@@ -584,6 +588,8 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    businessContext: 'Layanan teknisi panggilan perbaikan dispenser & perangkat teknik di DKI Jakarta.',
+    initialNeed: 'Mempermudah pelanggan memahami kendala teknis yang ditangani dan menghubungi teknisi sesuai wilayah Jakarta.',
     summary:
       'Landing page jasa servis dispenser & layanan teknik panggilan se-DKI Jakarta dengan tombol pemesanan langsung ke WhatsApp, rincian kendala, dan SEO lokal.',
     features: ['Informasi layanan teknisi panggilan Jakarta', 'Rincian estimasi kerusakan', 'Integrasi tombol WhatsApp & SEO lokal'],
@@ -597,6 +603,8 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    businessContext: 'Supplier logam dan material stainless steel industri B2B.',
+    initialNeed: 'Memperbarui tampilan profil perusahaan PT serta menata katalog produk dan kontak bisnis B2B.',
     summary:
       'Pembaruan website supplier logam industri di Medan, mencakup modul katalog produk, kurasi gambar material, dan integrasi kontak B2B.',
     features: ['Profil perusahaan PT resmi', 'Modul katalog material logam industri', 'Kontak bisnis B2B langsung'],
@@ -610,6 +618,8 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    businessContext: 'Portal program donasi buku perpustakaan pada institusi pendidikan (.ac.id).',
+    initialNeed: 'Membangun aplikasi web dengan autentikasi Google, pengelolaan data real-time, dan unduh laporan.',
     summary:
       'Platform donasi buku perpustakaan pada subdomain institusi pendidikan dengan login Google, pembaruan data real-time, dan unduh laporan otomatis.',
     features: ['Portal donasi buku institusi (.ac.id)', 'Autentikasi Google & pengelolaan data', 'Ekspor laporan donasi'],

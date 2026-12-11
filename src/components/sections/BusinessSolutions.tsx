@@ -1,4 +1,4 @@
-import { ArrowUpRight, Boxes, Building2, Construction, HardHat, Layers, Sparkles, Truck, Wrench } from 'lucide-react';
+import { ArrowUpRight, Boxes, Briefcase, Building2, Construction, HardHat, Layers, Sparkles, Store, Truck, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { Container } from '../ui/Container';
@@ -53,38 +53,54 @@ const targetIndustries = [
     ctaLabel: 'Diskusikan Website Portofolio Proyek Anda',
     waMsg: waMessages.general,
   },
+  {
+    icon: Briefcase,
+    title: 'Perusahaan Jasa Profesional',
+    useCase: 'Menampilkan profil resmi perusahaan, bidang keahlian, alur konsultasi, dan penjadwalan pertemuan klien.',
+    demoPath: '/demo/lengkap',
+    ctaLabel: 'Diskusikan Website Profil Profesional',
+    waMsg: waMessages.general,
+  },
+  {
+    icon: Store,
+    title: 'UMKM & Bisnis Layanan Lokal',
+    useCase: 'Menyajikan katalog ringkas, menu digital QR, jadwal reservasi, serta tombol pesan langsung ke WhatsApp.',
+    demoPath: '/demo/percetakan',
+    ctaLabel: 'Mulai Kehadiran Digital Bisnis Anda',
+    waMsg: waMessages.pricing,
+  },
 ] as const;
 
 const websiteSolutions = [
   {
     name: 'Website Profil Perusahaan',
     desc: 'Halaman resmi berisi profil PT/CV, layanan utama, lokasi kantor, dan kontak WhatsApp/email bisnis.',
-    pkgHint: 'Paket Profil Usaha (Jasa Rp350.000)',
+    pkgHint: 'Level 1 Starter · Profil Usaha (Jasa Rp450.000)',
   },
   {
     name: 'Website Jasa / Landing Page',
-    desc: 'Fokus menjelaskan satu atau beberapa layanan panggilan secara ringkas agar calon klien cepat memahami penawaran.',
-    pkgHint: 'Website Mini (Rp99.000) / Digital Lengkap (Rp400.000)',
+    desc: 'Fokus menjelaskan satu atau beberapa layanan secara ringkas agar calon klien cepat memahami penawaran.',
+    pkgHint: 'Starter Mini (Rp99.000) / Business Digital Lengkap (Rp660.000)',
   },
   {
     name: 'Website Portofolio Proyek',
     desc: 'Galeri proyek terdokumentasi rapi untuk kontraktor, interior studio, foto/video, dan vendor event.',
-    pkgHint: 'Paket Website Portofolio (Jasa Rp350.000)',
+    pkgHint: 'Level 2 Business · Website Portofolio (Jasa Rp450.000)',
   },
   {
     name: 'Website Katalog Produk',
     desc: 'Etalase berfilter kategori dilengkapi spesifikasi teknis SKU dan tombol permintaan harga melalui WhatsApp.',
-    pkgHint: 'Paket Katalog Produk (Jasa Rp400.000)',
+    pkgHint: 'Level 2 Business · Katalog Produk (Jasa Rp500.000)',
   },
   {
     name: 'Menu Digital + QR',
     desc: 'Daftar menu atau paket katering berfoto per kategori lengkap dengan QR meja siap cetak dan order WhatsApp.',
-    pkgHint: 'Paket Menu Digital + QR (Jasa Rp250.000)',
+    pkgHint: 'Level 1 Starter · Menu Digital + QR (Jasa Rp250.000)',
   },
   {
     name: 'Website Custom',
     desc: 'Sistem operasional khusus di luar template standar (kebutuhan teknis & biaya didiskusikan serta dihitung terpisah).',
-    pkgHint: 'Custom Web Application (Jasa mulai Rp1.500.000)',
+    pkgHint: 'Level 3 Custom · Web Application (Jasa mulai Rp1.500.000)',
   },
 ] as const;
 

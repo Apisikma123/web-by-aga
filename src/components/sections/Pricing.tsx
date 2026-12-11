@@ -17,7 +17,6 @@ import {
   pricingPackages,
   transparencyDetails,
   type DomainHostingItem,
-  type PackageGroup,
   type PricingPackage,
 } from '../../data/pricing';
 import {
@@ -35,13 +34,13 @@ import { SnapCarousel } from '../ui/SnapCarousel';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
-type PricingTab = 'entry' | 'groupA' | 'groupB' | 'groupC' | 'all';
+type PricingTab = 'entry' | 'starter' | 'business' | 'custom' | 'all';
 type EstimatorTab = 'calc' | 'infra' | 'transparency';
 
 const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item]));
 
-const byGroups = (groups: readonly PackageGroup[]) =>
-  pricingPackages.filter((p) => groups.includes(p.group));
+const byLevel = (level: PricingPackage['level']) =>
+  pricingPackages.filter((p) => p.level === level);
 
 const entryPackages = entryPackageIds
   .map((id) => pricingPackages.find((p) => p.id === id))
@@ -52,32 +51,43 @@ const pricingTabs: readonly {
   label: string;
   count: number;
 }[] = [
-  { id: 'entry', label: 'Pilihan Paket Utama', count: entryPackages.length },
-  { id: 'groupA', label: 'Profil & Portofolio', count: byGroups(['start']).length },
-  { id: 'groupB', label: 'Menu, Katalog & Booking', count: byGroups(['sell']).length },
-  { id: 'groupC', label: 'Lengkap & Aplikasi', count: byGroups(['complete', 'custom']).length },
+  { id: 'entry', label: '3 Level Solusi', count: entryPackages.length },
+  { id: 'starter', label: 'Level 1 · Starter Website', count: byLevel('starter').length },
+  { id: 'business', label: 'Level 2 · Business Website', count: byLevel('business').length },
+  { id: 'custom', label: 'Level 3 · Custom Solutions', count: byLevel('custom').length },
   { id: 'all', label: 'Semua Paket', count: pricingPackages.length },
 ];
 
-/** Catatan nilai perbandingan faktual (bukan klaim palsu) untuk membantu keputusan pembeli. */
+/** Panduan kecocokan faktual per paket agar calon klien memilih sesuai kebutuhan nyata. */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Jasa Rp99.000 (tanpa SEO / Pencarian Google) + Pin Google Maps & QR Rp61.000 + .my.id Rp40.000 = Rp200.000 siap online. Bonus Gratis Logo Simple.',
+    'Cocok bila usaha baru butuh 1 tautan rapi berisi profil singkat dan kontak WhatsApp sebelum membangun halaman lengkap.',
+  PKG_MENU_DIGITAL:
+    'Cocok untuk kafe, resto, atau katering harian agar daftar menu berfoto mudah dibuka lewat scan QR dan dipesan via WhatsApp.',
   PKG_PROFIL_USAHA:
-    'Hanya 1 halaman profil dasar (tanpa Maps, galeri & SEO / Pencarian Google). Tambah Rp50rb ke Paket Digital Lengkap jauh lebih lengkap.',
-  PKG_KATALOG_PRODUK: 'Pembeli pilih produk sendiri, pesanan masuk WhatsApp sudah rapi & responsif di HP + Gratis Logo Simple.',
+    'Cocok untuk menampilkan profil resmi usaha dan daftar layanan dasar; belum mencakup Google Maps, galeri proyek, maupun SEO Teknis.',
+  PKG_PORTOFOLIO:
+    'Cocok untuk studio interior, foto/video, atau wedding organizer yang membutuhkan galeri karya rapi per kategori.',
+  PKG_KATALOG_PRODUK:
+    'Cocok untuk supplier B2B dan toko retail dengan banyak SKU yang perlu filter kategori, detail spek, dan inquiry WhatsApp.',
+  PKG_KOST_RENTAL:
+    'Cocok untuk rental alat berat, kendaraan, atau perlengkapan event agar penyewa dapat mengecek spesifikasi unit & syarat sewa.',
+  PKG_BOOKING_LITE:
+    'Cocok untuk klinik, bengkel, salon, dan layanan terjadwal yang memerlukan formulir pilihan layanan, tanggal, dan jam ke WhatsApp.',
   PKG_DIGITAL_LENGKAP:
-    'Paling worth it: beda Rp50rb saja sudah dapat multi-bagian, galeri proyek, Google Maps, SEO (Pencarian Google) lengkap & Gratis Logo.',
+    'Cocok untuk perusahaan yang memerlukan struktur lengkap: profil multi-bagian, galeri proyek, Google Maps, SEO Teknis, dan kelengkapan siap terbit.',
+  PKG_CUSTOM_APP:
+    'Ruang lingkup, jadwal, dan biaya final disusun tertulis setelah diskusi alur operasional serta kebutuhan database.',
 };
 
-/** 3 Pilihan Bundling / Terima Beres: Medium sebagai decoy agar paket paling mahal terasa paling worth it. */
+/** 3 Preset Level Solusi di Kalkulator: Level 1 Starter -> Level 2 Business -> Level 3 Custom Solutions. */
 const quickPresets = [
   {
-    id: 'preset-hemat',
-    label: 'Paket Mulai Online',
+    id: 'preset-starter',
+    label: 'Level 1 · Starter (Web Mini)',
     priceTag: 'Rp200.000',
-    sub: 'Website Mini Rp99.000 + Pin Maps & QR Rp61.000 + .my.id Rp40.000 + Cloudflare Rp0',
-    note: 'Tanpa SEO (Pencarian Google) · Gratis Logo Simple · Responsif HP & laptop',
+    sub: 'Jasa Website Mini Rp99.000 + Pin Maps & QR Rp61.000 + .my.id Rp40.000 + Cloudflare Rp0',
+    note: '1 halaman ringkas tanpa SEO · Gratis Logo Simple · Thn ke-2 est. Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -85,28 +95,28 @@ const quickPresets = [
     highlight: false,
   },
   {
-    id: 'preset-bisnis',
-    label: 'Profil Usaha .com (Medium)',
-    priceTag: 'Rp600.000',
-    sub: 'Profil Usaha Rp350.000 + .com Rp250.000 + Cloudflare Static Rp0',
-    note: '1 halaman tanpa Maps, galeri & SEO / Pencarian Google (selisih Rp50rb ke Paket Lengkap)',
-    pkgId: 'PKG_PROFIL_USAHA',
-    domainId: 'DOM_COM',
-    hostingId: 'HOST_FREE',
-    addonIds: [],
-    highlight: false,
-  },
-  {
-    id: 'preset-lengkap',
-    label: 'Paket Digital Lengkap .com',
-    priceTag: 'Rp650.000',
-    sub: 'Paket Digital Lengkap Rp400.000 + .com Rp250.000 + Cloudflare Static Rp0',
-    note: 'Paling worth it: multi-bagian, galeri, Google Maps, SEO (Pencarian Google) & Gratis Logo',
+    id: 'preset-business',
+    label: 'Level 2 · Business (Digital Lengkap)',
+    priceTag: 'Rp700.000',
+    sub: 'Jasa Digital Lengkap Rp660.000 + .my.id Rp40.000 + Cloudflare Static Rp0',
+    note: 'Multi-bagian, galeri, Maps & QR, SEO Teknis, Logo, OG Share & 3x revisi · Thn ke-2 est. Rp60.000/thn',
     pkgId: 'PKG_DIGITAL_LENGKAP',
-    domainId: 'DOM_COM',
+    domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
     addonIds: [],
     highlight: true,
+  },
+  {
+    id: 'preset-custom',
+    label: 'Level 3 · Custom Solutions',
+    priceTag: 'Mulai Rp1.940.000',
+    sub: 'Jasa Custom mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000',
+    note: 'Aplikasi & database khusus sesuai kesepakatan tertulis · Thn ke-2 est. Rp460.000/thn',
+    pkgId: 'PKG_CUSTOM_APP',
+    domainId: 'DOM_MY_ID',
+    hostingId: 'HOST_PRO',
+    addonIds: [],
+    highlight: false,
   },
 ] as const;
 
@@ -144,6 +154,15 @@ function PackageCard({
       } ${className}`}
     >
       <div>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <span
+            className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+              featured ? 'bg-lime/20 text-lime' : 'bg-mist text-forest'
+            }`}
+          >
+            {pkg.levelLabel}
+          </span>
+        </div>
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{pkg.name}</h3>
           <button
@@ -176,13 +195,13 @@ function PackageCard({
           <dl className={`mt-2 space-y-0.5 text-[11px] ${featured ? 'text-white/85' : 'text-ink-muted'}`}>
             <div className="flex justify-between gap-2">
               <dt>Jasa buat (DP 50%: {downPaymentLabel(pkg)})</dt>
-              <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
+              <dd className={`shrink-0 whitespace-nowrap font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
                 {priceLabel(pkg)}
               </dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt>Domain bawaan ({bundle.domain?.name ?? 'Domain .my.id'})</dt>
-              <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
+              <dd className={`shrink-0 whitespace-nowrap font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
                 {formatRupiah(bundle.domainFirstYear)}/thn
               </dd>
             </div>
@@ -195,7 +214,7 @@ function PackageCard({
               </div>
             )}
             <div className="flex justify-between gap-2">
-              <dt>Bonus Logo Simple</dt>
+              <dt>{pkg.id === 'PKG_DIGITAL_LENGKAP' ? 'Paket Bonus (Logo, Maps+QR, SEO, OG, +1 Revisi)' : 'Bonus Logo Simple'}</dt>
               <dd className={`font-semibold ${featured ? 'text-lime' : 'text-forest'}`}>Gratis (Rp0)</dd>
             </div>
             <div className="flex justify-between gap-2">
@@ -204,9 +223,15 @@ function PackageCard({
                 {bundle.hostingFirstYear === 0 ? 'Rp0/thn' : `${formatRupiah(bundle.hostingFirstYear)}/thn`}
               </dd>
             </div>
+            <div className="flex justify-between gap-2">
+              <dt>Perpanjangan thn ke-2 (est.)</dt>
+              <dd className={`font-semibold tabular-nums ${featured ? 'text-white/90' : 'text-ink-muted'}`}>
+                {formatRupiah(bundle.renewalAnnualEstimate)}/thn
+              </dd>
+            </div>
           </dl>
           <p className={`mt-1.5 text-[10px] ${featured ? 'text-white/70' : 'text-ink-muted'}`}>
-            DP 50% hanya dari biaya jasa. Domain & hosting dibayar terpisah sebelum aktivasi.
+            Biaya jasa sekali bayar (DP 50% hanya setelah scope disepakati). Add-on lain bersifat opsional.
           </p>
         </div>
 
@@ -252,7 +277,7 @@ function PackageCard({
           message={waFullMessage}
           className={btn(featured ? 'lime' : 'forest', 'min-h-10 flex-1 px-3 text-xs font-semibold')}
         >
-          Konsultasi Paket
+          Diskusikan Kebutuhan
         </WhatsAppLink>
         {demo && (
           <Link
@@ -335,6 +360,11 @@ export function Pricing() {
   const [hostingId, setHostingId] = useState<string>('HOST_FREE');
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['ADD_PIN_QR_BUNDLE']);
   const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
+  const [discoveryBiz, setDiscoveryBiz] = useState<string>('');
+  const [discoveryGoal, setDiscoveryGoal] = useState<string>('Profil perusahaan / layanan');
+  const [discoveryContent, setDiscoveryContent] = useState<string>('Company Profile');
+  const [discoveryFeature, setDiscoveryFeature] = useState<string>('Website informasi + tombol WhatsApp');
+  const [discoveryDomain, setDiscoveryDomain] = useState<string>('Belum punya domain');
 
   const handlePackageChange = (nextPkgId: string) => {
     setPkgId(nextPkgId);
@@ -359,7 +389,7 @@ export function Pricing() {
     setPkgId(p.pkgId);
     setDomainId(p.domainId);
     setHostingId(p.hostingId);
-    setSelectedAddons([]);
+    setSelectedAddons([...p.addonIds]);
     setAutoSwitchNotice(null);
   };
 
@@ -379,26 +409,29 @@ export function Pricing() {
     addonIds: selectedAddons,
   });
 
-  const waMessage = buildCalculatorWaMessage(estimate);
+  const baseWaMessage = buildCalculatorWaMessage(estimate);
+  const waMessage = discoveryBiz.trim()
+    ? `${baseWaMessage}\n\nRingkasan kebutuhan awal:\n- Jenis usaha: ${discoveryBiz.trim()}\n- Tujuan utama: ${discoveryGoal}\n- Format konten: ${discoveryContent}\n- Kebutuhan fitur: ${discoveryFeature}\n- Status domain: ${discoveryDomain}`
+    : baseWaMessage;
 
-  const groupAPackages = byGroups(['start']);
-  const groupBPackages = byGroups(['sell']);
-  const groupCPackages = byGroups(['complete', 'custom']);
+  const starterPackages = byLevel('starter');
+  const businessPackages = byLevel('business');
+  const customPackages = byLevel('custom');
 
   const activePackages =
     activePricingTab === 'entry'
       ? entryPackages
-      : activePricingTab === 'groupA'
-        ? groupAPackages
-        : activePricingTab === 'groupB'
-          ? groupBPackages
-          : activePricingTab === 'groupC'
-            ? groupCPackages
+      : activePricingTab === 'starter'
+        ? starterPackages
+        : activePricingTab === 'business'
+          ? businessPackages
+          : activePricingTab === 'custom'
+            ? customPackages
             : pricingPackages;
 
   const cardWidthClass =
-    activePricingTab === 'groupC'
-      ? 'w-[88%] shrink-0 snap-start sm:w-[70%] lg:w-[calc(50%-8px)]'
+    activePricingTab === 'custom'
+      ? 'w-full lg:max-w-xl'
       : 'w-[88%] shrink-0 snap-start sm:w-[64%] lg:w-[calc(33.333%-11px)]';
 
   return (
@@ -409,11 +442,12 @@ export function Pricing() {
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Paket Website Siap Online untuk Bisnis Anda.
+                Tiga Level Solusi Website dengan Rincian Biaya Transparan.
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Jasa website, domain, dan hosting dalam satu paket dengan biaya transparan. Pilih paket yang sesuai
-                kebutuhan usaha Anda.
+                Pilih berdasarkan kebutuhan bisnis: <strong>Starter Website</strong>,{' '}
+                <strong>Business Website</strong>, atau <strong>Custom Solutions</strong>. Biaya jasa 1x bayar,
+                domain dan server terpisah jelas beserta estimasi tahun berikutnya.
               </p>
             </div>
 
@@ -500,12 +534,13 @@ export function Pricing() {
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
               <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Pilih paket terima beres atau hitung sendiri.
+                Bandingkan level solusi atau hitung estimasi Anda.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Pilih paket siap online: <strong>Website Mini Rp200.000</strong> (.my.id),{' '}
-                <strong>Profil Usaha Rp600.000</strong> (.com), atau{' '}
-                <strong>Paket Digital Lengkap Rp650.000</strong> (.com + SEO / Pencarian Google) — semua responsif di HP & gratis Cloudflare Static Rp0.
+                Level 1 <strong>Starter Website</strong> mulai <strong>Rp200.000</strong> (.my.id), Level 2{' '}
+                <strong>Business Website (Digital Lengkap)</strong> <strong>Rp700.000</strong> (.my.id + SEO Teknis &amp;
+                Maps), hingga Level 3 <strong>Custom Solutions</strong> mulai <strong>Rp1.940.000</strong> — semua
+                rincian jasa, domain, server &amp; estimasi tahun ke-2 terbuka.
               </p>
             </div>
 
@@ -550,8 +585,8 @@ export function Pricing() {
                   <div className="space-y-3">
                     <div>
                       <p className="text-xs font-bold text-ink">
-                        Pilihan bundling / terima beres{' '}
-                        <span className="font-normal text-ink-muted">(gabungan jasa + domain + hosting, bukan paket terpisah)</span>
+                        Pilihan cepat 3 level solusi{' '}
+                        <span className="font-normal text-ink-muted">(gabungan jasa + domain + hosting tahun ke-1)</span>
                       </p>
                       <div className="mt-2 grid gap-2 sm:grid-cols-3">
                         {quickPresets.map((p) => {
@@ -559,7 +594,8 @@ export function Pricing() {
                             pkgId === p.pkgId &&
                             domainId === p.domainId &&
                             estimate.effectiveHostingId === p.hostingId &&
-                            selectedAddons.length === 0;
+                            selectedAddons.length === p.addonIds.length &&
+                            p.addonIds.every((id) => selectedAddons.includes(id));
                           return (
                             <button
                               key={p.id}
@@ -713,6 +749,66 @@ export function Pricing() {
                         })}
                       </div>
                     </div>
+
+                    <div className="border-t border-ink/10 pt-2.5">
+                      <p className="text-xs font-bold text-ink">
+                        5. Catatan Konsultasi Singkat{' '}
+                        <span className="font-normal text-ink-muted">(opsional — boleh langsung klik WhatsApp)</span>
+                      </p>
+                      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                        <input
+                          type="text"
+                          value={discoveryBiz}
+                          onChange={(e) => setDiscoveryBiz(e.target.value)}
+                          placeholder="Jenis usaha (mis. kontraktor / supplier)"
+                          aria-label="Jenis usaha"
+                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink placeholder:text-ink-muted/70 focus:border-forest"
+                        />
+                        <select
+                          value={discoveryGoal}
+                          onChange={(e) => setDiscoveryGoal(e.target.value)}
+                          aria-label="Tujuan utama website"
+                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                        >
+                          <option value="Profil perusahaan / layanan">Tujuan: Profil perusahaan / layanan</option>
+                          <option value="Katalog produk B2B / retail">Tujuan: Katalog produk / daftar harga</option>
+                          <option value="Portofolio proyek / dokumentasi">Tujuan: Portofolio proyek</option>
+                          <option value="Pemesanan / booking layanan">Tujuan: Pemesanan / booking WA</option>
+                        </select>
+                        <select
+                          value={discoveryContent}
+                          onChange={(e) => setDiscoveryContent(e.target.value)}
+                          aria-label="Format kebutuhan konten"
+                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                        >
+                          <option value="Company Profile">Kebutuhan: Company Profile</option>
+                          <option value="Portofolio Proyek">Kebutuhan: Portofolio Proyek</option>
+                          <option value="Katalog Produk">Kebutuhan: Katalog Produk</option>
+                          <option value="Kombinasi Profil + Katalog/Portofolio">Kebutuhan: Kombinasi</option>
+                        </select>
+                        <select
+                          value={discoveryFeature}
+                          onChange={(e) => setDiscoveryFeature(e.target.value)}
+                          aria-label="Kebutuhan fitur khusus"
+                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                        >
+                          <option value="Website informasi + tombol WhatsApp">Fitur: Informasi + tombol WA</option>
+                          <option value="Formulir jadwal / permintaan harga">Fitur: Form permintaan harga/jadwal</option>
+                          <option value="Aplikasi / database khusus (Custom)">Fitur: Sistem / database khusus</option>
+                        </select>
+                      </div>
+                      <div className="mt-2">
+                        <select
+                          value={discoveryDomain}
+                          onChange={(e) => setDiscoveryDomain(e.target.value)}
+                          aria-label="Status kepemilikan domain"
+                          className="min-h-9 w-full rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                        >
+                          <option value="Belum punya domain">Status domain: Belum punya domain</option>
+                          <option value="Sudah punya domain aktif">Status domain: Sudah punya domain sendiri</option>
+                        </select>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -852,7 +948,7 @@ export function Pricing() {
 
                   <div className="mt-3.5">
                     <WhatsAppLink message={waMessage} className={btn('lime', 'min-h-11 w-full text-xs font-bold')}>
-                      Kirim Rincian Ini ke WhatsApp
+                      Diskusikan Kebutuhan Website
                     </WhatsAppLink>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
                       DP 50% hanya untuk jasa; domain & hosting dibayar penuh sebelum aktivasi. Maksimal 2 putaran revisi

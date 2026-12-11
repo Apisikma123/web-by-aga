@@ -22,7 +22,7 @@ export function FinalCta() {
               aria-hidden="true"
               className="size-5"
             />
-            Konsultasi WhatsApp
+            Diskusikan Kebutuhan Website
           </WhatsAppLink>
         </div>
       </div>

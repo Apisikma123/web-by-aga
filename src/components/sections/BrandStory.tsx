@@ -31,22 +31,23 @@ export function BrandStory() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-              Mengapa Web by Aga Dibangun
+              Tentang Web by Aga · Building Digital Presence
             </p>
             <h2
               id="story-title"
               className="font-display mt-3 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl"
             >
-              Kerja Anda di lapangan sudah rapi. Jangan biarkan kesan pertama di pencarian membuat klien ragu.
+              Usaha Anda sudah punya produk, jasa, dan pengalaman. Tinggal dirapikan agar mudah dipahami klien.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Banyak kontraktor berpengalaman, bengkel teknik tepercaya, supplier industri, hingga pelaku usaha mapan
-              kehilangan ketertarikan calon klien baru bukan karena mutu pekerjaannya kurang baik—melainkan karena saat
-              dicari namanya, calon pembeli hanya menemukan foto tercecer di chat atau tautan bio seadanya.
+              Banyak usaha sudah memiliki layanan yang jelas dan proyek yang nyata, tetapi informasinya masih tersebar
+              di media sosial, percakapan chat, dan katalog atau PDF yang terpisah. Akibatnya calon pelanggan sering
+              harus bertanya berulang sebelum mengambil keputusan.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Di situlah kami berdiri. Web by Aga tidak membuatkan website sekadar agar tampak ramai, melainkan menata
-              martabat dan profil usaha Anda agar siap dilihat oleh pelanggan individu maupun tim pengadaan perusahaan.
+              Web by Aga hadir sebagai studio pengembangan website bisnis yang fokus menata aset informasi usaha Anda ke
+              dalam satu halaman resmi—menjelaskan layanan, menampilkan produk dan proyek, serta membuka jalur
+              pertanyaan yang rapi ke WhatsApp bisnis Anda.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -54,11 +55,11 @@ export function BrandStory() {
                 message={waMessages.general}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e7c37e] px-6 text-xs font-bold text-[#06181e] transition-base hover:bg-white sm:text-sm"
               >
-                Ceritakan Kebutuhan Bisnis Anda
+                Diskusikan Kebutuhan Website
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </WhatsAppLink>
               <span className="text-xs font-medium text-white/65">
-                Ditangani langsung oleh {siteConfig.owner}
+                Komunikasi langsung bersama {siteConfig.owner}
               </span>
             </div>
           </div>

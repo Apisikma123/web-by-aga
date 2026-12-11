@@ -2,6 +2,7 @@ export interface SiteConfig {
   readonly name: string;
   readonly owner: string;
   readonly tagline: string;
+  readonly brandMessage: string;
   /** Domain produksi tanpa slash akhir (diisi lewat env VITE_SITE_URL saat deploy). */
   readonly siteUrl: string;
   readonly whatsappConfigured: boolean;
@@ -21,7 +22,8 @@ function resolveWhatsAppDigits(): string {
 export const siteConfig: SiteConfig = {
   name: 'Web by Aga',
   owner: 'Muhammad Aga Putra',
-  tagline: 'Jasa Pembuatan Website',
+  tagline: 'Building Digital Presence for Growing Businesses',
+  brandMessage: 'Website yang membantu bisnis lebih mudah dipahami, dipercaya, dan dihubungi.',
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') ?? '',
   whatsappConfigured: WA_OBF.length > 0 || Boolean(import.meta.env.VITE_WHATSAPP_NUMBER),
 };

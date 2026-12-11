@@ -349,16 +349,19 @@ export function Hero() {
         {/* LAYER 4: Hero Copy & CTAs */}
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#e7c37e]">
+              Web by Aga · Studio Pengembangan Website Bisnis
+            </p>
             <h1
               id="hero-title"
               className="font-grotesk max-w-4xl text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] text-white sm:text-[3.1rem] lg:text-[3.75rem]"
             >
-              Website Profesional untuk Membuat Bisnis Lebih Meyakinkan.
+              Website yang membantu bisnis lebih mudah dipahami, dipercaya, dan dihubungi.
             </h1>
 
             <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-white/86 sm:mt-5 sm:text-base">
-              Mulai dari profil perusahaan, katalog produk, hingga website jasa dan portofolio proyek. Bangun kehadiran
-              digital bisnis Anda dengan website yang dirancang sesuai kebutuhan.
+              Kami membantu bisnis menata layanan, katalog produk, dan portofolio proyek ke dalam website terstruktur
+              yang jelas dibaca calon klien dan mudah dihubungi lewat WhatsApp.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
@@ -374,7 +377,7 @@ export function Hero() {
                   aria-hidden="true"
                   className="size-4"
                 />
-                Konsultasi Website
+                Diskusikan Kebutuhan Website
               </WhatsAppLink>
               <Link
                 to="/#contoh"
@@ -385,7 +388,8 @@ export function Hero() {
             </div>
 
             <p className="mt-5 text-xs font-medium text-white/80">
-              Untuk kontraktor, supplier B2B, jasa teknis, perusahaan layanan, hingga UMKM — siap online mulai Rp200.000, jasa sekali bayar (DP 50%).
+              Untuk kontraktor, supplier B2B, jasa teknis, cleaning &amp; facility, rental, logistik, interior, layanan
+              profesional, hingga UMKM — siap online mulai Rp200.000, jasa sekali bayar.
             </p>
           </Container>
         </div>

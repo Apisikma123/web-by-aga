@@ -32,7 +32,7 @@ const routes = [
     outFile: 'index.html',
     title: 'Jasa Pembuatan Website Perusahaan, Kontraktor, Supplier & UMKM | Web by Aga',
     description:
-      'Jasa pembuatan website profesional oleh Muhammad Aga Putra untuk kontraktor, supplier B2B, jasa teknis, rental, logistik, dan UMKM Indonesia. Paket siap online mulai Rp200.000.',
+      'Web by Aga — Studio pengembangan website bisnis Indonesia oleh Muhammad Aga Putra. Website yang membantu bisnis lebih mudah dipahami, dipercaya, dan dihubungi. Paket siap online mulai Rp200.000.',
   },
   {
     path: '/demo/cargo',

@@ -102,7 +102,15 @@ export function RealProjects() {
                   <span className="rounded-full bg-mist px-2 py-0.5 text-[10px] font-bold text-forest">{item.status}</span>
                 </div>
                 <h3 className="font-display mt-1.5 text-base font-bold tracking-[-0.02em] text-ink">{item.title}</h3>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">{item.summary}</p>
+                {item.businessContext && (
+                  <p className="mt-1 text-[11px] font-medium leading-snug text-ink">{item.businessContext}</p>
+                )}
+                {item.initialNeed && (
+                  <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">
+                    <strong className="font-semibold text-ink">Kebutuhan awal:</strong> {item.initialNeed}
+                  </p>
+                )}
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">{item.summary}</p>
                 <ul className="mt-2.5 space-y-1 text-[11px] text-ink-muted">
                   {item.features.map((feat) => (
                     <li key={feat} className="flex items-center gap-1.5">
