@@ -29,12 +29,16 @@ export interface CalculatorResult {
   readonly activeAddons: readonly PricingAddon[];
   readonly oneTimeAddonTotal: number;
   readonly monthlyAddonTotal: number;
-  /** Total biaya jasa sekali bayar (paket website + add-on sekali bayar). */
+  /** Total biaya jasa pembuatan paket + add-on 1x bayar (nilai proyek penuh tahun pertama di luar domain/server). */
   readonly serviceTotal: number;
-  /** DP 50% khusus untuk biaya jasa website (sesuai aturan: bukan dari domain/hosting). */
+  /** DP 50% murni dari biaya jasa pembuatan website (pkg.price). */
   readonly serviceDpAmount: number;
-  /** Sisa pelunasan 50% biaya jasa website. */
+  /** Sisa pelunasan 50% murni biaya jasa pembuatan website. */
   readonly serviceFinalAmount: number;
+  /** Biaya add-on/setup 1x bayar + domain + hosting bersih yang dibayar penuh di awal sesuai kebijakan tertulis. */
+  readonly upfrontNonServiceTotal: number;
+  /** Total pembayaran awal saat mulai proyek (DP 50% jasa + biaya add-on/setup 1x + domain + hosting). */
+  readonly initialUpfrontTotal: number;
   readonly domainFirstYear: number;
   readonly hostingFirstYear: number;
   /** Diskon bundling tahun pertama (hanya 1x jika domain >= Rp200rb + hosting berbayar). */
@@ -89,10 +93,11 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
     .filter((a) => a.billing === 'per bulan')
     .reduce((sum, a) => sum + a.price, 0);
 
-  // Jasa pembuatan website (sekali bayar) & DP 50% khusus jasa
+  // DP 50% & pelunasan 50% dihitung khusus dari biaya jasa pembuatan website (pkg.price).
+  // Add-on/bundling Maps+QR, domain, dan hosting dibayar penuh di awal sesuai kebijakan tertulis.
   const serviceTotal = pkg.price + oneTimeAddonTotal;
-  const serviceDpAmount = Math.round(serviceTotal * 0.5);
-  const serviceFinalAmount = serviceTotal - serviceDpAmount;
+  const serviceDpAmount = Math.round(pkg.price * 0.5);
+  const serviceFinalAmount = pkg.price - serviceDpAmount;
 
   // Biaya domain & hosting dipisah dan diskon bundling hanya dihitung 1x jika syarat terpenuhi
   const domainFirstYear = domain?.price ?? 0;
@@ -102,6 +107,8 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
   const bundleDiscount = qualifiesForBundleDiscount ? rawBundleDiscount : 0;
 
   const annualFirstYearNet = Math.max(0, domainFirstYear + hostingFirstYear - bundleDiscount);
+  const upfrontNonServiceTotal = oneTimeAddonTotal + annualFirstYearNet;
+  const initialUpfrontTotal = serviceDpAmount + upfrontNonServiceTotal;
   const firstYearTotal = serviceTotal + annualFirstYearNet;
 
   // Estimasi perpanjangan tahun berikutnya (tanpa biaya jasa web & tanpa diskon tahun pertama)
@@ -133,6 +140,8 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
     serviceTotal,
     serviceDpAmount,
     serviceFinalAmount,
+    upfrontNonServiceTotal,
+    initialUpfrontTotal,
     domainFirstYear,
     hostingFirstYear,
     bundleDiscount,
@@ -161,53 +170,58 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
   const domainLabel = res.domain
     ? res.hasCustomDomainQuote
       ? `${res.domain.name} (cek tarif registrar)`
-      : `${res.domain.name} (estimasi ${formatRupiah(res.domainFirstYear)}/tahun)`
+      : res.domain.id === 'DOM_MY_ID'
+        ? `Domain .my.id + pengaturan awal: ${formatRupiah(res.domainFirstYear)}`
+        : `${res.domain.name} (${formatRupiah(res.domainFirstYear)}/tahun)`
     : 'Menggunakan domain sendiri (Rp0)';
 
   const hostingLabel = res.hosting
     ? res.hostingFirstYear === 0
       ? `${res.hosting.name} (Gratis Rp0, tanpa cPanel)`
-      : `${res.hosting.name} (estimasi ${formatRupiah(res.hostingFirstYear)}/tahun)`
+      : `${res.hosting.name} (${formatRupiah(res.hostingFirstYear)}/tahun)`
     : 'Menggunakan hosting sendiri (Rp0)';
 
   const lines: string[] = [
     'Halo Aga, saya ingin konsultasi website dengan rincian berikut:',
     '',
     `Paket jasa: ${res.pkg.name}`,
-    `Harga jasa: ${priceLabel(res.pkg)} (sekali bayar)`,
+    `Harga jasa pembuatan: ${priceLabel(res.pkg)} (sekali bayar)`,
   ];
 
   if (res.activeAddons.length > 0) {
     lines.push(
-      `Add-on: ${res.activeAddons.map((a) => `${a.name} (${formatRupiah(a.price)} ${a.billing})`).join(', ')}`
+      `Add-on / setup awal: ${res.activeAddons.map((a) => `${a.name} (${formatRupiah(a.price)} ${a.billing})`).join(', ')}`
     );
-    if (res.oneTimeAddonTotal > 0) {
-      lines.push(`Total jasa + add-on awal: ${res.pkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(res.serviceTotal)}`);
-    }
   }
 
   lines.push(`Domain: ${domainLabel}`);
   lines.push(`Hosting: ${hostingLabel}`);
 
   if (res.bundleDiscount > 0) {
-    lines.push(`Diskon bundling tahun pertama: -${formatRupiah(res.bundleDiscount)}`);
+    lines.push(`Potongan bundling tahun ke-1: -${formatRupiah(res.bundleDiscount)}`);
   }
 
   lines.push(
-    `Total tahun pertama: ${res.pkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(res.firstYearTotal)}${
+    `Total paket tahun ke-1: ${res.pkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(res.firstYearTotal)}${
       res.hasCustomDomainQuote ? ' (belum termasuk tarif domain pilihan)' : ''
     }`
   );
   lines.push(
-    `DP 50% biaya jasa: ${res.pkg.startingFrom ? '50% dari kesepakatan jasa' : formatRupiah(res.serviceDpAmount)} (biaya domain & hosting dibayar penuh sebelum aktivasi)`
+    `DP 50% jasa pembuatan: ${res.pkg.startingFrom ? '50% dari kesepakatan jasa' : formatRupiah(res.serviceDpAmount)} (sisa ${
+      res.pkg.startingFrom ? '50%' : formatRupiah(res.serviceFinalAmount)
+    } sebelum live)`
   );
-  lines.push(
-    `Estimasi perpanjangan tahun berikutnya: ${
-      res.hasCustomDomainQuote
-        ? 'Menyesuaikan tarif registrar'
-        : `${formatRupiah(res.renewalAnnualEstimate)}/tahun (tarif dapat berubah sesuai penyedia)`
-    }`
-  );
+  if (res.upfrontNonServiceTotal > 0 && !res.pkg.startingFrom) {
+    lines.push(
+      `Biaya add-on/setup awal + domain & hosting (dibayar penuh di awal): ${formatRupiah(res.upfrontNonServiceTotal)} -> Total awal: ${formatRupiah(res.initialUpfrontTotal)}`
+    );
+  }
+  const renewalLabel = res.hasCustomDomainQuote
+    ? 'Menyesuaikan tarif registrar'
+    : res.domain?.id === 'DOM_MY_ID' && (!res.hosting || res.hostingFirstYear === 0)
+      ? `Perpanjangan domain + pengelolaan DNS: ${formatRupiah(res.renewalAnnualEstimate)}/tahun (pemrosesan renewal, bantuan DNS, pengingat & konfigurasi dasar)`
+      : `${formatRupiah(res.renewalAnnualEstimate)}/tahun (termasuk perpanjangan domain + pengelolaan DNS${res.hostingFirstYear > 0 ? ' & server' : ''})`;
+  lines.push(renewalLabel);
   lines.push('');
   lines.push('Mohon informasi proses pengerjaannya.');
 

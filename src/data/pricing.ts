@@ -48,8 +48,8 @@ export interface DomainHostingItem {
 export const pricingMeta = {
   businessName: 'Web by Aga',
   owner: 'Muhammad Aga Putra',
-  version: '4.1-CRO-TRANSPARAN',
-  updatedAt: '2026-12-05',
+  version: '5.0-V9-PRICING-ARCH',
+  updatedAt: '2026-12-11',
 } as const;
 
 export const paymentTerms = {
@@ -142,16 +142,19 @@ export const pricingPackages: readonly PricingPackage[] = [
     price: 660000,
     group: 'complete',
     targetNiche: 'Kontraktor, supplier B2B, jasa panggilan (AC, cleaning, laundry), konsultan, dan bisnis mapan',
-    summary: 'Rekomendasi utama untuk presentasi bisnis lengkap: company profile multi-bagian + Google Maps & QR + SEO Teknis + Search Console + Favicon + Open Graph + 3x revisi minor (.my.id Rp40.000/thn & Cloudflare Static Rp0).',
-    benefit: 'Selisih Rp210.000 dibanding Profil Usaha (Rp490rb) langsung melengkapi bisnis Anda dengan presentasi multi-bagian, Maps & QR, SEO Teknis, Search Console, Favicon, Open Graph & revisi tambahan.',
+    summary:
+      'Rekomendasi utama untuk presentasi bisnis lengkap: company profile multi-bagian + Pin Google Maps & QR + SEO Teknis + Search Console + Favicon + Open Graph + total 3x revisi minor.',
+    benefit:
+      'Selisih Rp210.000 dibanding Profil Usaha (Rp490.000) langsung melengkapi bisnis Anda dengan presentasi multi-bagian, Pin Maps & QR, SEO Teknis, Search Console, Favicon, Open Graph & +1 revisi minor.',
     scope: [
       'Presentasi bisnis lengkap multi-bagian & galeri proyek',
-      'Logo Simple + Favicon & kartu pratinjau share Open Graph',
-      'Pin Google Maps + QR Code Usaha & kontak per layanan',
-      'Setup SEO Teknis + pendaftaran Google Search Console',
-      'Kuota 3 putaran revisi minor gratis & garansi bug 14 hari',
+      'Pin Google Maps + QR Code Usaha (terpasang siap pakai)',
+      'Setup SEO Teknis (heading, meta & sitemap) + Google Search Console',
+      'Favicon & kartu pratinjau share Open Graph + Logo Simple gratis',
+      'Kuota 3 putaran revisi minor gratis (+1x) & garansi bug 14 hari',
     ],
-    limits: 'Website statis cepat tanpa dashboard CMS/backend; domain bawaan .my.id (opsi .com Rp250.000/thn di kalkulator); SEO merapikan struktur teknis tanpa jaminan peringkat.',
+    limits:
+      'Website statis cepat tanpa dashboard CMS/backend; domain bawaan .my.id + pengaturan awal (Rp40.000, opsi .com Rp250.000/thn di kalkulator); SEO merapikan struktur teknis tanpa jaminan peringkat.',
   },
   {
     id: 'PKG_MENU_DIGITAL',
@@ -205,8 +208,9 @@ export const domainHostingOptions = {
       price: 40000,
       renewalPrice: 60000,
       billing: 'per tahun',
-      badge: 'Promo Tahun Ke-1',
-      description: 'Pilihan hemat untuk mulai online (tahun ke-1 Rp40.000; perpanjangan thn ke-2 est. Rp60.000).',
+      badge: 'Pengaturan Awal Thn Ke-1',
+      description:
+        'Domain .my.id + pengaturan awal: Rp40.000 (tahun ke-1). Tahun ke-2 dst: Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun (pemrosesan renewal, bantuan DNS, pengingat masa aktif & konfigurasi dasar; kepemilikan penuh klien).',
     },
     {
       id: 'DOM_COM',
@@ -299,7 +303,8 @@ export const domainHostingOptions = {
       name: 'Paket Mulai Online (Web Mini + .my.id + Cloudflare Static)',
       price: 200000,
       billing: 'per tahun',
-      description: 'Bundling siap online tahun ke-1: jasa Website Mini Rp99.000 (1x bayar, DP 50% Rp49.500) + Pin Google Maps & QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 + Gratis Logo Simple.',
+      description:
+        'Bundling siap online tahun ke-1: jasa Website Mini Rp99.000 (DP 50% jasa Rp49.500, sisa Rp49.500 saat selesai) + Pin Google Maps & QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (Rp150.500 dibayar di awal sesuai kebijakan).',
     },
     {
       id: 'BND_LENGKAP_MYID',
@@ -393,7 +398,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     price: 150000,
     billing: 'sekali bayar',
     description: 'Penyiapan profil bisnis usaha di Google Business Profile (nama usaha, kategori, alamat, deskripsi, jam buka) agar muncul di Google & Google Maps.',
-    note: 'Berbeda dengan penyematan peta Google Maps pada website (yang sudah termasuk di paket Profil Usaha/Lengkap). Verifikasi akhir mengikuti ketentuan Google; tidak menjanjikan peringkat tertentu.',
+    note: 'Berbeda dengan Pin Google Maps + QR Code Usaha yang sudah termasuk di bundling Website Mini maupun Paket Digital Lengkap. Verifikasi akhir mengikuti ketentuan Google; tidak menjanjikan peringkat tertentu.',
   },
   {
     id: 'ADD_GOOGLE_ADS',

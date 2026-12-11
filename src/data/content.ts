@@ -31,7 +31,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Paket siap online tahun ke-1 (domain bawaan .my.id ${formatRupiah(myIdDomain?.price ?? 40000)}/thn, perpanjangan thn ke-2 est. ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/thn + Cloudflare Static Rp0): Entry Website Mini Rp200.000 (jasa inti Rp99.000 + Pin Maps & QR Rp61.000, DP 50% komponen jasa = Rp80.000 atau Rp49.500 tanpa Pin Maps/QR), Specialist Menu QR Rp290.000 & Booking WA Lite Rp640.000, Business Profil Usaha & Portofolio Rp490.000, Katalog Produk & Kost/Rental Rp540.000, Recommended Paket Digital Lengkap Rp700.000 (jasa Rp660.000 + .my.id Rp40.000), hingga Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
+    a: `Paket siap online tahun ke-1 (Domain .my.id + pengaturan awal: ${formatRupiah(myIdDomain?.price ?? 40000)}, tahun ke-2 dst Perpanjangan domain + pengelolaan DNS: ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/tahun, Cloudflare Static Rp0): Pilihan Utama — Website Mini Rp200.000 (jasa pembuatan Rp99.000 [DP 50% jasa Rp49.500, sisa Rp49.500], Maps & QR Rp61.000 + .my.id Rp40.000 dibayar di awal = Rp150.500 awal), Profil Usaha Rp490.000 (jasa Rp450.000), Paket Digital Lengkap Rp700.000 (jasa Rp660.000); Solusi Khusus — Menu QR Rp290.000, Portofolio Rp490.000, Katalog & Kost/Rental Rp540.000, Booking WA Lite Rp640.000; Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
   },
   {
     q: 'Apakah biaya website dibayar sekali atau bulanan?',
@@ -47,7 +47,7 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Ya. Seluruh paket bundling di kartu sudah termasuk jasa 1x bayar + domain bawaan .my.id (${formatRupiah(myIdDomain?.price ?? 40000)}/thn) + Cloudflare Static (Rp0), atau Server Pro cPanel (Rp400.000/thn) untuk Custom Web Application. Ingin memakai .com (${formatRupiah(comDomain?.price ?? 250000)}/thn) atau .id/.co.id? Bisa dipilih langsung di kalkulator. DP 50% hanya dari biaya jasa.`,
+    a: `Ya. Paket bundling tahun ke-1 sudah termasuk jasa 1x bayar + Domain .my.id + pengaturan awal: ${formatRupiah(myIdDomain?.price ?? 40000)} + Cloudflare Static (Rp0), atau Server Pro cPanel (Rp400.000/thn) untuk Custom Web Application. Tahun ke-2 dst: Perpanjangan domain + pengelolaan DNS: ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/tahun (pemrosesan renewal, bantuan DNS, pengingat masa aktif & konfigurasi dasar; hak milik domain tetap penuh). Opsi .com (${formatRupiah(comDomain?.price ?? 250000)}/thn) tersedia di kalkulator.`,
   },
   {
     q: 'Apakah saya bisa menggunakan domain sendiri?',
