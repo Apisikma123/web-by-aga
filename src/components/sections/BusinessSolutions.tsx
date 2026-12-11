@@ -1,0 +1,180 @@
+import { ArrowUpRight, Boxes, Building2, Construction, HardHat, Layers, Sparkles, Truck, Wrench } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { waMessages } from '../../config/site';
+import { Container } from '../ui/Container';
+import { WhatsAppLink } from '../ui/WhatsAppLink';
+
+const targetIndustries = [
+  {
+    icon: HardHat,
+    title: 'Kontraktor & Engineering',
+    useCase: 'Menyajikan rekam jejak proyek, daftar keahlian sipil/MEP/baja, legalitas PT/CV, dan formulir ajukan survei.',
+    demoPath: '/demo/contractor',
+    ctaLabel: 'Diskusikan Website Profil Perusahaan',
+    waMsg: waMessages.contractor,
+  },
+  {
+    icon: Wrench,
+    title: 'Jasa Teknis & Maintenance',
+    useCase: 'Merangkum jenis pengerjaan (AC/HVAC, listrik, CCTV, pompa, fire protection), area panggilan, dan kontak WhatsApp.',
+    demoPath: '/demo/servis',
+    ctaLabel: 'Buat Website untuk Menampilkan Layanan Anda',
+    waMsg: waMessages.technical,
+  },
+  {
+    icon: Boxes,
+    title: 'Supplier & Distributor B2B',
+    useCase: 'Menampilkan katalog kategori SKU, spesifikasi teknis, minimum order, dan jalur permintaan penawaran (RFQ).',
+    demoPath: '/demo/industrial-catalog',
+    ctaLabel: 'Diskusikan Website Katalog Produk Anda',
+    waMsg: waMessages.supplier,
+  },
+  {
+    icon: Sparkles,
+    title: 'Cleaning & Facility Services',
+    useCase: 'Menjelaskan cakupan layanan kebersihan komersial/sanitasi, dokumentasi pekerjaan, area layanan, dan tombol order.',
+    demoPath: '/demo/laundry',
+    ctaLabel: 'Konsultasi Website Layanan Komersial',
+    waMsg: waMessages.general,
+  },
+  {
+    icon: Truck,
+    title: 'Rental & Logistik',
+    useCase: 'Menampilkan daftar armada/alat berat, kapasitas tonase, cakupan rute pengiriman domestik, serta form cek ketersediaan.',
+    demoPath: '/demo/cargo',
+    ctaLabel: 'Kembangkan Profil Digital Perusahaan Logistik Anda',
+    waMsg: waMessages.logistics,
+  },
+  {
+    icon: Layers,
+    title: 'Interior & Manufacturing',
+    useCase: 'Memamerkan galeri hasil proyek custom furniture/interior, spesifikasi bahan cetak/konveksi, dan alur konsultasi.',
+    demoPath: '/demo/interior',
+    ctaLabel: 'Diskusikan Website Portofolio Proyek Anda',
+    waMsg: waMessages.general,
+  },
+] as const;
+
+const websiteSolutions = [
+  {
+    name: 'Website Profil Perusahaan',
+    desc: 'Halaman resmi berisi profil PT/CV, layanan utama, lokasi kantor, dan kontak WhatsApp/email bisnis.',
+    pkgHint: 'Paket Profil Usaha (Jasa Rp350.000)',
+  },
+  {
+    name: 'Website Jasa / Landing Page',
+    desc: 'Fokus menjelaskan satu atau beberapa layanan panggilan secara ringkas agar calon klien cepat memahami penawaran.',
+    pkgHint: 'Website Mini (Rp99.000) / Digital Lengkap (Rp400.000)',
+  },
+  {
+    name: 'Website Portofolio Proyek',
+    desc: 'Galeri proyek terdokumentasi rapi untuk kontraktor, interior studio, foto/video, dan vendor event.',
+    pkgHint: 'Paket Website Portofolio (Jasa Rp350.000)',
+  },
+  {
+    name: 'Website Katalog Produk',
+    desc: 'Etalase berfilter kategori dilengkapi spesifikasi teknis SKU dan tombol permintaan harga melalui WhatsApp.',
+    pkgHint: 'Paket Katalog Produk (Jasa Rp400.000)',
+  },
+  {
+    name: 'Menu Digital + QR',
+    desc: 'Daftar menu atau paket katering berfoto per kategori lengkap dengan QR meja siap cetak dan order WhatsApp.',
+    pkgHint: 'Paket Menu Digital + QR (Jasa Rp250.000)',
+  },
+  {
+    name: 'Website Custom',
+    desc: 'Sistem operasional khusus di luar template standar (kebutuhan teknis & biaya didiskusikan serta dihitung terpisah).',
+    pkgHint: 'Custom Web Application (Jasa mulai Rp1.500.000)',
+  },
+] as const;
+
+export function BusinessSolutions() {
+  return (
+    <section id="solusi" className="section-stage overflow-x-clip border-b border-line bg-paper py-10 sm:py-12">
+      <Container>
+        <div className="max-w-2xl">
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+            <Building2 className="size-3.5" aria-hidden="true" />
+            Dirancang Sesuai Model Bisnis Anda
+          </p>
+          <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+            Solusi website spesifik untuk berbagai bidang usaha.
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+            Selain UMKM lokal, struktur halaman disiapkan untuk kebutuhan perusahaan jasa, kontraktor, supplier, hingga distributor yang membutuhkan tampilan terpercaya.
+          </p>
+        </div>
+
+        <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {targetIndustries.map((ind) => {
+            const Icon = ind.icon;
+            return (
+              <article
+                key={ind.title}
+                className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 transition-base hover:border-forest/35"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="grid size-9 place-items-center rounded-xl bg-mist text-forest">
+                      <Icon className="size-4.5" aria-hidden="true" />
+                    </span>
+                    <Link
+                      to={ind.demoPath}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-forest hover:text-accent"
+                    >
+                      Lihat Demo
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{ind.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{ind.useCase}</p>
+                </div>
+
+                <div className="mt-4 border-t border-line pt-3">
+                  <WhatsAppLink
+                    message={ind.waMsg}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-forest underline decoration-forest/35 transition-base hover:text-accent"
+                  >
+                    {ind.ctaLabel}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </WhatsAppLink>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-line bg-mist p-6 sm:p-7">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h3 className="font-display flex items-center gap-2 text-lg font-bold text-ink sm:text-xl">
+                <Construction className="size-5 text-forest" aria-hidden="true" />
+                Jenis Website yang Dapat Dibuat
+              </h3>
+              <p className="mt-1 text-xs text-ink-muted sm:text-sm">
+                Pilih format yang tepat untuk usaha Anda; kebutuhan di luar paket dasar dapat dibahas terpisah.
+              </p>
+            </div>
+            <Link
+              to="/#harga"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/40 hover:text-accent"
+            >
+              Bandingkan Harga Paket
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {websiteSolutions.map((sol) => (
+              <div key={sol.name} className="rounded-xl border border-line bg-white p-4">
+                <h4 className="font-display text-sm font-bold text-ink">{sol.name}</h4>
+                <p className="mt-1 text-xs leading-relaxed text-ink-muted">{sol.desc}</p>
+                <p className="mt-2 text-[11px] font-semibold text-forest">{sol.pkgHint}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

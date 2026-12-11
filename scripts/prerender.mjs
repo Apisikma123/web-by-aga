@@ -24,15 +24,78 @@ function normalizeOrigin(candidate) {
   }
 }
 
-const siteUrl = normalizeOrigin(rawSiteUrl);
+const siteUrl = normalizeOrigin(rawSiteUrl) || 'https://web-by-aga.vercel.app';
 
 const routes = [
   {
     path: '/',
     outFile: 'index.html',
-    title: 'Jasa Pembuatan Website UMKM Siap Online Rp200.000 | Web by Aga',
+    title: 'Jasa Pembuatan Website Perusahaan, Kontraktor, Supplier & UMKM | Web by Aga',
     description:
-      'Jasa pembuatan website responsif untuk UMKM oleh Muhammad Aga Putra. Jasa mulai Rp99.000, paket siap online Rp200.000 + Gratis Logo Simple.',
+      'Jasa pembuatan website profesional oleh Muhammad Aga Putra untuk kontraktor, supplier B2B, jasa teknis, rental, logistik, dan UMKM Indonesia. Paket siap online mulai Rp200.000.',
+  },
+  {
+    path: '/demo/cargo',
+    outFile: 'demo/cargo/index.html',
+    title: 'Nusantara Cargo Logistics | Demo Website Logistik & Freight Forwarding | Web by Aga',
+    description:
+      'Demo konsep website perusahaan logistik dan cargo: profil layanan darat/laut, tabel rute domestik sampel, pilihan armada, dan formulir permintaan tarif ke WhatsApp.',
+  },
+  {
+    path: '/demo/alat-berat',
+    outFile: 'demo/alat-berat/index.html',
+    title: 'Garuda Heavy Equipment Rental | Demo Website Sewa Alat Berat | Web by Aga',
+    description:
+      'Demo konsep website rental alat berat (excavator, forklift, crane, wheel loader) dengan katalog kapasitas sampel, skema sewa proyek, dan inquiry ketersediaan WhatsApp.',
+  },
+  {
+    path: '/demo/industrial-catalog',
+    outFile: 'demo/industrial-catalog/index.html',
+    title: 'Prima Teknik Industrial Supply | Demo Katalog Alat Teknik & Safety B2B | Web by Aga',
+    description:
+      'Demo konsep website katalog B2B untuk supplier alat teknik, perlengkapan elektrikal, safety K3, dan komponen mekanikal lengkap dengan keranjang permintaan penawaran (RFQ).',
+  },
+  {
+    path: '/demo/servis',
+    outFile: 'demo/servis/index.html',
+    title: 'LokaServis Teknik | Demo Teknisi Panggilan, AC, Pompa, Elektronik & Las | Web by Aga',
+    description:
+      'Demo website teknisi panggilan untuk servis AC, kulkas, pompa air, sumur bor, listrik, HP, laptop, TV, bengkel las, CCTV, dan sedot WC lengkap dengan estimasi tarif dan order WhatsApp.',
+  },
+  {
+    path: '/demo/laundry',
+    outFile: 'demo/laundry/index.html',
+    title: 'BersihKilo | Demo Laundry Kiloan, Shoe Care & Home Cleaning | Web by Aga',
+    description:
+      'Demo website laundry kiloan, laundry express, cuci sepatu, cuci helm, cuci sofa, dan home cleaning dengan simulasi nota, antar-jemput, dan order WhatsApp.',
+  },
+  {
+    path: '/demo/bengkel',
+    outFile: 'demo/bengkel/index.html',
+    title: 'Garasi Presisi | Demo Bengkel Motor, Mobil & Detailing | Web by Aga',
+    description:
+      'Demo website bengkel motor, bengkel mobil, dan auto detailing dengan checklist servis, estimasi biaya otomatis, dan booking slot jam ke WhatsApp.',
+  },
+  {
+    path: '/demo/salon',
+    outFile: 'demo/salon/index.html',
+    title: 'Atelier Rapi | Demo Barbershop, Salon & Beauty Studio | Web by Aga',
+    description:
+      'Demo website barbershop, salon kecantikan, salon rambut, dan beauty studio dengan pilihan treatment, stylist/capster, slot jam, dan booking WhatsApp.',
+  },
+  {
+    path: '/demo/petcare',
+    outFile: 'demo/petcare/index.html',
+    title: 'Teras Paw | Demo Klinik Hewan, Pet Grooming & Pet Hotel | Web by Aga',
+    description:
+      'Demo website klinik hewan, pet grooming, dan pet hotel dengan tarif kucing dan anjing, pilih layanan, serta booking jadwal ke WhatsApp.',
+  },
+  {
+    path: '/demo/percetakan',
+    outFile: 'demo/percetakan/index.html',
+    title: 'Lini Cetak & Konveksi | Demo Percetakan, Sablon & Penjahit | Web by Aga',
+    description:
+      'Demo website percetakan digital, cetak kemasan, sablon kaos, konveksi, dan jasa penjahit dengan simulasi harga jumlah pesanan dan order WhatsApp.',
   },
   {
     path: '/demo/mini',

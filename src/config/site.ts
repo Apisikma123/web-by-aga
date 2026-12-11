@@ -39,6 +39,10 @@ export const navLinks = [
 export const waMessages = {
   general: 'Halo Aga, saya ingin konsultasi mengenai pembuatan website untuk bisnis saya.',
   pricing: 'Halo Aga, saya ingin konsultasi untuk memilih paket website yang sesuai dengan kebutuhan bisnis saya.',
+  supplier: 'Halo Aga, saya ingin mendiskusikan pembuatan Website Katalog Produk untuk usaha supplier/distributor kami.',
+  contractor: 'Halo Aga, saya ingin mendiskusikan Website Profil Perusahaan dan portofolio proyek untuk bisnis kontraktor kami.',
+  technical: 'Halo Aga, saya ingin membuat website untuk menampilkan layanan jasa teknis dan area pengerjaan kami.',
+  logistics: 'Halo Aga, saya ingin mengembangkan profil digital untuk perusahaan logistik/rental armada kami.',
   package: (name: string, price: string) =>
     `Halo Aga, saya tertarik dengan paket ${name} ${price}. Saya ingin konsultasi mengenai website untuk bisnis saya.`,
   estimate: (summary: string) => summary,

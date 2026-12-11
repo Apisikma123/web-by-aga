@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { AddOns } from '../components/sections/AddOns';
+import { BrandStory } from '../components/sections/BrandStory';
 import { Faq } from '../components/sections/Faq';
 import { FinalCta } from '../components/sections/FinalCta';
 import { Hero } from '../components/sections/Hero';
 import { OverviewBento } from '../components/sections/OverviewBento';
+import { BusinessSolutions } from '../components/sections/BusinessSolutions';
 import { Portfolio } from '../components/sections/Portfolio';
 import { Pricing } from '../components/sections/Pricing';
 import { Process } from '../components/sections/Process';
@@ -14,7 +16,7 @@ export function Home() {
   const homeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = 'Jasa Pembuatan Website UMKM Siap Online Rp200.000 | Web by Aga';
+    document.title = 'Jasa Pembuatan Website Perusahaan, Kontraktor, Supplier & UMKM | Web by Aga';
     let alive = true;
     let revert: (() => void) | null = null;
 
@@ -148,8 +150,10 @@ export function Home() {
     <div ref={homeRef}>
       <Hero />
       <OverviewBento />
+      <BusinessSolutions />
       <Portfolio />
       <RealProjects />
+      <BrandStory />
       <Pricing />
       <AddOns />
       <Process />

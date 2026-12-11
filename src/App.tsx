@@ -4,6 +4,12 @@ import { RootLayout } from './components/layout/RootLayout';
 import { Home } from './pages/Home';
 
 const demos = {
+  servis: lazy(() => import('./pages/demos/Servis')),
+  laundry: lazy(() => import('./pages/demos/Laundry')),
+  bengkel: lazy(() => import('./pages/demos/Bengkel')),
+  salon: lazy(() => import('./pages/demos/Salon')),
+  petcare: lazy(() => import('./pages/demos/PetCare')),
+  percetakan: lazy(() => import('./pages/demos/Percetakan')),
   mini: lazy(() => import('./pages/demos/Mini')),
   'menu-qr': lazy(() => import('./pages/demos/MenuQr')),
   interior: lazy(() => import('./pages/demos/Interior')),
@@ -15,6 +21,9 @@ const demos = {
   booking: lazy(() => import('./pages/demos/Booking')),
   lengkap: lazy(() => import('./pages/demos/Lengkap')),
   'custom-app': lazy(() => import('./pages/demos/CustomApp')),
+  cargo: lazy(() => import('./pages/demos/Cargo')),
+  'alat-berat': lazy(() => import('./pages/demos/AlatBerat')),
+  'industrial-catalog': lazy(() => import('./pages/demos/IndustrialCatalog')),
 };
 
 function scrollToHashTarget(hash: string, smooth: boolean) {

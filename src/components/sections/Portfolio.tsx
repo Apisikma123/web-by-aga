@@ -1,24 +1,24 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
+import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { waMessages } from '../../config/site';
+import {
+  businessSectors,
+  portfolioItems,
+  type BusinessSectorId,
+  type PortfolioItem,
+} from '../../data/portfolio';
+import { pricingPackages } from '../../data/pricing';
 import { getStandardBundle, standardBundlePriceLabel } from '../../lib/calculator';
-import { portfolioItems, type PortfolioItem } from '../../data/portfolio';
-import { pricingPackages, type PackageGroup } from '../../data/pricing';
 import { Container } from '../ui/Container';
 import { BrowserFrame, PhoneFrame } from '../ui/DeviceFrames';
 import { SnapCarousel } from '../ui/SnapCarousel';
+import { WhatsAppLink } from '../ui/WhatsAppLink';
 
-type DemoFilter = 'all' | PackageGroup;
+type SectorFilter = 'all' | BusinessSectorId;
 
 const packageById = new Map(pricingPackages.map((p) => [p.id, p]));
-
-const filters: readonly { id: DemoFilter; label: string }[] = [
-  { id: 'all', label: 'Semua' },
-  { id: 'start', label: 'Mini & Profil' },
-  { id: 'sell', label: 'Jualan & Booking' },
-  { id: 'complete', label: 'Lengkap' },
-  { id: 'custom', label: 'Custom App' },
-];
 
 function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   const pkg = packageById.get(item.packageId);
@@ -31,27 +31,40 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
       className={`group relative flex w-[88%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[14px] transition-base sm:w-[70%] lg:w-[calc(50%-8px)] ${item.tone}`}
     >
       <div className="flex flex-col gap-2 p-5">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="font-display text-xl font-bold tracking-[-0.02em] sm:text-[1.4rem]">{item.brand}</h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center rounded-full border border-current/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider opacity-90">
+                {item.status}
+              </span>
+              <span className="text-[11px] font-medium opacity-80">{item.category}</span>
+            </div>
+            <h3 className="font-display mt-1.5 text-xl font-bold tracking-[-0.02em] sm:text-[1.35rem]">{item.name}</h3>
             {pkg && bundle && (
-              <p className="mt-0.5 text-xs font-medium opacity-80">
-                {pkg.name} ·{' '}
-                <span className="tabular-nums font-semibold">{standardBundlePriceLabel(bundle)}</span> ·{' '}
-                {item.category}
+              <p className="mt-0.5 text-xs font-medium opacity-85">
+                {pkg.name} · <span className="tabular-nums font-semibold">{standardBundlePriceLabel(bundle)}</span>
               </p>
             )}
           </div>
           <Link
-            to={item.demoPath}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-white px-3.5 text-xs font-semibold text-navy transition-base after:absolute after:inset-0 group-hover:bg-[#e7c37e]"
+            to={item.previewUrl}
+            className="inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-white px-3.5 text-xs font-semibold text-navy transition-base after:absolute after:inset-0 group-hover:bg-[#e7c37e]"
           >
             Buka Demo
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            <span className="sr-only">{item.brand}</span>
+            <span className="sr-only">{item.name}</span>
           </Link>
         </div>
-        <p className="line-clamp-2 max-w-lg text-xs leading-relaxed opacity-88 sm:text-[13px]">{item.summary}</p>
+        <p className="text-[11px] font-semibold leading-snug opacity-80">Cocok: {item.fitsBusinesses}</p>
+        <p className="line-clamp-2 max-w-lg text-xs leading-relaxed opacity-90 sm:text-[13px]">{item.summary}</p>
+        <ul className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] opacity-85">
+          {item.features.slice(0, 3).map((feat) => (
+            <li key={feat} className="inline-flex items-center gap-1">
+              <Check className="size-3 shrink-0 opacity-80" aria-hidden="true" />
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="relative mt-auto px-5">
@@ -69,12 +82,14 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
 }
 
 export function Portfolio() {
-  const [filter, setFilter] = useState<DemoFilter>('all');
+  const [sector, setSector] = useState<SectorFilter>('all');
 
   const visibleItems =
-    filter === 'all'
+    sector === 'all'
       ? portfolioItems
-      : portfolioItems.filter((item) => packageById.get(item.packageId)?.group === filter);
+      : portfolioItems.filter((item) => item.sectors.includes(sector));
+
+  const activeSector = businessSectors.find((s) => s.id === sector);
 
   return (
     <section
@@ -82,50 +97,81 @@ export function Portfolio() {
       className="section-stage overflow-x-clip border-b border-white/10 bg-[#071920] py-6 text-white sm:py-8"
     >
       <Container>
-        <div className="flex flex-col gap-4 border-b border-white/12 pb-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl">
+        <div className="border-b border-white/12 pb-4">
+          <div className="max-w-2xl">
             <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
-              Demo konsep interaktif tiap paket.
+              Demo konsep website untuk berbagai bidang usaha.
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/72 sm:text-sm">
-              Buka contoh tampilan desktop dan HP langsung untuk melihat alur tiap paket sebelum memesan.
+            <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">
+              Setiap kartu di bawah adalah <strong>Demo Konsep</strong> yang menunjukkan struktur halaman yang dapat dibuat. Proyek klien nyata ditampilkan terpisah di bagian berikutnya.
             </p>
           </div>
 
           <div
-            className="no-scrollbar flex gap-5 overflow-x-auto pb-1 lg:overflow-visible"
+            className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible"
             role="tablist"
-            aria-label="Filter contoh berdasarkan kelompok paket"
+            aria-label="Filter contoh berdasarkan bidang usaha"
           >
-            {filters.map((f) => {
-              const active = filter === f.id;
-              const count =
-                f.id === 'all'
-                  ? portfolioItems.length
-                  : portfolioItems.filter((item) => packageById.get(item.packageId)?.group === f.id).length;
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sector === 'all'}
+              onClick={() => setSector('all')}
+              className={`min-h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-base ${
+                sector === 'all'
+                  ? 'bg-[#e7c37e] text-[#06181e]'
+                  : 'border border-white/18 bg-white/5 text-white/80 hover:border-[#e7c37e]/60 hover:text-white'
+              }`}
+            >
+              Semua <span className="tabular-nums opacity-75">({portfolioItems.length})</span>
+            </button>
+            {businessSectors.map((sec) => {
+              const active = sector === sec.id;
+              const count = portfolioItems.filter((item) => item.sectors.includes(sec.id)).length;
               return (
                 <button
-                  key={f.id}
+                  key={sec.id}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setFilter(f.id)}
-                  className={`relative shrink-0 whitespace-nowrap pb-1.5 text-xs font-semibold transition-base ${
-                    active ? 'text-[#e7c37e]' : 'text-white/65 hover:text-white'
+                  onClick={() => setSector(sec.id)}
+                  className={`min-h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-base ${
+                    active
+                      ? 'bg-[#e7c37e] text-[#06181e]'
+                      : 'border border-white/18 bg-white/5 text-white/80 hover:border-[#e7c37e]/60 hover:text-white'
                   }`}
                 >
-                  {f.label} <span className="tabular-nums opacity-70">({count})</span>
-                  {active && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#e7c37e]" aria-hidden="true" />}
+                  {sec.label} <span className="tabular-nums opacity-75">({count})</span>
                 </button>
               );
             })}
+          </div>
+
+          <div className="mt-3 flex flex-col gap-2 text-xs text-white/78 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-3xl leading-relaxed">
+              {activeSector ? (
+                <>
+                  <span className="font-semibold text-[#e7c37e]">{activeSector.label}:</span> {activeSector.examples}.
+                </>
+              ) : (
+                'Mencakup demo logistik/cargo, rental alat berat, katalog supplier teknik & safety B2B, kontraktor, teknisi panggilan, cleaning, interior, hingga UMKM.'
+              )}
+            </p>
+            <WhatsAppLink
+              previewOnEmpty
+              message={waMessages.general}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#e7c37e] underline decoration-[#e7c37e]/45 transition-base hover:text-white"
+            >
+              Bidang usaha lain? Tanya konsep
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </WhatsAppLink>
           </div>
         </div>
 
         <SnapCarousel
           label="Demo konsep website"
           count={visibleItems.length}
-          resetKey={filter}
+          resetKey={sector}
           dark
           className="mt-5"
         >
@@ -138,9 +184,7 @@ export function Portfolio() {
           data-testid="demo-scope-disclaimer"
           className="mt-3 border-t border-white/10 pt-2.5 text-[11px] leading-relaxed text-white/70"
         >
-          Demo merupakan contoh konsep dan kemampuan pengembangan Web by Aga. Fitur yang tersedia pada setiap pesanan
-          mengikuti cakupan paket yang dipilih. Fitur tambahan pada demo dapat memerlukan penyesuaian biaya dan
-          kesepakatan tersendiri.
+          Demo merupakan contoh konsep dan kemampuan pengembangan Web by Aga. Struktur, warna, teks, dan fitur selalu disesuaikan untuk bidang usaha Anda sesuai cakupan paket yang dipilih.
         </p>
       </Container>
     </section>

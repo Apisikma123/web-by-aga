@@ -1,7 +1,9 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { waMessages } from '../../config/site';
 import { onFirstInteraction } from '../../lib/gsap';
 import { Container } from '../ui/Container';
+import { WhatsAppLink } from '../ui/WhatsAppLink';
 
 interface ParticleSpec {
   left: string;
@@ -351,31 +353,39 @@ export function Hero() {
               id="hero-title"
               className="font-grotesk max-w-4xl text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] text-white sm:text-[3.1rem] lg:text-[3.75rem]"
             >
-              Website Rapi agar Bisnis Anda Lebih Dipercaya Pembeli.
+              Website Profesional untuk Membuat Bisnis Lebih Meyakinkan.
             </h1>
 
-            <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white/86 sm:mt-5 sm:text-base">
-              Tampilkan profil usaha, daftar layanan, atau katalog produk dengan tampilan responsif di HP dan laptop,
-              langsung terhubung ke WhatsApp.
+            <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-white/86 sm:mt-5 sm:text-base">
+              Mulai dari profil perusahaan, katalog produk, hingga website jasa dan portofolio proyek. Bangun kehadiran
+              digital bisnis Anda dengan website yang dirancang sesuai kebutuhan.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+              <WhatsAppLink
+                message={waMessages.general}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
+              >
+                <img
+                  src="/icons/brands/whatsapp-dark.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  aria-hidden="true"
+                  className="size-4"
+                />
+                Konsultasi Website
+              </WhatsAppLink>
               <Link
                 to="/#contoh"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
-              >
-                Lihat Contoh Website
-              </Link>
-              <Link
-                to="/#harga"
                 className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#82c9d6]/35 bg-[#071e26]/75 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/60 hover:bg-[#0c2d38] active:scale-[0.98]"
               >
-                Lihat Harga Paket
+                Lihat Showcase
               </Link>
             </div>
 
             <p className="mt-5 text-xs font-medium text-white/80">
-              Jasa web mulai Rp99.000. Paket siap online mulai Rp200.000 — responsif di HP &amp; gratis Logo Simple.
+              Untuk kontraktor, supplier B2B, jasa teknis, perusahaan layanan, hingga UMKM — siap online mulai Rp200.000, jasa sekali bayar (DP 50%).
             </p>
           </Container>
         </div>

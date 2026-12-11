@@ -50,6 +50,14 @@ export const faqs = [
     a: 'Biaya jasa pembuatan website dibayar sekali saja (DP 50% di awal dan pelunasan 50% sebelum website dipublikasikan). Tidak ada kewajiban langganan bulanan untuk jasa pembuatan.',
   },
   {
+    q: 'Apakah tersedia contoh website?',
+    a: 'Ya. Di halaman utama tersedia 20 demo konsep interaktif untuk berbagai bidang usaha (kontraktor, jasa teknis, supplier industri, cargo, rental alat berat, katalog, klinik, hingga UMKM) serta daftar proyek klien nyata yang aktif.',
+  },
+  {
+    q: 'Apakah website dapat terhubung ke WhatsApp?',
+    a: 'Ya. Setiap paket website dilengkapi tombol maupun formulir pemesanan yang menyusun pesan rapi dan mengarahkannya langsung ke nomor WhatsApp resmi usaha Anda (diklik manual oleh pengunjung).',
+  },
+  {
     q: 'Apakah domain dan hosting termasuk?',
     a: `Ya. Paket bundling di kartu sudah termasuk jasa 1x bayar + domain bawaan (.my.id ${formatRupiah(myIdDomain?.price ?? 40000)}/thn untuk Website Mini & paket dasar, atau .com ${formatRupiah(comDomain?.price ?? 250000)}/thn untuk Profil Usaha & Paket Digital Lengkap) + Cloudflare Static (Rp0), atau Server Pro cPanel (Rp400.000/thn) untuk Custom Web Application. DP 50% hanya dari jasa; domain & hosting dibayar terpisah sebelum aktivasi.`,
   },

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { useState } from 'react';
 import { realProjects, type ProjectCategory } from '../../data/portfolio';
 import { Container } from '../ui/Container';
@@ -6,12 +6,19 @@ import { SnapCarousel } from '../ui/SnapCarousel';
 
 type FilterTab = 'Semua' | ProjectCategory;
 
-const tabs: readonly FilterTab[] = ['Semua', 'Website Bisnis', 'Sistem & Portal', 'Aplikasi & Simulasi'];
+const tabs: readonly FilterTab[] = ['Semua', 'Website Bisnis', 'Sistem & Portal'];
+
+const verifiedPublicProjects = realProjects.filter(
+  (p) => p.projectType === 'CLIENT_PROJECT' && p.publicationStatus === 'PUBLIC' && Boolean(p.liveUrl)
+);
 
 export function RealProjects() {
   const [active, setActive] = useState<FilterTab>('Semua');
 
-  const items = active === 'Semua' ? realProjects : realProjects.filter((p) => p.category === active);
+  const items =
+    active === 'Semua'
+      ? verifiedPublicProjects
+      : verifiedPublicProjects.filter((p) => p.category === active);
 
   return (
     <section id="proyek" className="section-stage overflow-x-clip border-b border-ink/12 bg-paper py-6 sm:py-8">
@@ -19,10 +26,10 @@ export function RealProjects() {
         <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-              Proyek nyata yang pernah dikerjakan.
+              Proyek klien terverifikasi yang sudah aktif.
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Website bisnis, portal kampus, dan aplikasi produksi oleh Muhammad Aga Putra.
+              Hanya menampilkan proyek klien nyata dengan domain aktif yang telah dikonfirmasi oleh Muhammad Aga Putra.
             </p>
           </div>
 
@@ -92,10 +99,18 @@ export function RealProjects() {
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-baseline justify-between gap-2 text-[11px] font-semibold text-forest">
                   <span>{item.category}</span>
-                  <span className="text-ink-muted">{item.liveUrl ? 'Website aktif' : item.status}</span>
+                  <span className="rounded-full bg-mist px-2 py-0.5 text-[10px] font-bold text-forest">{item.status}</span>
                 </div>
-                <h3 className="font-display mt-1 text-base font-bold tracking-[-0.02em] text-ink">{item.title}</h3>
+                <h3 className="font-display mt-1.5 text-base font-bold tracking-[-0.02em] text-ink">{item.title}</h3>
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">{item.summary}</p>
+                <ul className="mt-2.5 space-y-1 text-[11px] text-ink-muted">
+                  {item.features.map((feat) => (
+                    <li key={feat} className="flex items-center gap-1.5">
+                      <Check className="size-3 shrink-0 text-forest" aria-hidden="true" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 {item.liveUrl && (
                   <div className="mt-auto pt-3">

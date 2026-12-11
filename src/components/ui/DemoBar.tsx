@@ -6,17 +6,26 @@ import { IPhoneDeviceShell } from './DeviceFrames';
 import { WhatsAppLink } from './WhatsAppLink';
 
 const demoNav = [
+  { label: 'Kargo & Logistik', path: '/demo/cargo' },
+  { label: 'Rental Alat Berat', path: '/demo/alat-berat' },
+  { label: 'Katalog Teknik B2B', path: '/demo/industrial-catalog' },
+  { label: 'Teknik · LokaServis', path: '/demo/servis' },
+  { label: 'Laundry · BersihKilo', path: '/demo/laundry' },
+  { label: 'Bengkel · Garasi', path: '/demo/bengkel' },
+  { label: 'Barber & Salon', path: '/demo/salon' },
+  { label: 'Pet Care · Paw', path: '/demo/petcare' },
+  { label: 'Cetak & Jahit', path: '/demo/percetakan' },
   { label: 'Mini · Florist', path: '/demo/mini' },
   { label: 'Menu QR · Kopi', path: '/demo/menu-qr' },
-  { label: 'Profil · Kontraktor', path: '/demo/contractor' },
-  { label: 'Portofolio · Foto', path: '/demo/photography' },
-  { label: 'Portofolio · Interior', path: '/demo/interior' },
-  { label: 'Portofolio · WO', path: '/demo/wedding' },
+  { label: 'Kontraktor', path: '/demo/contractor' },
+  { label: 'Klinik Gigi', path: '/demo/booking' },
   { label: 'Katalog · Rotan', path: '/demo/catalog' },
   { label: 'Kost & Rental', path: '/demo/rental' },
-  { label: 'Booking · Klinik', path: '/demo/booking' },
-  { label: 'Lengkap · PT. Gulali', path: '/demo/lengkap' },
-  { label: 'Custom App · AgaOps', path: '/demo/custom-app' },
+  { label: 'Foto · Kala', path: '/demo/photography' },
+  { label: 'Interior · Teduh', path: '/demo/interior' },
+  { label: 'WO · Sekar', path: '/demo/wedding' },
+  { label: 'B2B · PT. Gulali', path: '/demo/lengkap' },
+  { label: 'App · AgaOps', path: '/demo/custom-app' },
 ] as const;
 
 interface DemoBarProps {

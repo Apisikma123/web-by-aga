@@ -61,7 +61,7 @@ export function OverviewBento() {
               Dikerjakan Langsung oleh Muhammad Aga Putra
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.14] tracking-[-0.025em] text-ink sm:text-[2.45rem]">
-              Website yang disesuaikan dengan kebutuhan bisnis Anda, tanpa biaya bulanan wajib.
+              Website yang menjelaskan bisnis Anda dengan rapi, tanpa biaya bulanan wajib.
             </h2>
 
             <ul className="mt-7 divide-y divide-line border-y border-line">
@@ -76,13 +76,13 @@ export function OverviewBento() {
               ))}
             </ul>
 
-            <div className="mt-6 grid grid-cols-2 gap-2.5 text-xs font-semibold text-ink sm:grid-cols-3">
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Demo interaktif & proyek nyata</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Batas pekerjaan jelas</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Maksimal 2 putaran revisi minor gratis</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Garansi bug teknis 14 hari</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Serah terima file & akses sesuai server</span>
-              <span className="rounded-xl border border-line bg-white px-3 py-2">Tanpa biaya bulanan wajib</span>
+            <div className="mt-6 grid grid-cols-1 gap-2.5 text-xs font-semibold text-ink sm:grid-cols-2 lg:grid-cols-3">
+              <span className="rounded-xl border border-line bg-white px-3 py-2.5">Informasi bisnis lebih terstruktur</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2.5">Layanan lebih mudah dipahami</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2.5">Portofolio pekerjaan bisa ditampilkan</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2.5">Katalog produk lebih mudah dibagikan</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2.5">Pelanggan lebih mudah menghubungi bisnis</span>
+              <span className="rounded-xl border border-line bg-white px-3 py-2.5">Tampilan responsif di perangkat mobile</span>
             </div>
           </div>
 
