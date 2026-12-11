@@ -22,24 +22,24 @@ function resolveWhatsAppDigits(): string {
 export const siteConfig: SiteConfig = {
   name: 'Web by Aga',
   owner: 'Muhammad Aga Putra',
-  tagline: 'Building Digital Presence for Growing Businesses',
-  brandMessage: 'Website yang membantu bisnis lebih mudah dipahami, dipercaya, dan dihubungi.',
+  tagline: 'Thoughtful Design. Purposeful Development.',
+  brandMessage: 'Website yang dirancang untuk menunjukkan kualitas bisnis Anda.',
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') ?? '',
   whatsappConfigured: WA_OBF.length > 0 || Boolean(import.meta.env.VITE_WHATSAPP_NUMBER),
 };
 
 export const navLinks = [
   { label: 'Beranda', to: '/' },
-  { label: 'Contoh', to: '/#contoh' },
   { label: 'Proyek', to: '/#proyek' },
-  { label: 'Layanan & Harga', to: '/#harga' },
-  { label: 'Kalkulator', to: '/#kalkulator' },
-  { label: 'Proses', to: '/#proses' },
+  { label: 'Layanan', to: '/#solusi' },
+  { label: 'Demo Konsep', to: '/#contoh' },
+  { label: 'Pendekatan', to: '/#proses' },
+  { label: 'Harga', to: '/#harga' },
   { label: 'FAQ', to: '/#faq' },
 ] as const;
 
 export const waMessages = {
-  general: 'Halo Aga, saya ingin konsultasi mengenai pembuatan website untuk bisnis saya.',
+  general: 'Halo Aga, saya ingin mendiskusikan proyek pembuatan website untuk bisnis saya.',
   pricing: 'Halo Aga, saya ingin konsultasi untuk memilih paket website yang sesuai dengan kebutuhan bisnis saya.',
   supplier: 'Halo Aga, saya ingin mendiskusikan pembuatan Website Katalog Produk untuk usaha supplier/distributor kami.',
   contractor: 'Halo Aga, saya ingin mendiskusikan Website Profil Perusahaan dan portofolio proyek untuk bisnis kontraktor kami.',

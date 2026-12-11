@@ -75,32 +75,32 @@ const websiteSolutions = [
   {
     name: 'Website Profil Perusahaan',
     desc: 'Halaman resmi berisi profil PT/CV, layanan utama, lokasi kantor, dan kontak WhatsApp/email bisnis.',
-    pkgHint: 'Level 1 Starter · Profil Usaha (Jasa Rp450.000)',
+    pkgHint: 'BUSINESS · Profil Usaha (Jasa Rp450.000 / Thn-1 Rp490.000)',
   },
   {
     name: 'Website Jasa / Landing Page',
     desc: 'Fokus menjelaskan satu atau beberapa layanan secara ringkas agar calon klien cepat memahami penawaran.',
-    pkgHint: 'Starter Mini (Rp99.000) / Business Digital Lengkap (Rp660.000)',
+    pkgHint: 'ENTRY · Website Mini (Rp200.000) / RECOMMENDED · Digital Lengkap (Rp700.000)',
   },
   {
     name: 'Website Portofolio Proyek',
     desc: 'Galeri proyek terdokumentasi rapi untuk kontraktor, interior studio, foto/video, dan vendor event.',
-    pkgHint: 'Level 2 Business · Website Portofolio (Jasa Rp450.000)',
+    pkgHint: 'BUSINESS · Website Portofolio (Jasa Rp450.000 / Thn-1 Rp490.000)',
   },
   {
     name: 'Website Katalog Produk',
     desc: 'Etalase berfilter kategori dilengkapi spesifikasi teknis SKU dan tombol permintaan harga melalui WhatsApp.',
-    pkgHint: 'Level 2 Business · Katalog Produk (Jasa Rp500.000)',
+    pkgHint: 'BUSINESS · Katalog Produk (Jasa Rp500.000 / Thn-1 Rp540.000)',
   },
   {
     name: 'Menu Digital + QR',
     desc: 'Daftar menu atau paket katering berfoto per kategori lengkap dengan QR meja siap cetak dan order WhatsApp.',
-    pkgHint: 'Level 1 Starter · Menu Digital + QR (Jasa Rp250.000)',
+    pkgHint: 'SPECIALIST · Menu Digital + QR (Jasa Rp250.000 / Thn-1 Rp290.000)',
   },
   {
     name: 'Website Custom',
     desc: 'Sistem operasional khusus di luar template standar (kebutuhan teknis & biaya didiskusikan serta dihitung terpisah).',
-    pkgHint: 'Level 3 Custom · Web Application (Jasa mulai Rp1.500.000)',
+    pkgHint: 'SPECIALIST · Custom Web Application (Jasa mulai Rp1.500.000)',
   },
 ] as const;
 
@@ -109,19 +109,19 @@ export function BusinessSolutions() {
     <section id="solusi" className="section-stage overflow-x-clip border-b border-line bg-paper py-10 sm:py-12">
       <Container>
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
             <Building2 className="size-3.5" aria-hidden="true" />
-            Dirancang Sesuai Model Bisnis Anda
+            What We Build · Fokus Industri
           </p>
           <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-            Solusi website spesifik untuk berbagai bidang usaha.
+            Website bisnis yang dibangun sesuai struktur usaha Anda.
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
             Selain UMKM lokal, struktur halaman disiapkan untuk kebutuhan perusahaan jasa, kontraktor, supplier, hingga distributor yang membutuhkan tampilan terpercaya.
           </p>
         </div>
 
-        <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {targetIndustries.map((ind) => {
             const Icon = ind.icon;
             return (

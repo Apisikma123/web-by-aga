@@ -149,14 +149,14 @@ export function Home() {
   return (
     <div ref={homeRef}>
       <Hero />
-      <OverviewBento />
-      <BusinessSolutions />
-      <Portfolio />
       <RealProjects />
       <BrandStory />
+      <BusinessSolutions />
+      <Portfolio />
+      <OverviewBento />
+      <Process />
       <Pricing />
       <AddOns />
-      <Process />
       <Faq />
       <FinalCta />
     </div>

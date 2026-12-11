@@ -349,47 +349,51 @@ export function Hero() {
         {/* LAYER 4: Hero Copy & CTAs */}
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#e7c37e]">
-              Web by Aga · Studio Pengembangan Website Bisnis
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e7c37e]">
+              Web by Aga — Digital Studio · Thoughtful Design. Purposeful Development.
             </p>
             <h1
               id="hero-title"
-              className="font-grotesk max-w-4xl text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.025em] text-white sm:text-[3.1rem] lg:text-[3.75rem]"
+              className="font-grotesk max-w-4xl text-balance text-[2.05rem] font-medium leading-[1.08] tracking-[-0.025em] text-white sm:text-[3.15rem] lg:text-[3.85rem]"
             >
-              Website yang membantu bisnis lebih mudah dipahami, dipercaya, dan dihubungi.
+              Website usaha siap online mulai{' '}
+              <span className="font-cormorant font-medium italic text-[#e7c37e]">Rp200.000.</span>
             </h1>
 
-            <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-white/86 sm:mt-5 sm:text-base">
-              Kami membantu bisnis menata layanan, katalog produk, dan portofolio proyek ke dalam website terstruktur
-              yang jelas dibaca calon klien dan mudah dihubungi lewat WhatsApp.
+            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
+              <strong className="font-semibold text-white">
+                Website yang menampilkan kualitas bisnis Anda.
+              </strong>{' '}
+              Website profil, katalog, dan portofolio yang dirancang untuk bisnis yang ingin tampil lebih profesional
+              serta menyampaikan layanan dan hasil pekerjaan dengan lebih jelas.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+              <Link
+                to="/#proyek"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
+              >
+                Lihat Proyek
+              </Link>
               <WhatsAppLink
                 message={waMessages.general}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#82c9d6]/40 bg-[#071e26]/80 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/70 hover:bg-[#0c2d38] active:scale-[0.98]"
               >
                 <img
-                  src="/icons/brands/whatsapp-dark.svg"
+                  src="/icons/brands/whatsapp-white.svg"
                   alt=""
                   width={16}
                   height={16}
                   aria-hidden="true"
                   className="size-4"
                 />
-                Diskusikan Kebutuhan Website
+                Diskusikan Proyek
               </WhatsAppLink>
-              <Link
-                to="/#contoh"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#82c9d6]/35 bg-[#071e26]/75 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/60 hover:bg-[#0c2d38] active:scale-[0.98]"
-              >
-                Lihat Showcase
-              </Link>
             </div>
 
-            <p className="mt-5 text-xs font-medium text-white/80">
-              Untuk kontraktor, supplier B2B, jasa teknis, cleaning &amp; facility, rental, logistik, interior, layanan
-              profesional, hingga UMKM — siap online mulai Rp200.000, jasa sekali bayar.
+            <p className="mt-5 text-xs font-medium text-white/78">
+              Web profil perusahaan, website jasa, katalog produk, dan portofolio proyek — ditangani langsung oleh
+              Muhammad Aga Putra.
             </p>
           </Container>
         </div>

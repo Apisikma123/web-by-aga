@@ -34,15 +34,15 @@ import { SnapCarousel } from '../ui/SnapCarousel';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
-type PricingTab = 'entry' | 'starter' | 'business' | 'custom' | 'all';
+type PricingTab = 'featured' | 'business' | 'specialist' | 'all';
 type EstimatorTab = 'calc' | 'infra' | 'transparency';
 
 const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item]));
 
-const byLevel = (level: PricingPackage['level']) =>
-  pricingPackages.filter((p) => p.level === level);
+const byTier = (tier: PricingPackage['tier']) =>
+  pricingPackages.filter((p) => p.tier === tier);
 
-const entryPackages = entryPackageIds
+const featuredPackages = entryPackageIds
   .map((id) => pricingPackages.find((p) => p.id === id))
   .filter((p): p is PricingPackage => Boolean(p));
 
@@ -51,43 +51,42 @@ const pricingTabs: readonly {
   label: string;
   count: number;
 }[] = [
-  { id: 'entry', label: '3 Level Solusi', count: entryPackages.length },
-  { id: 'starter', label: 'Level 1 · Starter Website', count: byLevel('starter').length },
-  { id: 'business', label: 'Level 2 · Business Website', count: byLevel('business').length },
-  { id: 'custom', label: 'Level 3 · Custom Solutions', count: byLevel('custom').length },
+  { id: 'featured', label: 'Utama (Entry · Business · Recommended)', count: featuredPackages.length },
+  { id: 'business', label: 'Business', count: byTier('business').length },
+  { id: 'specialist', label: 'Specialist', count: byTier('specialist').length },
   { id: 'all', label: 'Semua Paket', count: pricingPackages.length },
 ];
 
-/** Panduan kecocokan faktual per paket agar calon klien memilih sesuai kebutuhan nyata. */
+/** Panduan kecocokan faktual per paket serta perbandingan jelas Rp490rb vs Rp700rb tanpa bahasa manipulatif. */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Cocok bila usaha baru butuh 1 tautan rapi berisi profil singkat dan kontak WhatsApp sebelum membangun halaman lengkap.',
-  PKG_MENU_DIGITAL:
-    'Cocok untuk kafe, resto, atau katering harian agar daftar menu berfoto mudah dibuka lewat scan QR dan dipesan via WhatsApp.',
+    'Entry Rp200.000 siap online: Jasa inti Rp99.000 (DP Rp49.500) + Pin Maps & QR Rp61.000 (DP bundling jasa total Rp160.000 = Rp80.000) + .my.id Rp40.000.',
   PKG_PROFIL_USAHA:
-    'Cocok untuk menampilkan profil resmi usaha dan daftar layanan dasar; belum mencakup Google Maps, galeri proyek, maupun SEO Teknis.',
+    'Business Rp490.000 siap online (.my.id): tepat bila hanya butuh 1 halaman profil dasar & daftar layanan tanpa SEO/Maps.',
   PKG_PORTOFOLIO:
-    'Cocok untuk studio interior, foto/video, atau wedding organizer yang membutuhkan galeri karya rapi per kategori.',
+    'Business Rp490.000 siap online (.my.id): menampilkan galeri proyek terstruktur per kategori + rincian paket.',
   PKG_KATALOG_PRODUK:
-    'Cocok untuk supplier B2B dan toko retail dengan banyak SKU yang perlu filter kategori, detail spek, dan inquiry WhatsApp.',
+    'Business Rp540.000 siap online (.my.id): etalase SKU berfilter kategori + tombol inquiry langsung ke WhatsApp.',
   PKG_KOST_RENTAL:
-    'Cocok untuk rental alat berat, kendaraan, atau perlengkapan event agar penyewa dapat mengecek spesifikasi unit & syarat sewa.',
-  PKG_BOOKING_LITE:
-    'Cocok untuk klinik, bengkel, salon, dan layanan terjadwal yang memerlukan formulir pilihan layanan, tanggal, dan jam ke WhatsApp.',
+    'Business Rp540.000 siap online (.my.id): daftar unit sewa/armada dengan tarif & syarat sewa ke WhatsApp.',
   PKG_DIGITAL_LENGKAP:
-    'Cocok untuk perusahaan yang memerlukan struktur lengkap: profil multi-bagian, galeri proyek, Google Maps, SEO Teknis, dan kelengkapan siap terbit.',
+    'Recommended Rp700.000 siap online (.my.id): selisih Rp210.000 dari Profil Usaha (Rp490rb) menambah Logo Simple, Google Maps & QR, SEO Teknis, Search Console, Favicon, Open Graph & total 3x revisi minor.',
+  PKG_MENU_DIGITAL:
+    'Specialist Rp290.000 siap online (.my.id): menu berfoto + QR meja siap cetak + rekap order WhatsApp.',
+  PKG_BOOKING_LITE:
+    'Specialist Rp640.000 siap online (.my.id): formulir pilih layanan, tanggal & jam yang diteruskan rapi ke WhatsApp admin.',
   PKG_CUSTOM_APP:
-    'Ruang lingkup, jadwal, dan biaya final disusun tertulis setelah diskusi alur operasional serta kebutuhan database.',
+    'Specialist mulai Rp1.940.000 thn-1 (jasa mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000) setelah ruang lingkup disepakati.',
 };
 
-/** 3 Preset Level Solusi di Kalkulator: Level 1 Starter -> Level 2 Business -> Level 3 Custom Solutions. */
+/** 3 Preset Utama di Kalkulator: Entry (Mini Rp200rb) · Business (Profil Rp490rb) · Recommended (Lengkap Rp700rb). */
 const quickPresets = [
   {
-    id: 'preset-starter',
-    label: 'Level 1 · Starter (Web Mini)',
+    id: 'preset-entry',
+    label: 'Entry · Website Mini',
     priceTag: 'Rp200.000',
-    sub: 'Jasa Website Mini Rp99.000 + Pin Maps & QR Rp61.000 + .my.id Rp40.000 + Cloudflare Rp0',
-    note: '1 halaman ringkas tanpa SEO · Gratis Logo Simple · Thn ke-2 est. Rp60.000/thn',
+    sub: 'Jasa Rp99.000 + Pin Maps & QR Rp61.000 + .my.id Rp40.000 + Cloudflare Rp0',
+    note: 'Total jasa & add-on Rp160.000 (DP 50% Rp80.000) · Thn ke-2 est. Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -96,27 +95,27 @@ const quickPresets = [
   },
   {
     id: 'preset-business',
-    label: 'Level 2 · Business (Digital Lengkap)',
+    label: 'Business · Profil Usaha',
+    priceTag: 'Rp490.000',
+    sub: 'Jasa Profil Usaha Rp450.000 + .my.id Rp40.000 + Cloudflare Static Rp0',
+    note: '1 halaman profil dasar (tanpa Maps/SEO) · DP 50% jasa Rp225.000 · Thn ke-2 est. Rp60.000/thn',
+    pkgId: 'PKG_PROFIL_USAHA',
+    domainId: 'DOM_MY_ID',
+    hostingId: 'HOST_FREE',
+    addonIds: [],
+    highlight: false,
+  },
+  {
+    id: 'preset-recommended',
+    label: 'Recommended · Digital Lengkap',
     priceTag: 'Rp700.000',
-    sub: 'Jasa Digital Lengkap Rp660.000 + .my.id Rp40.000 + Cloudflare Static Rp0',
-    note: 'Multi-bagian, galeri, Maps & QR, SEO Teknis, Logo, OG Share & 3x revisi · Thn ke-2 est. Rp60.000/thn',
+    sub: 'Jasa Rp660.000 + .my.id Rp40.000 + Cloudflare Static Rp0 (selisih Rp210rb dr Profil)',
+    note: 'Multi-bagian + Logo, Maps & QR, SEO Teknis, Search Console, Favicon, OG & 3x revisi',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
     addonIds: [],
     highlight: true,
-  },
-  {
-    id: 'preset-custom',
-    label: 'Level 3 · Custom Solutions',
-    priceTag: 'Mulai Rp1.940.000',
-    sub: 'Jasa Custom mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000',
-    note: 'Aplikasi & database khusus sesuai kesepakatan tertulis · Thn ke-2 est. Rp460.000/thn',
-    pkgId: 'PKG_CUSTOM_APP',
-    domainId: 'DOM_MY_ID',
-    hostingId: 'HOST_PRO',
-    addonIds: [],
-    highlight: false,
   },
 ] as const;
 
@@ -160,7 +159,7 @@ function PackageCard({
               featured ? 'bg-lime/20 text-lime' : 'bg-mist text-forest'
             }`}
           >
-            {pkg.levelLabel}
+            {pkg.tierLabel}
           </span>
         </div>
         <div className="flex items-baseline justify-between gap-2">
@@ -194,9 +193,13 @@ function PackageCard({
           </div>
           <dl className={`mt-2 space-y-0.5 text-[11px] ${featured ? 'text-white/85' : 'text-ink-muted'}`}>
             <div className="flex justify-between gap-2">
-              <dt>Jasa buat (DP 50%: {downPaymentLabel(pkg)})</dt>
+              <dt>
+                {bundle.oneTimeAddonTotal > 0
+                  ? `Jasa inti (${priceLabel(pkg)}) + add-on (DP 50%: ${formatRupiah(bundle.serviceDpAmount)})`
+                  : `Jasa buat (DP 50%: ${downPaymentLabel(pkg)})`}
+              </dt>
               <dd className={`shrink-0 whitespace-nowrap font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
-                {priceLabel(pkg)}
+                {pkg.startingFrom ? priceLabel(pkg) : formatRupiah(bundle.serviceTotal)}
               </dd>
             </div>
             <div className="flex justify-between gap-2">
@@ -205,17 +208,9 @@ function PackageCard({
                 {formatRupiah(bundle.domainFirstYear)}/thn
               </dd>
             </div>
-            {bundle.oneTimeAddonTotal > 0 && (
-              <div className="flex justify-between gap-2">
-                <dt>Pin Google Maps + QR Code</dt>
-                <dd className={`font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
-                  {formatRupiah(bundle.oneTimeAddonTotal)}
-                </dd>
-              </div>
-            )}
             <div className="flex justify-between gap-2">
-              <dt>{pkg.id === 'PKG_DIGITAL_LENGKAP' ? 'Paket Bonus (Logo, Maps+QR, SEO, OG, +1 Revisi)' : 'Bonus Logo Simple'}</dt>
-              <dd className={`font-semibold ${featured ? 'text-lime' : 'text-forest'}`}>Gratis (Rp0)</dd>
+              <dt>{pkg.id === 'PKG_DIGITAL_LENGKAP' ? 'Paket Bonus (Logo, Maps+QR, SEO, GSC, OG, +1 Revisi)' : 'Bonus Logo Simple'}</dt>
+              <dd className={`shrink-0 whitespace-nowrap font-semibold ${featured ? 'text-lime' : 'text-forest'}`}>Gratis (Rp0)</dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt>Hosting bawaan ({bundle.hosting?.name ?? 'Cloudflare Static'})</dt>
@@ -351,7 +346,7 @@ function InfraColumn({
 }
 
 export function Pricing() {
-  const [activePricingTab, setActivePricingTab] = useState<PricingTab>('entry');
+  const [activePricingTab, setActivePricingTab] = useState<PricingTab>('featured');
   const [activeEstimatorTab, setActiveEstimatorTab] = useState<EstimatorTab>('calc');
 
   // Default paling ekonomis & kompatibel: Website Mini (Rp99.000) + Pin Maps & QR (Rp61.000) + .my.id (Rp40.000) + Cloudflare Static (Rp0) = Rp200.000
@@ -414,25 +409,20 @@ export function Pricing() {
     ? `${baseWaMessage}\n\nRingkasan kebutuhan awal:\n- Jenis usaha: ${discoveryBiz.trim()}\n- Tujuan utama: ${discoveryGoal}\n- Format konten: ${discoveryContent}\n- Kebutuhan fitur: ${discoveryFeature}\n- Status domain: ${discoveryDomain}`
     : baseWaMessage;
 
-  const starterPackages = byLevel('starter');
-  const businessPackages = byLevel('business');
-  const customPackages = byLevel('custom');
+  const businessPackages = byTier('business');
+  const specialistPackages = byTier('specialist');
 
   const activePackages =
-    activePricingTab === 'entry'
-      ? entryPackages
-      : activePricingTab === 'starter'
-        ? starterPackages
-        : activePricingTab === 'business'
-          ? businessPackages
-          : activePricingTab === 'custom'
-            ? customPackages
-            : pricingPackages;
+    activePricingTab === 'featured'
+      ? featuredPackages
+      : activePricingTab === 'business'
+        ? businessPackages
+        : activePricingTab === 'specialist'
+          ? specialistPackages
+          : pricingPackages;
 
   const cardWidthClass =
-    activePricingTab === 'custom'
-      ? 'w-full lg:max-w-xl'
-      : 'w-[88%] shrink-0 snap-start sm:w-[64%] lg:w-[calc(33.333%-11px)]';
+    'w-[88%] shrink-0 snap-start sm:w-[64%] lg:w-[calc(33.333%-11px)]';
 
   return (
     <>
@@ -441,13 +431,16 @@ export function Pricing() {
         <Container>
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Tiga Level Solusi Website dengan Rincian Biaya Transparan.
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
+                Pricing Architecture · Entry · Business · Recommended · Specialist
+              </p>
+              <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
+                Website usaha siap online mulai Rp200.000.
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Pilih berdasarkan kebutuhan bisnis: <strong>Starter Website</strong>,{' '}
-                <strong>Business Website</strong>, atau <strong>Custom Solutions</strong>. Biaya jasa 1x bayar,
-                domain dan server terpisah jelas beserta estimasi tahun berikutnya.
+                Harga jasa 1x bayar + domain default <strong>.my.id (Rp40.000/thn)</strong> &amp; Cloudflare Static{' '}
+                <strong>Rp0</strong> (opsi <strong>.com Rp250.000/thn</strong> di kalkulator). Semua lini—termasuk
+                paket specialist—dapat dipilih sesuai kebutuhan usaha.
               </p>
             </div>
 
@@ -525,6 +518,31 @@ export function Pricing() {
               />
             ))}
           </SnapCarousel>
+
+          <div className="mt-5 rounded-xl border border-forest/16 bg-white p-4 text-xs text-ink sm:flex sm:items-center sm:justify-between sm:gap-6">
+            <div>
+              <p className="font-display text-sm font-bold text-ink">
+                Mengapa selisih Rp210.000 ke Paket Digital Lengkap (Rp700.000 vs Profil Usaha Rp490.000)?
+              </p>
+              <p className="mt-1 leading-relaxed text-ink-muted">
+                <strong>Profil Usaha (Rp490rb)</strong> tepat untuk 1 halaman profil dasar. Tambahan{' '}
+                <strong className="text-forest">Rp210.000</strong> pada{' '}
+                <strong className="text-forest">Paket Digital Lengkap (Rp700rb)</strong> menghadirkan{' '}
+                <strong>
+                  Logo Simple, Pin Google Maps &amp; QR Code, SEO Teknis, pendaftaran Search Console, Favicon, Open
+                  Graph, total 3x revisi minor, dan presentasi bisnis multi-bagian
+                </strong>
+                .
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleSelectForCalculator('PKG_DIGITAL_LENGKAP')}
+              className="mt-3 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-semibold text-white transition-base hover:bg-forest-soft sm:mt-0"
+            >
+              Simulasikan Digital Lengkap
+            </button>
+          </div>
         </Container>
       </section>
 
@@ -534,13 +552,13 @@ export function Pricing() {
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
               <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Bandingkan level solusi atau hitung estimasi Anda.
+                Bandingkan paket atau hitung estimasi tahun pertama.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Level 1 <strong>Starter Website</strong> mulai <strong>Rp200.000</strong> (.my.id), Level 2{' '}
-                <strong>Business Website (Digital Lengkap)</strong> <strong>Rp700.000</strong> (.my.id + SEO Teknis &amp;
-                Maps), hingga Level 3 <strong>Custom Solutions</strong> mulai <strong>Rp1.940.000</strong> — semua
-                rincian jasa, domain, server &amp; estimasi tahun ke-2 terbuka.
+                <strong>Entry Website Mini Rp200.000</strong> (.my.id + Pin Maps/QR),{' '}
+                <strong>Business Profil Usaha Rp490.000</strong> (.my.id), hingga{' '}
+                <strong>Recommended Paket Digital Lengkap Rp700.000</strong> (.my.id) — semua transparan biaya jasa,
+                DP, domain, server &amp; perpanjangan tahun ke-2.
               </p>
             </div>
 

@@ -7,11 +7,15 @@ export function FinalCta() {
     <section className="overflow-x-clip px-3 pb-3 sm:px-4 sm:pb-4" aria-labelledby="cta-title">
       <div className="scroll-expand-frame relative overflow-hidden rounded-3xl bg-forest px-5 py-20 text-center text-white sm:px-8 sm:py-28">
         <div className="relative z-10">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-lime/90">
+            Web by Aga — Digital Studio
+          </p>
           <h2 id="cta-title" className="font-display mx-auto max-w-3xl text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl">
-            Siap Membuat Bisnis Anda Tampil Lebih Profesional?
+            Siap membangun website yang mencerminkan kualitas bisnis Anda?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Konsultasikan kebutuhan website Anda bersama Web by Aga. Gratis konsultasi awal sebelum memilih paket.
+            Ceritakan profil usaha dan target audiens Anda. Konsultasi awal bersama Muhammad Aga Putra gratis sebelum
+            kesepakatan proyek dibuat.
           </p>
           <WhatsAppLink message={waMessages.general} className={btn('lime', 'mt-9 min-h-14 px-8 text-base font-bold')}>
             <img
@@ -22,7 +26,7 @@ export function FinalCta() {
               aria-hidden="true"
               className="size-5"
             />
-            Diskusikan Kebutuhan Website
+            Diskusikan Proyek
           </WhatsAppLink>
         </div>
       </div>

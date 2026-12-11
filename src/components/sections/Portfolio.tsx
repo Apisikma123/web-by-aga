@@ -99,11 +99,14 @@ export function Portfolio() {
       <Container>
         <div className="border-b border-white/12 pb-4">
           <div className="max-w-2xl">
-            <h2 className="font-display text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e7c37e]">
+              Concept Studies · Demo Konsep
+            </p>
+            <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
               Demo konsep website untuk berbagai bidang usaha.
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">
-              Setiap kartu di bawah adalah <strong>Demo Konsep</strong> yang menunjukkan struktur halaman yang dapat dibuat. Proyek klien nyata ditampilkan terpisah di bagian berikutnya.
+              Setiap kartu di bawah adalah <strong>Demo Konsep</strong> yang menunjukkan struktur halaman yang dapat dibangun. Proyek klien nyata ditampilkan terpisah di bagian <strong>Selected Work</strong> di atas.
             </p>
           </div>
 

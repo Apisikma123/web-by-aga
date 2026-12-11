@@ -13,28 +13,28 @@ const comDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_COM');
 
 export const processSteps = [
   {
-    title: '1. Memahami bisnis Anda',
-    text: 'Ceritakan jenis usaha, layanan atau produk utama, dan profil pelanggan yang ingin dijangkau. Konsultasi awal melalui WhatsApp gratis.',
+    title: '1. Business Discovery',
+    text: 'Memahami model bisnis, layanan atau katalog utama, profil klien, dan materi awal (logo/foto/konten dasar dari klien). Konsultasi awal gratis.',
   },
   {
-    title: '2. Menentukan kebutuhan website',
-    text: 'Kami memetakan struktur halaman yang dibutuhkan—apakah lebih tepat memakai profil perusahaan, portofolio proyek, katalog produk, atau alur khusus.',
+    title: '2. Project Proposal',
+    text: 'Menyusun struktur halaman, daftar fitur termasuk dan pengecualiannya, estimasi jadwal, serta rincian biaya jasa, domain, server & perpanjangan tahunan secara tertulis.',
   },
   {
-    title: '3. Rekomendasi solusi & domain',
-    text: 'Anda menerima rekomendasi paket dari Level 1 (Starter), Level 2 (Business), atau Level 3 (Custom) lengkap dengan rincian jasa, domain, dan server.',
+    title: '3. Visual Direction',
+    text: 'Menentukan arah tata letak, hierarki informasi, serta paket solusi yang tepat (Starter, Business, atau Custom) sebelum kesepakatan DP 50% biaya jasa diterima.',
   },
   {
-    title: '4. Kesepakatan ruang lingkup & harga',
-    text: 'Seluruh isi halaman, fitur, jadwal pengerjaan, kuota revisi, dan total biaya disepakati tertulis sebelum proyek dimulai.',
+    title: '4. Development',
+    text: 'Mengembangkan website responsif lintas HP, tablet, dan desktop, integrasi tombol WhatsApp, metadata, serta penyusunan konten sesuai kesepakatan.',
   },
   {
-    title: `5. Pengerjaan setelah DP ${paymentTerms.downPaymentPercent}%`,
-    text: `Pengerjaan dimulai setelah kesepakatan diterima dan pembayaran DP ${paymentTerms.downPaymentPercent}% dari biaya jasa dilakukan, disertai kuota revisi minor gratis (${revisionTerms.includedMinorRounds} putaran standar; 3 putaran pada Digital Lengkap) sebelum pelunasan & publikasi.`,
+    title: '5. Quality Check & Revisi',
+    text: `Pengujian tampilan, navigasi, tautan, serta kuota revisi minor gratis (${revisionTerms.includedMinorRounds} putaran standar; 3 putaran pada Digital Lengkap) sebelum pelunasan 50%.`,
   },
   {
-    title: '6. Serah terima penuh',
-    text: 'Website dipublikasikan ke domain milik usaha Anda serta file website dan source code diserahkan (plus akses cPanel untuk server cPanel, dan garansi bug teknis 14 hari).',
+    title: '6. Launch & Handover',
+    text: 'Publikasi ke domain milik usaha klien, penyerahan file website & source code (plus cPanel pada paket server cPanel), dan masa garansi bug teknis 14 hari.',
   },
 ] as const;
 
@@ -43,7 +43,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Paket siap online tahun ke-1 (domain bawaan .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} + Cloudflare Static Rp0): mulai Website Mini Rp200.000 (jasa Rp99.000 + Pin Maps & QR Rp61.000), Menu QR Rp290.000, Profil/Portofolio Rp490.000, Katalog/Rental Rp540.000, Booking WA Lite Rp640.000, hingga Paket Digital Lengkap Rp700.000 (jasa Rp660.000 + .my.id Rp40.000 + paket bonus Logo, Pin Maps & QR, SEO Teknis, OG Share & 3x revisi). Upgrade domain .com (${formatRupiah(comDomain?.price ?? 250000)}/thn) tersedia di kalkulator. Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
+    a: `Paket siap online tahun ke-1 (domain bawaan .my.id ${formatRupiah(myIdDomain?.price ?? 40000)}/thn, perpanjangan thn ke-2 est. ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/thn + Cloudflare Static Rp0): Entry Website Mini Rp200.000 (jasa inti Rp99.000 + Pin Maps & QR Rp61.000, DP 50% komponen jasa = Rp80.000 atau Rp49.500 tanpa Pin Maps/QR), Specialist Menu QR Rp290.000 & Booking WA Lite Rp640.000, Business Profil Usaha & Portofolio Rp490.000, Katalog Produk & Kost/Rental Rp540.000, Recommended Paket Digital Lengkap Rp700.000 (jasa Rp660.000 + .my.id Rp40.000), hingga Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
   },
   {
     q: 'Apakah biaya website dibayar sekali atau bulanan?',

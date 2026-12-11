@@ -1,11 +1,11 @@
 export type PackageGroup = 'start' | 'sell' | 'complete' | 'custom';
-export type SolutionLevel = 'starter' | 'business' | 'custom';
+export type PricingHierarchyTier = 'entry' | 'business' | 'recommended' | 'specialist';
 
 export interface PricingPackage {
   readonly id: string;
   readonly name: string;
-  readonly level: SolutionLevel;
-  readonly levelLabel: string;
+  readonly tier: PricingHierarchyTier;
+  readonly tierLabel: 'ENTRY' | 'BUSINESS' | 'RECOMMENDED' | 'SPECIALIST';
   /** Harga jasa pembuatan website dalam Rupiah (sekali bayar). */
   readonly price: number;
   readonly startingFrom?: boolean;
@@ -65,54 +65,41 @@ export const revisionTerms = {
   additionalMinorRevisionFee: 50000,
 } as const;
 
-/** Representasi 3 level solusi utama agar calon klien mudah menentukan tingkat kebutuhan: Starter -> Business -> Custom. */
-export const entryPackageIds = ['PKG_WEB_MINI', 'PKG_DIGITAL_LENGKAP', 'PKG_CUSTOM_APP'] as const;
+/** Tiga paket utama lintas hierarki: Entry (Mini Rp200rb) · Business Anchor (Profil Usaha Rp490rb) · Recommended (Digital Lengkap Rp700rb). */
+export const entryPackageIds = ['PKG_WEB_MINI', 'PKG_PROFIL_USAHA', 'PKG_DIGITAL_LENGKAP'] as const;
 
 export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_WEB_MINI',
     name: 'Website Mini',
-    level: 'starter',
-    levelLabel: 'Level 1 · Starter Website',
+    tier: 'entry',
+    tierLabel: 'ENTRY',
     price: 99000,
     group: 'start',
     targetNiche: 'UMKM pemula, usaha rumahan, florist, jasa lokal, atau pengganti Linktree',
     summary: '1 halaman ringkas & responsif berisi info usaha, layanan utama, dan tombol WhatsApp (tanpa SEO / Pencarian Google).',
     benefit: 'Solusi awal yang ringkas agar informasi usaha dan kontak WhatsApp mudah dibuka melalui satu tautan di HP.',
     scope: ['1 halaman profil ringkas', 'Tampilan responsif HP, tablet & laptop', 'Gratis Logo Simple (PNG, JPG, SVG)', 'Tombol chat langsung ke WhatsApp'],
-    limits: '1 halaman statis tanpa SEO (Pencarian Google), tanpa multi-halaman atau database; memerlukan Pin Google Maps + QR (Rp61.000) untuk bundling mulai online Rp200.000.',
-  },
-  {
-    id: 'PKG_MENU_DIGITAL',
-    name: 'Menu Digital + QR',
-    level: 'starter',
-    levelLabel: 'Level 1 · Starter Website',
-    price: 250000,
-    group: 'sell',
-    targetNiche: 'Kafe, rumah makan, bakery, kedai kopi, dan katering harian',
-    summary: 'Daftar menu online berfoto per kategori yang dapat diakses pelanggan melalui scan QR di meja.',
-    benefit: 'Pelanggan melihat foto dan harga menu terbaru dari HP lalu mengirim pesanan terformat ke WhatsApp kasir.',
-    scope: ['Daftar menu berfoto per kategori', 'Desain kode QR siap cetak untuk meja', 'Rekap pesanan otomatis ke WhatsApp', 'Gratis Logo Simple + responsif di layar HP'],
-    limits: 'Katalog menu statis + penerusan pesan ke WhatsApp; belum termasuk sistem kasir POS atau pembayaran otomatis.',
+    limits: '1 halaman statis tanpa SEO (Pencarian Google), tanpa multi-halaman atau database; bundling siap online Rp200.000 sudah termasuk Pin Maps + QR (Rp61.000) & domain .my.id (Rp40.000).',
   },
   {
     id: 'PKG_PROFIL_USAHA',
     name: 'Profil Usaha',
-    level: 'starter',
-    levelLabel: 'Level 1 · Starter Website',
+    tier: 'business',
+    tierLabel: 'BUSINESS',
     price: 450000,
     group: 'start',
     targetNiche: 'Kontraktor, bengkel las, jasa servis, arsitek, konsultan, dan supplier B2B tahap awal',
-    summary: '1 halaman profil usaha statis & responsif (tanpa Maps, tanpa galeri proyek, tanpa SEO / Pencarian Google & tanpa CMS).',
-    benefit: 'Menyajikan identitas usaha, ruang lingkup layanan, dan kontak WhatsApp resmi di domain usaha Anda.',
+    summary: '1 halaman profil usaha statis & responsif untuk menampilkan identitas usaha, daftar layanan utama, dan tombol WhatsApp.',
+    benefit: 'Pilihan bisnis terpercaya untuk menampilkan layanan inti dan identitas resmi perusahaan dengan cepat.',
     scope: ['1 halaman profil & daftar layanan', 'Tampilan responsif HP, tablet & laptop', 'Gratis Logo Simple (PNG, JPG, SVG)', 'Tombol konsultasi WhatsApp'],
-    limits: 'Tanpa CMS, tanpa Google Maps, tanpa galeri proyek, dan tanpa SEO (Pencarian Google).',
+    limits: 'Tanpa CMS, tanpa Google Maps & QR, tanpa galeri proyek, tanpa SEO Teknis/Search Console, Favicon & Open Graph.',
   },
   {
     id: 'PKG_PORTOFOLIO',
     name: 'Website Portofolio',
-    level: 'business',
-    levelLabel: 'Level 2 · Business Website',
+    tier: 'business',
+    tierLabel: 'BUSINESS',
     price: 450000,
     group: 'start',
     targetNiche: 'Fotografer, videografer, wedding organizer, MUA, dan desainer interior',
@@ -124,8 +111,8 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_KATALOG_PRODUK',
     name: 'Katalog Produk',
-    level: 'business',
-    levelLabel: 'Level 2 · Business Website',
+    tier: 'business',
+    tierLabel: 'BUSINESS',
     price: 500000,
     group: 'sell',
     targetNiche: 'Supplier B2B, toko retail, furniture custom, konveksi, percetakan, oleh-oleh, dan grosir',
@@ -137,8 +124,8 @@ export const pricingPackages: readonly PricingPackage[] = [
   {
     id: 'PKG_KOST_RENTAL',
     name: 'Kost & Rental',
-    level: 'business',
-    levelLabel: 'Level 2 · Business Website',
+    tier: 'business',
+    tierLabel: 'BUSINESS',
     price: 500000,
     group: 'sell',
     targetNiche: 'Rental alat berat/event, kendaraan, logistik armada, kost, dan homestay',
@@ -148,10 +135,42 @@ export const pricingPackages: readonly PricingPackage[] = [
     limits: 'Status ketersediaan diperbarui manual; belum termasuk kalender sinkronisasi booking real-time.',
   },
   {
+    id: 'PKG_DIGITAL_LENGKAP',
+    name: 'Paket Digital Lengkap',
+    tier: 'recommended',
+    tierLabel: 'RECOMMENDED',
+    price: 660000,
+    group: 'complete',
+    targetNiche: 'Kontraktor, supplier B2B, jasa panggilan (AC, cleaning, laundry), konsultan, dan bisnis mapan',
+    summary: 'Rekomendasi utama untuk presentasi bisnis lengkap: company profile multi-bagian + Google Maps & QR + SEO Teknis + Search Console + Favicon + Open Graph + 3x revisi minor (.my.id Rp40.000/thn & Cloudflare Static Rp0).',
+    benefit: 'Selisih Rp210.000 dibanding Profil Usaha (Rp490rb) langsung melengkapi bisnis Anda dengan presentasi multi-bagian, Maps & QR, SEO Teknis, Search Console, Favicon, Open Graph & revisi tambahan.',
+    scope: [
+      'Presentasi bisnis lengkap multi-bagian & galeri proyek',
+      'Logo Simple + Favicon & kartu pratinjau share Open Graph',
+      'Pin Google Maps + QR Code Usaha & kontak per layanan',
+      'Setup SEO Teknis + pendaftaran Google Search Console',
+      'Kuota 3 putaran revisi minor gratis & garansi bug 14 hari',
+    ],
+    limits: 'Website statis cepat tanpa dashboard CMS/backend; domain bawaan .my.id (opsi .com Rp250.000/thn di kalkulator); SEO merapikan struktur teknis tanpa jaminan peringkat.',
+  },
+  {
+    id: 'PKG_MENU_DIGITAL',
+    name: 'Menu Digital + QR',
+    tier: 'specialist',
+    tierLabel: 'SPECIALIST',
+    price: 250000,
+    group: 'sell',
+    targetNiche: 'Kafe, rumah makan, bakery, kedai kopi, dan katering harian',
+    summary: 'Daftar menu online berfoto per kategori yang dapat diakses pelanggan melalui scan QR di meja.',
+    benefit: 'Pelanggan melihat foto dan harga menu terbaru dari HP lalu mengirim pesanan terformat ke WhatsApp kasir.',
+    scope: ['Daftar menu berfoto per kategori', 'Desain kode QR siap cetak untuk meja', 'Rekap pesanan otomatis ke WhatsApp', 'Gratis Logo Simple + responsif di layar HP'],
+    limits: 'Katalog menu statis + penerusan pesan ke WhatsApp; belum termasuk sistem kasir POS atau pembayaran otomatis.',
+  },
+  {
     id: 'PKG_BOOKING_LITE',
     name: 'Booking WhatsApp Lite',
-    level: 'business',
-    levelLabel: 'Level 2 · Business Website',
+    tier: 'specialist',
+    tierLabel: 'SPECIALIST',
     price: 600000,
     group: 'sell',
     targetNiche: 'Klinik, bengkel motor/mobil, salon, barbershop, pet care, detailing, dan kursus',
@@ -161,29 +180,10 @@ export const pricingPackages: readonly PricingPackage[] = [
     limits: 'Formulir penerusan reservasi ke WhatsApp (tanpa database jadwal/sinkronisasi slot otomatis dan tanpa company profile multi-bagian).',
   },
   {
-    id: 'PKG_DIGITAL_LENGKAP',
-    name: 'Paket Digital Lengkap',
-    level: 'business',
-    levelLabel: 'Level 2 · Business Website',
-    price: 660000,
-    group: 'complete',
-    targetNiche: 'Kontraktor, supplier B2B, jasa panggilan (AC, cleaning, laundry), konsultan, dan bisnis mapan',
-    summary: 'Website company profile multi-bagian + galeri proyek + Google Maps & SEO Teknis + kelengkapan bonus siap terbit (.my.id Rp40.000/thn & Cloudflare Static Rp0).',
-    benefit: 'Solusi bisnis menyeluruh untuk perusahaan yang membutuhkan profil lengkap, struktur pencarian Google rapi, lokasi peta, dan jalur konsultasi langsung.',
-    scope: [
-      'Website multi-bagian, galeri proyek & responsif HP',
-      'Termasuk setup SEO Teknis & Search Console (struktur meta/sitemap)',
-      'Termasuk Pin Google Maps + QR Code Usaha & kontak per layanan',
-      'Bonus Gratis Logo Simple + Favicon & Kartu Share WA/IG',
-      'Kuota 3 putaran revisi minor gratis & garansi bug 14 hari',
-    ],
-    limits: 'Website statis cepat tanpa dashboard CMS/backend; domain bawaan .my.id (opsi upgrade .com/.id/.co.id di kalkulator); SEO merapikan struktur teknis tanpa jaminan peringkat.',
-  },
-  {
     id: 'PKG_CUSTOM_APP',
     name: 'Custom Web Application',
-    level: 'custom',
-    levelLabel: 'Level 3 · Custom Solutions',
+    tier: 'specialist',
+    tierLabel: 'SPECIALIST',
     price: 1500000,
     startingFrom: true,
     group: 'custom',
@@ -192,7 +192,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     summary: 'Aplikasi web dengan logika khusus, database aktif, dan halaman dashboard sesuai proses kerja usaha Anda.',
     benefit: 'Membantu pencatatan dan alur operasional yang tidak cukup ditangani oleh halaman website statis biasa.',
     scope: ['Diskusi & perumusan alur sistem tertulis', 'Database aktif & API backend sesuai kesepakatan', 'Halaman panel admin / operasional', 'Garansi perbaikan bug teknis awal 14 hari'],
-    limits: 'Biaya final menyesuaikan kompleksitas fitur yang disepakati tertulis sebelum proyek berjalan; wajib menggunakan server pendukung backend/database.',
+    limits: 'Biaya final menyesuaikan kompleksitas fitur yang disepakati tertulis sebelum proyek berjalan; wajib menggunakan Server Pro cPanel (Rp400.000/thn) atau server backend milik Anda.',
   },
 ];
 
