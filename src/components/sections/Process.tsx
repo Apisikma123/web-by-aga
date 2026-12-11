@@ -1,8 +1,5 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
 import { ChatsCircle } from '@phosphor-icons/react/dist/ssr/ChatsCircle';
-import { CheckCircle } from '@phosphor-icons/react/dist/ssr/CheckCircle';
-import { ClipboardText } from '@phosphor-icons/react/dist/ssr/ClipboardText';
-import { Handshake } from '@phosphor-icons/react/dist/ssr/Handshake';
 import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
 import { RocketLaunch } from '@phosphor-icons/react/dist/ssr/RocketLaunch';
 import { CircleCheck } from 'lucide-react';
@@ -14,10 +11,7 @@ import { Icon3DBadge } from '../ui/Icon3DBadge';
 
 const stepIcons: readonly PhosphorIcon[] = [
   ChatsCircle,
-  ClipboardText,
-  Handshake,
   PaintBrushBroad,
-  CheckCircle,
   RocketLaunch,
 ];
 
@@ -39,7 +33,7 @@ export function Process() {
       const clamped = Math.min(1, Math.max(0, progress));
       fillEl.style.transform = `scaleY(${clamped})`;
       if (miniBarRef.current) {
-        miniBarRef.current.style.transform = `scaleX(${Math.max(0.16, clamped)})`;
+        miniBarRef.current.style.transform = `scaleX(${Math.max(0.33, clamped)})`;
       }
       const reachedCount = Math.min(total, Math.max(1, Math.round(clamped * (total - 1)) + 1));
       if (counterRef.current) {
@@ -97,18 +91,18 @@ export function Process() {
               Our Approach · Discovery → Launch
             </p>
             <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
-              Pendekatan kerja 6 tahap dari riset hingga serah terima.
+              Pendekatan kerja 3 tahap dari riset hingga serah terima.
             </h2>
 
             <div className="mt-4 flex items-center justify-between text-xs font-semibold text-lime tabular-nums">
-              <span ref={counterRef}>Tahap 01 dari 06</span>
+              <span ref={counterRef}>Tahap 01 dari 03</span>
               <span className="text-white/60">Gulir untuk mengikuti alur</span>
             </div>
             <div className="mt-2 h-[2px] w-full overflow-hidden bg-white/15" aria-hidden="true">
               <div
                 ref={miniBarRef}
                 className="h-full w-full origin-left bg-lime will-change-transform"
-                style={{ transform: 'scaleX(0.16)' }}
+                style={{ transform: 'scaleX(0.33)' }}
               />
             </div>
 

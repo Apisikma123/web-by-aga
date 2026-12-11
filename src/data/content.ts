@@ -13,28 +13,16 @@ const comDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_COM');
 
 export const processSteps = [
   {
-    title: '1. Business Discovery',
-    text: 'Memahami model bisnis, layanan atau katalog utama, profil klien, dan materi awal (logo/foto/konten dasar dari klien). Konsultasi awal gratis.',
+    title: '1. Discovery & Proposal',
+    text: 'Pahami model usaha dan kumpulkan materi awal, lalu terima struktur halaman, estimasi jadwal, serta rincian biaya jasa, domain & server tertulis sebelum kesepakatan DP 50%.',
   },
   {
-    title: '2. Project Proposal',
-    text: 'Menyusun struktur halaman, daftar fitur termasuk dan pengecualiannya, estimasi jadwal, serta rincian biaya jasa, domain, server & perpanjangan tahunan secara tertulis.',
+    title: '2. Desain & Pengembangan',
+    text: `Bangun website responsif lintas HP hingga desktop dengan integrasi WhatsApp, lalu tinjau bersama memakai kuota revisi minor gratis (${revisionTerms.includedMinorRounds} putaran standar; 3 putaran pada Digital Lengkap).`,
   },
   {
-    title: '3. Visual Direction',
-    text: 'Menentukan arah tata letak, hierarki informasi, serta paket solusi yang tepat (Starter, Business, atau Custom) sebelum kesepakatan DP 50% biaya jasa diterima.',
-  },
-  {
-    title: '4. Development',
-    text: 'Mengembangkan website responsif lintas HP, tablet, dan desktop, integrasi tombol WhatsApp, metadata, serta penyusunan konten sesuai kesepakatan.',
-  },
-  {
-    title: '5. Quality Check & Revisi',
-    text: `Pengujian tampilan, navigasi, tautan, serta kuota revisi minor gratis (${revisionTerms.includedMinorRounds} putaran standar; 3 putaran pada Digital Lengkap) sebelum pelunasan 50%.`,
-  },
-  {
-    title: '6. Launch & Handover',
-    text: 'Publikasi ke domain milik usaha klien, penyerahan file website & source code (plus cPanel pada paket server cPanel), dan masa garansi bug teknis 14 hari.',
+    title: '3. Finalisasi & Launch',
+    text: `Pelunasan 50%, publikasi ke domain resmi usaha Anda, serah terima file/source code (plus cPanel pada paket server cPanel), dan garansi bug teknis ${paymentTerms.initialWarrantyDays} hari.`,
   },
 ] as const;
 
