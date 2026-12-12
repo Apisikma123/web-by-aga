@@ -186,21 +186,21 @@ export default function MenuQrDemo() {
           className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#16110E]/94 via-[#16110E]/74 to-[#16110E]/38"
         />
 
-        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between border-b border-white/12 px-4 sm:px-8">
-          <span className="inline-flex items-center gap-2 font-cormorant text-2xl font-medium text-white">
-            <Coffee className="size-4 text-[#D89A56]" aria-hidden="true" />
-            Kedai Kopi Senja
+        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 border-b border-white/12 px-3 sm:px-8">
+          <span className="inline-flex min-w-0 items-center gap-2 font-cormorant text-xl font-medium text-white sm:text-2xl">
+            <Coffee className="size-4 shrink-0 text-[#D89A56]" aria-hidden="true" />
+            <span className="truncate">Kedai Kopi Senja</span>
           </span>
           <a
             href="#daftar-menu"
-            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-[#D89A56] px-4 text-xs font-bold text-[#16110E] transition-base hover:bg-[#E7B172]"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#D89A56] px-3 text-xs font-bold text-[#16110E] transition-base hover:bg-[#E7B172] sm:gap-2 sm:px-4"
           >
             <ShoppingBag className="size-3.5" aria-hidden="true" />
             Keranjang ({totalCount})
           </a>
         </div>
 
-        <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-end gap-10 px-4 pb-12 pt-16 sm:px-8 lg:grid-cols-12 lg:pb-16">
+        <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-end gap-10 px-4 pb-24 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#D89A56]">
               Demo Konsep · Menu Digital + QR · Buka 07.30 - 22.00 WIB

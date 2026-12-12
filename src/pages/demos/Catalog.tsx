@@ -205,14 +205,14 @@ export default function Catalog() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9FBF9] pb-16 font-sans text-[#13221D] md:pb-0">
+    <div className="min-h-screen overflow-x-clip bg-[#F9FBF9] pb-16 font-sans text-[#13221D] md:pb-0">
       <DemoBar title="Rotan Lestari (Katalog Produk & UMKM)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#13221D]/10 bg-[#F9FBF9]/95 backdrop-blur-sm`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-          <a href="#beranda" className="inline-flex items-center gap-2 font-bricolage text-xl font-bold tracking-tight text-[#145344]">
-            <ShoppingBag className="size-5" aria-hidden="true" />
-            Rotan Lestari
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-8">
+          <a href="#beranda" className="inline-flex min-w-0 items-center gap-1.5 font-bricolage text-base font-bold tracking-tight text-[#145344] sm:gap-2 sm:text-xl">
+            <ShoppingBag className="size-4 shrink-0 sm:size-5" aria-hidden="true" />
+            <span className="truncate">Rotan Lestari</span>
           </a>
 
           <nav aria-label="Navigasi Rotan Lestari" className="hidden md:block">
@@ -227,7 +227,7 @@ export default function Catalog() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[#145344] px-4 text-sm font-semibold text-white transition-base hover:bg-[#0f3f33]"
+              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#145344] px-3 text-xs font-semibold text-white transition-base hover:bg-[#0f3f33] sm:min-h-10 sm:gap-2 sm:px-4 sm:text-sm"
             >
               <ShoppingBag className="size-4" aria-hidden="true" />
               <span>Keranjang ({totalCount})</span>
@@ -318,26 +318,26 @@ export default function Catalog() {
               />
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-[#13221D]/12 bg-white p-5 shadow-soft lg:col-span-4">
-              <div className="flex items-start gap-4">
+            <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[#13221D]/12 bg-white p-4 shadow-soft sm:p-5 lg:col-span-4">
+              <div className="flex items-start gap-3 sm:gap-4">
                 <img
                   src={featured.image}
                   alt={featured.alt}
                   width={160}
                   height={160}
                   loading="eager"
-                  className="size-24 shrink-0 rounded-lg bg-[#E8F0EC] object-cover"
+                  className="size-20 shrink-0 rounded-lg bg-[#E8F0EC] object-cover sm:size-24"
                 />
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="inline-block rounded-md bg-[#E8F0EC] px-2.5 py-0.5 text-[11px] font-bold text-[#2E4A36]">
                     Produk Favorit
                   </span>
-                  <h2 className="mt-1.5 font-bricolage text-lg font-bold leading-snug text-[#13221D]">{featured.name}</h2>
+                  <h2 className="mt-1.5 font-bricolage text-base font-bold leading-snug text-[#13221D] sm:text-lg">{featured.name}</h2>
                   <p className="mt-1 text-xs text-[#4D5E58]">{featured.spec}</p>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#13221D]/10 pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#13221D]/10 pt-4">
                 <p className="font-bricolage text-2xl font-bold tabular-nums text-[#2E4A36]">
                   {formatRupiah(featured.price)}
                 </p>

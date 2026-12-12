@@ -267,10 +267,13 @@ function PackageCard({
         </p>
       </div>
 
-      <div className="mt-3.5 flex items-center gap-2 pt-1">
+      <div className="mt-3.5 flex flex-wrap items-center gap-2 pt-1">
         <WhatsAppLink
           message={waFullMessage}
-          className={btn(featured ? 'lime' : 'forest', 'min-h-10 flex-1 px-3 text-xs font-semibold')}
+          className={btn(
+            featured ? 'lime' : 'forest',
+            '!min-h-10 min-w-0 flex-1 !px-3.5 !text-xs font-semibold sm:!px-4',
+          )}
         >
           Diskusikan Kebutuhan
         </WhatsAppLink>
@@ -679,7 +682,7 @@ export function Pricing() {
             {activeEstimatorTab === 'calc' && (
               <div className="grid gap-4 lg:grid-cols-12 lg:items-stretch">
                 {/* Kiri: 3 Preset Paket Terima Beres (Psikologi Perbandingan) + Kustomisasi */}
-                <div className="flex flex-col justify-between rounded-2xl border border-forest/14 bg-white p-4 shadow-soft sm:p-5 lg:col-span-7">
+                <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-forest/14 bg-white p-4 shadow-soft sm:p-5 lg:col-span-7">
                   <div className="space-y-3">
                     <div>
                       <p className="text-xs font-bold text-ink">
@@ -875,13 +878,13 @@ export function Pricing() {
                           onChange={(e) => setDiscoveryBiz(e.target.value)}
                           placeholder="Jenis usaha (mis. kontraktor / supplier)"
                           aria-label="Jenis usaha"
-                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink placeholder:text-ink-muted/70 focus:border-forest"
+                          className="min-h-9 w-full min-w-0 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink placeholder:text-ink-muted/70 focus:border-forest"
                         />
                         <select
                           value={discoveryGoal}
                           onChange={(e) => setDiscoveryGoal(e.target.value)}
                           aria-label="Tujuan utama website"
-                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                          className="min-h-9 w-full min-w-0 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
                         >
                           <option value="Profil perusahaan / layanan">Tujuan: Profil perusahaan / layanan</option>
                           <option value="Katalog produk B2B / retail">Tujuan: Katalog produk / daftar harga</option>
@@ -892,7 +895,7 @@ export function Pricing() {
                           value={discoveryContent}
                           onChange={(e) => setDiscoveryContent(e.target.value)}
                           aria-label="Format kebutuhan konten"
-                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                          className="min-h-9 w-full min-w-0 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
                         >
                           <option value="Company Profile">Kebutuhan: Company Profile</option>
                           <option value="Portofolio Proyek">Kebutuhan: Portofolio Proyek</option>
@@ -903,7 +906,7 @@ export function Pricing() {
                           value={discoveryFeature}
                           onChange={(e) => setDiscoveryFeature(e.target.value)}
                           aria-label="Kebutuhan fitur khusus"
-                          className="min-h-9 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                          className="min-h-9 w-full min-w-0 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
                         >
                           <option value="Website informasi + tombol WhatsApp">Fitur: Informasi + tombol WA</option>
                           <option value="Formulir jadwal / permintaan harga">Fitur: Form permintaan harga/jadwal</option>
@@ -915,7 +918,7 @@ export function Pricing() {
                           value={discoveryDomain}
                           onChange={(e) => setDiscoveryDomain(e.target.value)}
                           aria-label="Status kepemilikan domain"
-                          className="min-h-9 w-full rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
+                          className="min-h-9 w-full min-w-0 rounded-lg border border-ink/16 bg-paper px-2.5 text-xs text-ink focus:border-forest"
                         >
                           <option value="Belum punya domain">Status domain: Belum punya domain</option>
                           <option value="Sudah punya domain aktif">Status domain: Sudah punya domain sendiri</option>
@@ -926,7 +929,7 @@ export function Pricing() {
                 </div>
 
                 {/* Kanan: Card Ringkasan Pembayaran + Nudge Upgrade Berbasis Benefit Nyata */}
-                <div className="scroll-focal-pop flex flex-col justify-between rounded-2xl bg-forest p-4 text-white shadow-float sm:p-5 lg:col-span-5">
+                <div className="scroll-focal-pop flex min-w-0 flex-col justify-between rounded-2xl bg-forest p-4 text-white shadow-float sm:p-5 lg:col-span-5">
                   <div>
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{estimate.pkg.name}</h3>

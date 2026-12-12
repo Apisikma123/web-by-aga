@@ -152,12 +152,12 @@ export default function PetCareDemo() {
       <DemoBar title="Teras Paw (Klinik Hewan, Pet Grooming & Pet Hotel)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D2E6E1] bg-[#F4FAF8]/95 backdrop-blur-md`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <a href="#utama" className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-2xl bg-[#0F766E] text-white">
-              <PawPrint className="size-5" aria-hidden="true" />
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
+          <a href="#utama" className="inline-flex min-w-0 items-center gap-2 font-display text-base font-bold tracking-tight sm:gap-2.5 sm:text-lg">
+            <span className="grid size-8 shrink-0 place-items-center rounded-2xl bg-[#0F766E] text-white sm:size-9">
+              <PawPrint className="size-4 sm:size-5" aria-hidden="true" />
             </span>
-            <span>Teras Paw</span>
+            <span className="truncate">Teras Paw</span>
           </a>
 
           <nav aria-label="Navigasi Teras Paw" className="hidden items-center gap-7 text-sm font-semibold text-[#3C5C57] md:flex">
@@ -171,7 +171,7 @@ export default function PetCareDemo() {
 
           <a
             href="#booking"
-            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#0F766E] px-5 text-xs font-bold text-white transition-base hover:bg-[#0B5B55] active:scale-[0.98]"
+            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-[#0F766E] px-3.5 text-[11px] font-bold text-white transition-base hover:bg-[#0B5B55] active:scale-[0.98] sm:min-h-10 sm:px-5 sm:text-xs"
           >
             Booking Jadwal
           </a>

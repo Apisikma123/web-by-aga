@@ -185,12 +185,12 @@ export default function LaundryDemo() {
       <DemoBar title="BersihKilo (Laundry Kiloan, Shoe Care & Home Cleaning)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D8E2F0] bg-[#F5F8FC]/95 backdrop-blur-md`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <a href="#utama" className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-2xl bg-[#1B56C6] text-white">
-              <Basket className="size-5" aria-hidden="true" />
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
+          <a href="#utama" className="inline-flex min-w-0 items-center gap-2 font-display text-base font-bold tracking-tight sm:gap-2.5 sm:text-lg">
+            <span className="grid size-8 shrink-0 place-items-center rounded-2xl bg-[#1B56C6] text-white sm:size-9">
+              <Basket className="size-4 sm:size-5" aria-hidden="true" />
             </span>
-            <span>BersihKilo</span>
+            <span className="truncate">BersihKilo</span>
           </a>
 
           <nav aria-label="Navigasi BersihKilo" className="hidden items-center gap-7 text-sm font-semibold text-[#405268] md:flex">
@@ -204,7 +204,7 @@ export default function LaundryDemo() {
 
           <a
             href="#hitung"
-            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#1B56C6] px-5 text-xs font-bold text-white transition-base hover:bg-[#1545A1] active:scale-[0.98]"
+            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-[#1B56C6] px-3.5 text-[11px] font-bold text-white transition-base hover:bg-[#1545A1] active:scale-[0.98] sm:min-h-10 sm:px-5 sm:text-xs"
           >
             Jemput Cucian
           </a>

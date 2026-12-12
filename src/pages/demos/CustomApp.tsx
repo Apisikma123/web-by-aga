@@ -471,11 +471,11 @@ export default function CustomAppDemo() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari kode atau klien..."
-              className="min-h-9 w-44 rounded-full border border-[#E6E8EC] bg-[#F8F9FB] pl-8 pr-3 text-xs text-[#16171A] placeholder:text-[#9CA3AF] focus:border-[#16171A] focus:bg-white focus:outline-none sm:w-52"
+              className="min-h-9 w-full rounded-full border border-[#E6E8EC] bg-[#F8F9FB] pl-8 pr-3 text-xs text-[#16171A] placeholder:text-[#9CA3AF] focus:border-[#16171A] focus:bg-white focus:outline-none sm:w-52"
             />
           </div>
 
-          <div className="inline-flex items-center gap-1 rounded-full border border-[#E6E8EC] bg-[#F8F9FB] p-1">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-[#E6E8EC] bg-[#F8F9FB] p-1 sm:rounded-full">
             <Filter className="ml-2 size-3 text-[#7A808A]" aria-hidden="true" />
             {(['Semua', 'Menunggu', 'Diproses', 'Selesai'] as const).map((tab) => (
               <button
@@ -707,7 +707,7 @@ export default function CustomAppDemo() {
             {/* Center Floating Pill Nav */}
             <nav
               aria-label="Navigasi Portal"
-              className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-full border border-[#E8EAEE] bg-white p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:order-2 lg:w-auto"
+              className="order-3 flex w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-[#E8EAEE] bg-white p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] sm:rounded-full lg:order-2 lg:w-auto lg:flex-nowrap"
             >
               {navTabs.map((tab) => {
                 const active = activeTab === tab;

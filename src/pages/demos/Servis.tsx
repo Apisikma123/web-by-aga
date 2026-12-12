@@ -224,12 +224,12 @@ export default function ServisDemo() {
       <DemoBar title="LokaServis Teknik (Teknisi Panggilan, AC, Elektronik, Pompa & Las)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D9E4DE] bg-[#F6F8F6]/95 backdrop-blur-md`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <a href="#utama" className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#14533C] text-white">
-              <Drop className="size-5" aria-hidden="true" />
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
+          <a href="#utama" className="inline-flex min-w-0 items-center gap-2 font-display text-sm font-bold tracking-tight sm:gap-2.5 sm:text-lg">
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#14533C] text-white sm:size-9">
+              <Drop className="size-4 sm:size-5" aria-hidden="true" />
             </span>
-            <span>LokaServis Teknik</span>
+            <span className="truncate">LokaServis Teknik</span>
           </a>
 
           <nav aria-label="Navigasi LokaServis Teknik" className="hidden items-center gap-7 text-sm font-semibold text-[#3D524B] md:flex">
@@ -246,7 +246,7 @@ export default function ServisDemo() {
 
           <a
             href="#tarif"
-            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#14533C] px-5 text-xs font-bold text-white transition-base hover:bg-[#0E3D2C] active:scale-[0.98]"
+            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-[#14533C] px-3.5 text-[11px] font-bold text-white transition-base hover:bg-[#0E3D2C] active:scale-[0.98] sm:min-h-10 sm:px-5 sm:text-xs"
           >
             Panggil Teknisi
           </a>

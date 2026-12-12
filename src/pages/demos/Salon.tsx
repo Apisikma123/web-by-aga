@@ -163,10 +163,10 @@ export default function SalonDemo() {
       <DemoBar title="Atelier Rapi (Barbershop, Salon & Beauty Studio)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-white/10 bg-[#111011]/95 backdrop-blur-md`}>
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">
-          <a href="#utama" className="inline-flex items-center gap-2.5 font-cormorant text-2xl font-medium tracking-wide text-white">
-            <Scissors className="size-4 text-[#D8A48F]" aria-hidden="true" />
-            <span>Atelier Rapi</span>
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
+          <a href="#utama" className="inline-flex min-w-0 items-center gap-2 font-cormorant text-xl font-medium tracking-wide text-white sm:gap-2.5 sm:text-2xl">
+            <Scissors className="size-4 shrink-0 text-[#D8A48F]" aria-hidden="true" />
+            <span className="truncate">Atelier Rapi</span>
           </a>
 
           <nav aria-label="Navigasi Atelier Rapi" className="hidden items-center gap-7 text-sm font-medium text-[#BDB4AC] md:flex">
@@ -180,7 +180,7 @@ export default function SalonDemo() {
 
           <a
             href="#reservasi"
-            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap bg-[#D8A48F] px-5 text-xs font-bold uppercase tracking-wider text-[#111011] transition-base hover:bg-[#E5B8A5] active:scale-[0.98]"
+            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap bg-[#D8A48F] px-3 text-[11px] font-bold uppercase tracking-wider text-[#111011] transition-base hover:bg-[#E5B8A5] active:scale-[0.98] sm:min-h-10 sm:px-5 sm:text-xs"
           >
             Reservasi Kursi
           </a>
@@ -243,9 +243,9 @@ export default function SalonDemo() {
                   key={item.id}
                   href="#menu"
                   onClick={() => handleTab(item.id)}
-                  className="group flex flex-col items-center justify-between gap-1 py-4 text-center sm:flex-row sm:px-6 sm:text-left"
+                  className="group flex flex-col items-center justify-between gap-1 px-1.5 py-3 text-center sm:flex-row sm:px-6 sm:py-4 sm:text-left"
                 >
-                  <span className="font-cormorant text-lg font-medium text-white transition-base group-hover:text-[#D8A48F] sm:text-xl">
+                  <span className="font-cormorant text-base font-medium text-white transition-base group-hover:text-[#D8A48F] sm:text-xl">
                     0{idx + 1}. {item.label}
                   </span>
                   <span className="text-[11px] uppercase tracking-wider text-[#D8A48F]">Tarif &rarr;</span>

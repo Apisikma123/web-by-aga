@@ -74,12 +74,12 @@ export function DemoBar({ title }: DemoBarProps) {
         aria-label="Navigasi konsep demo"
         className="sticky top-0 z-50 border-b border-white/12 bg-[#06181e]/88 pt-[env(safe-area-inset-top)] text-xs text-white backdrop-blur-xl backdrop-saturate-150 sm:text-sm"
       >
-        <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
+        <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-2.5 sm:gap-3 sm:px-8">
           <Link
             to="/#contoh"
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-white/85 transition-base hover:text-[#e7c37e]"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1 text-xs font-medium text-white/85 transition-base hover:text-[#e7c37e] sm:gap-1.5 sm:text-sm"
           >
-            <ArrowLeft className="size-4" aria-hidden="true" />
+            <ArrowLeft className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
             <span className="hidden sm:inline">Kembali ke Web by Aga</span>
             <span className="sm:hidden">Kembali</span>
           </Link>
@@ -105,7 +105,7 @@ export function DemoBar({ title }: DemoBarProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:flex-initial sm:gap-2">
             {/* Desktop / iPhone Live Preview Toggle (md+) */}
             <div
               role="group"
@@ -145,7 +145,7 @@ export function DemoBar({ title }: DemoBarProps) {
               id="demo-switcher"
               value={pathname}
               onChange={(e) => navigate(e.target.value)}
-              className="h-8 max-w-[155px] rounded-full border border-white/20 bg-[#0a252e] px-2.5 text-xs font-medium text-white xl:hidden"
+              className="h-8 w-full min-w-0 max-w-[140px] truncate rounded-full border border-white/20 bg-[#0a252e] px-2 text-[11px] font-medium text-white sm:max-w-[175px] sm:px-2.5 sm:text-xs xl:hidden"
             >
               {demoNav.map((item) => (
                 <option key={item.path} value={item.path}>
@@ -157,7 +157,7 @@ export function DemoBar({ title }: DemoBarProps) {
             <WhatsAppLink
               previewOnEmpty
               message={waMessages.demo(title)}
-              className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-lime px-3 text-xs font-semibold text-navy transition-base hover:bg-[#f0d195] sm:px-3.5"
+              className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap rounded-full bg-lime px-2.5 text-[11px] font-semibold text-navy transition-base hover:bg-[#f0d195] sm:min-h-9 sm:px-3.5 sm:text-xs"
             >
               <span className="hidden sm:inline">Pesan Konsep Serupa</span>
               <span className="sm:hidden">Pesan</span>

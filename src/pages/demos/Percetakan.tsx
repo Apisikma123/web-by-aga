@@ -173,12 +173,12 @@ export default function PercetakanDemo() {
       <DemoBar title="Lini Cetak & Konveksi (Percetakan, Sablon & Penjahit)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D8D8D2] bg-[#F8F8F6]/95 backdrop-blur-md`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <a href="#utama" className="inline-flex items-center gap-2.5 font-archivo text-lg font-extrabold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-sm bg-[#C92A2A] text-white">
-              <Printer className="size-5" aria-hidden="true" />
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
+          <a href="#utama" className="inline-flex min-w-0 items-center gap-2 font-archivo text-sm font-extrabold tracking-tight sm:gap-2.5 sm:text-lg">
+            <span className="grid size-8 shrink-0 place-items-center rounded-sm bg-[#C92A2A] text-white sm:size-9">
+              <Printer className="size-4 sm:size-5" aria-hidden="true" />
             </span>
-            <span>Lini Cetak &amp; Konveksi</span>
+            <span className="truncate">Lini Cetak &amp; Konveksi</span>
           </a>
 
           <nav aria-label="Navigasi Lini Cetak" className="hidden items-center gap-7 text-sm font-semibold text-[#4A4A46] md:flex">
@@ -192,7 +192,7 @@ export default function PercetakanDemo() {
 
           <a
             href="#kalkulator"
-            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#C92A2A] px-5 text-xs font-bold text-white transition-base hover:bg-[#A61E1E] active:scale-[0.98]"
+            className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#C92A2A] px-3 text-[11px] font-bold text-white transition-base hover:bg-[#A61E1E] active:scale-[0.98] sm:min-h-10 sm:px-5 sm:text-xs"
           >
             Kirim Spesifikasi
           </a>
@@ -329,7 +329,7 @@ export default function PercetakanDemo() {
                     <span className="block text-xs font-bold text-[#141414]">
                       Pilih Jumlah ({current.unitLabel})
                     </span>
-                    <div className="mt-2 grid grid-cols-4 gap-2">
+                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {current.qtyPresets.map((preset) => (
                         <button
                           key={preset}
