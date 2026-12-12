@@ -143,15 +143,15 @@ export const pricingPackages: readonly PricingPackage[] = [
     group: 'complete',
     targetNiche: 'Kontraktor, supplier B2B, jasa panggilan (AC, cleaning, laundry), konsultan, dan bisnis mapan',
     summary:
-      'Rekomendasi utama untuk presentasi bisnis lengkap: company profile multi-bagian + Pin Google Maps & QR + SEO Teknis + Search Console + Favicon + Open Graph + total 3x revisi minor.',
+      'Rekomendasi utama untuk presentasi bisnis lengkap: company profile multi-bagian + Pin Google Maps & QR + SEO Teknis + Search Console + Favicon + Open Graph + 4x revisi minor.',
     benefit:
-      'Selisih Rp210.000 dibanding Profil Usaha (Rp490.000) langsung melengkapi bisnis Anda dengan presentasi multi-bagian, Pin Maps & QR, SEO Teknis, Search Console, Favicon, Open Graph & +1 revisi minor.',
+      'Selisih Rp210.000 dibanding Profil Usaha (Rp490.000) langsung melengkapi bisnis Anda dengan presentasi multi-bagian, Pin Maps & QR, SEO Teknis, Search Console, Favicon, Open Graph & +2 revisi minor (total 4x).',
     scope: [
       'Presentasi bisnis lengkap multi-bagian & galeri proyek',
       'Pin Google Maps + QR Code Usaha (terpasang siap pakai)',
       'Setup SEO Teknis (heading, meta & sitemap) + Google Search Console',
       'Favicon & kartu pratinjau share Open Graph + Logo Simple gratis',
-      'Kuota 3 putaran revisi minor gratis (+1x) & garansi bug 14 hari',
+      'Kuota 4 putaran revisi minor gratis (+2x ekstra) & garansi bug 14 hari',
     ],
     limits:
       'Website statis cepat tanpa dashboard CMS/backend; domain bawaan .my.id + pengaturan awal (Rp40.000, opsi .com Rp250.000/thn di kalkulator); SEO merapikan struktur teknis tanpa jaminan peringkat.',
@@ -311,7 +311,8 @@ export const domainHostingOptions = {
       name: 'Paket Digital Lengkap + .my.id + Cloudflare Static',
       price: 700000,
       billing: 'per tahun',
-      description: 'Total siap online tahun ke-1 (tergantung ketersediaan & ketentuan domain): jasa Paket Digital Lengkap Rp660.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 + paket kelengkapan SEO Teknis, Maps & QR, Logo Simple, OG Share & 3x revisi.',
+      description:
+        'Total siap online tahun ke-1 (tergantung ketersediaan & ketentuan domain): jasa Paket Digital Lengkap Rp660.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 + paket kelengkapan SEO Teknis, Maps & QR, Logo Simple, OG Share & 4x revisi.',
     },
     {
       id: 'BND_COM_MAX',
@@ -439,7 +440,7 @@ export const pricingPolicies = [
   'Skema pembayaran DP 50% di awal dan pelunasan 50% sebelum publikasi berlaku khusus untuk biaya jasa pembuatan website.',
   'Biaya domain dan hosting tahunan (bila memesan melalui Web by Aga) dibayar terpisah penuh di awal sebelum aktivasi domain dan server.',
   'Setelah pelunasan selesai, file website dan source code sesuai paket diserahkan sehingga Anda bebas memindahkannya. Akses cPanel diberikan khusus jika memilih hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan DNS ke domain Anda (tanpa cPanel).',
-  'Setiap paket standar mendapat maksimal 2 putaran revisi minor gratis (Paket Digital Lengkap mendapat bonus total 3 putaran gratis). Revisi Minor Ekstra dikenakan biaya Rp50.000/putaran.',
+  'Setiap paket standar (Entry Website Mini, Medium Profil Usaha & paket khusus) mendapat maksimal 2 putaran revisi minor gratis, sedangkan Paket Digital Lengkap mendapat total 4 putaran revisi minor gratis. Revisi Minor Ekstra dikenakan biaya Rp50.000/putaran.',
   'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong kuota revisi). Tarif perpanjangan tahunan dapat berubah sesuai penyedia.',
 ] as const;
 

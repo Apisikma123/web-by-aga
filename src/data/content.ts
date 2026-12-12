@@ -18,7 +18,7 @@ export const processSteps = [
   },
   {
     title: '2. Desain & Pengembangan',
-    text: `Bangun website responsif lintas HP hingga desktop dengan integrasi WhatsApp, lalu tinjau bersama memakai kuota revisi minor gratis (${revisionTerms.includedMinorRounds} putaran standar; 3 putaran pada Digital Lengkap).`,
+    text: `Bangun website responsif lintas HP hingga desktop dengan integrasi WhatsApp, lalu tinjau bersama memakai kuota revisi minor gratis (${revisionTerms.includedMinorRounds} putaran pada Entry & Medium; 4 putaran pada Paket Digital Lengkap).`,
   },
   {
     title: '3. Finalisasi & Launch',
@@ -71,7 +71,7 @@ export const faqs = [
   },
   {
     q: 'Berapa kali revisi gratis?',
-    a: `Setiap paket jasa mendapat maksimal ${revisionTerms.includedMinorRounds} putaran revisi minor gratis saat tahap peninjauan desain (penyesuaian teks, foto, atau warna). Revisi minor tidak mencakup penambahan fitur baru atau perubahan scope besar; revisi minor tambahan dikenakan ${formatRupiah(revisionTerms.additionalMinorRevisionFee)} per putaran.`,
+    a: `Paket Entry (Website Mini) & Medium (Profil Usaha dan paket standar lain) mendapat ${revisionTerms.includedMinorRounds} putaran revisi minor gratis, sedangkan Paket Digital Lengkap mendapat 4 putaran revisi minor gratis saat peninjauan desain. Revisi minor tidak mencakup penambahan fitur baru atau perubahan scope besar; revisi minor tambahan dikenakan ${formatRupiah(revisionTerms.additionalMinorRevisionFee)} per putaran.`,
   },
   {
     q: 'Bagaimana jika website mengalami error?',
