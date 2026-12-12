@@ -62,7 +62,7 @@ export const paymentTerms = {
 
 export const revisionTerms = {
   includedMinorRounds: 2,
-  additionalMinorRevisionFee: 50000,
+  additionalMinorRevisionFee: 30000,
 } as const;
 
 /** Tiga paket utama lintas hierarki: Entry (Mini Rp200rb) · Business Anchor (Profil Usaha Rp490rb) · Recommended (Digital Lengkap Rp700rb). */
@@ -348,7 +348,7 @@ export const transparencyDetails = [
   },
   {
     title: 'Kapan ada biaya tambahan',
-    text: 'Tidak ada tagihan bulanan wajib untuk jasa pembuatan. Biaya tambahan hanya berlaku jika Anda memesan add-on opsional, revisi minor tambahan setelah maksimal 2 putaran revisi minor gratis habis (Rp50.000/putaran), atau penambahan fitur/perubahan scope besar.',
+    text: 'Tidak ada tagihan bulanan wajib untuk jasa pembuatan. Biaya tambahan hanya berlaku jika Anda memesan add-on opsional, revisi minor tambahan setelah kuota gratis paket habis (Rp30.000/putaran), atau penambahan fitur/perubahan scope besar.',
   },
   {
     title: 'Estimasi perpanjangan tahunan',
@@ -418,6 +418,14 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Materi visual & copy dasar disediakan pelanggan; saldo iklan tidak termasuk dan dibayar langsung klien ke akun Meta Ads. Tidak menjanjikan jumlah leads atau penjualan.',
   },
   {
+    id: 'ADD_REVISI_EKSTRA',
+    name: 'Revisi Minor Ekstra',
+    price: 30000,
+    billing: 'per putaran',
+    description: 'Tambahan 1 putaran revisi minor di luar kuota gratis paket (penyesuaian teks, foto, atau warna dalam struktur awal).',
+    note: 'Hanya ditagihkan jika Anda membutuhkan putaran revisi tambahan setelah kuota gratis (2x Entry/Medium, 4x Digital Lengkap) terpakai.',
+  },
+  {
     id: 'ADD_SERVER_CARE',
     name: 'Website Care Lite',
     price: 100000,
@@ -440,7 +448,7 @@ export const pricingPolicies = [
   'Skema pembayaran DP 50% di awal dan pelunasan 50% sebelum publikasi berlaku khusus untuk biaya jasa pembuatan website.',
   'Biaya domain dan hosting tahunan (bila memesan melalui Web by Aga) dibayar terpisah penuh di awal sebelum aktivasi domain dan server.',
   'Setelah pelunasan selesai, file website dan source code sesuai paket diserahkan sehingga Anda bebas memindahkannya. Akses cPanel diberikan khusus jika memilih hosting cPanel; untuk Cloudflare Static diserahkan file website & pengaturan DNS ke domain Anda (tanpa cPanel).',
-  'Setiap paket standar (Entry Website Mini, Medium Profil Usaha & paket khusus) mendapat maksimal 2 putaran revisi minor gratis, sedangkan Paket Digital Lengkap mendapat total 4 putaran revisi minor gratis. Revisi Minor Ekstra dikenakan biaya Rp50.000/putaran.',
+  'Setiap paket standar (Entry Website Mini, Medium Profil Usaha & paket khusus) mendapat maksimal 2 putaran revisi minor gratis, sedangkan Paket Digital Lengkap mendapat total 4 putaran revisi minor gratis. Revisi Minor Ekstra dikenakan biaya Rp30.000/putaran.',
   'Garansi perbaikan bug teknis dari pengerjaan awal berlaku gratis selama 14 hari kalender sejak serah terima (tidak memotong kuota revisi). Tarif perpanjangan tahunan dapat berubah sesuai penyedia.',
 ] as const;
 
