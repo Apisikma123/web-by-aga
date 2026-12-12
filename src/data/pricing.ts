@@ -418,6 +418,22 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Materi visual & copy dasar disediakan pelanggan; saldo iklan tidak termasuk dan dibayar langsung klien ke akun Meta Ads. Tidak menjanjikan jumlah leads atau penjualan.',
   },
   {
+    id: 'ADD_THEME_TOGGLE',
+    name: 'Tema Gelap & Terang (Dark/Light Mode)',
+    price: 100000,
+    billing: 'sekali bayar',
+    description: 'Tombol ganti tampilan terang & gelap otomatis dengan penyimpanan preferensi pengunjung di browser.',
+    note: 'Sekali bayar untuk website statis; memastikan warna teks & tombol tetap terbaca kontras di mode terang maupun gelap.',
+  },
+  {
+    id: 'ADD_BILINGUAL_ID_EN',
+    name: 'Bahasa Bilingual (Indonesia & Inggris)',
+    price: 200000,
+    billing: 'sekali bayar',
+    description: 'Tambahan pilihan ganti bahasa Indonesia & Inggris lengkap untuk profil usaha, layanan, tombol CTA, dan navigasi.',
+    note: 'Cocok untuk klien B2B, ekspor, pariwisata, atau perusahaan yang melayani tamu asing (untuk sistem/katalog sangat besar menyesuaikan ruang lingkup).',
+  },
+  {
     id: 'ADD_REVISI_EKSTRA',
     name: 'Revisi Minor Ekstra',
     price: 30000,

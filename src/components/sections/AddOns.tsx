@@ -1,5 +1,6 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
 import { ChartLineUp } from '@phosphor-icons/react/dist/ssr/ChartLineUp';
+import { Globe } from '@phosphor-icons/react/dist/ssr/Globe';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
 import { MapPinArea } from '@phosphor-icons/react/dist/ssr/MapPinArea';
 import { Megaphone } from '@phosphor-icons/react/dist/ssr/Megaphone';
@@ -16,6 +17,8 @@ type AddonGroup = 'all' | 'brand' | 'seo-gbp' | 'care' | 'ads';
 
 const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_LOGO_SIMPLE: PaintBrushBroad,
+  ADD_THEME_TOGGLE: PaintBrushBroad,
+  ADD_BILINGUAL_ID_EN: Globe,
   ADD_REVISI_EKSTRA: PaintBrushBroad,
   ADD_SEO_DASAR: MagnifyingGlass,
   ADD_PIN_GMAPS: MapPinArea,
@@ -28,6 +31,8 @@ const addonIconMap: Record<string, PhosphorIcon> = {
 
 const addonGroupById: Record<string, Exclude<AddonGroup, 'all'>> = {
   ADD_LOGO_SIMPLE: 'brand',
+  ADD_THEME_TOGGLE: 'brand',
+  ADD_BILINGUAL_ID_EN: 'brand',
   ADD_REVISI_EKSTRA: 'care',
   ADD_SEO_DASAR: 'seo-gbp',
   ADD_PIN_GMAPS: 'seo-gbp',
