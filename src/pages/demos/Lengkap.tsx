@@ -124,65 +124,69 @@ export default function LengkapDemo() {
         </div>
       </header>
 
-      {/* Full-Viewport Executive B2B Supply Split Hero (100dvh PC) */}
+      {/* Executive Corporate Dossier Hero + Widescreen Agro Supply Band (NO 50/50 split) */}
       <section
         id="profil"
-        className={`grid w-full border-b border-white/10 bg-[#0D1628] text-white lg:grid-cols-12 ${
+        className={`flex w-full flex-col justify-between border-b border-white/10 bg-[#0D1628] text-white ${
           isShot ? 'min-h-[calc(100dvh-4.5rem)]' : 'min-h-[calc(100dvh-7.5rem)]'
         }`}
       >
-        <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:col-span-6 lg:px-16 lg:py-16">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E7C37E]">
-              Demo Konsep · Profil B2B · Pin Maps · SEO Lokal
-            </p>
-            <h1 className="font-display mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
-              Pasokan Gula Aren &amp; Bahan Pangan B2B Skala Nasional.
-            </h1>
-            <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-[#CBD3E2] sm:text-base">
-              PT. Gulali Marpaung melayani pasokan grosir untuk jaringan kedai kopi, bakery, hotel, dan distributor
-              pangan antarpulau dengan mutu batch konsisten.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#penawaran"
-                className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg bg-[#D4A553] px-7 text-sm font-bold text-[#0D1628] transition-base hover:bg-[#E2B86A]"
-              >
-                Minta Katalog &amp; Sampel
-              </a>
-              <a
-                href="#lokasi"
-                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:bg-white/10"
-              >
-                <MapPin className="size-4 text-[#E7C37E]" aria-hidden="true" />
-                Lokasi Gudang
-              </a>
-            </div>
-          </div>
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 pb-8 pt-10 text-center sm:px-8 lg:pt-12">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E7C37E]">
+            Demo Konsep · Profil B2B · Pin Maps · SEO Lokal
+          </p>
+          <h1 className="font-cormorant mt-4 text-balance text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-5xl xl:text-[3.75rem]">
+            Pasokan Gula Aren &amp; Bahan Pangan B2B Skala Nasional.
+          </h1>
+          <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-[#CBD3E2] sm:text-base">
+            PT. Gulali Marpaung melayani pasokan grosir untuk jaringan kedai kopi, bakery, hotel, dan distributor
+            pangan antarpulau dengan mutu batch konsisten.
+          </p>
 
-          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-white/12 pt-6 text-xs">
-            <div>
-              <dt className="text-[#9AA5BA]">Kadar Nira</dt>
-              <dd className="mt-1 font-bold text-[#E7C37E]">Brix 70% Murni</dd>
-            </div>
-            <div className="border-l border-white/12 pl-4">
-              <dt className="text-[#9AA5BA]">Legalitas Sampel</dt>
-              <dd className="mt-1 font-bold text-white">NIB · Halal · PIRT</dd>
-            </div>
-            <div className="border-l border-white/12 pl-4">
-              <dt className="text-[#9AA5BA]">Pengiriman</dt>
-              <dd className="mt-1 font-bold text-white">Nasional &amp; Kargo</dd>
-            </div>
-          </dl>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#penawaran"
+              className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg bg-[#D4A553] px-7 text-sm font-bold text-[#0D1628] transition-base hover:bg-[#E2B86A]"
+            >
+              Minta Katalog &amp; Sampel
+            </a>
+            <a
+              href="#lokasi"
+              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:bg-white/10"
+            >
+              <MapPin className="size-4 text-[#E7C37E]" aria-hidden="true" />
+              Lokasi Gudang
+            </a>
+          </div>
         </div>
 
-        <div className="relative min-h-[340px] bg-[#0A1120] lg:col-span-6 lg:min-h-full">
-          <img
-            src="/images/demos/lengkap/aren-hero.webp"
-            alt="Produk gula semut aren dan gula aren cair kemasan grosir PT Gulali Marpaung"
-            fetchPriority="high"
-            className="h-full w-full object-cover object-center"
-          />
+        <div className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-6 sm:px-8">
+          <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-white/15 bg-[#0A1120] sm:h-72 lg:h-80">
+            <img
+              src="/images/demos/lengkap/aren-hero.webp"
+              alt="Produk gula semut aren dan gula aren cair kemasan grosir PT Gulali Marpaung"
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09101E]/90 via-transparent to-transparent"
+            />
+            <dl className="absolute inset-x-0 bottom-0 grid grid-cols-3 gap-4 border-t border-white/15 bg-[#09101E]/80 px-5 py-3.5 text-xs backdrop-blur-md">
+              <div>
+                <dt className="text-[#9AA5BA]">Kadar Nira</dt>
+                <dd className="mt-0.5 font-bold text-[#E7C37E]">Brix 70% Murni</dd>
+              </div>
+              <div className="border-l border-white/15 pl-4">
+                <dt className="text-[#9AA5BA]">Legalitas Sampel</dt>
+                <dd className="mt-0.5 font-bold text-white">NIB · Halal · PIRT</dd>
+              </div>
+              <div className="border-l border-white/15 pl-4">
+                <dt className="text-[#9AA5BA]">Pengiriman</dt>
+                <dd className="mt-0.5 font-bold text-white">Nasional &amp; Kargo</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 

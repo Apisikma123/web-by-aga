@@ -188,65 +188,67 @@ export default function SalonDemo() {
       </header>
 
       <main>
-        {/* Editorial Reversed Full-Viewport Portrait Split (High-Fashion Salon Aesthetic) */}
+        {/* Full-Bleed Fashion Lookbook Cover (Centered Masthead + Editorial Treatment Ribbon — NO 50/50 split) */}
         <section
           id="utama"
-          className={`grid w-full border-b border-white/10 bg-[#111011] lg:grid-cols-2 ${
+          className={`relative isolate flex w-full flex-col justify-between overflow-hidden border-b border-white/10 bg-[#111011] ${
             isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
           }`}
         >
-          <div className="relative min-h-[340px] bg-[#1A181A] lg:min-h-full">
-            <img
-              src="/images/demos/salon/hero.webp"
-              alt="Interior studio pangkas rambut dan salon modern Atelier Rapi dengan kursi kerja tertata"
-              width={1344}
-              height={756}
-              loading="eager"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-center"
-            />
+          <img
+            src="/images/demos/salon/hero.webp"
+            alt="Interior studio pangkas rambut dan salon modern Atelier Rapi dengan kursi kerja tertata"
+            width={1344}
+            height={756}
+            loading="eager"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#111011]/62 via-[#111011]/55 to-[#111011]/95"
+          />
+
+          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 py-14 text-center sm:px-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D8A48F]">
+              Demo Konsep · Barbershop · Hair Salon · Beauty
+            </p>
+            <h1 className="font-cormorant mt-4 text-balance text-5xl font-medium leading-[1.02] text-white sm:text-6xl xl:text-[4.75rem]">
+              Grooming &amp; Salon <span className="inline-block pb-1 italic text-[#D8A48F]">Terjadwal.</span>
+            </h1>
+            <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#E3DBD5] sm:text-base">
+              Pilih perawatan dan stylist favorit Anda, lihat durasi serta tarif sejak awal, lalu kunci kursi langsung via WhatsApp.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#menu"
+                className="inline-flex min-h-12 items-center whitespace-nowrap bg-[#D8A48F] px-8 text-xs font-bold uppercase tracking-[0.14em] text-[#111011] transition-base hover:bg-[#E5B8A5] active:scale-[0.98]"
+              >
+                Reservasi Kursi
+              </a>
+              <a
+                href="#reservasi"
+                className="inline-flex min-h-12 items-center whitespace-nowrap border border-white/30 bg-[#111011]/55 px-7 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-base hover:border-[#D8A48F] active:scale-[0.98]"
+              >
+                Cek Jam Tersedia
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-col justify-between px-6 py-12 sm:px-12 lg:px-20 lg:py-16">
-            <div className="my-auto py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D8A48F]">
-                Demo Konsep · Barbershop · Hair Salon · Beauty
-              </p>
-              <h1 className="font-cormorant mt-5 text-balance text-5xl font-medium leading-[1.06] text-white sm:text-6xl xl:text-[4.25rem]">
-                Grooming &amp; Salon <span className="inline-block pb-1 italic text-[#D8A48F]">Terjadwal.</span>
-              </h1>
-              <p className="mt-5 max-w-[44ch] text-sm leading-relaxed text-[#BDB4AC] sm:text-base">
-                Pilih perawatan dan stylist favorit Anda, lihat durasi serta tarif sejak awal, lalu kunci kursi langsung via WhatsApp.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#menu"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap bg-[#D8A48F] px-7 text-xs font-bold uppercase tracking-[0.14em] text-[#111011] transition-base hover:bg-[#E5B8A5] active:scale-[0.98]"
-                >
-                  Reservasi Kursi
-                </a>
-                <a
-                  href="#reservasi"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap border border-white/25 px-7 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-base hover:border-[#D8A48F] active:scale-[0.98]"
-                >
-                  Cek Jam Tersedia
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
-              {studioTabs.map((item) => (
+          <div className="relative z-10 border-t border-white/12 bg-[#111011]/88 backdrop-blur-md">
+            <div className="mx-auto grid max-w-[1440px] grid-cols-3 divide-x divide-white/12 px-4 sm:px-8">
+              {studioTabs.map((item, idx) => (
                 <a
                   key={item.id}
                   href="#menu"
                   onClick={() => handleTab(item.id)}
-                  className="group text-left"
+                  className="group flex flex-col items-center justify-between gap-1 py-4 text-center sm:flex-row sm:px-6 sm:text-left"
                 >
-                  <span className="block font-cormorant text-xl font-medium text-white transition-base group-hover:text-[#D8A48F]">
-                    {item.label}
+                  <span className="font-cormorant text-lg font-medium text-white transition-base group-hover:text-[#D8A48F] sm:text-xl">
+                    0{idx + 1}. {item.label}
                   </span>
-                  <span className="mt-0.5 block text-[11px] text-[#9A918A]">Lihat tarif &rarr;</span>
+                  <span className="text-[11px] uppercase tracking-wider text-[#D8A48F]">Tarif &rarr;</span>
                 </a>
               ))}
             </div>

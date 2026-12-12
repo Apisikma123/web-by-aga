@@ -254,66 +254,70 @@ export default function ServisDemo() {
       </header>
 
       <main>
-        {/* Full-Viewport Edge-to-Edge 50/50 Dispatch Split Hero */}
+        {/* Full-Bleed Atmospheric Technician Dispatch Cover + Bottom 4-Division Dock (NO 50/50 split) */}
         <section
           id="utama"
-          className={`grid w-full border-b border-[#D9E4DE] bg-[#F6F8F6] lg:grid-cols-2 ${
+          className={`relative isolate flex w-full flex-col justify-between overflow-hidden bg-[#0A291F] text-white ${
             isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
           }`}
         >
-          <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#14533C]">
+          <img
+            src="/images/demos/servis/hero.webp"
+            alt="Teknisi LokaServis Teknik memeriksa unit AC split di ruang tamu rumah"
+            width={1344}
+            height={756}
+            loading="eager"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#072018]/92 via-[#072018]/72 to-[#072018]/28"
+          />
+
+          <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 pb-10 pt-14 sm:px-8 lg:pb-12 lg:pt-16">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#6EE7B7]/35 bg-[#0E3D2C]/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#A7F3D0]">
                 Demo Konsep · Layanan Teknisi Panggilan Area Kota
               </p>
-              <h1 className="font-display mt-5 max-w-xl text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#0E241E] sm:text-5xl xl:text-[3.5rem]">
+              <h1 className="font-display mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl xl:text-[3.75rem]">
                 Teknisi Panggilan AC, Pompa, Elektronik &amp; Las.
               </h1>
-              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#3D524B]">
+              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-white/85">
                 Pilih jenis perbaikan, cek estimasi tarif di depan, lalu jadwalkan kedatangan teknisi ke lokasi via WhatsApp.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#tarif"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-xl bg-[#14533C] px-7 text-sm font-bold text-white transition-base hover:bg-[#0E3D2C] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-xl bg-[#A7F3D0] px-7 text-sm font-bold text-[#072018] transition-base hover:bg-white active:scale-[0.98]"
                 >
                   Hitung Estimasi &amp; Panggil
                 </a>
                 <a
                   href="#standar"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-xl border border-[#BDD0C6] bg-white px-6 text-sm font-semibold text-[#0E241E] transition-base hover:border-[#14533C] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-xl border border-white/30 bg-[#072018]/65 px-6 text-sm font-semibold text-white transition-base hover:border-[#A7F3D0] active:scale-[0.98]"
                 >
                   Standar Kerja
                 </a>
               </div>
             </div>
 
-            <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#D9E4DE] pt-6 sm:grid-cols-4">
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {techGroups.map(({ id, label, Icon }) => (
                 <a
                   key={id}
                   href="#tarif"
                   onClick={() => handleGroupChange(id)}
-                  className="flex flex-col gap-1.5 rounded-xl border border-[#D9E4DE] bg-white p-3 text-left transition-base hover:border-[#14533C]"
+                  className="flex items-center gap-3 rounded-xl border border-white/18 bg-[#0A291F]/86 p-4 text-left backdrop-blur-md transition-base hover:border-[#A7F3D0]"
                 >
-                  <Icon className="size-4 text-[#14533C]" aria-hidden="true" />
-                  <span className="text-xs font-bold leading-snug text-[#0E241E]">{label}</span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#A7F3D0]/15 text-[#A7F3D0]">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-bold leading-snug text-white">{label}</span>
                 </a>
               ))}
             </div>
-          </div>
-
-          <div className="relative min-h-[320px] bg-[#E8F0EC] lg:min-h-full">
-            <img
-              src="/images/demos/servis/hero.webp"
-              alt="Teknisi LokaServis Teknik memeriksa unit AC split di ruang tamu rumah"
-              width={1344}
-              height={756}
-              loading="eager"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-center"
-            />
           </div>
         </section>
 

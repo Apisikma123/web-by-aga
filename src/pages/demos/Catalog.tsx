@@ -256,94 +256,110 @@ export default function Catalog() {
       </header>
 
       <main>
-        {/* Full-Viewport Craft Showroom Editorial Split + Live Featured Spotlight */}
+        {/* Lookbook Editorial Craft Header + 3-Tile Staggered Mosaic Strip (NO 50/50 split) */}
         <section
           id="beranda"
-          className={`grid w-full border-b border-[#13221D]/10 bg-[#F4F2EA] lg:grid-cols-12 ${
+          className={`flex w-full flex-col justify-between border-b border-[#13221D]/10 bg-[#F4F2EA] px-4 py-10 sm:px-8 lg:py-12 ${
             isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
           }`}
         >
-          <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:col-span-7 lg:px-14 lg:py-14">
-            <div>
+          <div className="mx-auto grid w-full max-w-[1440px] gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2E4A36]">
                 Demo Konsep · Katalog Langsung dari Bengkel Pengrajin
               </p>
-              <h1 className="mt-4 font-cormorant text-balance text-5xl font-medium leading-[1.04] tracking-tight text-[#13221D] sm:text-6xl xl:text-[4.1rem]">
+              <h1 className="mt-3 font-cormorant text-balance text-5xl font-medium leading-[1.02] tracking-tight text-[#13221D] sm:text-6xl xl:text-[4.1rem]">
                 Kerajinan rotan fungsional, pilih dan pesan ke WhatsApp.
               </h1>
-              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#4D5E58]">
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-sm leading-relaxed text-[#4D5E58] sm:text-base">
                 Tanpa daftar akun. Pilih kategori, atur jumlah barang serta finishing di keranjang, lalu kirim pesanan otomatis.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="#katalog"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-[#2E4A36] px-7 text-sm font-semibold text-white transition-base hover:bg-[#1F3526]"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-[#2E4A36] px-6 text-sm font-semibold text-white transition-base hover:bg-[#1F3526]"
                 >
                   Belanja Katalog
                 </a>
                 <a
                   href="#cara-pesan"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg border border-[#13221D]/20 bg-white px-6 text-sm font-semibold text-[#13221D] transition-base hover:border-[#2E4A36]"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-[#13221D]/20 bg-white px-5 text-sm font-semibold text-[#13221D] transition-base hover:border-[#2E4A36]"
                 >
                   Cara Pesan
                 </a>
               </div>
             </div>
+          </div>
 
-            {/* Live Best-Seller Quick-Add Spotlight anchored cleanly in lower half */}
-            <div className="mt-10 rounded-xl border border-[#13221D]/12 bg-white p-4 shadow-soft sm:p-5">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-4">
-                  <img
-                    src={featured.image}
-                    alt={featured.alt}
-                    width={160}
-                    height={160}
-                    loading="eager"
-                    className="size-20 shrink-0 rounded-lg bg-[#E8F0EC] object-cover"
-                  />
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#2E4A36]">Produk Favorit</span>
-                    <h2 className="mt-0.5 font-bricolage text-lg font-bold leading-snug text-[#13221D]">{featured.name}</h2>
-                    <p className="text-xs text-[#4D5E58]">{featured.spec}</p>
-                  </div>
+          {/* 3-Tile Staggered Lookbook Gallery + Live Best-Seller Quick Add */}
+          <div className="mx-auto mt-8 grid w-full max-w-[1440px] gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-xl border border-[#13221D]/10 bg-[#E3E7DF] lg:col-span-5">
+              <img
+                src="/images/demos/catalog/hero.webp"
+                alt="Koleksi kerajinan rotan alami Rotan Lestari di ruang showroom studio"
+                width={1200}
+                height={900}
+                loading="eager"
+                fetchPriority="high"
+                className="h-64 w-full object-cover sm:h-72"
+              />
+            </div>
+
+            <div className="hidden overflow-hidden rounded-xl border border-[#13221D]/10 bg-[#E3E7DF] lg:col-span-3 lg:block">
+              <img
+                src="/images/demos/catalog/basket.webp"
+                alt="Keranjang anyaman rotan fungsional Rotan Lestari"
+                width={640}
+                height={640}
+                loading="eager"
+                className="h-72 w-full object-cover"
+              />
+            </div>
+
+            <div className="flex flex-col justify-between rounded-xl border border-[#13221D]/12 bg-white p-5 shadow-soft lg:col-span-4">
+              <div className="flex items-start gap-4">
+                <img
+                  src={featured.image}
+                  alt={featured.alt}
+                  width={160}
+                  height={160}
+                  loading="eager"
+                  className="size-24 shrink-0 rounded-lg bg-[#E8F0EC] object-cover"
+                />
+                <div>
+                  <span className="inline-block rounded-md bg-[#E8F0EC] px-2.5 py-0.5 text-[11px] font-bold text-[#2E4A36]">
+                    Produk Favorit
+                  </span>
+                  <h2 className="mt-1.5 font-bricolage text-lg font-bold leading-snug text-[#13221D]">{featured.name}</h2>
+                  <p className="mt-1 text-xs text-[#4D5E58]">{featured.spec}</p>
                 </div>
-                <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-                  <p className="font-bricolage text-xl font-bold tabular-nums text-[#2E4A36]">
-                    {formatRupiah(featured.price)}
-                  </p>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => addItem(featured)}
-                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#2E4A36] px-4 text-xs font-semibold text-white transition-base hover:bg-[#1F3526]"
-                    >
-                      <ShoppingBag className="size-3.5" aria-hidden="true" />
-                      Tambah
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openQuickView(featured)}
-                      className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[#13221D]/15 px-3 text-xs font-semibold text-[#13221D] transition-base hover:bg-[#F4F2EA]"
-                    >
-                      Detail
-                    </button>
-                  </div>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#13221D]/10 pt-4">
+                <p className="font-bricolage text-2xl font-bold tabular-nums text-[#2E4A36]">
+                  {formatRupiah(featured.price)}
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => addItem(featured)}
+                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#2E4A36] px-4 text-xs font-semibold text-white transition-base hover:bg-[#1F3526]"
+                  >
+                    <ShoppingBag className="size-3.5" aria-hidden="true" />
+                    Tambah
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openQuickView(featured)}
+                    className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[#13221D]/15 px-3 text-xs font-semibold text-[#13221D] transition-base hover:bg-[#F4F2EA]"
+                  >
+                    Detail
+                  </button>
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="relative min-h-[340px] bg-[#E3E7DF] lg:col-span-5 lg:min-h-full">
-            <img
-              src="/images/demos/catalog/hero.webp"
-              alt="Koleksi kerajinan rotan alami Rotan Lestari di ruang showroom studio"
-              width={1200}
-              height={900}
-              loading="eager"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-center"
-            />
           </div>
         </section>
 

@@ -212,62 +212,67 @@ export default function LaundryDemo() {
       </header>
 
       <main>
-        {/* Reversed Full-Viewport Edge-to-Edge Split Hero (Photo Left, Airy Editorial Right) */}
+        {/* Centered Airy Typographic Studio + 3-Tile Visual Bento Band (NO 50/50 split) */}
         <section
           id="utama"
-          className={`grid w-full border-b border-[#D8E2F0] bg-[#F5F8FC] lg:grid-cols-[0.95fr_1.05fr] ${
+          className={`flex w-full flex-col justify-between border-b border-[#D8E2F0] bg-gradient-to-b from-[#EDF4FF] to-[#F5F8FC] px-4 py-10 sm:px-8 lg:py-12 ${
             isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
           }`}
         >
-          <div className="relative order-2 min-h-[320px] bg-[#E7F0FD] lg:order-1 lg:min-h-full">
-            <img
-              src="/images/demos/laundry/hero.webp"
-              alt="Interior gerai laundry modern BersihKilo dengan mesin cuci stainless dan lipatan pakaian rapi"
-              width={1344}
-              height={756}
-              loading="eager"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-center"
-            />
+          <div className="mx-auto w-full max-w-4xl text-center">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#C3D3E8] bg-white px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#1B56C6]">
+              Demo Konsep · Laundry · Shoe Care · Home Cleaning
+            </p>
+            <h1 className="font-bricolage mt-4 text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#0D1B2A] sm:text-5xl xl:text-[3.5rem]">
+              Laundry Express, Shoe Care &amp; Home Cleaning.
+            </h1>
+            <p className="mx-auto mt-3.5 max-w-[48ch] text-base leading-relaxed text-[#405268]">
+              Cek tarif kiloan, cuci sepatu, hingga cuci sofa di satu halaman lalu pesan kurir antar-jemput lewat WhatsApp.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#hitung"
+                className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-[#1B56C6] px-7 text-sm font-bold text-white transition-base hover:bg-[#1545A1] active:scale-[0.98]"
+              >
+                Hitung &amp; Jemput Cucian
+              </a>
+              <a
+                href="#jaminan"
+                className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#C3D3E8] bg-white px-6 text-sm font-semibold text-[#0D1B2A] transition-base hover:border-[#1B56C6] active:scale-[0.98]"
+              >
+                Standar Cucian
+              </a>
+            </div>
           </div>
 
-          <div className="order-1 flex flex-col justify-between px-6 py-12 sm:px-10 lg:order-2 lg:px-16 lg:py-16">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1B56C6]">
-                Demo Konsep · Laundry · Shoe Care · Home Cleaning
-              </p>
-              <h1 className="font-bricolage mt-5 max-w-xl text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#0D1B2A] sm:text-5xl xl:text-[3.5rem]">
-                Laundry Express, Shoe Care &amp; Home Cleaning.
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#405268]">
-                Cek tarif kiloan, cuci sepatu, hingga cuci sofa di satu halaman lalu pesan kurir antar-jemput lewat WhatsApp.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#hitung"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-2xl bg-[#1B56C6] px-7 text-sm font-bold text-white transition-base hover:bg-[#1545A1] active:scale-[0.98]"
-                >
-                  Hitung &amp; Jemput Cucian
-                </a>
-                <a
-                  href="#jaminan"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-2xl border border-[#C3D3E8] bg-white px-6 text-sm font-semibold text-[#0D1B2A] transition-base hover:border-[#1B56C6] active:scale-[0.98]"
-                >
-                  Standar Cucian
-                </a>
-              </div>
+          <div className="mx-auto mt-8 grid w-full max-w-[1400px] gap-4 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-3xl border border-[#D8E2F0] bg-white shadow-soft lg:col-span-5">
+              <img
+                src="/images/demos/laundry/hero.webp"
+                alt="Interior gerai laundry modern BersihKilo dengan mesin cuci stainless dan lipatan pakaian rapi"
+                width={1344}
+                height={756}
+                loading="eager"
+                fetchPriority="high"
+                className="h-56 w-full object-cover lg:h-64"
+              />
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#D8E2F0] pt-6">
+            <div className="grid gap-3 sm:grid-cols-3 lg:col-span-7">
               {laundryTabs.map(({ id, label, Icon }) => (
                 <a
                   key={id}
                   href="#hitung"
                   onClick={() => handleTab(id)}
-                  className="flex flex-col gap-1.5 rounded-2xl border border-[#D8E2F0] bg-white p-3.5 transition-base hover:border-[#1B56C6]"
+                  className="flex flex-col justify-between rounded-3xl border border-[#D8E2F0] bg-white p-5 text-left shadow-xs transition-base hover:border-[#1B56C6]"
                 >
-                  <Icon className="size-4 text-[#1B56C6]" aria-hidden="true" />
-                  <span className="text-xs font-bold text-[#0D1B2A]">{label}</span>
+                  <span className="grid size-10 place-items-center rounded-2xl bg-[#E7F0FD] text-[#1B56C6]">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="mt-6">
+                    <p className="font-bricolage text-base font-bold text-[#0D1B2A]">{label}</p>
+                    <p className="mt-1 text-xs font-semibold text-[#1B56C6]">Pilih &amp; hitung &rarr;</p>
+                  </div>
                 </a>
               ))}
             </div>

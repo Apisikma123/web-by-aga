@@ -179,58 +179,63 @@ export default function Contractor() {
       </header>
 
       <main>
-        {/* Architectural Light Full-Viewport 48/52 Split Hero (Distinct from Dark AlatBerat) */}
+        {/* Architectural Structural Spec Header + Widescreen 21:9 Construction Canvas (NO 50/50 split) */}
         <section
           id="utama"
-          className={`grid w-full border-b-2 border-[#14181D] bg-[#F7F8FA] text-[#14181D] lg:grid-cols-[0.95fr_1.05fr] ${
+          className={`flex w-full flex-col justify-between border-b-2 border-[#14181D] bg-[#F7F8FA] text-[#14181D] ${
             isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
           }`}
         >
-          <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:border-r-2 lg:border-[#14181D] lg:px-14 lg:py-14">
-            <div>
-              <span className="inline-block border border-[#14181D] bg-[#F5B700] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181D]">
-                Demo Konsep · Kontraktor Sipil &amp; Renovasi
-              </span>
-              <h1 className="mt-5 font-archivo text-balance text-4xl font-extrabold uppercase leading-[1.03] tracking-tight text-[#14181D] sm:text-5xl xl:text-[3.5rem]">
-                Pembangunan Terukur, Jadwal Jelas, RAB Terbuka.
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#4B5563]">
-                Pembangunan rumah tinggal, renovasi ruko, dan pekerjaan sipil dengan pengawasan lapangan serta laporan mingguan.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#simulasi"
-                  className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-sm bg-[#14181D] px-6 text-sm font-extrabold text-[#F5B700] transition-base hover:bg-[#262d36]"
-                >
-                  <Calculator className="size-4" aria-hidden="true" />
-                  Hitung RAB Awal
-                </a>
-                <a
-                  href="#hasil"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm border-2 border-[#14181D] bg-white px-6 text-sm font-bold text-[#14181D] transition-base hover:bg-[#14181D] hover:text-white"
-                >
-                  Lihat Pekerjaan
-                </a>
+          <div className="mx-auto w-full max-w-[1440px] px-4 pb-8 pt-8 sm:px-8 lg:pb-10 lg:pt-10">
+            <div className="grid border-y-2 border-[#14181D] bg-white text-xs sm:grid-cols-3">
+              <div className="border-b border-[#14181D]/15 px-4 py-3 sm:border-b-0 sm:border-r">
+                <span className="font-extrabold uppercase tracking-wider text-[#14181D]">01 / Garansi:</span>{' '}
+                <span className="text-[#4B5563]">Pemeliharaan struktur &amp; kebocoran</span>
+              </div>
+              <div className="border-b border-[#14181D]/15 px-4 py-3 sm:border-b-0 sm:border-r">
+                <span className="font-extrabold uppercase tracking-wider text-[#14181D]">02 / Kontrak RAB:</span>{' '}
+                <span className="text-[#4B5563]">Spesifikasi material tertulis</span>
+              </div>
+              <div className="px-4 py-3">
+                <span className="font-extrabold uppercase tracking-wider text-[#14181D]">03 / Pelaporan:</span>{' '}
+                <span className="text-[#4B5563]">Foto progres tiap minggu</span>
               </div>
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t-2 border-[#14181D]/15 pt-5 text-xs">
-              <div>
-                <dt className="font-extrabold uppercase tracking-wider text-[#14181D]">Garansi</dt>
-                <dd className="mt-1 text-[#4B5563]">Struktur &amp; kebocoran</dd>
+            <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <span className="inline-block border border-[#14181D] bg-[#F5B700] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181D]">
+                  Demo Konsep · Kontraktor Sipil &amp; Renovasi
+                </span>
+                <h1 className="mt-4 font-archivo text-balance text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-[#14181D] sm:text-5xl xl:text-[3.6rem]">
+                  Pembangunan Terukur, Jadwal Jelas, RAB Terbuka.
+                </h1>
               </div>
-              <div className="border-l border-[#14181D]/15 pl-3">
-                <dt className="font-extrabold uppercase tracking-wider text-[#14181D]">Kontrak RAB</dt>
-                <dd className="mt-1 text-[#4B5563]">Spesifikasi tertulis</dd>
+
+              <div className="lg:col-span-4">
+                <p className="text-sm leading-relaxed text-[#4B5563]">
+                  Pembangunan rumah tinggal, renovasi ruko, dan pekerjaan sipil dengan pengawasan lapangan serta laporan mingguan.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href="#simulasi"
+                    className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-sm bg-[#14181D] px-6 text-xs font-extrabold uppercase tracking-wider text-[#F5B700] transition-base hover:bg-[#262d36]"
+                  >
+                    <Calculator className="size-4" aria-hidden="true" />
+                    Hitung RAB Awal
+                  </a>
+                  <a
+                    href="#hasil"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border-2 border-[#14181D] bg-white px-5 text-xs font-bold uppercase tracking-wider text-[#14181D] transition-base hover:bg-[#14181D] hover:text-white"
+                  >
+                    Lihat Pekerjaan
+                  </a>
+                </div>
               </div>
-              <div className="border-l border-[#14181D]/15 pl-3">
-                <dt className="font-extrabold uppercase tracking-wider text-[#14181D]">Pelaporan</dt>
-                <dd className="mt-1 text-[#4B5563]">Progres tiap minggu</dd>
-              </div>
-            </dl>
+            </div>
           </div>
 
-          <div className="relative flex min-h-[340px] flex-col bg-[#14181D] lg:min-h-full">
+          <div className="relative min-h-[260px] w-full flex-1 overflow-hidden border-t-2 border-[#14181D] bg-[#14181D]">
             <img
               src="/images/demos/contractor/hero.webp"
               alt="Tim konstruksi Pilar Karya mengerjakan proyek bangunan dua lantai"
@@ -238,9 +243,9 @@ export default function Contractor() {
               height={768}
               loading="eager"
               fetchPriority="high"
-              className="h-full w-full flex-1 object-cover object-center"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <div className="flex items-center gap-2.5 border-t-2 border-[#14181D] bg-[#14181D] px-6 py-3.5 text-xs font-medium text-white/90">
+            <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2.5 border border-white/20 bg-[#14181D]/90 px-4 py-2.5 text-xs font-medium text-white sm:left-8 sm:right-auto">
               <ShieldCheck className="size-4 shrink-0 text-[#F5B700]" aria-hidden="true" />
               <span>Termin pembayaran bertahap sesuai progres lapangan</span>
             </div>
