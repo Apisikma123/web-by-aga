@@ -12,6 +12,7 @@ import { ShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
 import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
@@ -560,6 +561,66 @@ export default function ServisDemo() {
                     <p className="mt-1.5 text-sm leading-relaxed text-[#3D524B]">{item.desc}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Dokumentasi Kerja & Pin Maps + QR (Benefit Paket Digital Lengkap) */}
+          <div className="mx-auto mt-12 max-w-7xl border-t border-[#D9E4DE] px-4 pt-12 sm:px-8">
+            <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#14533C]">
+                  <span aria-hidden="true">📸</span> Dokumentasi Pengerjaan
+                </p>
+                <h3 className="font-display mt-1.5 text-2xl font-bold tracking-[-0.02em] text-[#0E241E]">
+                  Contoh Hasil Servis Lapangan &amp; Meja Kerja
+                </h3>
+                <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                  {[
+                    {
+                      img: '/images/demos/servis/hero.webp',
+                      title: 'Cuci & Cek Tekanan AC',
+                      area: 'Ruko & Perumahan',
+                    },
+                    {
+                      img: '/images/demos/servis/elektronik.webp',
+                      title: 'Uji Modul & Board',
+                      area: 'Workshop Elektronik',
+                    },
+                    {
+                      img: '/images/demos/servis/care.webp',
+                      title: 'Serah Terima Bersih',
+                      area: 'Garansi 30 Hari',
+                    },
+                  ].map((doc) => (
+                    <figure key={doc.title} className="overflow-hidden rounded-xl border border-[#D9E4DE] bg-white">
+                      <img
+                        src={doc.img}
+                        alt={`${doc.title} — ${doc.area}`}
+                        width={600}
+                        height={420}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                      <figcaption className="p-3">
+                        <p className="text-xs font-bold text-[#0E241E]">{doc.title}</p>
+                        <p className="mt-0.5 text-[11px] text-[#3D524B]">{doc.area}</p>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+
+              <div className="min-w-0">
+                <BusinessQrCard
+                  businessName="Workshop LokaServis Teknik"
+                  address="Jl. Majapahit No. 28, Semarang Timur"
+                  hours="Layanan Panggilan & Drop-off · 08.00 - 20.00 WIB"
+                  mapUrl="https://maps.google.com/?q=Jalan+Majapahit+Semarang"
+                  caption="QR Code siap tempel di stiker unit AC, nota servis & mobil teknisi."
+                  accent="emerald"
+                />
               </div>
             </div>
           </div>

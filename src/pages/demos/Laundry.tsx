@@ -11,6 +11,7 @@ import { Truck } from '@phosphor-icons/react/dist/ssr/Truck';
 import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
@@ -485,21 +486,52 @@ export default function LaundryDemo() {
           </div>
         </section>
 
-        {/* Results & Quality Guarantee */}
+        {/* Results, Work Documentation & Pin Maps + QR (Benefit Paket Digital Lengkap) */}
         <section id="jaminan" className="py-14 sm:py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
-            <div className="overflow-hidden rounded-2xl border border-[#D8E2F0] bg-white shadow-soft">
-              <img
-                src="/images/demos/servis/care.webp"
-                alt="Sofa bersih, handuk katun terlipat rapi, dan sepatu putih setelah perawatan BersihKilo"
-                width={1100}
-                height={825}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
+          <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+            <div className="min-w-0 space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <figure className="overflow-hidden rounded-2xl border border-[#D8E2F0] bg-white shadow-soft">
+                  <img
+                    src="/images/demos/servis/care.webp"
+                    alt="Sofa bersih, handuk katun terlipat rapi, dan sepatu putih setelah perawatan BersihKilo"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs font-semibold text-[#0D1B2A]">
+                    <span aria-hidden="true">✨</span> Finishing Lipat &amp; Shoe Care
+                  </figcaption>
+                </figure>
+                <figure className="overflow-hidden rounded-2xl border border-[#D8E2F0] bg-white shadow-soft">
+                  <img
+                    src="/images/demos/laundry/hero.webp"
+                    alt="Area mesin cuci dan pengering komersial BersihKilo yang higienis"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <figcaption className="px-3.5 py-2.5 text-xs font-semibold text-[#0D1B2A]">
+                    <span aria-hidden="true">🧺</span> 1 Mesin 1 Pelanggan
+                  </figcaption>
+                </figure>
+              </div>
+
+              <BusinessQrCard
+                businessName="Outlet BersihKilo Express"
+                address="Jl. Setiabudi No. 45, Bandung Utara"
+                hours="Buka Setiap Hari · 07.00 - 21.00 WIB"
+                mapUrl="https://maps.google.com/?q=Jalan+Setiabudi+Bandung"
+                caption="QR Code siap tempel di meja kasir, label kantong laundry & brosur komplek."
+                accent="cobalt"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#0D1B2A] sm:text-4xl">
                 Rapi, Higienis &amp; Tidak Pernah Dicampur
               </h2>

@@ -1,6 +1,7 @@
-import { CheckCircle2, Clock, ExternalLink, MapPin, Send } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, Send } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
@@ -190,10 +191,13 @@ export default function LengkapDemo() {
         </div>
       </section>
 
-      {/* Product Lines */}
+      {/* Product Lines & Supply Documentation */}
       <section id="produk" className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-16">
         <div className="max-w-2xl">
-          <h2 className="font-cormorant text-3xl font-medium text-[#141A29] sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A6A1D]">
+            <span aria-hidden="true">📦</span> Galeri Produk &amp; Dokumentasi Pasokan
+          </p>
+          <h2 className="font-cormorant mt-2 text-3xl font-medium text-[#141A29] sm:text-4xl">
             Produk Unggulan Siap Pasok Skala UMKM hingga Industri.
           </h2>
           <p className="mt-2 text-sm text-[#525D70]">
@@ -266,15 +270,17 @@ export default function LengkapDemo() {
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#525D70] sm:text-sm">{activeLoc.note}</p>
-              <a
-                href={activeLoc.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#141A29] px-4 text-xs font-bold text-[#141A29] transition-base hover:bg-[#141A29] hover:text-white"
-              >
-                Buka Petunjuk Arah Google Maps
-                <ExternalLink className="size-3.5" aria-hidden="true" />
-              </a>
+              <div className="mt-5">
+                <BusinessQrCard
+                  businessName={`PT. Gulali Marpaung (${activeLoc.label})`}
+                  address={activeLoc.address}
+                  hours={activeLoc.hours}
+                  mapUrl={activeLoc.mapUrl}
+                  caption="QR Code siap cetak untuk brosur grosir, kemasan sampel & kartu nama sales."
+                  accent="gold"
+                  compact
+                />
+              </div>
             </div>
           </div>
 

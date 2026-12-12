@@ -86,7 +86,7 @@ export function DemoBar({ title }: DemoBarProps) {
 
           <nav
             aria-label="Pindah demo jenis usaha"
-            className="no-scrollbar hidden items-center gap-1 overflow-x-auto xl:flex"
+            className="no-scrollbar hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto xl:flex"
           >
             {demoNav.map((item) => {
               const active = pathname === item.path;
@@ -105,7 +105,7 @@ export function DemoBar({ title }: DemoBarProps) {
             })}
           </nav>
 
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:flex-initial sm:gap-2">
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:flex-initial sm:gap-2 xl:shrink-0">
             {/* Desktop / iPhone Live Preview Toggle (md+) */}
             <div
               role="group"
