@@ -112,8 +112,9 @@ export default function Wedding() {
       );
   }, []);
 
+  const isShot = searchParams.get('shot') === '1';
   const currentMood = moodboards.find((m) => m.id === activeMood) ?? moodboards[0];
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const headerTop = isShot ? 'top-0' : 'top-12';
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -182,63 +183,85 @@ export default function Wedding() {
       </header>
 
       <main>
-        {/* Centered Editorial Manifesto + Triptych Photo Band */}
-        <section id="beranda" className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546452]">
-              Perencana Pernikahan & Acara Keluarga
+        {/* Full-Viewport Botanical Editorial Cover Hero (100dvh PC) + Triptych Band */}
+        <section
+          id="beranda"
+          className={`relative isolate flex w-full flex-col justify-center overflow-hidden bg-[#1D2B1D] text-white ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <img
+            src="/images/demos/wedding/venue.webp"
+            alt="Penataan meja resepsi taman malam hari dengan lampu hangat"
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#162316]/72 via-[#162316]/58 to-[#162316]/82"
+          />
+
+          <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8E6D4]">
+              Demo Konsep · Perencana Pernikahan &amp; Acara Keluarga
             </p>
-            <h1 className="mt-4 pb-1 font-cormorant text-balance text-4xl font-medium leading-[1.14] tracking-tight sm:text-6xl">
-              Perayaan hangat, tertata, dan <em className="italic">tenang dinikmati</em> bersama keluarga.
+            <h1 className="mt-4 pb-1 font-cormorant text-balance text-5xl font-medium leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
+              Perayaan hangat, tertata, dan <em className="italic text-[#D8E6D4]">tenang dinikmati</em> bersama keluarga.
             </h1>
-            <p className="mx-auto mt-4 max-w-[48ch] text-base leading-relaxed text-[#546452]">
+            <p className="mx-auto mt-5 max-w-[48ch] text-base leading-relaxed text-white/85">
               Dari penyusunan konsep, kurasi vendor, hingga alur acara menit demi menit di hari bahagia Anda.
             </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#konsultasi"
-                className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-[#354B34] px-6 text-sm font-semibold text-white transition-base hover:bg-[#273826]"
+                className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-white px-7 text-sm font-semibold text-[#1D2B1D] transition-base hover:bg-[#E6EDE4]"
               >
                 <Calendar className="size-4" aria-hidden="true" />
-                Cek Tanggal
+                Cek Tanggal Acara
               </a>
               <a
                 href="#paket"
-                className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#253324]/20 px-6 text-sm font-semibold text-[#253324] transition-base hover:bg-[#E6EDE4]"
+                className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-white/35 bg-[#162316]/55 px-7 text-sm font-semibold text-white transition-base hover:bg-white/15"
               >
                 Lihat Paket
               </a>
             </div>
           </div>
+        </section>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-12 sm:items-center">
-            <div className="overflow-hidden rounded-3xl bg-[#E6EDE4] sm:col-span-4">
+        {/* Triptych Photo Editorial Strip */}
+        <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16">
+          <div className="grid gap-4 sm:grid-cols-12 sm:items-center">
+            <div className="overflow-hidden rounded-2xl bg-[#E6EDE4] sm:col-span-4">
               <img
                 src="/images/demos/wedding/details.webp"
                 alt="Detail cincin pernikahan di atas buket bunga putih"
                 width={800}
                 height={600}
-                loading="eager"
+                loading="lazy"
                 className="aspect-[4/3] w-full object-cover sm:aspect-[4/5]"
               />
             </div>
-            <div className="overflow-hidden rounded-3xl bg-[#E6EDE4] sm:col-span-4">
+            <div className="overflow-hidden rounded-2xl bg-[#E6EDE4] sm:col-span-4">
               <img
                 src="/images/demos/wedding/hero.webp"
                 alt="Pasangan pengantin berjalan santai di taman acara pernikahan"
                 width={896}
                 height={1120}
-                loading="eager"
+                loading="lazy"
                 className="aspect-[4/5] w-full object-cover object-top"
               />
             </div>
-            <div className="overflow-hidden rounded-3xl bg-[#E6EDE4] sm:col-span-4">
+            <div className="overflow-hidden rounded-2xl bg-[#E6EDE4] sm:col-span-4">
               <img
                 src="/images/demos/wedding/venue.webp"
                 alt="Penataan meja resepsi taman malam hari dengan lampu hangat"
                 width={800}
                 height={600}
-                loading="eager"
+                loading="lazy"
                 className="aspect-[4/3] w-full object-cover sm:aspect-[4/5]"
               />
             </div>

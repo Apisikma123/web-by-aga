@@ -1,5 +1,6 @@
 import { CheckCircle2, Clock, ExternalLink, MapPin, Send } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
@@ -78,6 +79,8 @@ export default function LengkapDemo() {
   const [seoTabId, setSeoTabId] = useState<string>(seoTabs[0].id);
   const [submitted, setSubmitted] = useState(false);
 
+  const [searchParams] = useSearchParams();
+  const isShot = searchParams.get('shot') === '1';
   const activeLoc = locations.find((l) => l.id === locId) ?? locations[0];
   const activeSeo = seoTabs.find((s) => s.id === seoTabId) ?? seoTabs[0];
 
@@ -121,58 +124,65 @@ export default function LengkapDemo() {
         </div>
       </header>
 
-      {/* Hero Editorial with Authentic Palm Sugar Visual + Typographic Batch Ledger */}
-      <section id="profil" className="bg-[#141A29] text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16">
+      {/* Full-Viewport Executive B2B Supply Split Hero (100dvh PC) */}
+      <section
+        id="profil"
+        className={`grid w-full border-b border-white/10 bg-[#0D1628] text-white lg:grid-cols-12 ${
+          isShot ? 'min-h-[calc(100dvh-4.5rem)]' : 'min-h-[calc(100dvh-7.5rem)]'
+        }`}
+      >
+        <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:col-span-6 lg:px-16 lg:py-16">
           <div>
-            <p className="text-xs font-semibold text-[#F0C87D]">
-              Paket Digital Lengkap · Profil B2B, Pin Google Maps & SEO Lokal
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E7C37E]">
+              Demo Konsep · Profil B2B · Pin Maps · SEO Lokal
             </p>
-            <h1 className="font-cormorant mt-3 text-balance text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.5rem]">
-              Pasokan Gula Aren & Bahan Baku Pangan Berkualitas untuk Bisnis Anda.
+            <h1 className="font-display mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
+              Pasokan Gula Aren &amp; Bahan Pangan B2B Skala Nasional.
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#CBD3E2] sm:text-base">
+            <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-[#CBD3E2] sm:text-base">
               PT. Gulali Marpaung melayani pasokan grosir untuk jaringan kedai kopi, bakery, hotel, dan distributor
-              pangan di Sumatera Utara hingga antarpulau dengan mutu batch konsisten.
+              pangan antarpulau dengan mutu batch konsisten.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#penawaran"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9923A] px-6 text-sm font-bold text-[#141A29] transition-base hover:bg-[#DDA84F]"
+                className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg bg-[#D4A553] px-7 text-sm font-bold text-[#0D1628] transition-base hover:bg-[#E2B86A]"
               >
-                Minta Katalog & Sampel
+                Minta Katalog &amp; Sampel
               </a>
               <a
                 href="#lokasi"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-base hover:bg-white/10"
+                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:bg-white/10"
               >
-                <MapPin className="size-4 text-[#F0C87D]" aria-hidden="true" />
+                <MapPin className="size-4 text-[#E7C37E]" aria-hidden="true" />
                 Lokasi Gudang
               </a>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-white/12 bg-[#0D121D]">
-            <img
-              src="/images/demos/lengkap/aren-hero.webp"
-              alt="Produk gula semut aren dan gula aren cair kemasan grosir PT Gulali Marpaung"
-              className="aspect-[16/10] w-full object-cover"
-            />
-            <dl className="grid grid-cols-3 gap-4 border-t border-white/12 px-5 py-4 text-xs">
-              <div>
-                <dt className="text-[#9AA5BA]">Kadar Nira</dt>
-                <dd className="mt-0.5 font-bold text-[#F0C87D]">Brix 70% Murni</dd>
-              </div>
-              <div>
-                <dt className="text-[#9AA5BA]">Legalitas</dt>
-                <dd className="mt-0.5 font-bold text-white">NIB · Halal · PIRT</dd>
-              </div>
-              <div>
-                <dt className="text-[#9AA5BA]">Pengiriman</dt>
-                <dd className="mt-0.5 font-bold text-white">Medan & Kargo</dd>
-              </div>
-            </dl>
-          </div>
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-white/12 pt-6 text-xs">
+            <div>
+              <dt className="text-[#9AA5BA]">Kadar Nira</dt>
+              <dd className="mt-1 font-bold text-[#E7C37E]">Brix 70% Murni</dd>
+            </div>
+            <div className="border-l border-white/12 pl-4">
+              <dt className="text-[#9AA5BA]">Legalitas Sampel</dt>
+              <dd className="mt-1 font-bold text-white">NIB · Halal · PIRT</dd>
+            </div>
+            <div className="border-l border-white/12 pl-4">
+              <dt className="text-[#9AA5BA]">Pengiriman</dt>
+              <dd className="mt-1 font-bold text-white">Nasional &amp; Kargo</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="relative min-h-[340px] bg-[#0A1120] lg:col-span-6 lg:min-h-full">
+          <img
+            src="/images/demos/lengkap/aren-hero.webp"
+            alt="Produk gula semut aren dan gula aren cair kemasan grosir PT Gulali Marpaung"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
         </div>
       </section>
 

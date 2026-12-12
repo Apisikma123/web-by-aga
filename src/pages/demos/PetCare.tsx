@@ -117,7 +117,8 @@ export default function PetCareDemo() {
     document.title = 'Teras Paw | Demo Klinik Hewan, Pet Grooming & Pet Hotel | Web by Aga';
   }, []);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const items = petPackages.filter((p) => p.tab === tab);
   const current = items.find((p) => p.id === selectedId) ?? items[0]!;
   const price = pet === 'kucing' ? current.catPrice : current.dogPrice;
@@ -178,15 +179,23 @@ export default function PetCareDemo() {
       </header>
 
       <main>
-        {/* Asymmetric Split Hero */}
-        <section id="utama" className="border-b border-[#D2E6E1]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-10 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:py-16">
-            <div>
-              <h1 className="font-display text-balance text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#102A27] sm:text-5xl">
-                Klinik Hewan, Pet Grooming &amp; Pet Hotel.
+        {/* Friendly Full-Viewport Editorial Showcase Hero (Warm Mint + Rounded Showcase) */}
+        <section
+          id="utama"
+          className={`flex w-full items-center border-b border-[#D2E6E1] bg-[#EEF7F4] ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-14">
+            <div className="lg:col-span-5">
+              <p className="inline-flex rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#0F766E] shadow-soft">
+                Demo Konsep · Klinik Hewan &amp; Grooming
+              </p>
+              <h1 className="font-bricolage mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#102A27] sm:text-5xl xl:text-[3.4rem]">
+                Perawatan Nyaman untuk Kucing &amp; Anjing.
               </h1>
-              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#3C5C57]">
-                Pilih perawatan untuk kucing atau anjing, lihat tarif dan durasi dengan jelas, lalu booking jadwal langsung via WhatsApp.
+              <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-[#3C5C57]">
+                Pilih paket grooming, vaksin, atau pet hotel sesuai jenis anabul, lalu jadwalkan kunjungan langsung via WhatsApp.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -194,26 +203,41 @@ export default function PetCareDemo() {
                   href="#layanan"
                   className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-[#0F766E] px-7 text-sm font-bold text-white transition-base hover:bg-[#0B5B55] active:scale-[0.98]"
                 >
-                  Booking Jadwal
+                  Booking Jadwal Anabul
                 </a>
-                <a
-                  href="#layanan"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#BBD8D2] bg-white px-6 text-sm font-semibold text-[#102A27] transition-base hover:border-[#0F766E] active:scale-[0.98]"
+                <div
+                  role="group"
+                  aria-label="Pilih jenis anabul di hero"
+                  className="inline-flex rounded-full border border-[#BBD8D2] bg-white p-1"
                 >
-                  Lihat Tarif
-                </a>
+                  {(['kucing', 'anjing'] as const).map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setPet(k)}
+                      className={`min-h-10 rounded-full px-4 text-xs font-bold capitalize transition-base ${
+                        pet === k ? 'bg-[#0F766E] text-white' : 'text-[#3C5C57] hover:text-[#102A27]'
+                      }`}
+                    >
+                      {k}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#D2E6E1] bg-white shadow-soft">
-              <img
-                src="/images/demos/petcare/hero.webp"
-                alt="Groomer Teras Paw menyisir kucing sehat di ruang perawatan hewan yang bersih dan terang"
-                width={1344}
-                height={756}
-                loading="eager"
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="lg:col-span-7">
+              <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-float">
+                <img
+                  src="/images/demos/petcare/hero.webp"
+                  alt="Groomer Teras Paw menyisir kucing sehat di ruang perawatan hewan yang bersih dan terang"
+                  width={1344}
+                  height={756}
+                  loading="eager"
+                  fetchPriority="high"
+                  className="aspect-[16/10] w-full object-cover lg:h-[68vh] lg:max-h-[620px] lg:aspect-auto"
+                />
+              </div>
             </div>
           </div>
         </section>

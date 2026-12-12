@@ -74,7 +74,7 @@ export function DemoBar({ title }: DemoBarProps) {
         aria-label="Navigasi konsep demo"
         className="sticky top-0 z-50 border-b border-white/12 bg-[#06181e]/88 pt-[env(safe-area-inset-top)] text-xs text-white backdrop-blur-xl backdrop-saturate-150 sm:text-sm"
       >
-        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
+        <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
           <Link
             to="/#contoh"
             className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-white/85 transition-base hover:text-[#e7c37e]"

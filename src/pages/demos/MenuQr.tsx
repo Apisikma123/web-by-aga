@@ -1,5 +1,6 @@
 import { Coffee, Minus, Plus, QrCode, ShoppingBag, UtensilsCrossed, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
@@ -135,6 +136,8 @@ export default function MenuQrDemo() {
     return () => window.removeEventListener('keydown', onKey);
   }, [showQrModal]);
 
+  const [searchParams] = useSearchParams();
+  const isShot = searchParams.get('shot') === '1';
   const visible = category === 'Semua' ? menuItems : menuItems.filter((m) => m.category === category);
 
   const adjust = (id: string, delta: number) => {
@@ -166,23 +169,56 @@ export default function MenuQrDemo() {
     <div className="min-h-screen bg-[#F7F3EC] font-manrope text-[#231A15]">
       <DemoBar title="Kedai Kopi Senja (Menu Digital + QR)" />
 
-      {/* Roast & Bakehouse Editorial Hero Header */}
-      <header className="border-b border-[#E5DACB] bg-[#1E1612] text-[#FAF6EF]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-12">
-          <div>
-            <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#D89A56]">
-              <Coffee className="size-4" aria-hidden="true" />
-              Kedai Kopi & Bakehouse · Buka 07.30 - 22.00 WIB
+      {/* Full-Viewport Specialty Roastery Cover Hero (100dvh PC) */}
+      <header
+        className={`relative isolate flex w-full flex-col justify-between overflow-hidden border-b border-[#3A2B23] bg-[#16110E] text-[#FAF6EF] ${
+          isShot ? 'min-h-[100dvh]' : 'min-h-[calc(100dvh-3rem)]'
+        }`}
+      >
+        <img
+          src="/images/umkm/umkm-cafe.webp"
+          alt="Bar seduh kopi dan suasana hangat Kedai Kopi Senja"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#16110E]/94 via-[#16110E]/74 to-[#16110E]/38"
+        />
+
+        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between border-b border-white/12 px-4 sm:px-8">
+          <span className="inline-flex items-center gap-2 font-cormorant text-2xl font-medium text-white">
+            <Coffee className="size-4 text-[#D89A56]" aria-hidden="true" />
+            Kedai Kopi Senja
+          </span>
+          <a
+            href="#daftar-menu"
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-[#D89A56] px-4 text-xs font-bold text-[#16110E] transition-base hover:bg-[#E7B172]"
+          >
+            <ShoppingBag className="size-3.5" aria-hidden="true" />
+            Keranjang ({totalCount})
+          </a>
+        </div>
+
+        <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-end gap-10 px-4 pb-12 pt-16 sm:px-8 lg:grid-cols-12 lg:pb-16">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#D89A56]">
+              Demo Konsep · Menu Digital + QR · Buka 07.30 - 22.00 WIB
             </p>
-            <h1 className="font-cormorant mt-2 text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Kedai Kopi Senja
+            <h1 className="font-cormorant mt-4 text-balance text-5xl font-medium leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
+              Seduhan Harian &amp; Croissant Panggang Pagi.
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D7C9BA] sm:text-base">
-              Seduhan Arabika-Robusta harian bersama croissant panggang pagi. Scan QR di meja, atur tingkat gula dan es,
-              lalu kirim pesanan langsung ke kasir.
+            <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-[#E3D6C7] sm:text-base">
+              Scan QR di meja, atur level gula dan es sesuai selera, lalu kirim pesanan langsung ke kasir tanpa antre.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#daftar-menu"
+                className="inline-flex min-h-12 items-center whitespace-nowrap rounded-xl bg-[#D89A56] px-7 text-sm font-bold text-[#16110E] transition-base hover:bg-[#E7B172]"
+              >
+                Lihat Menu &amp; Pesan
+              </a>
               <label htmlFor="table-select" className="sr-only">
                 Pilih nomor meja
               </label>
@@ -190,7 +226,7 @@ export default function MenuQrDemo() {
                 id="table-select"
                 value={table}
                 onChange={(e) => setTable(e.target.value)}
-                className="min-h-11 rounded-full border border-[#D89A56]/45 bg-[#2E221C] px-5 text-xs font-semibold text-[#FAF6EF] sm:text-sm"
+                className="min-h-12 rounded-xl border border-[#D89A56]/50 bg-[#231A15]/90 px-4 text-xs font-semibold text-[#FAF6EF] sm:text-sm"
               >
                 {tables.map((t) => (
                   <option key={t} value={t}>
@@ -201,30 +237,31 @@ export default function MenuQrDemo() {
               <button
                 type="button"
                 onClick={() => setShowQrModal(true)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#D89A56] px-5 text-xs font-bold text-[#1E1612] transition-base hover:bg-[#E7B172] sm:text-sm"
+                className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl border border-white/30 bg-[#16110E]/65 px-5 text-xs font-bold text-white transition-base hover:border-[#D89A56] sm:text-sm"
               >
-                <QrCode className="size-4" aria-hidden="true" />
+                <QrCode className="size-4 text-[#D89A56]" aria-hidden="true" />
                 Preview QR Meja
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <img
-              src="/images/demos/menu-qr/croissant-matcha.webp"
-              alt="Croissant hangat dan matcha latte dingin di Kedai Kopi Senja"
-              className="aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover"
-            />
-            <img
-              src="/images/umkm/umkm-cafe.webp"
-              alt="Latte art dan bar seduh kopi Kedai Kopi Senja"
-              className="aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover"
-            />
+          <div className="hidden lg:col-span-5 lg:block">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#1E1612]/90 p-3 backdrop-blur-md">
+              <img
+                src="/images/demos/menu-qr/croissant-matcha.webp"
+                alt="Croissant hangat dan matcha latte dingin di Kedai Kopi Senja"
+                className="aspect-[16/10] w-full rounded-xl object-cover"
+              />
+              <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs text-[#D7C9BA]">
+                <span>Signature Bakehouse · Dipanggang tiap pagi</span>
+                <span className="font-bold text-[#D89A56]">Pesan dari meja</span>
+              </div>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-8 px-4 pb-24 pt-8 sm:px-8 lg:grid-cols-[1.45fr_0.55fr] lg:py-12">
+      <main id="daftar-menu" className="mx-auto grid max-w-[1440px] gap-8 px-4 pb-24 pt-10 sm:px-8 lg:grid-cols-[1.45fr_0.55fr] lg:py-14">
         {/* Category filter + drink customization + menu grid */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-4">

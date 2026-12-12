@@ -147,7 +147,8 @@ export default function LaundryDemo() {
     document.title = 'BersihKilo | Demo Laundry Kiloan, Shoe Care & Cleaning | Web by Aga';
   }, []);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const items = laundryServices.filter((s) => s.tab === tab);
   const current = items.find((s) => s.id === selectedId) ?? items[0]!;
   const unitPrice = express && tab !== 'homecare' ? Math.round(current.basePrice * 1.4) : current.basePrice;
@@ -211,41 +212,64 @@ export default function LaundryDemo() {
       </header>
 
       <main>
-        {/* Asymmetric Split Hero */}
-        <section id="utama" className="border-b border-[#D8E2F0]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-10 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:py-16">
+        {/* Reversed Full-Viewport Edge-to-Edge Split Hero (Photo Left, Airy Editorial Right) */}
+        <section
+          id="utama"
+          className={`grid w-full border-b border-[#D8E2F0] bg-[#F5F8FC] lg:grid-cols-[0.95fr_1.05fr] ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="relative order-2 min-h-[320px] bg-[#E7F0FD] lg:order-1 lg:min-h-full">
+            <img
+              src="/images/demos/laundry/hero.webp"
+              alt="Interior gerai laundry modern BersihKilo dengan mesin cuci stainless dan lipatan pakaian rapi"
+              width={1344}
+              height={756}
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+
+          <div className="order-1 flex flex-col justify-between px-6 py-12 sm:px-10 lg:order-2 lg:px-16 lg:py-16">
             <div>
-              <h1 className="font-display text-balance text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0D1B2A] sm:text-5xl">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1B56C6]">
+                Demo Konsep · Laundry · Shoe Care · Home Cleaning
+              </p>
+              <h1 className="font-bricolage mt-5 max-w-xl text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#0D1B2A] sm:text-5xl xl:text-[3.5rem]">
                 Laundry Express, Shoe Care &amp; Home Cleaning.
               </h1>
-              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#405268]">
-                Cek tarif kiloan, cuci sepatu, hingga cuci sofa di sini, lalu pesan antar-jemput langsung lewat WhatsApp tanpa antre.
+              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#405268]">
+                Cek tarif kiloan, cuci sepatu, hingga cuci sofa di satu halaman lalu pesan kurir antar-jemput lewat WhatsApp.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#hitung"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-[#1B56C6] px-7 text-sm font-bold text-white transition-base hover:bg-[#1545A1] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-2xl bg-[#1B56C6] px-7 text-sm font-bold text-white transition-base hover:bg-[#1545A1] active:scale-[0.98]"
                 >
-                  Jemput Cucian
+                  Hitung &amp; Jemput Cucian
                 </a>
                 <a
                   href="#jaminan"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#C3D3E8] bg-white px-6 text-sm font-semibold text-[#0D1B2A] transition-base hover:border-[#1B56C6] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-2xl border border-[#C3D3E8] bg-white px-6 text-sm font-semibold text-[#0D1B2A] transition-base hover:border-[#1B56C6] active:scale-[0.98]"
                 >
-                  Lihat Standar Kami
+                  Standar Cucian
                 </a>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#D8E2F0] bg-white shadow-soft">
-              <img
-                src="/images/demos/laundry/hero.webp"
-                alt="Interior gerai laundry modern BersihKilo dengan mesin cuci stainless dan lipatan pakaian rapi"
-                width={1344}
-                height={756}
-                loading="eager"
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#D8E2F0] pt-6">
+              {laundryTabs.map(({ id, label, Icon }) => (
+                <a
+                  key={id}
+                  href="#hitung"
+                  onClick={() => handleTab(id)}
+                  className="flex flex-col gap-1.5 rounded-2xl border border-[#D8E2F0] bg-white p-3.5 transition-base hover:border-[#1B56C6]"
+                >
+                  <Icon className="size-4 text-[#1B56C6]" aria-hidden="true" />
+                  <span className="text-xs font-bold text-[#0D1B2A]">{label}</span>
+                </a>
+              ))}
             </div>
           </div>
         </section>

@@ -32,7 +32,7 @@ const sampleProducts: readonly SampleProduct[] = [
     category: 'Industrial Tools',
     unit: 'Unit / Set',
     moqSample: 'Min. order sampel: 1 unit / paket bengkel',
-    specSample: 'Contoh spek: Brushless 1/2" Square Drive | Torsi ilustrasi hingga ±650 Nm',
+    specSample: 'Brushless 1/2" Square Drive · Torsi ilustrasi hingga ±650 Nm',
     priceSample: 2150000,
   },
   {
@@ -41,7 +41,7 @@ const sampleProducts: readonly SampleProduct[] = [
     category: 'Industrial Tools',
     unit: 'Set',
     moqSample: 'Min. order sampel: 2 set B2B',
-    specSample: 'Contoh spek: Ukuran metrik 6 - 32 mm | Kotak penyimpanan baja',
+    specSample: 'Ukuran metrik 6 - 32 mm · Kotak penyimpanan baja',
     priceSample: 890000,
   },
   {
@@ -49,8 +49,8 @@ const sampleProducts: readonly SampleProduct[] = [
     name: 'Panel Box Indoor Plat Mild Steel + Busbar (Sampel)',
     category: 'Electrical Equipment',
     unit: 'Unit Box',
-    moqSample: 'Min. order sampel: 1 unit (tersedia ukuran kustom)',
-    specSample: 'Contoh spek: Ketebalan plat ±1.2 - 1.5 mm | Cat powder coating RAL 7032',
+    moqSample: 'Min. order sampel: 1 unit (ukuran kustom)',
+    specSample: 'Ketebalan plat ±1.2 - 1.5 mm · Powder coating RAL 7032',
     priceSample: 1450000,
   },
   {
@@ -59,7 +59,7 @@ const sampleProducts: readonly SampleProduct[] = [
     category: 'Electrical Equipment',
     unit: 'Pcs',
     moqSample: 'Min. order sampel: 2 pcs',
-    specSample: 'Contoh spek: Kapasitas pemutusan ilustrasi 25 kA - 36 kA | Untuk panel distribusi',
+    specSample: 'Kapasitas pemutusan ilustrasi 25 - 36 kA · Panel distribusi',
     priceSample: 1280000,
   },
   {
@@ -68,7 +68,7 @@ const sampleProducts: readonly SampleProduct[] = [
     category: 'Safety Equipment',
     unit: 'Pasang',
     moqSample: 'Min. order sampel: 5 pasang pengadaan',
-    specSample: 'Contoh spek: Outsole tahan oli & anti-slip | Pelindung jari baja | Ukuran 39-44',
+    specSample: 'Outsole tahan oli & anti-slip · Pelindung baja · Ukuran 39-44',
     priceSample: 385000,
   },
   {
@@ -77,7 +77,7 @@ const sampleProducts: readonly SampleProduct[] = [
     category: 'Safety Equipment',
     unit: 'Set',
     moqSample: 'Min. order sampel: 3 set proyek',
-    specSample: 'Contoh spek: Tali webbing poliester | Pengait double hook untuk pekerjaan ketinggian',
+    specSample: 'Webbing poliester · Pengait double hook untuk ketinggian',
     priceSample: 540000,
   },
   {
@@ -86,7 +86,7 @@ const sampleProducts: readonly SampleProduct[] = [
     category: 'Mechanical Components',
     unit: 'Pcs',
     moqSample: 'Min. order sampel: 4 pcs',
-    specSample: 'Contoh spek: Diameter as sampel 25 - 50 mm | Housing besi cor untuk conveyor/mesin',
+    specSample: 'Diameter as 25 - 50 mm · Housing besi cor untuk conveyor',
     priceSample: 275000,
   },
   {
@@ -95,7 +95,7 @@ const sampleProducts: readonly SampleProduct[] = [
     category: 'Mechanical Components',
     unit: 'Meter / Assembly',
     moqSample: 'Min. order sampel: 10 meter / sesuai ukuran',
-    specSample: 'Contoh spek: Double wire braid | Tersedia kustom fitting JIC/BSP sesuai permintaan',
+    specSample: 'Double wire braid · Kustom fitting JIC/BSP sesuai permintaan',
     priceSample: 195000,
   },
 ];
@@ -153,28 +153,25 @@ export default function IndustrialCatalog() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#f5f7f8] font-sans text-[#0d1f26]">
+    <div className="min-h-screen overflow-x-clip bg-[#F5F7FA] font-sans text-[#0F172A]">
       <DemoBar title="Prima Teknik Industrial Supply" />
 
-      {!isShot && (
-        <div className="border-b border-[#cfe0e6] bg-[#e9f2f5] px-4 py-2 text-center text-xs font-medium text-[#17404e]">
-          <span className="font-bold uppercase tracking-wider">Demo Konsep</span> — Contoh katalog B2B supplier teknik &amp; safety. SKU, spesifikasi, dan harga merupakan data produk sampel.
-        </div>
-      )}
-
-      <header className="border-b border-[#dbe4e8] bg-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#top" className="font-display flex items-center gap-2 text-lg font-bold tracking-tight text-[#0a343f]">
-            <Wrench className="size-5 text-[#0a343f]" aria-hidden="true" />
-            <span>Prima Teknik Industrial Supply</span>
+      <header className="border-b border-[#DCE3EC] bg-white">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8">
+          <a href="#top" className="font-display flex items-center gap-2.5 text-base font-bold tracking-tight text-[#0F172A] sm:text-lg">
+            <Wrench className="size-5 text-[#1D4ED8]" aria-hidden="true" />
+            <span>Prima Teknik Supply</span>
           </a>
 
-          <nav aria-label="Navigasi katalog B2B" className="hidden items-center gap-6 text-sm font-medium text-[#3f555f] md:flex">
-            <a href="#katalog" className="hover:text-[#0a343f]">Katalog Produk</a>
-            <a href="#spesifikasi" className="hover:text-[#0a343f]">Detail Spesifikasi</a>
-            <a href="#rfq" className="inline-flex items-center gap-1.5 rounded-full bg-[#0a343f] px-4 py-2 text-xs font-semibold text-white hover:bg-[#114a59]">
+          <nav aria-label="Navigasi katalog B2B" className="hidden items-center gap-7 text-sm font-medium text-[#475569] md:flex">
+            <a href="#katalog" className="whitespace-nowrap transition-base hover:text-[#1D4ED8]">Katalog Produk</a>
+            <a href="#spesifikasi" className="whitespace-nowrap transition-base hover:text-[#1D4ED8]">Spesifikasi SKU</a>
+            <a
+              href="#rfq"
+              className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md bg-[#1D4ED8] px-4 text-xs font-bold text-white transition-base hover:bg-[#1E40AF]"
+            >
               <ShoppingCart className="size-3.5" aria-hidden="true" />
-              Daftar Penawaran ({rfqEntries.length})
+              Daftar RFQ ({rfqEntries.length})
             </a>
           </nav>
 
@@ -183,18 +180,18 @@ export default function IndustrialCatalog() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className="grid size-10 place-items-center rounded-lg border border-[#d4dfe4] md:hidden"
+            className="grid size-10 place-items-center rounded-md border border-[#CBD5E1] text-[#0F172A] md:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
 
         {menuOpen && (
-          <nav className="border-t border-[#e5edf1] bg-white px-4 py-3 md:hidden">
-            <div className="flex flex-col gap-2.5 text-sm font-medium text-[#1b353f]">
+          <nav className="border-t border-[#E2E8F0] bg-white px-4 py-4 md:hidden">
+            <div className="flex flex-col gap-3 text-sm font-medium text-[#1E293B]">
               <a href="#katalog" onClick={() => setMenuOpen(false)}>Katalog Alat Teknik &amp; Safety</a>
               <a href="#spesifikasi" onClick={() => setMenuOpen(false)}>Panel Detail Spesifikasi</a>
-              <a href="#rfq" onClick={() => setMenuOpen(false)} className="font-bold text-[#0a343f]">
+              <a href="#rfq" onClick={() => setMenuOpen(false)} className="font-bold text-[#1D4ED8]">
                 Daftar Permintaan Penawaran ({rfqEntries.length})
               </a>
             </div>
@@ -203,50 +200,60 @@ export default function IndustrialCatalog() {
       </header>
 
       <main id="top">
-        <section className="border-b border-[#dbe4e8] bg-white">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-14">
-            <div className="lg:col-span-6">
-              <p className="inline-flex items-center gap-2 rounded-full bg-[#eef4f6] px-3 py-1 text-xs font-bold text-[#0a343f]">
-                Tools · Electrical · Safety K3 · Mechanical
-              </p>
-              <h1 className="font-display mt-3 text-3xl font-bold leading-[1.12] tracking-tight text-[#0a343f] sm:text-4xl lg:text-[2.75rem]">
-                Katalog Digital untuk Distributor Alat Teknik &amp; Perlengkapan Industri.
-              </h1>
-              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-[#4b6069] sm:text-base">
-                Memudahkan bagian purchasing pabrik maupun kontraktor mencari SKU, membandingkan spesifikasi, dan mengirimkan daftar permintaan penawaran (RFQ) melalui WhatsApp.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#katalog"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0a343f] px-6 text-sm font-bold text-white hover:bg-[#114a59]"
-                >
-                  Jelajahi Katalog Produk
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#rfq"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#c6d6dc] px-6 text-sm font-semibold text-[#0a343f] hover:bg-[#f1f6f8]"
-                >
-                  Kirim Daftar RFQ
-                </a>
+        {/* Swiss Technical Poster Hero + Full-Bleed Panoramic Warehouse Band */}
+        <section
+          className={`flex w-full flex-col justify-between border-b border-[#DCE3EC] bg-white ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="mx-auto w-full max-w-[1440px] px-4 pb-8 pt-10 sm:px-8 lg:pb-10 lg:pt-14">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#1D4ED8]">
+              Demo Konsep · Tools · Electrical · Safety K3 · Mechanical
+            </p>
+            <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <h1 className="font-display text-balance text-4xl font-bold leading-[1.06] tracking-[-0.025em] text-[#0F172A] sm:text-5xl lg:text-[3.5rem]">
+                  Katalog Alat Teknik &amp; Perlengkapan Industri B2B.
+                </h1>
               </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-[#dbe4e8] bg-[#eef3f5] shadow-sm">
-                <img
-                  src="/images/demos/industrial-catalog/hero.webp"
-                  alt="Rak gudang peralatan teknik, panel listrik, komponen mekanikal, dan helm safety"
-                  width={1280}
-                  height={720}
-                  className="aspect-video w-full object-cover"
-                />
+              <div className="lg:col-span-4">
+                <p className="text-sm leading-relaxed text-[#475569]">
+                  Cari SKU, tinjau spesifikasi teknis, dan kirim daftar permintaan penawaran (RFQ) langsung ke tim sales via WhatsApp.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href="#katalog"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#1D4ED8] px-5 text-sm font-bold text-white transition-base hover:bg-[#1E40AF]"
+                  >
+                    Jelajahi Katalog
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="#rfq"
+                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-[#CBD5E1] px-5 text-sm font-semibold text-[#0F172A] transition-base hover:bg-[#F1F5F9]"
+                  >
+                    Daftar RFQ ({rfqEntries.length})
+                  </a>
+                </div>
               </div>
             </div>
           </div>
+
+          {/* Full-bleed panoramic strip touching both edges on PC */}
+          <div className="relative min-h-[260px] w-full flex-1 overflow-hidden border-t border-[#DCE3EC] bg-[#E2E8F0]">
+            <img
+              src="/images/demos/industrial-catalog/hero.webp"
+              alt="Rak gudang peralatan teknik, panel listrik, komponen mekanikal, dan helm safety"
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </div>
         </section>
 
-        <section id="katalog" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        {/* Interactive B2B Catalog + Spec Panel + RFQ Cart */}
+        <section id="katalog" className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Kategori peralatan industri">
               {indCategories.map(({ id, Icon }) => {
@@ -258,8 +265,10 @@ export default function IndustrialCatalog() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCat(id)}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition ${
-                      active ? 'bg-[#0a343f] text-white' : 'border border-[#cedbe0] bg-white text-[#3f555f] hover:border-[#0a343f]'
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-3.5 text-xs font-semibold transition-base ${
+                      active
+                        ? 'bg-[#1D4ED8] text-white'
+                        : 'border border-[#CBD5E1] bg-white text-[#334155] hover:border-[#1D4ED8]'
                     }`}
                   >
                     <Icon className="size-3.5" aria-hidden="true" />
@@ -269,53 +278,53 @@ export default function IndustrialCatalog() {
               })}
             </div>
 
-            <div className="relative w-full lg:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6b7f88]" aria-hidden="true" />
+            <div className="relative w-full lg:w-80">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari SKU atau nama produk..."
+                placeholder="Cari kode SKU atau nama produk..."
                 aria-label="Cari produk industri"
-                className="w-full rounded-full border border-[#cedbe0] bg-white py-2 pl-9 pr-4 text-xs outline-none focus:border-[#0a343f] sm:text-sm"
+                className="w-full rounded-md border border-[#CBD5E1] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none focus:border-[#1D4ED8]"
               />
             </div>
           </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-12">
+          <div className="mt-8 grid gap-6 lg:grid-cols-12">
             <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-8">
               {filtered.map((p) => {
                 const inCart = Boolean(rfqCart[p.sku]);
                 return (
-                  <article key={p.sku} className="flex flex-col justify-between rounded-2xl border border-[#dbe4e8] bg-white p-5">
+                  <article key={p.sku} className="flex flex-col justify-between rounded-md border border-[#DCE3EC] bg-white p-5">
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                        <span className="text-[#0a343f]">{p.category}</span>
-                        <span className="text-[#788b93] tabular-nums">{p.sku}</span>
+                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-semibold">
+                        <span className="text-[#1D4ED8]">{p.category}</span>
+                        <span className="text-[#64748B] tabular-nums">{p.sku}</span>
                       </div>
-                      <h2 className="font-display mt-2 text-base font-bold text-[#0d1f26]">{p.name}</h2>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#4b6069]">{p.specSample}</p>
-                      <p className="mt-1.5 text-[11px] font-medium text-[#8d5818]">{p.moqSample}</p>
+                      <h2 className="font-display mt-2 text-base font-bold text-[#0F172A]">{p.name}</h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{p.specSample}</p>
+                      <p className="mt-2 text-[11px] font-medium text-[#334155]">{p.moqSample}</p>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ebf0f2] pt-3">
-                      <span className="text-sm font-bold text-[#0a343f] tabular-nums">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EDF1F7] pt-3.5">
+                      <span className="font-mono text-sm font-bold text-[#0F172A] tabular-nums">
                         {formatRupiah(p.priceSample)}
-                        <span className="text-[11px] font-normal text-[#6b7f88]"> / {p.unit}</span>
+                        <span className="font-sans text-[11px] font-normal text-[#64748B]"> / {p.unit}</span>
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => setDetailSku(p)}
-                          className="rounded-full border border-[#c6d6dc] px-3 py-1.5 text-xs font-semibold text-[#0a343f] hover:bg-[#f1f6f8]"
+                          className="rounded-md border border-[#CBD5E1] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-base hover:bg-[#F1F5F9]"
                         >
                           Spek
                         </button>
                         <button
                           type="button"
                           onClick={() => addRfq(p.sku)}
-                          className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition ${
-                            inCart ? 'bg-[#15803d]' : 'bg-[#0a343f] hover:bg-[#114a59]'
+                          className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold text-white transition-base ${
+                            inCart ? 'bg-[#15803D]' : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
                           }`}
                         >
                           {inCart ? <Check className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
@@ -327,7 +336,7 @@ export default function IndustrialCatalog() {
                 );
               })}
               {filtered.length === 0 && (
-                <p className="col-span-full rounded-2xl border border-dashed border-[#c6d6dc] bg-white p-8 text-center text-sm text-[#4b6069]">
+                <p className="col-span-full rounded-md border border-dashed border-[#CBD5E1] bg-white p-8 text-center text-sm text-[#475569]">
                   Tidak ada item sampel yang cocok dengan kata kunci &ldquo;{query}&rdquo;.
                 </p>
               )}
@@ -335,64 +344,64 @@ export default function IndustrialCatalog() {
 
             <aside className="min-w-0 space-y-5 lg:col-span-4">
               {detailSku && (
-                <div id="spesifikasi" className="rounded-2xl border border-[#dbe4e8] bg-white p-5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#8d5818]">Detail Spesifikasi Sampel</p>
-                  <h3 className="font-display mt-1 text-base font-bold text-[#0a343f]">{detailSku.name}</h3>
-                  <dl className="mt-3 space-y-2 text-xs text-[#3f555f]">
-                    <div className="flex justify-between gap-2 border-b border-[#edf2f4] pb-1.5">
+                <div id="spesifikasi" className="rounded-md border border-[#DCE3EC] bg-white p-6">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">Detail Spesifikasi Sampel</p>
+                  <h3 className="font-display mt-1.5 text-base font-bold text-[#0F172A]">{detailSku.name}</h3>
+                  <dl className="mt-4 space-y-2.5 text-xs text-[#334155]">
+                    <div className="flex justify-between gap-2 border-b border-[#EDF1F7] pb-2">
                       <dt className="font-semibold">Kode SKU</dt>
-                      <dd>{detailSku.sku}</dd>
+                      <dd className="font-mono">{detailSku.sku}</dd>
                     </div>
-                    <div className="flex justify-between gap-2 border-b border-[#edf2f4] pb-1.5">
+                    <div className="flex justify-between gap-2 border-b border-[#EDF1F7] pb-2">
                       <dt className="font-semibold">Kategori</dt>
                       <dd>{detailSku.category}</dd>
                     </div>
-                    <div className="border-b border-[#edf2f4] pb-1.5">
-                      <dt className="font-semibold">Keterangan Teknis (Sampel)</dt>
-                      <dd className="mt-0.5 leading-relaxed">{detailSku.specSample}</dd>
+                    <div className="border-b border-[#EDF1F7] pb-2">
+                      <dt className="font-semibold">Keterangan Teknis</dt>
+                      <dd className="mt-1 leading-relaxed">{detailSku.specSample}</dd>
                     </div>
                     <div>
                       <dt className="font-semibold">Ketentuan Order</dt>
-                      <dd className="mt-0.5">{detailSku.moqSample}</dd>
+                      <dd className="mt-1">{detailSku.moqSample}</dd>
                     </div>
                   </dl>
                 </div>
               )}
 
-              <div id="rfq" className="rounded-2xl border border-[#0a343f]/25 bg-white p-5 shadow-sm">
-                <h3 className="font-display flex items-center gap-2 text-base font-bold text-[#0a343f]">
-                  <ShoppingCart className="size-4" aria-hidden="true" />
+              <div id="rfq" className="rounded-md border border-[#1D4ED8]/30 bg-white p-6">
+                <h3 className="font-display flex items-center gap-2 text-base font-bold text-[#0F172A]">
+                  <ShoppingCart className="size-4 text-[#1D4ED8]" aria-hidden="true" />
                   Daftar Permintaan Penawaran (RFQ)
                 </h3>
-                <div className="mt-3 space-y-2.5">
+                <div className="mt-4 space-y-2.5">
                   {rfqEntries.map(({ item, qty }) => (
-                    <div key={item.sku} className="flex items-center justify-between gap-2 rounded-xl bg-[#f5f7f8] px-3 py-2 text-xs">
+                    <div key={item.sku} className="flex items-center justify-between gap-2 rounded-md bg-[#F5F7FA] px-3 py-2.5 text-xs">
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-[#0d1f26]">{item.name}</p>
-                        <p className="text-[11px] text-[#6b7f88]">{qty} {item.unit}</p>
+                        <p className="truncate font-semibold text-[#0F172A]">{item.name}</p>
+                        <p className="font-mono text-[11px] text-[#64748B]">{qty} {item.unit}</p>
                       </div>
                       <div className="flex items-center gap-1">
-                        <button type="button" onClick={() => updateQty(item.sku, -1)} aria-label="Kurangi jumlah" className="grid size-6 place-items-center rounded-md border border-[#cfdbe0] bg-white">
+                        <button type="button" onClick={() => updateQty(item.sku, -1)} aria-label="Kurangi jumlah" className="grid size-6 place-items-center rounded border border-[#CBD5E1] bg-white">
                           <Minus className="size-3" />
                         </button>
-                        <button type="button" onClick={() => updateQty(item.sku, 1)} aria-label="Tambah jumlah" className="grid size-6 place-items-center rounded-md border border-[#cfdbe0] bg-white">
+                        <button type="button" onClick={() => updateQty(item.sku, 1)} aria-label="Tambah jumlah" className="grid size-6 place-items-center rounded border border-[#CBD5E1] bg-white">
                           <Plus className="size-3" />
                         </button>
-                        <button type="button" onClick={() => updateQty(item.sku, -qty)} aria-label="Hapus item" className="grid size-6 place-items-center rounded-md text-[#b91c1c] hover:bg-red-50">
+                        <button type="button" onClick={() => updateQty(item.sku, -qty)} aria-label="Hapus item" className="grid size-6 place-items-center rounded text-[#B91C1C] hover:bg-red-50">
                           <Trash2 className="size-3.5" />
                         </button>
                       </div>
                     </div>
                   ))}
                   {rfqEntries.length === 0 && (
-                    <p className="text-xs text-[#6b7f88]">Klik &ldquo;Tambah RFQ&rdquo; pada produk untuk menyusun daftar penawaran.</p>
+                    <p className="text-xs text-[#64748B]">Klik &ldquo;Tambah RFQ&rdquo; pada produk untuk menyusun daftar penawaran.</p>
                   )}
                 </div>
 
                 <button
                   type="button"
                   onClick={handleRequestQuote}
-                  className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0a343f] px-4 text-xs font-bold text-white hover:bg-[#114a59]"
+                  className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-[#1D4ED8] px-4 text-xs font-bold text-white transition-base hover:bg-[#1E40AF]"
                 >
                   Minta Penawaran via WhatsApp
                   <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -402,6 +411,13 @@ export default function IndustrialCatalog() {
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-[#DCE3EC] bg-white py-8 text-xs text-[#64748B]">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="font-semibold text-[#0F172A]">Prima Teknik Industrial Supply · Demo Konsep Katalog B2B by Web by Aga</p>
+          <p>Seluruh SKU, spesifikasi, dan harga pada halaman ini merupakan data sampel fiktif.</p>
+        </div>
+      </footer>
     </div>
   );
 }

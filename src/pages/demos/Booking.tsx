@@ -1,5 +1,6 @@
 import { CalendarDays, CheckCircle2, Clock, MapPin, ShieldCheck, Stethoscope } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
@@ -52,6 +53,8 @@ export default function BookingDemo() {
   const [doctor, setDoctor] = useState<string>(doctors[0]);
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
+  const [searchParams] = useSearchParams();
+  const isShot = searchParams.get('shot') === '1';
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState(false);
 
@@ -88,10 +91,10 @@ export default function BookingDemo() {
       <DemoBar title="Klinik Gigi Senyum Prima (Booking WhatsApp Lite)" />
 
       {/* Top Clinical Header */}
-      <header className="border-b border-[#DCE5F0] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8">
+      <header className="border-b border-[#D5E3E2] bg-white">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-[#0F4C81] text-white">
+            <span className="grid size-10 place-items-center rounded-xl bg-[#0F5257] text-white">
               <Stethoscope className="size-5" aria-hidden="true" />
             </span>
             <div>
@@ -102,16 +105,16 @@ export default function BookingDemo() {
 
           <div className="hidden items-center gap-6 text-xs font-semibold text-[#334155] md:flex">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-[#0F4C81]" aria-hidden="true" />
+              <ShieldCheck className="size-4 text-[#0F5257]" aria-hidden="true" />
               Sterilisasi Autoclave
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="size-4 text-[#0F4C81]" aria-hidden="true" />
+              <MapPin className="size-4 text-[#0F5257]" aria-hidden="true" />
               Jl. Iskandar Muda No. 21
             </span>
             <a
               href="#reservasi"
-              className="inline-flex min-h-10 items-center rounded-full bg-[#0F4C81] px-5 text-xs font-bold text-white transition-base hover:bg-[#0B3961]"
+              className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-[#0F5257] px-5 text-xs font-bold text-white transition-base hover:bg-[#0A3B3F]"
             >
               Atur Jadwal
             </a>
@@ -119,53 +122,62 @@ export default function BookingDemo() {
         </div>
       </header>
 
-      {/* Band 1: Serene Architectural Clinical Split Hero */}
-      <section className="border-b border-[#DCE5F0] bg-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-16">
-          <div>
-            <p className="text-sm font-semibold text-[#0F4C81]">Praktik Dokter Gigi Keluarga & Estetika</p>
-            <h1 className="font-display mt-3 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl">
-              Perawatan Gigi Tenang & Terjadwal Tanpa Antre Panjang.
-            </h1>
-            <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-[#475569]">
-              Pilih jenis tindakan, cek estimasi tarif dan durasi di depan, lalu kirim jadwal kunjungan Anda langsung ke
-              resepsionis lewat WhatsApp.
-            </p>
+      {/* Band 1: Full-Viewport Serene Clinical Frame Hero (Archetype 8 - Distinct from Laundry Cobalt) */}
+      <section
+        className={`flex w-full flex-col justify-between border-b border-[#D5E3E2] bg-[#F5F9F9] px-4 py-6 sm:px-8 lg:py-8 ${
+          isShot ? 'min-h-[calc(100dvh-4.5rem)]' : 'min-h-[calc(100dvh-7.5rem)]'
+        }`}
+      >
+        <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end overflow-hidden rounded-3xl border border-[#D5E3E2] bg-[#0B2E31]">
+          <img
+            src="/images/demos/booking/clinic.webp"
+            alt="Ruang tindakan Klinik Gigi Senyum Prima yang bersih dan tenang"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#082427]/88 via-[#082427]/45 to-transparent"
+          />
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#reservasi"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#0F4C81] px-7 text-sm font-bold text-white transition-base hover:bg-[#0B3961]"
-              >
-                Pilih Layanan & Jadwal
-              </a>
-              <span className="inline-flex min-h-12 items-center rounded-full border border-[#D4DFEC] bg-[#F8FBFF] px-5 text-xs font-semibold text-[#334155]">
-                Biaya transparan sejak awal
-              </span>
+          <div className="relative z-10 grid gap-6 p-6 sm:p-10 lg:grid-cols-12 lg:items-end lg:p-14">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9EE2DE]">
+                Demo Konsep · Praktik Dokter Gigi Keluarga &amp; Estetika
+              </p>
+              <h1 className="font-cormorant mt-3 max-w-2xl text-balance text-4xl font-medium leading-[1.06] text-white sm:text-5xl lg:text-[3.35rem]">
+                Perawatan Gigi Tenang &amp; Terjadwal Tanpa Antre.
+              </h1>
+              <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-white/88 sm:text-base">
+                Pilih tindakan, cek estimasi tarif di depan, lalu kirim jadwal kunjungan langsung ke resepsionis lewat WhatsApp.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#reservasi"
+                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-white px-7 text-sm font-bold text-[#0F5257] transition-base hover:bg-[#E6F4F3]"
+                >
+                  Pilih Layanan &amp; Jadwal
+                </a>
+                <span className="inline-flex min-h-12 items-center rounded-full border border-white/30 bg-[#082427]/65 px-5 text-xs font-semibold text-white">
+                  Biaya transparan sejak awal
+                </span>
+              </div>
             </div>
 
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-[#E5ECF4] pt-6">
+            <dl className="grid grid-cols-3 gap-4 rounded-2xl border border-white/15 bg-white/95 p-5 text-[#0F172A] backdrop-blur-md lg:col-span-5">
               <div>
-                <dt className="text-xs text-[#64748B]">Dokter Praktik</dt>
+                <dt className="text-[11px] font-medium text-[#64748B]">Dokter Praktik</dt>
                 <dd className="mt-1 text-sm font-bold text-[#0F172A]">2 Dokter Gigi</dd>
               </div>
-              <div>
-                <dt className="text-xs text-[#64748B]">Ruang Tindakan</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0F172A]">Privat & Steril</dd>
+              <div className="border-l border-[#E2E8F0] pl-3">
+                <dt className="text-[11px] font-medium text-[#64748B]">Ruang Tindakan</dt>
+                <dd className="mt-1 text-sm font-bold text-[#0F172A]">Privat &amp; Steril</dd>
               </div>
-              <div>
-                <dt className="text-xs text-[#64748B]">Konfirmasi</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0F4C81]">Otomatis ke WA</dd>
+              <div className="border-l border-[#E2E8F0] pl-3">
+                <dt className="text-[11px] font-medium text-[#64748B]">Konfirmasi</dt>
+                <dd className="mt-1 text-sm font-bold text-[#0F5257]">Otomatis WA</dd>
               </div>
             </dl>
-          </div>
-
-          <div className="overflow-hidden rounded-3xl border border-[#DCE5F0] bg-[#EDF2F7] shadow-soft">
-            <img
-              src="/images/demos/booking/clinic.webp"
-              alt="Ruang tindakan Klinik Gigi Senyum Prima yang bersih dan tenang"
-              className="aspect-[16/10] w-full object-cover"
-            />
           </div>
         </div>
       </section>
@@ -173,7 +185,7 @@ export default function BookingDemo() {
       {/* Band 2: Interactive Treatment Picker & Validated Reservation Form */}
       <main id="reservasi" className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
         <section aria-labelledby="booking-services-title">
-          <p className="text-xs font-bold text-[#0F4C81]">Langkah 1 · Pilih Tindakan</p>
+          <p className="text-xs font-bold text-[#0F5257]">Langkah 1 · Pilih Tindakan</p>
           <h2 id="booking-services-title" className="font-display mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
             Daftar Layanan & Estimasi Biaya
           </h2>
@@ -188,19 +200,19 @@ export default function BookingDemo() {
                   onClick={() => setServiceId(item.id)}
                   className={`w-full rounded-2xl border p-5 text-left transition-base ${
                     active
-                      ? 'border-[#0F4C81] bg-white shadow-soft ring-2 ring-[#0F4C81]/15'
+                      ? 'border-[#0F5257] bg-white shadow-soft ring-2 ring-[#0F5257]/15'
                       : 'border-[#DCE5F0] bg-white/85 hover:border-[#94A3B8]'
                   }`}
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="text-base font-bold text-[#0F172A]">{item.name}</span>
-                    <span className="text-base font-bold text-[#0F4C81] tabular-nums">
+                    <span className="text-base font-bold text-[#0F5257] tabular-nums">
                       Rp{item.price.toLocaleString('id-ID')}
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#475569] sm:text-sm">{item.desc}</p>
                   <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#334155]">
-                    <Clock className="size-3.5 text-[#0F4C81]" aria-hidden="true" />
+                    <Clock className="size-3.5 text-[#0F5257]" aria-hidden="true" />
                     Estimasi durasi {item.duration}
                   </p>
                 </button>
@@ -213,7 +225,7 @@ export default function BookingDemo() {
           aria-labelledby="booking-form-title"
           className="rounded-3xl border border-[#DCE5F0] bg-white p-6 shadow-soft sm:p-8 lg:self-start"
         >
-          <p className="text-xs font-bold text-[#0F4C81]">Langkah 2 · Pilih Jadwal & Data Pasien</p>
+          <p className="text-xs font-bold text-[#0F5257]">Langkah 2 · Pilih Jadwal & Data Pasien</p>
           <h2 id="booking-form-title" className="font-display mt-1 text-xl font-bold text-[#0F172A]">
             Formulir Reservasi
           </h2>
@@ -270,8 +282,8 @@ export default function BookingDemo() {
                       onClick={() => setSlot(s)}
                       className={`min-h-10 rounded-xl border text-xs font-bold tabular-nums transition-base ${
                         active
-                          ? 'border-[#0F4C81] bg-[#0F4C81] text-white'
-                          : 'border-[#CBD5E1] bg-[#F8FAFC] text-[#334155] hover:border-[#0F4C81]'
+                          ? 'border-[#0F5257] bg-[#0F5257] text-white'
+                          : 'border-[#CBD5E1] bg-[#F8FAFC] text-[#334155] hover:border-[#0F5257]'
                       }`}
                     >
                       {s}
@@ -324,7 +336,7 @@ export default function BookingDemo() {
             )}
 
             <div className="rounded-2xl border border-[#DCE5F0] bg-[#F8FAFC] p-4 text-xs">
-              <p className="font-bold text-[#0F4C81]">Rekap Otomatis ke WhatsApp Admin</p>
+              <p className="font-bold text-[#0F5257]">Rekap Otomatis ke WhatsApp Admin</p>
               <dl className="mt-2.5 space-y-1.5 text-[#334155]">
                 <div className="flex justify-between gap-2">
                   <dt className="text-[#64748B]">Layanan</dt>
@@ -342,7 +354,7 @@ export default function BookingDemo() {
                 </div>
                 <div className="flex justify-between gap-2 border-t border-[#E2E8F0] pt-1.5">
                   <dt className="text-[#64748B]">Estimasi Biaya</dt>
-                  <dd className="font-bold text-[#0F4C81] tabular-nums">
+                  <dd className="font-bold text-[#0F5257] tabular-nums">
                     Rp{currentService.price.toLocaleString('id-ID')}
                   </dd>
                 </div>
@@ -352,14 +364,14 @@ export default function BookingDemo() {
             <div className="flex flex-wrap gap-2.5">
               <button
                 type="submit"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-5 text-xs font-bold text-[#0F172A] transition-base hover:border-[#0F4C81] active:scale-[0.98]"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-5 text-xs font-bold text-[#0F172A] transition-base hover:border-[#0F5257] active:scale-[0.98]"
               >
                 Cek Validasi Data
               </button>
               <WhatsAppLink
                 previewOnEmpty
                 message={waSummary}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#0F4C81] px-5 text-xs font-bold text-white transition-base hover:bg-[#0B3961] active:scale-[0.98]"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#0F5257] px-5 text-xs font-bold text-white transition-base hover:bg-[#0A3B3F] active:scale-[0.98]"
               >
                 Kirim Booking via WhatsApp
               </WhatsAppLink>

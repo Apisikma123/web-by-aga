@@ -1,5 +1,6 @@
 import { Clock, Flower2, Instagram, MapPin, MessageCircle, Store, Truck, Video } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
@@ -43,6 +44,8 @@ const channels = [
 ] as const;
 
 export default function MiniDemo() {
+  const [searchParams] = useSearchParams();
+  const isShot = searchParams.get('shot') === '1';
   const [selectedId, setSelectedId] = useState<string>(bouquets[1]!.id);
   const [cardNote, setCardNote] = useState<string>('Selamat atas pencapaian barunya! Semoga lancar selalu.');
   const [qty, setQty] = useState<number>(1);
@@ -63,10 +66,15 @@ export default function MiniDemo() {
       <DemoBar title="Senandung Florist (Website Mini)" />
 
       {/* Full-Bleed Botanical Editorial Hero (Distinct composition: full-viewport backdrop with left vignette) */}
-      <section className="relative isolate flex min-h-[calc(100dvh-3rem)] w-full items-center overflow-hidden bg-[#1B1519] text-[#FAF8F6]">
+      <section
+        className={`relative isolate flex w-full items-center overflow-hidden bg-[#1B1519] text-[#FAF8F6] ${
+          isShot ? 'min-h-[100dvh]' : 'min-h-[calc(100dvh-3rem)]'
+        }`}
+      >
         <img
           src="/images/demos/mini/florist-hero.webp"
           alt="Buket mawar taman putih, ranunculus persik, dan eucalyptus di atas batu gelap"
+          fetchPriority="high"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
         <div
@@ -74,11 +82,11 @@ export default function MiniDemo() {
           aria-hidden="true"
         />
 
-        <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-8">
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-8">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#E8B8A2]">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#E8B8A2]">
               <Flower2 className="size-4" aria-hidden="true" />
-              Senandung Florist · Atelier Bunga Segar Medan
+              Demo Konsep · Senandung Florist · Atelier Bunga Segar
             </p>
             <h1 className="font-cormorant mt-3 text-balance text-5xl font-medium leading-[1.03] tracking-tight sm:text-6xl lg:text-[4.25rem]">
               Rangkaian Bunga Segar untuk Setiap Momen Berarti.

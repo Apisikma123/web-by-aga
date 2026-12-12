@@ -23,54 +23,54 @@ const units: readonly HeavyUnit[] = [
   {
     id: 'ex-pc75',
     category: 'Excavator',
-    name: 'Mini / Midi Excavator (Contoh: Kelas 7 - 10 Ton)',
-    sampleSpec: 'Data sampel: Bucket ±0.28 m3 | Kedalaman gali contoh ±4.1 m | Opsi operator',
+    name: 'Mini / Midi Excavator (Contoh: 7 - 10 Ton)',
+    sampleSpec: 'Bucket ±0.28 m3 · Kedalaman gali ±4.1 m · Opsi operator',
     sampleRateDay: 2400000,
     minDuration: 'Sampel sewa: min. 3 shift / harian proyek',
-    useCase: 'Galian saluran drainase, pondasi ruko, dan area proyek dengan akses jalan terbatas.',
+    useCase: 'Galian saluran drainase, pondasi ruko, dan area proyek dengan akses terbatas.',
   },
   {
     id: 'ex-pc200',
     category: 'Excavator',
-    name: 'Excavator Standar (Contoh: Kelas 20 Ton)',
-    sampleSpec: 'Data sampel: Bucket ±0.8 - 0.9 m3 | Lengan standar | Siap mobilisasi tronton',
+    name: 'Excavator Standar (Contoh: 20 Ton)',
+    sampleSpec: 'Bucket ±0.8 - 0.9 m3 · Lengan standar · Siap mobilisasi tronton',
     sampleRateDay: 3600000,
-    minDuration: 'Sampel sewa: min. 50 jam atau paket bulanan',
-    useCase: 'Pekerjaan cut & fill lahan pabrik, perataan area pergudangan, dan timbunan jalan.',
+    minDuration: 'Sampel sewa: min. 50 jam atau kontrak bulanan',
+    useCase: 'Pekerjaan cut & fill lahan pabrik, perataan gudang, dan timbunan jalan.',
   },
   {
     id: 'fl-3ton',
     category: 'Forklift',
     name: 'Forklift Diesel / Gudang (Contoh: 3 - 5 Ton)',
-    sampleSpec: 'Data sampel: Tinggi angkat ±3 - 4.5 m | Garpu standar industri | Dengan/tanpa operator',
+    sampleSpec: 'Tinggi angkat ±3 - 4.5 m · Garpu standar industri · Dengan/tanpa operator',
     sampleRateDay: 1450000,
-    minDuration: 'Sampel sewa: harian, mingguan, atau kontrak pabrik bulanan',
-    useCase: 'Bongkar muat mesin produksi, kontainer, dan penataan barang palet di gudang.',
+    minDuration: 'Sampel sewa: harian, mingguan, atau kontrak pabrik',
+    useCase: 'Bongkar muat mesin produksi, kontainer, dan penataan barang palet.',
   },
   {
     id: 'cr-25ton',
     category: 'Crane',
     name: 'Mobile Crane (Contoh: Kapasitas 25 Ton)',
-    sampleSpec: 'Data sampel: Panjang boom ilustrasi ±30 m | Area kerja outrigger rata',
+    sampleSpec: 'Panjang boom ilustrasi ±30 m · Area outrigger rata',
     sampleRateDay: 5200000,
-    minDuration: 'Sampel sewa: paket shift 8 jam + biaya mobilisasi',
-    useCase: 'Pengangkatan rangka baja WF, pemasangan chiller/genset rooftop, dan konstruksi gedung.',
+    minDuration: 'Sampel sewa: paket shift 8 jam + mobilisasi',
+    useCase: 'Pengangkatan rangka baja WF, pemasangan chiller rooftop, dan konstruksi gedung.',
   },
   {
     id: 'wl-18',
     category: 'Wheel Loader',
     name: 'Wheel Loader (Contoh: Bucket 1.8 - 2.2 m3)',
-    sampleSpec: 'Data sampel: Muat agregat/pasir/batu | Mobilitas roda karet antar titik batching',
+    sampleSpec: 'Muat agregat pasir/batu · Mobilitas roda karet antar titik batching',
     sampleRateDay: 3100000,
     minDuration: 'Sampel sewa: mingguan / kontrak bulanan proyek',
-    useCase: 'Pemuatan material ke dump truck, stockyard pasir/batu, dan batching plant.',
+    useCase: 'Pemuatan material ke dump truck, stockyard agregat, dan batching plant.',
   },
 ];
 
 const rentalModels = [
-  { title: 'Sewa Harian / Shift', desc: 'Cocok untuk pekerjaan bongkar muat singkat atau pengangkatan unit spesifik (tergantung jadwal mobilisasi).' },
-  { title: 'Sewa Mingguan Proyek', desc: 'Skema fleksibel untuk tahap pekerjaan tanah, drainase, atau pemasangan struktur baja.' },
-  { title: 'Kontrak Bulanan B2B', desc: 'Umum digunakan pabrik, gudang logistik, maupun kontraktor proyek konstruksi berjangka.' },
+  { title: 'Sewa Harian / Shift', desc: 'Cocok untuk pekerjaan bongkar muat singkat atau pengangkatan unit spesifik sesuai jadwal mobilisasi.' },
+  { title: 'Sewa Mingguan Proyek', desc: 'Skema fleksibel untuk pekerjaan tanah, drainase, dan pemasangan struktur baja.' },
+  { title: 'Kontrak Bulanan B2B', desc: 'Umum digunakan pabrik, gudang logistik, dan kontraktor proyek konstruksi berjangka.' },
 ] as const;
 
 export default function AlatBerat() {
@@ -106,27 +106,24 @@ export default function AlatBerat() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f4f1] font-sans text-[#1b1c1a]">
+    <div className="min-h-screen overflow-x-clip bg-[#121315] font-sans text-[#F3F4F6]">
       <DemoBar title="Garuda Heavy Equipment Rental" />
 
-      {!isShot && (
-        <div className="border-b border-[#e5d2a7] bg-[#fdf6e7] px-4 py-2 text-center text-xs font-medium text-[#5e420b]">
-          <span className="font-bold uppercase tracking-wider">Demo Konsep</span> — Seluruh spesifikasi unit, tarif harian, dan ketersediaan adalah data sampel fiktif untuk ilustrasi desain website.
-        </div>
-      )}
-
-      <header className="border-b border-[#d9d9d2] bg-[#16181a] text-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#top" className="font-display flex items-center gap-2 text-lg font-bold tracking-tight">
-            <Construction className="size-5 text-[#eab308]" aria-hidden="true" />
-            <span>Garuda Heavy Equipment</span>
+      <header className="border-b border-white/10 bg-[#121315]">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8">
+          <a href="#top" className="font-archivo flex items-center gap-2.5 text-base font-bold uppercase tracking-tight text-white sm:text-lg">
+            <Construction className="size-5 text-[#EAB308]" aria-hidden="true" />
+            <span>Garuda Heavy</span>
           </a>
 
-          <nav aria-label="Navigasi rental alat berat" className="hidden items-center gap-6 text-sm font-medium text-white/80 md:flex">
-            <a href="#katalog" className="hover:text-white">Katalog Unit</a>
-            <a href="#skema" className="hover:text-white">Skema Sewa</a>
-            <a href="#cakupan" className="hover:text-white">Pemakaian &amp; Area</a>
-            <a href="#sewa" className="rounded-full bg-[#eab308] px-4 py-2 text-xs font-bold text-[#16181a] hover:bg-[#facc15]">
+          <nav aria-label="Navigasi rental alat berat" className="hidden items-center gap-7 text-sm font-medium text-neutral-300 md:flex">
+            <a href="#katalog" className="whitespace-nowrap transition-base hover:text-white">Katalog Unit</a>
+            <a href="#skema" className="whitespace-nowrap transition-base hover:text-white">Skema Sewa</a>
+            <a href="#cakupan" className="whitespace-nowrap transition-base hover:text-white">Area Proyek</a>
+            <a
+              href="#sewa"
+              className="inline-flex h-10 items-center whitespace-nowrap bg-[#EAB308] px-4 text-xs font-bold uppercase tracking-wide text-[#121315] transition-base hover:bg-[#FACC15]"
+            >
               Cek Unit &amp; Tarif
             </a>
           </nav>
@@ -136,122 +133,144 @@ export default function AlatBerat() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu navigasi"
             aria-expanded={menuOpen}
-            className="grid size-10 place-items-center rounded-lg border border-white/20 md:hidden"
+            className="grid size-10 place-items-center border border-white/20 text-white md:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
 
         {menuOpen && (
-          <nav className="border-t border-white/15 bg-[#1e2124] px-4 py-3 md:hidden">
-            <div className="flex flex-col gap-2.5 text-sm font-medium text-white/90">
+          <nav className="border-t border-white/10 bg-[#191B1E] px-4 py-4 md:hidden">
+            <div className="flex flex-col gap-3 text-sm font-medium text-neutral-200">
               <a href="#katalog" onClick={() => setMenuOpen(false)}>Katalog Unit Alat Berat</a>
               <a href="#skema" onClick={() => setMenuOpen(false)}>Pilihan Skema Sewa</a>
               <a href="#cakupan" onClick={() => setMenuOpen(false)}>Penggunaan Proyek &amp; Area</a>
-              <a href="#sewa" onClick={() => setMenuOpen(false)} className="font-bold text-[#eab308]">Ajukan Inquiry Sewa</a>
+              <a href="#sewa" onClick={() => setMenuOpen(false)} className="font-bold text-[#EAB308]">Ajukan Inquiry Sewa</a>
             </div>
           </nav>
         )}
       </header>
 
       <main id="top">
-        <section className="bg-[#16181a] text-white">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-16">
-            <div className="lg:col-span-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#eab308]/40 bg-[#eab308]/10 px-3 py-1 text-xs font-semibold text-[#facc15]">
-                Rental Excavator · Forklift · Crane · Wheel Loader
+        {/* Industrial Command Edge-to-Edge 50/50 Split Hero */}
+        <section
+          className={`grid w-full border-b border-white/10 bg-[#121315] lg:grid-cols-2 ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="flex flex-col justify-between border-white/10 px-6 py-12 sm:px-10 lg:border-r lg:px-16 lg:py-16">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EAB308]">
+                Demo Konsep · Excavator · Forklift · Crane · Loader
               </p>
-              <h1 className="font-display mt-4 text-3xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
-                Sewa Alat Berat Terjadwal untuk Proyek Konstruksi &amp; Gudang.
+              <h1 className="font-archivo mt-5 max-w-xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl xl:text-6xl">
+                Sewa Alat Berat Siap Mobilisasi Proyek.
               </h1>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-                Contoh website rental alat berat yang memudahkan kontraktor dan tim operasional memeriksa daftar kapasitas unit, estimasi sewa, serta mengirim permintaan mobilisasi melalui WhatsApp.
+              <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-neutral-300 sm:text-base">
+                Cek kapasitas unit, skema sewa harian atau bulanan, dan ajukan jadwal mobilisasi langsung ke admin pool.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#sewa"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#eab308] px-6 text-sm font-bold text-[#16181a] hover:bg-[#facc15]"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap bg-[#EAB308] px-6 text-sm font-bold text-[#121315] transition-base hover:bg-[#FACC15]"
                 >
                   Ajukan Permintaan Sewa
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#katalog"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white hover:bg-white/10"
+                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:bg-white/10"
                 >
                   Lihat Katalog Unit
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#232629] shadow-lg">
-                <img
-                  src="/images/demos/alat-berat/hero.webp"
-                  alt="Deretan unit alat berat excavator, forklift, dan crane pada halaman depot proyek"
-                  width={1280}
-                  height={720}
-                  className="aspect-video w-full object-cover"
-                />
+            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 font-mono text-xs">
+              <div>
+                <p className="text-neutral-400">KELAS UNIT</p>
+                <p className="mt-1 font-bold text-white">3T - 25T</p>
+              </div>
+              <div>
+                <p className="text-neutral-400">SKEMA</p>
+                <p className="mt-1 font-bold text-white">Shift / Bulan</p>
+              </div>
+              <div>
+                <p className="text-neutral-400">STATUS DATA</p>
+                <p className="mt-1 font-bold text-[#EAB308]">Sampel Demo</p>
               </div>
             </div>
           </div>
+
+          <div className="relative min-h-[320px] bg-[#1B1D20] lg:min-h-full">
+            <img
+              src="/images/demos/alat-berat/hero.webp"
+              alt="Deretan unit alat berat excavator, forklift, dan crane pada halaman depot proyek"
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
         </section>
 
-        <section id="katalog" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-[#16181a] sm:text-3xl">
-                Katalog Unit &amp; Spesifikasi Sampel
-              </h2>
-              <p className="mt-1.5 text-sm text-[#575953]">
-                Seluruh kapasitas &amp; tarif di bawah hanyalah data sampel contoh tampilan; disesuaikan dengan daftar unit asli usaha Anda.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter tipe alat berat">
-              {categories.map((cat) => {
-                const active = cat === filter;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setFilter(cat)}
-                    className={`min-h-9 rounded-full px-3.5 text-xs font-semibold transition ${
-                      active ? 'bg-[#16181a] text-white' : 'border border-[#d1d1c8] bg-white text-[#4b4d47] hover:border-[#16181a]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
+        {/* Katalog */}
+        <section id="katalog" className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-24">
+          <div className="max-w-2xl">
+            <h2 className="font-archivo text-2xl font-bold text-white sm:text-4xl">
+              Katalog Unit &amp; Spesifikasi Sampel
+            </h2>
+            <p className="mt-2.5 text-sm text-neutral-400">
+              Kapasitas dan tarif di bawah adalah data ilustrasi tampilan yang dapat disesuaikan dengan armada usaha Anda.
+            </p>
           </div>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Filter tipe alat berat">
+            {categories.map((cat) => {
+              const active = cat === filter;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(cat)}
+                  className={`min-h-10 px-4 font-mono text-xs font-bold uppercase tracking-wider transition-base ${
+                    active
+                      ? 'bg-[#EAB308] text-[#121315]'
+                      : 'border border-white/15 bg-[#1B1D20] text-neutral-300 hover:border-[#EAB308]/60 hover:text-white'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {visibleUnits.map((u) => (
-              <article key={u.id} className="flex flex-col justify-between rounded-2xl border border-[#deded6] bg-white p-5">
+              <article key={u.id} className="flex flex-col justify-between border border-white/12 bg-[#1B1D20] p-6">
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                    <span className="rounded-md bg-[#f4f4f1] px-2.5 py-1 text-[#16181a]">{u.category}</span>
-                    <span className="text-[#8d5818]">Data Sampel</span>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-bold uppercase">
+                    <span className="bg-[#121315] px-2.5 py-1 text-[#EAB308]">{u.category}</span>
+                    <span className="text-neutral-400">Sampel</span>
                   </div>
-                  <h3 className="font-display mt-3 text-lg font-bold text-[#16181a]">{u.name}</h3>
-                  <p className="mt-2 text-xs font-medium leading-relaxed text-[#4b4d47]">{u.sampleSpec}</p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#676962]">{u.useCase}</p>
+                  <h3 className="font-archivo mt-4 text-lg font-bold text-white">{u.name}</h3>
+                  <p className="mt-2 font-mono text-xs leading-relaxed text-neutral-300">{u.sampleSpec}</p>
+                  <p className="mt-3 text-xs leading-relaxed text-neutral-400 sm:text-sm">{u.useCase}</p>
                 </div>
 
-                <div className="mt-5 border-t border-[#ecece6] pt-4">
-                  <p className="text-xs text-[#676962]">{u.minDuration}</p>
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#16181a] tabular-nums">
-                      Contoh {formatRupiah(u.sampleRateDay)}<span className="text-xs font-normal text-[#676962]">/hari</span>
+                <div className="mt-6 border-t border-white/10 pt-4">
+                  <p className="text-xs text-neutral-400">{u.minDuration}</p>
+                  <div className="mt-2.5 flex items-center justify-between gap-2">
+                    <p className="font-mono text-sm font-bold text-white tabular-nums">
+                      {formatRupiah(u.sampleRateDay)}
+                      <span className="text-xs font-normal text-neutral-400">/hari</span>
                     </p>
                     <a
                       href="#sewa"
                       onClick={() => setSelectedUnit(u.name)}
-                      className="rounded-full bg-[#16181a] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#35393e]"
+                      className="bg-[#EAB308] px-3.5 py-1.5 text-xs font-bold text-[#121315] transition-base hover:bg-[#FACC15]"
                     >
                       Pilih Unit
                     </a>
@@ -262,35 +281,38 @@ export default function AlatBerat() {
           </div>
         </section>
 
-        <section id="skema" className="border-y border-[#deded6] bg-white py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="font-display text-2xl font-bold text-[#16181a] sm:text-3xl">Pilihan Skema Penyewaan &amp; Cakupan Layanan</h2>
-            <div className="mt-6 grid gap-5 md:grid-cols-3">
+        {/* Skema & Cakupan */}
+        <section id="skema" className="border-y border-white/10 bg-[#17191C] py-16 sm:py-24">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+            <h2 className="font-archivo text-2xl font-bold text-white sm:text-4xl">
+              Pilihan Skema Penyewaan &amp; Cakupan Proyek
+            </h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
               {rentalModels.map((m) => (
-                <div key={m.title} className="rounded-2xl border border-[#e3e3dc] bg-[#f9f9f7] p-5">
-                  <Wrench className="size-5 text-[#a16207]" aria-hidden="true" />
-                  <h3 className="font-display mt-3 text-base font-bold text-[#16181a]">{m.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#575953] sm:text-sm">{m.desc}</p>
+                <div key={m.title} className="border border-white/12 bg-[#121315] p-6">
+                  <Wrench className="size-5 text-[#EAB308]" aria-hidden="true" />
+                  <h3 className="font-archivo mt-4 text-lg font-bold text-white">{m.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-neutral-300 sm:text-sm">{m.desc}</p>
                 </div>
               ))}
             </div>
 
-            <div id="cakupan" className="mt-8 grid gap-4 rounded-2xl border border-[#deded6] bg-[#16181a] p-6 text-white sm:grid-cols-2">
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-5 shrink-0 text-[#eab308]" aria-hidden="true" />
+            <div id="cakupan" className="mt-8 grid gap-6 border border-white/12 bg-[#121315] p-6 sm:grid-cols-2 sm:p-8">
+              <div className="flex items-start gap-3.5">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-[#EAB308]" aria-hidden="true" />
                 <div>
-                  <h3 className="font-bold">Cakupan Wilayah Layanan (Contoh Halaman)</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-white/75 sm:text-sm">
-                    Bagian ini bisa diisi area layanan aktual usaha Anda, misalnya Surabaya, Gresik, Sidoarjo, Pasuruan, atau Jabodetabek lengkap dengan rincian biaya mobilisasi tronton/lowbed.
+                  <h3 className="font-archivo font-bold text-white">Cakupan Wilayah Layanan (Contoh)</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                    Bagian ini menampilkan area layanan aktual usaha Anda seperti Surabaya, Gresik, Sidoarjo, atau Jabodetabek beserta ketentuan mobilisasi tronton dan lowbed.
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <ShieldAlert className="mt-0.5 size-5 shrink-0 text-[#eab308]" aria-hidden="true" />
+              <div className="flex items-start gap-3.5">
+                <ShieldAlert className="mt-0.5 size-5 shrink-0 text-[#EAB308]" aria-hidden="true" />
                 <div>
-                  <h3 className="font-bold">Keterangan Legalitas &amp; Operator</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-white/75 sm:text-sm">
-                    Pada website asli klien, bagian ini menampilkan sertifikasi/SLO atau standar K3 yang benar-benar dimiliki perusahaan (demo ini tidak mengklaim izin kepemilikan nyata).
+                  <h3 className="font-archivo font-bold text-white">Keterangan Operator &amp; K3</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-300 sm:text-sm">
+                    Pada website klien asli, blok ini memuat standar keselamatan kerja dan kelengkapan operator aktual yang dimiliki perusahaan.
                   </p>
                 </div>
               </div>
@@ -298,30 +320,31 @@ export default function AlatBerat() {
           </div>
         </section>
 
-        <section id="sewa" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="grid gap-8 lg:grid-cols-12">
+        {/* Inquiry Form */}
+        <section id="sewa" className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-24">
+          <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-2xl font-bold text-[#16181a] sm:text-3xl">
+              <h2 className="font-archivo text-2xl font-bold text-white sm:text-4xl">
                 Cek Ketersediaan &amp; Jadwal Mobilisasi
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#575953]">
-                Bantu calon penyewa memilih unit dan menuliskan lokasi proyek sejak awal agar diskusi biaya mobilisasi di WhatsApp berlangsung cepat.
+              <p className="mt-3 text-sm leading-relaxed text-neutral-300">
+                Bantu calon penyewa memilih tipe alat dan lokasi proyek agar estimasi mobilisasi di WhatsApp berlangsung cepat.
               </p>
-              <ul className="mt-5 space-y-2.5 text-sm text-[#16181a]">
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#a16207]" /> Menuliskan kapasitas tonase &amp; unit jelas</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#a16207]" /> Memilah pengajuan sewa harian vs kontrak bulanan</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#a16207]" /> Rekap otomatis siap kirim ke admin pool</li>
+              <ul className="mt-6 space-y-3 text-sm text-neutral-200">
+                <li className="flex items-center gap-2.5"><CheckCircle2 className="size-4 text-[#EAB308]" /> Kapasitas tonase dan tipe unit tertulis jelas</li>
+                <li className="flex items-center gap-2.5"><CheckCircle2 className="size-4 text-[#EAB308]" /> Memisahkan kebutuhan harian dan kontrak bulanan</li>
+                <li className="flex items-center gap-2.5"><CheckCircle2 className="size-4 text-[#EAB308]" /> Rekap otomatis siap kirim ke admin pool</li>
               </ul>
             </div>
 
-            <form onSubmit={handleInquiry} className="rounded-2xl border border-[#deded6] bg-white p-6 lg:col-span-7">
+            <form onSubmit={handleInquiry} className="border border-white/12 bg-[#1B1D20] p-6 sm:p-8 lg:col-span-7">
               <div>
-                <label htmlFor="ab-unit" className="block text-xs font-semibold text-[#16181a]">Unit Alat Berat Dibutuhkan</label>
+                <label htmlFor="ab-unit" className="block text-xs font-bold uppercase tracking-wider text-neutral-300">Unit Alat Berat Dibutuhkan</label>
                 <select
                   id="ab-unit"
                   value={selectedUnit}
                   onChange={(e) => setSelectedUnit(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#d1d1c8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#16181a]"
+                  className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white outline-none focus:border-[#EAB308]"
                 >
                   {units.map((u) => (
                     <option key={u.id} value={u.name}>{u.name}</option>
@@ -331,55 +354,62 @@ export default function AlatBerat() {
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="ab-city" className="block text-xs font-semibold text-[#16181a]">Lokasi Proyek</label>
+                  <label htmlFor="ab-city" className="block text-xs font-bold uppercase tracking-wider text-neutral-300">Lokasi Proyek</label>
                   <input
                     id="ab-city"
                     type="text"
                     value={projectCity}
                     onChange={(e) => setProjectCity(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#d1d1c8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#16181a]"
+                    className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white outline-none focus:border-[#EAB308]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="ab-dur" className="block text-xs font-semibold text-[#16181a]">Perkiraan Durasi Sewa</label>
+                  <label htmlFor="ab-dur" className="block text-xs font-bold uppercase tracking-wider text-neutral-300">Perkiraan Durasi Sewa</label>
                   <input
                     id="ab-dur"
                     type="text"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#d1d1c8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#16181a]"
+                    className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white outline-none focus:border-[#EAB308]"
                   />
                 </div>
               </div>
 
-              <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-sm text-[#16181a]">
+              <label className="mt-5 flex cursor-pointer items-center gap-2.5 text-sm text-neutral-200">
                 <input
                   type="checkbox"
                   checked={needOperator}
                   onChange={(e) => setNeedOperator(e.target.checked)}
-                  className="size-4 accent-[#16181a]"
+                  className="size-4 accent-[#EAB308]"
                 />
                 <span>Butuh operator alat berat berpengalaman</span>
               </label>
 
               <button
                 type="submit"
-                className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#16181a] px-6 text-sm font-bold text-white transition hover:bg-[#35393e]"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#EAB308] px-6 text-sm font-bold text-[#121315] transition-base hover:bg-[#FACC15]"
               >
                 Kirim Permintaan Sewa ke WhatsApp
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
 
               {previewMsg && (
-                <div className="mt-4 rounded-xl border border-[#deded6] bg-[#f9f9f7] p-3.5 text-xs text-[#4b4d47]">
-                  <p className="font-bold text-[#16181a]">Ringkasan pengajuan unit siap kirim:</p>
-                  <pre className="mt-1 whitespace-pre-wrap font-sans leading-relaxed">{previewMsg}</pre>
+                <div className="mt-4 border border-white/15 bg-[#121315] p-4 text-xs text-neutral-300">
+                  <p className="font-bold text-white">Ringkasan pengajuan unit siap kirim:</p>
+                  <pre className="mt-1.5 whitespace-pre-wrap font-sans leading-relaxed">{previewMsg}</pre>
                 </div>
               )}
             </form>
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-white/10 bg-[#0D0E10] py-8 text-xs text-neutral-400">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="font-semibold text-neutral-200">Garuda Heavy Equipment · Demo Konsep Rental Alat Berat by Web by Aga</p>
+          <p>Seluruh spesifikasi unit dan tarif harian di halaman ini adalah data sampel fiktif.</p>
+        </div>
+      </footer>
     </div>
   );
 }

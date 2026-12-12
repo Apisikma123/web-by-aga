@@ -1,5 +1,6 @@
 import { BedDouble, CalendarClock, Car, CheckCircle2, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
@@ -94,6 +95,8 @@ const rentalUnits: readonly RentalUnit[] = [
 ];
 
 export default function RentalDemo() {
+  const [searchParams] = useSearchParams();
+  const isShot = searchParams.get('shot') === '1';
   const [tab, setTab] = useState<RentalTab>('kost');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [duration, setDuration] = useState<number>(3);
@@ -111,33 +114,59 @@ export default function RentalDemo() {
     <div className="min-h-screen bg-[#F3F6F8] font-grotesk text-[#0E1E2B]">
       <DemoBar title="Nusantara Rent & Stay (Kost & Rental)" />
 
-      {/* Full-Width Mobility & Stay Split Hero */}
-      <header className="bg-[#0E2233] text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
-          <div>
-            <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#6EE7B7]">
+      {/* Full-Bleed Live-Switching Stay & Fleet Hero (100dvh PC) */}
+      <header
+        className={`relative isolate flex w-full flex-col justify-between overflow-hidden bg-[#0E2233] text-white ${
+          isShot ? 'min-h-[100dvh]' : 'min-h-[calc(100dvh-3rem)]'
+        }`}
+      >
+        <img
+          src={heroImage}
+          alt={heroCaption}
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-500"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#081520]/92 via-[#0E2233]/72 to-[#0E2233]/35"
+        />
+
+        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between border-b border-white/12 px-4 sm:px-8">
+          <span className="font-grotesk text-base font-bold tracking-tight text-white sm:text-lg">
+            Nusantara Rent &amp; Stay
+          </span>
+          <a
+            href="#daftar-unit"
+            className="inline-flex h-10 items-center whitespace-nowrap rounded-xl bg-[#6EE7B7] px-4 font-sans text-xs font-bold text-[#081520] transition-base hover:bg-[#A7F3D0]"
+          >
+            Cek Ketersediaan
+          </a>
+        </div>
+
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-4 pb-12 pt-16 sm:px-8 lg:pb-16">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.16em] text-[#6EE7B7]">
               <ShieldCheck className="size-4" aria-hidden="true" />
-              Kost Eksklusif & Rental Mobil Medan · Status Unit Terbuka
+              Demo Konsep · Kost Eksklusif &amp; Rental Armada
             </p>
-            <h1 className="mt-3 text-balance text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
-              Nusantara Rent & Stay
+            <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Kamar Siap Huni &amp; Sewa Mobil Transparan.
             </h1>
-            <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/80 sm:text-base">
-              Cek foto asli unit, bandingkan fasilitas dan tarif sewa transparan, lalu langsung booking unit yang masih
-              kosong tanpa tanya harga berulang kali.
+            <p className="mt-5 max-w-[48ch] font-sans text-sm leading-relaxed text-white/85 sm:text-base">
+              Cek foto asli unit, bandingkan fasilitas serta tarif sewa, lalu booking unit yang tersedia langsung lewat WhatsApp.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3 font-sans">
+            <div className="mt-8 flex flex-wrap gap-3 font-sans">
               <button
                 type="button"
                 onClick={() => {
                   setTab('kost');
                   setDuration(3);
                 }}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-xs font-bold transition-base sm:text-sm ${
+                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-xs font-bold transition-base sm:text-sm ${
                   tab === 'kost'
-                    ? 'bg-[#6EE7B7] text-[#0E2233]'
-                    : 'border border-white/25 bg-white/8 text-white hover:bg-white/15'
+                    ? 'bg-[#6EE7B7] text-[#081520]'
+                    : 'border border-white/30 bg-[#081520]/60 text-white hover:bg-white/15'
                 }`}
               >
                 <BedDouble className="size-4" aria-hidden="true" />
@@ -149,10 +178,10 @@ export default function RentalDemo() {
                   setTab('armada');
                   setDuration(2);
                 }}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-xs font-bold transition-base sm:text-sm ${
+                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-xl px-6 text-xs font-bold transition-base sm:text-sm ${
                   tab === 'armada'
-                    ? 'bg-[#6EE7B7] text-[#0E2233]'
-                    : 'border border-white/25 bg-white/8 text-white hover:bg-white/15'
+                    ? 'bg-[#6EE7B7] text-[#081520]'
+                    : 'border border-white/30 bg-[#081520]/60 text-white hover:bg-white/15'
                 }`}
               >
                 <Car className="size-4" aria-hidden="true" />
@@ -161,17 +190,14 @@ export default function RentalDemo() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#081520]">
-            <img src={heroImage} alt={heroCaption} className="aspect-[16/10] w-full object-cover" />
-            <div className="flex items-center justify-between gap-3 px-5 py-3.5 font-sans text-xs text-white/80">
-              <span>{heroCaption}</span>
-              <span className="shrink-0 font-bold text-[#6EE7B7]">Tanpa biaya tersembunyi</span>
-            </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 font-sans text-xs text-white/80">
+            <span>{heroCaption}</span>
+            <span className="font-bold text-[#6EE7B7]">Status unit diperbarui · Tanpa biaya tersembunyi</span>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
+      <main id="daftar-unit" className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-16">
         {/* Clean filter & duration toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D8E2E8] pb-5">
           <div className="flex flex-wrap items-center gap-3">

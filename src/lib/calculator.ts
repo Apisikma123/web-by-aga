@@ -12,6 +12,19 @@ import {
 export const OWN_DOMAIN_ID = 'OWN_DOMAIN';
 export const OWN_HOSTING_ID = 'OWN_HOSTING';
 
+/** Add-on yang sudah termasuk di dalam paket utama agar tidak terjual/tertagih dua kali. */
+export function getIncludedAddonIds(packageId: string): readonly string[] {
+  if (packageId === 'PKG_WEB_MINI') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE'];
+  if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR'];
+  return ['ADD_LOGO_SIMPLE'];
+}
+
+/** Add-on berbayar yang SUDAH tercakup dalam harga jasa paket (tidak boleh ditagihkan lagi). */
+export function getComplimentaryIncludedAddonIds(packageId: string): readonly string[] {
+  if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR'];
+  return ['ADD_LOGO_SIMPLE'];
+}
+
 export interface CalculatorInput {
   readonly packageId: string;
   readonly domainId: string;
@@ -85,7 +98,16 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
       ? null
       : (domainHostingOptions.hosting.find((h) => h.id === effectiveHostingId) ?? domainHostingOptions.hosting[0]!);
 
-  const activeAddons = pricingAddons.filter((a) => input.addonIds.includes(a.id));
+  // Cegah duplikasi fitur yang sudah termasuk di paket utama dan dedupe pilihan add-on
+  const complimentaryIds = getComplimentaryIncludedAddonIds(pkg.id);
+  const requestedSet = new Set(input.addonIds);
+  if (pkg.id === 'PKG_WEB_MINI') {
+    requestedSet.add('ADD_PIN_QR_BUNDLE');
+  }
+
+  const activeAddons = pricingAddons.filter(
+    (a) => requestedSet.has(a.id) && !complimentaryIds.includes(a.id)
+  );
   const oneTimeAddonTotal = activeAddons
     .filter((a) => a.billing !== 'per bulan')
     .reduce((sum, a) => sum + a.price, 0);
@@ -177,7 +199,7 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
 
   const hostingLabel = res.hosting
     ? res.hostingFirstYear === 0
-      ? `${res.hosting.name} (Gratis Rp0, tanpa cPanel)`
+      ? `${res.hosting.name} (Rp0, tanpa cPanel)`
       : `${res.hosting.name} (${formatRupiah(res.hostingFirstYear)}/tahun)`
     : 'Menggunakan hosting sendiri (Rp0)';
 

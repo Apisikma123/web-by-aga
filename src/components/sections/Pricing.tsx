@@ -12,6 +12,7 @@ import {
   downPaymentLabel,
   entryPackageIds,
   formatRupiah,
+  logoPolicyDetails,
   priceLabel,
   pricingAddons,
   pricingPackages,
@@ -24,6 +25,8 @@ import {
   OWN_HOSTING_ID,
   buildCalculatorWaMessage,
   computeEstimate,
+  getComplimentaryIncludedAddonIds,
+  getIncludedAddonIds,
   getStandardBundle,
   resolveCompatibleHostingId,
   standardBundlePriceLabel,
@@ -359,15 +362,14 @@ export function Pricing() {
 
   const handlePackageChange = (nextPkgId: string) => {
     setPkgId(nextPkgId);
-    if (nextPkgId === 'PKG_WEB_MINI') {
-      setSelectedAddons((prev) => (prev.includes('ADD_PIN_QR_BUNDLE') ? prev : [...prev, 'ADD_PIN_QR_BUNDLE']));
-    } else if (nextPkgId === 'PKG_DIGITAL_LENGKAP') {
-      setSelectedAddons((prev) =>
-        prev.filter((id) => !['ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR', 'ADD_PIN_GMAPS'].includes(id))
-      );
-    } else {
-      setSelectedAddons((prev) => prev.filter((id) => id !== 'ADD_PIN_QR_BUNDLE'));
-    }
+    const complimentaryIds = getComplimentaryIncludedAddonIds(nextPkgId);
+    setSelectedAddons((prev) => {
+      const cleaned = prev.filter((id) => !complimentaryIds.includes(id));
+      if (nextPkgId === 'PKG_WEB_MINI') {
+        return cleaned.includes('ADD_PIN_QR_BUNDLE') ? cleaned : [...cleaned, 'ADD_PIN_QR_BUNDLE'];
+      }
+      return cleaned.filter((id) => id !== 'ADD_PIN_QR_BUNDLE');
+    });
     const check = resolveCompatibleHostingId(nextPkgId, hostingId);
     if (check.adjusted) {
       setHostingId(check.hostingId);
@@ -399,10 +401,7 @@ export function Pricing() {
   };
 
   const toggleAddon = (id: string) => {
-    if (pkgId === 'PKG_WEB_MINI' && id === 'ADD_PIN_QR_BUNDLE') return;
-    if (pkgId === 'PKG_DIGITAL_LENGKAP' && ['ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR', 'ADD_PIN_GMAPS'].includes(id)) {
-      return;
-    }
+    if (getIncludedAddonIds(pkgId).includes(id)) return;
     setSelectedAddons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
@@ -544,6 +543,9 @@ export function Pricing() {
                       <p className="mt-1 text-[10px] leading-snug text-ink-muted">
                         <strong>Cocok:</strong> {sp.targetNiche}
                       </p>
+                      <p className="mt-1 text-[10px] leading-snug text-ink-muted">
+                        <strong>Batasan:</strong> {sp.limits}
+                      </p>
                     </div>
                     <div className="mt-3 flex items-center gap-1.5 border-t border-ink/10 pt-2.5">
                       <button
@@ -577,13 +579,13 @@ export function Pricing() {
                       Custom Quotation
                     </span>
                     <h4 className="font-display text-sm font-bold text-ink">
-                      {customPackage.name} — {standardBundlePriceLabel(customBundle)} thn ke-1
+                      {customPackage.name}: {standardBundlePriceLabel(customBundle)} tahun pertama
                     </h4>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                    Jasa {priceLabel(customPackage)} + Domain .my.id + pengaturan awal (Rp40.000) + wajib Server Pro
-                    cPanel (Rp400.000/thn) untuk database/alur operasional khusus. Nilai final disepakati tertulis
-                    sebelum DP.
+                    Jasa {priceLabel(customPackage)} (DP 50% jasa) + Domain .my.id + pengaturan awal (Rp40.000) +
+                    wajib Server Pro cPanel terpisah (Rp400.000/thn) untuk database aktif, API backend &amp; panel
+                    admin. Menggunakan sistem quotation tertulis dan tidak disamakan dengan website statis biasa.
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2">
@@ -605,13 +607,21 @@ export function Pricing() {
             )}
           </div>
 
-          {/* RINGKASAN PERPANJANGAN & PENGELOLAAN DOMAIN TAHUNAN */}
-          <div className="mt-4 rounded-xl border border-ink/12 bg-white px-4 py-3 text-xs text-ink-muted">
-            <strong className="text-ink">Ringkasan Biaya Domain (.my.id):</strong> Tahun ke-1:{' '}
-            <strong className="text-ink">Domain .my.id + pengaturan awal: Rp40.000</strong>. Tahun ke-2 dst:{' '}
-            <strong className="text-ink">Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun</strong> (mencakup
-            pemrosesan renewal, bantuan DNS, pengingat masa aktif &amp; dukungan konfigurasi dasar — bukan klaim harga
-            dasar registrar; kepemilikan penuh domain tetap milik Anda).
+          {/* RINGKASAN BENEFIT UMUM, LOGO & PERPANJANGAN DOMAIN */}
+          <div className="mt-4 grid gap-3 lg:grid-cols-2">
+            <div className="rounded-xl border border-ink/12 bg-white px-4 py-3 text-xs leading-relaxed text-ink-muted">
+              <strong className="text-ink">Benefit Umum &amp; Perpanjangan Domain (.my.id):</strong> Cloudflare Static{' '}
+              <strong className="text-ink">Rp0</strong>,{' '}
+              <strong className="text-ink">Domain .my.id + pengaturan awal: Rp40.000</strong> (tahun ke-1),{' '}
+              <strong className="text-ink">garansi bug 14 hari</strong>, dan{' '}
+              <strong className="text-ink">serah terima source code setelah pelunasan</strong>. Mulai tahun ke-2:{' '}
+              <strong className="text-ink">Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun</strong>. DP 50% adalah
+              50% dari <strong className="text-ink">harga jasa</strong>, bukan total siap online.
+            </div>
+            <div className="rounded-xl border border-ink/12 bg-white px-4 py-3 text-xs leading-relaxed text-ink-muted">
+              <strong className="text-ink">Ketentuan Logo (Semua Paket):</strong>{' '}
+              {logoPolicyDetails.join(' ')}
+            </div>
           </div>
         </Container>
       </section>
@@ -625,10 +635,10 @@ export function Pricing() {
                 Bandingkan paket atau hitung estimasi tahun pertama.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                <strong>Entry Website Mini Rp200.000</strong> (.my.id + Pin Maps/QR),{' '}
+                <strong>Entry Website Mini Rp200.000</strong> (.my.id + Pin Maps &amp; QR),{' '}
                 <strong>Business Profil Usaha Rp490.000</strong> (.my.id), hingga{' '}
-                <strong>Recommended Paket Digital Lengkap Rp700.000</strong> (.my.id) — semua transparan biaya jasa,
-                DP, domain, server &amp; perpanjangan tahun ke-2.
+                <strong>Recommended Paket Digital Lengkap Rp700.000</strong> (.my.id). Semua transparan biaya jasa, DP
+                50% jasa, domain, server &amp; perpanjangan tahun ke-2.
               </p>
             </div>
 
@@ -812,17 +822,18 @@ export function Pricing() {
                       </p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {pricingAddons.map((addon) => {
+                          const isIncludedFree =
+                            addon.id === 'ADD_LOGO_SIMPLE' ||
+                            (pkgId === 'PKG_DIGITAL_LENGKAP' &&
+                              ['ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR'].includes(addon.id));
                           const isLockedMini = pkgId === 'PKG_WEB_MINI' && addon.id === 'ADD_PIN_QR_BUNDLE';
-                          const isIncludedInLengkap =
-                            pkgId === 'PKG_DIGITAL_LENGKAP' &&
-                            ['ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR', 'ADD_PIN_GMAPS'].includes(addon.id);
-                          const checked = selectedAddons.includes(addon.id);
-                          const disabled = isLockedMini || isIncludedInLengkap;
+                          const checked = isIncludedFree || selectedAddons.includes(addon.id);
+                          const disabled = isIncludedFree || isLockedMini;
                           return (
                             <label
                               key={addon.id}
                               className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] transition-base ${
-                                disabled ? 'cursor-default opacity-80' : 'cursor-pointer'
+                                disabled ? 'cursor-default opacity-85' : 'cursor-pointer'
                               } ${
                                 checked
                                   ? 'border-forest bg-forest text-white'
@@ -840,8 +851,10 @@ export function Pricing() {
                               <span className={`tabular-nums ${checked ? 'text-lime' : 'text-ink-muted'}`}>
                                 {isLockedMini
                                   ? `${formatRupiah(addon.price)} (Paket Mini)`
-                                  : isIncludedInLengkap
-                                    ? 'Sudah termasuk'
+                                  : isIncludedFree
+                                    ? addon.price === 0
+                                      ? 'Gratis (termasuk)'
+                                      : 'Sudah termasuk'
                                     : formatRupiah(addon.price)}
                               </span>
                             </label>
@@ -853,7 +866,7 @@ export function Pricing() {
                     <div className="border-t border-ink/10 pt-2.5">
                       <p className="text-xs font-bold text-ink">
                         5. Catatan Konsultasi Singkat{' '}
-                        <span className="font-normal text-ink-muted">(opsional — boleh langsung klik WhatsApp)</span>
+                        <span className="font-normal text-ink-muted">(opsional, boleh langsung klik WhatsApp)</span>
                       </p>
                       <div className="mt-2 grid gap-2 sm:grid-cols-2">
                         <input
@@ -1063,14 +1076,15 @@ export function Pricing() {
                       Diskusikan Kebutuhan Website
                     </WhatsAppLink>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
-                      DP 50% hanya untuk jasa; domain & hosting dibayar penuh sebelum aktivasi. Maksimal 2 putaran revisi
-                      minor gratis (di luar tambah fitur/scope besar).{' '}
+                      DP 50% murni dari harga jasa; domain &amp; server dibayar penuh sebelum aktivasi. Termasuk{' '}
+                      {estimate.pkg.id === 'PKG_DIGITAL_LENGKAP' ? '4' : '2'} putaran revisi minor gratis &amp; garansi
+                      bug 14 hari.{' '}
                       {estimate.hosting && estimate.hostingFirstYear > 0
                         ? 'Lunas: file website, source code & akses cPanel diserahkan.'
                         : estimate.hosting
                           ? 'Lunas: file website & source code sesuai paket diserahkan (tanpa cPanel).'
                           : 'Lunas: file website & source code diserahkan untuk hosting Anda.'}{' '}
-                      Tarif perpanjangan dapat berubah sesuai penyedia.
+                      Tarif perpanjangan mengikuti harga layanan yang berlaku.
                     </p>
                   </div>
                 </div>

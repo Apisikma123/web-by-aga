@@ -148,7 +148,8 @@ export default function Photography() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxIdx, items.length]);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const activePhoto = lightboxIdx !== null ? items[lightboxIdx] : null;
   const currentReel = heroReels[activeReel] ?? heroReels[0];
   const currentPkg = packages.find((p) => p.id === selectedPkgId) ?? packages[0];
@@ -226,75 +227,80 @@ export default function Photography() {
       </header>
 
       <main>
-        {/* Widescreen Cinema Stage Hero with Live Reel Switcher */}
-        <section id="top" className="border-b border-[#27272A] pb-12 pt-8 sm:pb-16 sm:pt-10">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#141417]">
-              <img
-                src={currentReel.image}
-                alt={currentReel.alt}
-                width={1264}
-                height={848}
-                loading="eager"
-                className="aspect-[4/5] w-full object-cover object-top sm:aspect-[16/9] lg:aspect-[21/10]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/92 via-[#09090B]/35 to-transparent" />
+        {/* True Edge-to-Edge Full-Viewport Cinema Stage Hero with Live Reel Switcher */}
+        <section
+          id="top"
+          className={`relative isolate flex w-full flex-col justify-end overflow-hidden border-b border-[#27272A] bg-[#09090B] ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <img
+            src={currentReel.image}
+            alt={currentReel.alt}
+            width={1264}
+            height={848}
+            loading="eager"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-top"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/40 to-[#09090B]/25"
+          />
 
-              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
-                <div className="max-w-xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E0A44B]">
-                    {currentReel.exif}
-                  </p>
-                  <h1 className="mt-2 font-grotesk text-balance text-3xl font-bold leading-[1.06] tracking-tight sm:text-5xl">
-                    Setiap momen layak direkam dengan komposisi jujur.
-                  </h1>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <a
-                      href="#karya"
-                      className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-[#E0A44B] px-6 text-sm font-semibold text-[#09090B] transition-base hover:bg-[#ebb768]"
-                    >
-                      Lihat Galeri
-                    </a>
-                    <a
-                      href="#paket"
-                      className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-white/25 bg-[#09090B]/60 px-6 text-sm font-semibold text-white backdrop-blur-xs transition-base hover:border-white/55"
-                    >
-                      Rate Card
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex gap-2 overflow-x-auto pb-1 lg:shrink-0">
-                  {heroReels.map((reel, i) => {
-                    const active = i === activeReel;
-                    return (
-                      <button
-                        key={reel.id}
-                        type="button"
-                        onClick={() => setActiveReel(i)}
-                        className={`flex shrink-0 items-center gap-2.5 rounded-xl border p-2 pr-3 text-left transition-base ${
-                          active
-                            ? 'border-[#E0A44B] bg-[#09090B]/85 text-white'
-                            : 'border-white/15 bg-[#09090B]/55 text-[#A1A1AA] hover:border-white/35'
-                        }`}
-                      >
-                        <img
-                          src={reel.image}
-                          alt=""
-                          width={56}
-                          height={40}
-                          aria-hidden="true"
-                          className="h-10 w-12 rounded-lg object-cover object-top"
-                        />
-                        <span className="text-xs">
-                          <span className="block font-semibold text-white">{reel.label}</span>
-                          <span className="block text-[11px] text-[#A1A1AA]">{reel.caption}</span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+          <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 pb-10 pt-20 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:pb-14">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E0A44B]">
+                Demo Konsep · {currentReel.exif}
+              </p>
+              <h1 className="mt-3 font-grotesk text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+                Setiap momen direkam dengan komposisi jujur.
+              </h1>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#karya"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap bg-[#E0A44B] px-7 text-sm font-bold text-[#09090B] transition-base hover:bg-[#ebb768]"
+                >
+                  Lihat Galeri
+                </a>
+                <a
+                  href="#paket"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap border border-white/30 bg-[#09090B]/65 px-7 text-sm font-semibold text-white backdrop-blur-xs transition-base hover:border-white/65"
+                >
+                  Rate Card &amp; Paket
+                </a>
               </div>
+            </div>
+
+            <div className="flex gap-2.5 overflow-x-auto pb-1 lg:shrink-0">
+              {heroReels.map((reel, i) => {
+                const active = i === activeReel;
+                return (
+                  <button
+                    key={reel.id}
+                    type="button"
+                    onClick={() => setActiveReel(i)}
+                    className={`flex shrink-0 items-center gap-2.5 border p-2 pr-3.5 text-left transition-base ${
+                      active
+                        ? 'border-[#E0A44B] bg-[#09090B]/90 text-white'
+                        : 'border-white/15 bg-[#09090B]/60 text-[#A1A1AA] hover:border-white/40'
+                    }`}
+                  >
+                    <img
+                      src={reel.image}
+                      alt=""
+                      width={56}
+                      height={40}
+                      aria-hidden="true"
+                      className="h-10 w-12 object-cover object-top"
+                    />
+                    <span className="text-xs">
+                      <span className="block font-semibold text-white">{reel.label}</span>
+                      <span className="block text-[11px] text-[#A1A1AA]">{reel.caption}</span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>

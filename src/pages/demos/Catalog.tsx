@@ -162,7 +162,8 @@ export default function Catalog() {
   const totalCount = cartEntries.reduce((sum, e) => sum + e.qty, 0);
   const subtotal = cartEntries.reduce((sum, e) => sum + e.product.price * e.qty, 0);
   const featured = products.find((p) => p.featured) ?? products[0]!;
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
 
   function updateQty(productId: string, finish: FinishOption, delta: number) {
     const key = `${productId}__${finish}`;
@@ -255,60 +256,67 @@ export default function Catalog() {
       </header>
 
       <main>
-        {/* Commerce Storefront Banner + Live Featured Best-Seller Card */}
-        <section id="beranda" className="border-b border-[#13221D]/10 bg-[#E8F0EC]">
-          <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        {/* Full-Viewport Craft Showroom Editorial Split + Live Featured Spotlight */}
+        <section
+          id="beranda"
+          className={`grid w-full border-b border-[#13221D]/10 bg-[#F4F2EA] lg:grid-cols-12 ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:col-span-7 lg:px-14 lg:py-14">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#145344]">
-                Katalog Langsung dari Bengkel Pengrajin
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2E4A36]">
+                Demo Konsep · Katalog Langsung dari Bengkel Pengrajin
               </p>
-              <h1 className="mt-3 font-bricolage text-balance text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
-                Kerajinan rotan fungsional, pilih produk dan pesan langsung ke WhatsApp.
+              <h1 className="mt-4 font-cormorant text-balance text-5xl font-medium leading-[1.04] tracking-tight text-[#13221D] sm:text-6xl xl:text-[4.1rem]">
+                Kerajinan rotan fungsional, pilih dan pesan ke WhatsApp.
               </h1>
-              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#4D5E58]">
-                Tanpa daftar akun. Pilih kategori, atur jumlah barang serta finishing di keranjang, lalu kirim format pesanan otomatis.
+              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#4D5E58]">
+                Tanpa daftar akun. Pilih kategori, atur jumlah barang serta finishing di keranjang, lalu kirim pesanan otomatis.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#katalog"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-[#145344] px-6 text-sm font-semibold text-white transition-base hover:bg-[#0f3f33]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-[#2E4A36] px-7 text-sm font-semibold text-white transition-base hover:bg-[#1F3526]"
                 >
                   Belanja Katalog
                 </a>
                 <a
                   href="#cara-pesan"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#13221D]/20 bg-white px-6 text-sm font-semibold text-[#13221D] transition-base hover:bg-[#F9FBF9]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg border border-[#13221D]/20 bg-white px-6 text-sm font-semibold text-[#13221D] transition-base hover:border-[#2E4A36]"
                 >
                   Cara Pesan
                 </a>
               </div>
             </div>
 
-            {/* Live Best-Seller Quick-Add Spotlight */}
-            <div className="rounded-3xl border border-[#13221D]/10 bg-white p-4 shadow-soft sm:p-5">
-              <div className="grid items-center gap-4 sm:grid-cols-[0.95fr_1.05fr]">
-                <img
-                  src={featured.image}
-                  alt={featured.alt}
-                  width={480}
-                  height={480}
-                  loading="eager"
-                  className="aspect-square w-full rounded-2xl bg-[#E8F0EC] object-cover"
-                />
-                <div>
-                  <span className="inline-block rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-bold text-[#145344]">
-                    Produk Favorit
-                  </span>
-                  <h2 className="mt-2.5 font-bricolage text-xl font-bold leading-snug">{featured.name}</h2>
-                  <p className="mt-1 text-xs text-[#4D5E58]">{featured.spec}</p>
-                  <p className="mt-3 font-bricolage text-2xl font-bold tabular-nums text-[#145344]">
+            {/* Live Best-Seller Quick-Add Spotlight anchored cleanly in lower half */}
+            <div className="mt-10 rounded-xl border border-[#13221D]/12 bg-white p-4 shadow-soft sm:p-5">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={featured.image}
+                    alt={featured.alt}
+                    width={160}
+                    height={160}
+                    loading="eager"
+                    className="size-20 shrink-0 rounded-lg bg-[#E8F0EC] object-cover"
+                  />
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#2E4A36]">Produk Favorit</span>
+                    <h2 className="mt-0.5 font-bricolage text-lg font-bold leading-snug text-[#13221D]">{featured.name}</h2>
+                    <p className="text-xs text-[#4D5E58]">{featured.spec}</p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
+                  <p className="font-bricolage text-xl font-bold tabular-nums text-[#2E4A36]">
                     {formatRupiah(featured.price)}
                   </p>
-                  <div className="mt-4 flex gap-2">
+                  <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => addItem(featured)}
-                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#145344] px-4 text-xs font-semibold text-white transition-base hover:bg-[#0f3f33]"
+                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#2E4A36] px-4 text-xs font-semibold text-white transition-base hover:bg-[#1F3526]"
                     >
                       <ShoppingBag className="size-3.5" aria-hidden="true" />
                       Tambah
@@ -316,7 +324,7 @@ export default function Catalog() {
                     <button
                       type="button"
                       onClick={() => openQuickView(featured)}
-                      className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#13221D]/15 px-3 text-xs font-semibold text-[#13221D] transition-base hover:bg-[#E8F0EC]"
+                      className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[#13221D]/15 px-3 text-xs font-semibold text-[#13221D] transition-base hover:bg-[#F4F2EA]"
                     >
                       Detail
                     </button>
@@ -324,6 +332,18 @@ export default function Catalog() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="relative min-h-[340px] bg-[#E3E7DF] lg:col-span-5 lg:min-h-full">
+            <img
+              src="/images/demos/catalog/hero.webp"
+              alt="Koleksi kerajinan rotan alami Rotan Lestari di ruang showroom studio"
+              width={1200}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center"
+            />
           </div>
         </section>
 

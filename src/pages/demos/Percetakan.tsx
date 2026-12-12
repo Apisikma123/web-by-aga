@@ -139,7 +139,8 @@ export default function PercetakanDemo() {
     document.title = 'Lini Cetak & Konveksi | Demo Percetakan, Sablon & Penjahit | Web by Aga';
   }, []);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const items = printSpecs.filter((p) => p.tab === tab);
   const current = items.find((p) => p.id === specId) ?? items[0]!;
   const finishing = finishingOptions.find((f) => f.id === finishingId) ?? finishingOptions[0];
@@ -199,42 +200,58 @@ export default function PercetakanDemo() {
       </header>
 
       <main>
-        {/* Swiss Editorial Split Hero */}
-        <section id="utama" className="border-b border-[#D8D8D2]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-10 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:py-16">
-            <div>
-              <h1 className="font-archivo text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-[#141414] sm:text-5xl">
-                Percetakan, Kemasan, Sablon &amp; Jahit Custom.
-              </h1>
-              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#4A4A46]">
-                Pilih bahan, jumlah pesanan, dan jenis finishing untuk cek harga satuan otomatis sebelum kirim file desain ke WhatsApp.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#kalkulator"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm bg-[#C92A2A] px-6 text-sm font-bold text-white transition-base hover:bg-[#A61E1E] active:scale-[0.98]"
-                >
-                  Kirim Spesifikasi
-                </a>
-                <a
-                  href="#alur"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm border border-[#141414]/25 bg-white px-6 text-sm font-semibold text-[#141414] transition-base hover:border-[#141414] active:scale-[0.98]"
-                >
-                  Alur Produksi
-                </a>
-              </div>
+        {/* Swiss Print Poster Full-Viewport Hero (Oversized Typography + Full-Bleed Workshop Band) */}
+        <section
+          id="utama"
+          className={`flex w-full flex-col justify-between border-b-2 border-[#141414] bg-[#F7F6F2] ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="mx-auto w-full max-w-[1440px] px-4 pb-8 pt-10 sm:px-8 lg:pb-10 lg:pt-12">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414]/20 pb-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C92A2A]">
+              <span>Demo Konsep · Percetakan · Kemasan · Konveksi</span>
+              <span className="text-[#4A4A46]">CMYK / OFFSET / SABLON / JAHIT</span>
             </div>
 
-            <div className="overflow-hidden rounded-sm border border-[#D8D8D2] bg-white">
-              <img
-                src="/images/demos/percetakan/hero.webp"
-                alt="Hasil cetak kemasan, katalog warna, dan kaos katun siap sablon di meja produksi Lini Cetak"
-                width={1344}
-                height={756}
-                loading="eager"
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <h1 className="font-archivo text-balance text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-[#141414] sm:text-5xl lg:text-6xl">
+                  Percetakan, Kemasan &amp; Jahit Custom.
+                </h1>
+              </div>
+
+              <div className="lg:col-span-4">
+                <p className="text-sm leading-relaxed text-[#4A4A46]">
+                  Pilih bahan, jumlah pesanan, dan finishing untuk simulasi harga satuan otomatis sebelum kirim file desain ke WhatsApp.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#kalkulator"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap bg-[#C92A2A] px-6 text-xs font-bold uppercase tracking-wider text-white transition-base hover:bg-[#A61E1E] active:scale-[0.98]"
+                  >
+                    Hitung Harga Cetak
+                  </a>
+                  <a
+                    href="#alur"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap border border-[#141414] bg-white px-6 text-xs font-bold uppercase tracking-wider text-[#141414] transition-base hover:bg-[#141414] hover:text-white active:scale-[0.98]"
+                  >
+                    Alur Produksi
+                  </a>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <div className="relative min-h-[260px] w-full flex-1 overflow-hidden border-t-2 border-[#141414] bg-[#E5E4DF]">
+            <img
+              src="/images/demos/percetakan/hero.webp"
+              alt="Hasil cetak kemasan, katalog warna, dan kaos katun siap sablon di meja produksi Lini Cetak"
+              width={1344}
+              height={756}
+              loading="eager"
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
           </div>
         </section>
 

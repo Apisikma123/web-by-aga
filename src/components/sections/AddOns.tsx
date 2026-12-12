@@ -6,58 +6,43 @@ import { MapPinArea } from '@phosphor-icons/react/dist/ssr/MapPinArea';
 import { Megaphone } from '@phosphor-icons/react/dist/ssr/Megaphone';
 import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
 import { ShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
+import { SlidersHorizontal } from '@phosphor-icons/react/dist/ssr/SlidersHorizontal';
 import { TrendUp } from '@phosphor-icons/react/dist/ssr/TrendUp';
 import { useState } from 'react';
-import { formatRupiah, pricingAddons } from '../../data/pricing';
+import { formatRupiah, pricingAddons, type AddonCategory } from '../../data/pricing';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
 import { SnapCarousel } from '../ui/SnapCarousel';
 
-type AddonGroup = 'all' | 'brand' | 'seo-gbp' | 'care' | 'ads';
+type AddonTab = 'all' | AddonCategory;
 
 const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_LOGO_SIMPLE: PaintBrushBroad,
+  ADD_PIN_QR_BUNDLE: MapPinArea,
+  ADD_GMAPS_SETUP: MapPinArea,
+  ADD_REVISI_EKSTRA: SlidersHorizontal,
   ADD_THEME_TOGGLE: PaintBrushBroad,
   ADD_BILINGUAL_ID_EN: Globe,
-  ADD_REVISI_EKSTRA: PaintBrushBroad,
   ADD_SEO_DASAR: MagnifyingGlass,
-  ADD_PIN_GMAPS: MapPinArea,
-  ADD_GMAPS_SETUP: MapPinArea,
   ADD_GOOGLE_ADS: TrendUp,
   ADD_META_ADS: Megaphone,
   ADD_SERVER_CARE: ShieldCheck,
   ADD_ADS_MGMT: ChartLineUp,
 };
 
-const addonGroupById: Record<string, Exclude<AddonGroup, 'all'>> = {
-  ADD_LOGO_SIMPLE: 'brand',
-  ADD_THEME_TOGGLE: 'brand',
-  ADD_BILINGUAL_ID_EN: 'brand',
-  ADD_REVISI_EKSTRA: 'care',
-  ADD_SEO_DASAR: 'seo-gbp',
-  ADD_PIN_GMAPS: 'seo-gbp',
-  ADD_GMAPS_SETUP: 'seo-gbp',
-  ADD_SERVER_CARE: 'care',
-  ADD_GOOGLE_ADS: 'ads',
-  ADD_META_ADS: 'ads',
-  ADD_ADS_MGMT: 'ads',
-};
-
-const addonTabs: readonly { id: AddonGroup; label: string }[] = [
+const addonTabs: readonly { id: AddonTab; label: string }[] = [
   { id: 'all', label: 'Semua' },
-  { id: 'brand', label: 'Brand & Visual' },
-  { id: 'seo-gbp', label: 'SEO (Pencarian Google) & Profil Bisnis' },
-  { id: 'care', label: 'Website Care' },
-  { id: 'ads', label: 'Advertising' },
+  { id: 'identity', label: 'Identitas & Lokasi' },
+  { id: 'features', label: 'Fitur & Pengembangan Website' },
+  { id: 'marketing', label: 'Optimasi & Pemasaran' },
+  { id: 'care', label: 'Pemeliharaan' },
 ];
 
 export function AddOns() {
-  const [activeGroup, setActiveGroup] = useState<AddonGroup>('all');
+  const [activeGroup, setActiveGroup] = useState<AddonTab>('all');
 
   const visibleAddons =
-    activeGroup === 'all'
-      ? pricingAddons
-      : pricingAddons.filter((a) => addonGroupById[a.id] === activeGroup);
+    activeGroup === 'all' ? pricingAddons : pricingAddons.filter((a) => a.category === activeGroup);
 
   return (
     <section id="add-on" className="section-stage overflow-x-clip border-b border-ink/12 bg-paper py-6 sm:py-8">
@@ -68,8 +53,8 @@ export function AddOns() {
               Layanan tambahan, hanya jika dibutuhkan.
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Semua add-on bersifat <strong>opsional</strong>. Website utama tetap berfungsi penuh sesuai cakupan paket
-              tanpa membeli layanan tambahan.
+              Semua add-on bersifat <strong>opsional</strong>. Fitur yang sudah termasuk di dalam paket yang Anda pilih
+              tidak ditagihkan ulang.
             </p>
           </div>
 
@@ -83,7 +68,7 @@ export function AddOns() {
               const count =
                 t.id === 'all'
                   ? pricingAddons.length
-                  : pricingAddons.filter((a) => addonGroupById[a.id] === t.id).length;
+                  : pricingAddons.filter((a) => a.category === t.id).length;
               return (
                 <button
                   key={t.id}
@@ -131,19 +116,30 @@ export function AddOns() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <Icon3DBadge icon={Icon} tone={featured ? 'champagne' : 'ivory'} size="sm" />
+                    <div className="flex items-center gap-2">
+                      <Icon3DBadge icon={Icon} tone={featured ? 'champagne' : 'ivory'} size="sm" />
+                      {a.badge && (
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            featured ? 'bg-white/15 text-lime' : 'bg-mist text-forest'
+                          }`}
+                        >
+                          {a.badge}
+                        </span>
+                      )}
+                    </div>
                     <p
                       className={`font-display shrink-0 text-right text-sm font-bold tabular-nums ${
                         featured ? 'text-lime' : 'text-forest'
                       }`}
                     >
-                      {formatRupiah(a.price)}
+                      {a.price === 0 ? 'Gratis' : formatRupiah(a.price)}
                       <span
                         className={`block font-sans text-[11px] font-normal ${
                           featured ? 'text-white/75' : 'text-ink-muted'
                         }`}
                       >
-                        {a.billing}
+                        {a.price === 0 ? 'Bonus semua paket' : a.billing}
                       </span>
                     </p>
                   </div>

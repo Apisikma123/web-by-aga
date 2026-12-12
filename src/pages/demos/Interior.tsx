@@ -167,7 +167,8 @@ export default function Interior() {
   const currentMat = materialSpecs.find((m) => m.id === activeMat) ?? materialSpecs[0];
   const calcResult = designRates[calcScope];
   const calcEstimate = calcResult.rate * calcArea;
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -245,24 +246,30 @@ export default function Interior() {
       </header>
 
       <main>
-        {/* Full-bleed Architectural Monograph Hero */}
-        <section id="awal" className="relative flex min-h-[72svh] items-end overflow-hidden bg-[#182924] text-[#F4F6F4]">
+        {/* Full-Viewport Architectural Monograph Hero */}
+        <section
+          id="awal"
+          className={`relative flex w-full items-end overflow-hidden bg-[#182924] text-[#F4F6F4] ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
           <img
             src="/images/demos/interior/hero.webp"
             alt="Ruang keluarga tropis modern dengan plafon tinggi berlapis kayu jati dan pintu kaca menuju taman"
             width={1376}
             height={768}
             loading="eager"
+            fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#101C18]/92 via-[#101C18]/45 to-[#101C18]/20" />
 
-          <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-4 pb-12 pt-24 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:pb-16">
+          <div className="relative mx-auto grid w-full max-w-[1440px] gap-8 px-4 pb-12 pt-20 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:pb-16">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8D8D1]">
-                Studio Arsitektur & Interior Tropis
+                Demo Konsep · Studio Arsitektur &amp; Interior Tropis
               </p>
-              <h1 className="mt-3 max-w-2xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.025em] sm:text-5xl">
+              <h1 className="mt-3 max-w-2xl font-cormorant text-balance text-4xl font-medium leading-[1.06] tracking-[-0.02em] sm:text-6xl">
                 Ruang tinggal tenang, terang, dan bernapas mengikuti iklim tropis.
               </h1>
               <div className="mt-7 flex flex-wrap gap-3">

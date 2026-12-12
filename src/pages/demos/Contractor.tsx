@@ -102,7 +102,8 @@ export default function Contractor() {
       );
   }, []);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const floorFactor = simFloors === 2 ? 1.08 : 1;
   const ratePerSqm = Math.round(rates[simWork][simTier] * floorFactor);
   const estimatedTotal = ratePerSqm * simArea;
@@ -178,72 +179,70 @@ export default function Contractor() {
       </header>
 
       <main>
-        {/* Industrial Blueprint Hero + Specification Ledger */}
-        <section id="utama" className="border-b-2 border-[#14181D] bg-[#14181D] text-white">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-              <div className="flex flex-col justify-between lg:col-span-7">
-                <div>
-                  <span className="inline-block rounded-sm bg-[#F5B700] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181D]">
-                    Kontraktor Sipil & Renovasi
-                  </span>
-                  <h1 className="mt-5 font-archivo text-balance text-3xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-5xl">
-                    Pembangunan terukur, jadwal jelas, dan RAB terbuka.
-                  </h1>
-                  <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-white/75">
-                    Melayani pembangunan rumah tinggal, renovasi ruko, dan pekerjaan sipil dengan pengawasan lapangan serta laporan mingguan.
-                  </p>
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <a
-                      href="#simulasi"
-                      className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-md bg-[#F5B700] px-6 text-sm font-extrabold text-[#14181D] transition-base hover:bg-[#e0a800]"
-                    >
-                      <Calculator className="size-4" aria-hidden="true" />
-                      Hitung RAB Awal
-                    </a>
-                    <a
-                      href="#hasil"
-                      className="inline-flex min-h-12 items-center whitespace-nowrap rounded-md border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:bg-white/10"
-                    >
-                      Lihat Pekerjaan
-                    </a>
-                  </div>
-                </div>
-
-                <dl className="mt-8 grid grid-cols-3 border-t border-white/15 pt-5 text-xs">
-                  <div className="pr-3">
-                    <dt className="font-bold uppercase tracking-wider text-[#F5B700]">Garansi</dt>
-                    <dd className="mt-1 text-white/85">Pemeliharaan struktur & kebocoran</dd>
-                  </div>
-                  <div className="border-l border-white/15 px-3">
-                    <dt className="font-bold uppercase tracking-wider text-[#F5B700]">Kontrak RAB</dt>
-                    <dd className="mt-1 text-white/85">Spesifikasi material tertulis</dd>
-                  </div>
-                  <div className="border-l border-white/15 pl-3">
-                    <dt className="font-bold uppercase tracking-wider text-[#F5B700]">Pelaporan</dt>
-                    <dd className="mt-1 text-white/85">Foto & progres tiap minggu</dd>
-                  </div>
-                </dl>
+        {/* Architectural Light Full-Viewport 48/52 Split Hero (Distinct from Dark AlatBerat) */}
+        <section
+          id="utama"
+          className={`grid w-full border-b-2 border-[#14181D] bg-[#F7F8FA] text-[#14181D] lg:grid-cols-[0.95fr_1.05fr] ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:border-r-2 lg:border-[#14181D] lg:px-14 lg:py-14">
+            <div>
+              <span className="inline-block border border-[#14181D] bg-[#F5B700] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181D]">
+                Demo Konsep · Kontraktor Sipil &amp; Renovasi
+              </span>
+              <h1 className="mt-5 font-archivo text-balance text-4xl font-extrabold uppercase leading-[1.03] tracking-tight text-[#14181D] sm:text-5xl xl:text-[3.5rem]">
+                Pembangunan Terukur, Jadwal Jelas, RAB Terbuka.
+              </h1>
+              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#4B5563]">
+                Pembangunan rumah tinggal, renovasi ruko, dan pekerjaan sipil dengan pengawasan lapangan serta laporan mingguan.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="#simulasi"
+                  className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-sm bg-[#14181D] px-6 text-sm font-extrabold text-[#F5B700] transition-base hover:bg-[#262d36]"
+                >
+                  <Calculator className="size-4" aria-hidden="true" />
+                  Hitung RAB Awal
+                </a>
+                <a
+                  href="#hasil"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm border-2 border-[#14181D] bg-white px-6 text-sm font-bold text-[#14181D] transition-base hover:bg-[#14181D] hover:text-white"
+                >
+                  Lihat Pekerjaan
+                </a>
               </div>
+            </div>
 
-              <div className="flex flex-col gap-3 lg:col-span-5">
-                <div className="overflow-hidden rounded-md border border-white/15">
-                  <img
-                    src="/images/demos/contractor/hero.webp"
-                    alt="Tim konstruksi Pilar Karya mengerjakan proyek bangunan dua lantai"
-                    width={1376}
-                    height={768}
-                    loading="eager"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-md border border-white/15 bg-white/5 px-4 py-3 text-xs">
-                  <div className="flex items-center gap-2 text-white/90">
-                    <ShieldCheck className="size-4 shrink-0 text-[#F5B700]" aria-hidden="true" />
-                    <span>Termin pembayaran bertahap sesuai progres lapangan</span>
-                  </div>
-                </div>
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t-2 border-[#14181D]/15 pt-5 text-xs">
+              <div>
+                <dt className="font-extrabold uppercase tracking-wider text-[#14181D]">Garansi</dt>
+                <dd className="mt-1 text-[#4B5563]">Struktur &amp; kebocoran</dd>
               </div>
+              <div className="border-l border-[#14181D]/15 pl-3">
+                <dt className="font-extrabold uppercase tracking-wider text-[#14181D]">Kontrak RAB</dt>
+                <dd className="mt-1 text-[#4B5563]">Spesifikasi tertulis</dd>
+              </div>
+              <div className="border-l border-[#14181D]/15 pl-3">
+                <dt className="font-extrabold uppercase tracking-wider text-[#14181D]">Pelaporan</dt>
+                <dd className="mt-1 text-[#4B5563]">Progres tiap minggu</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="relative flex min-h-[340px] flex-col bg-[#14181D] lg:min-h-full">
+            <img
+              src="/images/demos/contractor/hero.webp"
+              alt="Tim konstruksi Pilar Karya mengerjakan proyek bangunan dua lantai"
+              width={1376}
+              height={768}
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full flex-1 object-cover object-center"
+            />
+            <div className="flex items-center gap-2.5 border-t-2 border-[#14181D] bg-[#14181D] px-6 py-3.5 text-xs font-medium text-white/90">
+              <ShieldCheck className="size-4 shrink-0 text-[#F5B700]" aria-hidden="true" />
+              <span>Termin pembayaran bertahap sesuai progres lapangan</span>
             </div>
           </div>
         </section>

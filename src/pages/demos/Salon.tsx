@@ -121,7 +121,8 @@ export default function SalonDemo() {
     document.title = 'Atelier Rapi | Demo Barbershop, Salon & Beauty Studio | Web by Aga';
   }, []);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const visible = treatments.filter((t) => t.tab === tab);
   const selected = visible.filter((t) => pickedIds.includes(t.id));
   const activeList = selected.length > 0 ? selected : [visible[0]!];
@@ -158,19 +159,17 @@ export default function SalonDemo() {
   )} (${totalMins} menit)`;
 
   return (
-    <div className="min-h-[100dvh] overflow-x-clip bg-[#151916] font-sans text-[#F2F4F0]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#111011] font-sans text-[#F3EFEA]">
       <DemoBar title="Atelier Rapi (Barbershop, Salon & Beauty Studio)" />
 
-      <header className={`sticky ${headerTop} z-40 border-b border-[#27302A] bg-[#151916]/95 backdrop-blur-md`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <a href="#utama" className="inline-flex items-center gap-2.5 font-archivo text-lg font-bold tracking-tight text-white">
-            <span className="grid size-9 place-items-center rounded-md bg-[#D97C54] text-[#151916]">
-              <Scissors className="size-5" aria-hidden="true" />
-            </span>
+      <header className={`sticky ${headerTop} z-40 border-b border-white/10 bg-[#111011]/95 backdrop-blur-md`}>
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">
+          <a href="#utama" className="inline-flex items-center gap-2.5 font-cormorant text-2xl font-medium tracking-wide text-white">
+            <Scissors className="size-4 text-[#D8A48F]" aria-hidden="true" />
             <span>Atelier Rapi</span>
           </a>
 
-          <nav aria-label="Navigasi Atelier Rapi" className="hidden items-center gap-7 text-sm font-semibold text-[#A7B2AA] md:flex">
+          <nav aria-label="Navigasi Atelier Rapi" className="hidden items-center gap-7 text-sm font-medium text-[#BDB4AC] md:flex">
             <a href="#menu" className="transition-base hover:text-white">
               Menu Perawatan
             </a>
@@ -181,7 +180,7 @@ export default function SalonDemo() {
 
           <a
             href="#reservasi"
-            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-md bg-[#D97C54] px-4 text-xs font-extrabold text-[#151916] transition-base hover:bg-[#E7916B] active:scale-[0.98]"
+            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap bg-[#D8A48F] px-5 text-xs font-bold uppercase tracking-wider text-[#111011] transition-base hover:bg-[#E5B8A5] active:scale-[0.98]"
           >
             Reservasi Kursi
           </a>
@@ -189,42 +188,67 @@ export default function SalonDemo() {
       </header>
 
       <main>
-        {/* Asymmetric Split Hero */}
-        <section id="utama" className="border-b border-[#27302A]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-10 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:py-16">
-            <div>
-              <h1 className="font-archivo text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
-                Barbershop, Salon &amp; Beauty Studio Terjadwal.
+        {/* Editorial Reversed Full-Viewport Portrait Split (High-Fashion Salon Aesthetic) */}
+        <section
+          id="utama"
+          className={`grid w-full border-b border-white/10 bg-[#111011] lg:grid-cols-2 ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="relative min-h-[340px] bg-[#1A181A] lg:min-h-full">
+            <img
+              src="/images/demos/salon/hero.webp"
+              alt="Interior studio pangkas rambut dan salon modern Atelier Rapi dengan kursi kerja tertata"
+              width={1344}
+              height={756}
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+
+          <div className="flex flex-col justify-between px-6 py-12 sm:px-12 lg:px-20 lg:py-16">
+            <div className="my-auto py-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D8A48F]">
+                Demo Konsep · Barbershop · Hair Salon · Beauty
+              </p>
+              <h1 className="font-cormorant mt-5 text-balance text-5xl font-medium leading-[1.06] text-white sm:text-6xl xl:text-[4.25rem]">
+                Grooming &amp; Salon <span className="inline-block pb-1 italic text-[#D8A48F]">Terjadwal.</span>
               </h1>
-              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#A7B2AA]">
-                Pilih treatment dan stylist favorit Anda, lihat tarif dan durasi di awal, lalu kunci jam kedatangan lewat WhatsApp.
+              <p className="mt-5 max-w-[44ch] text-sm leading-relaxed text-[#BDB4AC] sm:text-base">
+                Pilih perawatan dan stylist favorit Anda, lihat durasi serta tarif sejak awal, lalu kunci kursi langsung via WhatsApp.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#menu"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-md bg-[#D97C54] px-6 text-sm font-extrabold text-[#151916] transition-base hover:bg-[#E7916B] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap bg-[#D8A48F] px-7 text-xs font-bold uppercase tracking-[0.14em] text-[#111011] transition-base hover:bg-[#E5B8A5] active:scale-[0.98]"
                 >
                   Reservasi Kursi
                 </a>
                 <a
-                  href="#menu"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-md border border-[#354139] bg-[#1E241F] px-6 text-sm font-semibold text-white transition-base hover:border-[#D97C54] active:scale-[0.98]"
+                  href="#reservasi"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap border border-white/25 px-7 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-base hover:border-[#D8A48F] active:scale-[0.98]"
                 >
-                  Daftar Harga
+                  Cek Jam Tersedia
                 </a>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-md border border-[#2C362F] bg-[#1E241F]">
-              <img
-                src="/images/demos/salon/hero.webp"
-                alt="Interior studio pangkas rambut dan salon modern Atelier Rapi dengan kursi kerja tertata"
-                width={1344}
-                height={756}
-                loading="eager"
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+              {studioTabs.map((item) => (
+                <a
+                  key={item.id}
+                  href="#menu"
+                  onClick={() => handleTab(item.id)}
+                  className="group text-left"
+                >
+                  <span className="block font-cormorant text-xl font-medium text-white transition-base group-hover:text-[#D8A48F]">
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] text-[#9A918A]">Lihat tarif &rarr;</span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -253,8 +277,8 @@ export default function SalonDemo() {
                     onClick={() => handleTab(item.id)}
                     className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md px-5 text-sm font-bold transition-base active:scale-[0.98] ${
                       active
-                        ? 'bg-[#D97C54] text-[#151916]'
-                        : 'border border-[#2F3A33] bg-[#1E241F] text-[#DDE3DD] hover:border-[#D97C54]'
+                        ? 'bg-[#D8A48F] text-[#111011]'
+                        : 'border border-[#2F3A33] bg-[#1A181A] text-[#DDE3DD] hover:border-[#D8A48F]'
                     }`}
                   >
                     {item.id === 'beauty' ? (
@@ -280,25 +304,25 @@ export default function SalonDemo() {
                       aria-pressed={active}
                       className={`w-full rounded-md border p-5 text-left transition-base ${
                         active
-                          ? 'border-[#D97C54] bg-[#222923]'
-                          : 'border-[#27302A] bg-[#1B201C] hover:border-[#49574E]'
+                          ? 'border-[#D8A48F] bg-[#231F23]'
+                          : 'border-[#27302A] bg-[#1A181A] hover:border-[#49574E]'
                       }`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="inline-flex items-center gap-2 font-archivo text-lg font-bold text-white">
                           <CheckCircle
-                            className={`size-5 shrink-0 ${active ? 'text-[#D97C54]' : 'text-[#556359]'}`}
+                            className={`size-5 shrink-0 ${active ? 'text-[#D8A48F]' : 'text-[#556359]'}`}
                             aria-hidden="true"
                           />
                           {item.name}
                         </span>
-                        <span className="text-base font-bold text-[#D97C54] tabular-nums">
+                        <span className="text-base font-bold text-[#D8A48F] tabular-nums">
                           {formatRupiah(item.price)}
                         </span>
                       </div>
                       <p className="mt-2 text-sm leading-relaxed text-[#A7B2AA]">{item.note}</p>
                       <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#CFD8D1]">
-                        <Clock className="size-4 text-[#D97C54]" aria-hidden="true" />
+                        <Clock className="size-4 text-[#D8A48F]" aria-hidden="true" />
                         Durasi {item.mins} menit
                       </p>
                     </button>
@@ -310,10 +334,10 @@ export default function SalonDemo() {
                 id="reservasi"
                 onSubmit={handleValidate}
                 noValidate
-                className="rounded-md border border-[#2C362F] bg-[#1B201C] p-6 sm:p-7"
+                className="rounded-md border border-[#2C362F] bg-[#1A181A] p-6 sm:p-7"
               >
                 <h3 className="flex items-center gap-2 font-archivo text-xl font-bold text-white">
-                  <CalendarCheck className="size-5 text-[#D97C54]" aria-hidden="true" />
+                  <CalendarCheck className="size-5 text-[#D8A48F]" aria-hidden="true" />
                   Detail Reservasi Studio
                 </h3>
 
@@ -328,7 +352,7 @@ export default function SalonDemo() {
                         type="date"
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="mt-1.5 w-full rounded-md border border-[#354139] bg-[#151916] px-3 py-2.5 text-sm text-white"
+                        className="mt-1.5 w-full rounded-md border border-[#354139] bg-[#111011] px-3 py-2.5 text-sm text-white"
                       />
                     </div>
                     <div>
@@ -339,7 +363,7 @@ export default function SalonDemo() {
                         id="sl-stylist"
                         value={stylist}
                         onChange={(e) => setStylist(e.target.value)}
-                        className="mt-1.5 w-full rounded-md border border-[#354139] bg-[#151916] px-3 py-2.5 text-sm text-white"
+                        className="mt-1.5 w-full rounded-md border border-[#354139] bg-[#111011] px-3 py-2.5 text-sm text-white"
                       >
                         {stylists.map((s) => (
                           <option key={s} value={s}>
@@ -362,8 +386,8 @@ export default function SalonDemo() {
                             onClick={() => setSlot(t)}
                             className={`min-h-10 rounded-md border text-xs font-bold tabular-nums transition-base ${
                               active
-                                ? 'border-[#D97C54] bg-[#D97C54] text-[#151916]'
-                                : 'border-[#354139] bg-[#151916] text-[#DDE3DD] hover:border-[#D97C54]'
+                                ? 'border-[#D8A48F] bg-[#D8A48F] text-[#111011]'
+                                : 'border-[#354139] bg-[#111011] text-[#DDE3DD] hover:border-[#D8A48F]'
                             }`}
                           >
                             {t}
@@ -386,7 +410,7 @@ export default function SalonDemo() {
                         setOk(false);
                       }}
                       placeholder="Contoh: Dimas / Sinta"
-                      className="mt-1.5 w-full rounded-md border border-[#354139] bg-[#151916] px-3.5 py-2.5 text-sm text-white placeholder:text-[#7E8C82]"
+                      className="mt-1.5 w-full rounded-md border border-[#354139] bg-[#111011] px-3.5 py-2.5 text-sm text-white placeholder:text-[#7E8C82]"
                     />
                   </div>
 
@@ -407,7 +431,7 @@ export default function SalonDemo() {
                     <span className="text-xs text-[#A7B2AA]">
                       {activeList.length} treatment · {totalMins} menit
                     </span>
-                    <span className="font-archivo text-2xl font-extrabold text-[#D97C54] tabular-nums">
+                    <span className="font-archivo text-2xl font-extrabold text-[#D8A48F] tabular-nums">
                       {formatRupiah(total)}
                     </span>
                   </div>
@@ -415,14 +439,14 @@ export default function SalonDemo() {
                   <div className="flex flex-wrap gap-2.5">
                     <button
                       type="submit"
-                      className="inline-flex min-h-11 items-center justify-center rounded-md border border-[#354139] bg-[#151916] px-4 text-xs font-bold text-white hover:border-[#D97C54] active:scale-[0.98]"
+                      className="inline-flex min-h-11 items-center justify-center rounded-md border border-[#354139] bg-[#111011] px-4 text-xs font-bold text-white hover:border-[#D8A48F] active:scale-[0.98]"
                     >
                       Cek Data
                     </button>
                     <WhatsAppLink
                       previewOnEmpty
                       message={waMessage}
-                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#D97C54] px-5 text-xs font-extrabold text-[#151916] transition-base hover:bg-[#E7916B] active:scale-[0.98]"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#D8A48F] px-5 text-xs font-extrabold text-[#111011] transition-base hover:bg-[#E5B8A5] active:scale-[0.98]"
                     >
                       <WhatsappLogo className="size-4" aria-hidden="true" />
                       Reservasi Kursi
@@ -438,7 +462,7 @@ export default function SalonDemo() {
       <footer className="border-t border-[#27302A] bg-[#101311] py-8 text-xs text-[#A7B2AA]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="inline-flex items-center gap-1.5 font-semibold text-white">
-            <MapPin className="size-4 text-[#D97C54]" aria-hidden="true" />
+            <MapPin className="size-4 text-[#D8A48F]" aria-hidden="true" />
             Atelier Rapi · Buka Selasa - Minggu 10.00 - 20.30 WIB
           </p>
           <p>Contoh konsep website barbershop, salon &amp; beauty studio oleh Web by Aga.</p>

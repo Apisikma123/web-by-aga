@@ -188,7 +188,8 @@ export default function ServisDemo() {
     document.title = 'LokaServis Teknik | Demo Teknisi Panggilan, AC, Pompa, Elektronik & Las | Web by Aga';
   }, []);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const visibleItems = techItems.filter((item) => item.group === group);
   const currentItem =
     visibleItems.find((item) => item.id === selectedId) ?? visibleItems[0] ?? techItems[0]!;
@@ -253,43 +254,66 @@ export default function ServisDemo() {
       </header>
 
       <main>
-        {/* Asymmetric Split Hero */}
-        <section id="utama" className="border-b border-[#D9E4DE] bg-[#F6F8F6]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-10 sm:px-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14 lg:py-16">
+        {/* Full-Viewport Edge-to-Edge 50/50 Dispatch Split Hero */}
+        <section
+          id="utama"
+          className={`grid w-full border-b border-[#D9E4DE] bg-[#F6F8F6] lg:grid-cols-2 ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <div className="flex flex-col justify-between px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
             <div>
-              <h1 className="font-display text-balance text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0E241E] sm:text-5xl">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#14533C]">
+                Demo Konsep · Layanan Teknisi Panggilan Area Kota
+              </p>
+              <h1 className="font-display mt-5 max-w-xl text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#0E241E] sm:text-5xl xl:text-[3.5rem]">
                 Teknisi Panggilan AC, Pompa, Elektronik &amp; Las.
               </h1>
-              <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-[#3D524B]">
-                Pilih jenis perbaikan, cek estimasi biaya dan wilayah layanan, lalu kirim jadwal kunjungan langsung ke WhatsApp teknisi.
+              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#3D524B]">
+                Pilih jenis perbaikan, cek estimasi tarif di depan, lalu jadwalkan kedatangan teknisi ke lokasi via WhatsApp.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#tarif"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-[#14533C] px-7 text-sm font-bold text-white transition-base hover:bg-[#0E3D2C] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-xl bg-[#14533C] px-7 text-sm font-bold text-white transition-base hover:bg-[#0E3D2C] active:scale-[0.98]"
                 >
-                  Panggil Teknisi
+                  Hitung Estimasi &amp; Panggil
                 </a>
                 <a
                   href="#standar"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-[#BDD0C6] bg-white px-6 text-sm font-semibold text-[#0E241E] transition-base hover:border-[#14533C] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-xl border border-[#BDD0C6] bg-white px-6 text-sm font-semibold text-[#0E241E] transition-base hover:border-[#14533C] active:scale-[0.98]"
                 >
                   Standar Kerja
                 </a>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#D9E4DE] bg-[#E8F0EC] shadow-soft">
-              <img
-                src="/images/demos/servis/hero.webp"
-                alt="Teknisi LokaServis Teknik memeriksa unit AC split di ruang tamu rumah"
-                width={1344}
-                height={756}
-                loading="eager"
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#D9E4DE] pt-6 sm:grid-cols-4">
+              {techGroups.map(({ id, label, Icon }) => (
+                <a
+                  key={id}
+                  href="#tarif"
+                  onClick={() => handleGroupChange(id)}
+                  className="flex flex-col gap-1.5 rounded-xl border border-[#D9E4DE] bg-white p-3 text-left transition-base hover:border-[#14533C]"
+                >
+                  <Icon className="size-4 text-[#14533C]" aria-hidden="true" />
+                  <span className="text-xs font-bold leading-snug text-[#0E241E]">{label}</span>
+                </a>
+              ))}
             </div>
+          </div>
+
+          <div className="relative min-h-[320px] bg-[#E8F0EC] lg:min-h-full">
+            <img
+              src="/images/demos/servis/hero.webp"
+              alt="Teknisi LokaServis Teknik memeriksa unit AC split di ruang tamu rumah"
+              width={1344}
+              height={756}
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center"
+            />
           </div>
         </section>
 

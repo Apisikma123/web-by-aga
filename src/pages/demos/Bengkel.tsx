@@ -137,7 +137,8 @@ export default function BengkelDemo() {
     document.title = 'Garasi Presisi | Demo Bengkel Motor, Mobil & Detailing | Web by Aga';
   }, []);
 
-  const headerTop = searchParams.get('shot') === '1' ? 'top-0' : 'top-12';
+  const isShot = searchParams.get('shot') === '1';
+  const headerTop = isShot ? 'top-0' : 'top-12';
   const itemsInMode = workshopMenu.filter((item) => item.mode === mode);
   const pickedItems = itemsInMode.filter((item) => selectedIds.includes(item.id));
   const activeSelection = pickedItems.length > 0 ? pickedItems : [itemsInMode[0]!];
@@ -213,42 +214,69 @@ export default function BengkelDemo() {
       </header>
 
       <main>
-        {/* Asymmetric Split Industrial Hero */}
-        <section id="utama" className="border-b border-[#242D37]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-10 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:py-16">
-            <div>
-              <h1 className="font-archivo text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+        {/* Full-Bleed Dark Motorsport Garage Hero (100dvh PC) */}
+        <section
+          id="utama"
+          className={`relative isolate flex w-full flex-col justify-between overflow-hidden border-b border-[#242D37] bg-[#0B0D10] ${
+            isShot ? 'min-h-[calc(100dvh-4rem)]' : 'min-h-[calc(100dvh-7rem)]'
+          }`}
+        >
+          <img
+            src="/images/demos/bengkel/hero.webp"
+            alt="Mekanik memeriksa mesin mobil di bengkel Garasi Presisi yang bersih dan tertata"
+            width={1344}
+            height={756}
+            loading="eager"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#0B0D10]/94 via-[#0B0D10]/74 to-[#0B0D10]/32"
+          />
+
+          <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-4 py-14 sm:px-8 lg:py-20">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F27441]">
+                Demo Konsep · Servis Motor · Mobil · Auto Detailing
+              </p>
+              <h1 className="font-archivo mt-4 text-balance text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Bengkel Motor, Mobil &amp; Auto Detailing.
               </h1>
-              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#A4B0BE]">
-                Pilih pekerjaan yang dibutuhkan, lihat estimasi biaya dan durasi sebelum datang, lalu kunci slot bay bengkel lewat WhatsApp.
+              <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#CBD5E1]">
+                Pilih pekerjaan, cek estimasi biaya dan durasi pengerjaan di depan, lalu kunci slot bay bengkel lewat WhatsApp.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#servis"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-[#F27441] px-6 text-sm font-extrabold text-[#11151A] transition-base hover:bg-[#FF8857] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm bg-[#F27441] px-7 text-sm font-extrabold text-[#0B0D10] transition-base hover:bg-[#FF8857] active:scale-[0.98]"
                 >
-                  Booking Servis
+                  Pilih Servis &amp; Booking Bay
                 </a>
                 <a
                   href="#standar"
-                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg border border-[#344150] bg-[#181E25] px-6 text-sm font-semibold text-white transition-base hover:border-[#F27441] active:scale-[0.98]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm border border-white/25 bg-[#0B0D10]/65 px-6 text-sm font-semibold text-white transition-base hover:border-[#F27441] active:scale-[0.98]"
                 >
                   Standar Pengerjaan
                 </a>
               </div>
             </div>
+          </div>
 
-            <div className="overflow-hidden rounded-lg border border-[#28323D] bg-[#181E25]">
-              <img
-                src="/images/demos/bengkel/hero.webp"
-                alt="Mekanik memeriksa mesin mobil di bengkel Garasi Presisi yang bersih dan tertata"
-                width={1344}
-                height={756}
-                loading="eager"
-                className="aspect-[16/10] w-full object-cover"
-              />
+          <div className="relative z-10 border-t border-white/12 bg-[#0B0D10]/82 backdrop-blur-md">
+            <div className="mx-auto grid max-w-[1400px] divide-y divide-white/10 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
+              {vehicleTabs.map((tab) => (
+                <a
+                  key={tab.id}
+                  href="#servis"
+                  onClick={() => handleModeChange(tab.id)}
+                  className="flex items-center justify-between py-4 text-sm font-bold text-white transition-base hover:text-[#F27441] sm:px-6 sm:first:pl-0 sm:last:pr-0"
+                >
+                  <span>{tab.label}</span>
+                  <span className="font-mono text-xs text-[#F27441]">Lihat Paket &rarr;</span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
