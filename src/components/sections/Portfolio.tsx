@@ -157,7 +157,7 @@ export function Portfolio() {
                   <span className="font-semibold text-[#e7c37e]">{activeSector.label}:</span> {activeSector.examples}.
                 </>
               ) : (
-                'Mencakup demo logistik/cargo, rental alat berat, katalog supplier teknik & safety B2B, kontraktor, teknisi panggilan, cleaning, interior, hingga UMKM.'
+                'Mencakup demo teknisi & tukang panggilan, cleaning komersial, kontraktor & bengkel las, rental alat berat & scaffolding, katalog supplier teknik, hingga UMKM.'
               )}
             </p>
             <WhatsAppLink
