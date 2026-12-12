@@ -225,12 +225,17 @@ export function Hero() {
       let cursor = 0;
       const pumpQueue = () => {
         if (!alive || cursor >= loadOrder.length) return;
-        const batch = Math.min(cursor + 6, loadOrder.length);
+        // Skip heavy background frame queue while user scrolled past hero so showcase/project images load first.
+        if (window.scrollY > window.innerHeight * 2.2) {
+          pumpTimer = window.setTimeout(pumpQueue, 350);
+          return;
+        }
+        const batch = Math.min(cursor + 3, loadOrder.length);
         for (; cursor < batch; cursor++) {
           loadSingle(loadOrder[cursor]!);
         }
         if (cursor < loadOrder.length) {
-          pumpTimer = window.setTimeout(pumpQueue, 24);
+          pumpTimer = window.setTimeout(pumpQueue, 40);
         }
       };
       pumpQueue();

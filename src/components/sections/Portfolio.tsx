@@ -23,7 +23,7 @@ const packageById = new Map(pricingPackages.map((p) => [p.id, p]));
 function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   const pkg = packageById.get(item.packageId);
   const bundle = pkg ? getStandardBundle(pkg.id) : null;
-  const eager = idx < 3;
+  const eager = idx < 2;
 
   return (
     <article

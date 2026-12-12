@@ -34,7 +34,7 @@ export function BrowserFrame({ src, alt, className = '', eager = false }: FrameP
         width={1440}
         height={900}
         loading={eager ? 'eager' : 'lazy'}
-        decoding={eager ? 'sync' : 'async'}
+        decoding="async"
         className="aspect-[16/10] w-full object-cover object-top"
       />
     </div>
@@ -78,7 +78,7 @@ export function PhoneFrame({ src, alt, className = '', eager = false }: FramePro
             width={320}
             height={692}
             loading={eager ? 'eager' : 'lazy'}
-            decoding={eager ? 'sync' : 'async'}
+            decoding="async"
             className="aspect-[390/844] w-full object-cover object-top"
           />
 

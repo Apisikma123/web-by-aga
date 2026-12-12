@@ -95,8 +95,9 @@ export function RealProjects() {
                         alt={`Tampilan proyek klien ${item.title}`}
                         width={1200}
                         height={750}
-                        loading="eager"
-                        decoding="sync"
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        fetchPriority={idx === 0 ? 'high' : 'auto'}
                         className="h-full w-full object-cover object-top transition-base duration-500 group-hover:scale-[1.02]"
                       />
                     </div>
