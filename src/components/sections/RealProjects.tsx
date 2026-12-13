@@ -38,7 +38,7 @@ export function RealProjects() {
           <div
             role="tablist"
             aria-label="Filter kategori proyek klien"
-            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:overflow-visible"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:justify-end lg:overflow-visible"
           >
             {tabs.map((tab) => {
               const selected = active === tab;

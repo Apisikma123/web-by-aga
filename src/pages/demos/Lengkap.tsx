@@ -99,7 +99,7 @@ export default function LengkapDemo() {
   }\nProduk diminati: ${need}\nEstimasi kebutuhan: ${volume}\nMohon kirim daftar harga grosir dan informasi pengiriman.`;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] font-sans text-[#192030]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#FAF8F4] font-sans text-[#192030]">
       <DemoBar title="PT. Gulali Marpaung (Paket Digital Lengkap)" />
 
       {/* Heritage Agro-Industrial Header */}
@@ -173,17 +173,17 @@ export default function LengkapDemo() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09101E]/90 via-transparent to-transparent"
             />
-            <dl className="absolute inset-x-0 bottom-0 grid grid-cols-3 gap-4 border-t border-white/15 bg-[#09101E]/80 px-5 py-3.5 text-xs backdrop-blur-md">
-              <div>
-                <dt className="text-[#9AA5BA]">Kadar Nira</dt>
+            <dl className="absolute inset-x-0 bottom-0 grid grid-cols-3 gap-2 border-t border-white/15 bg-[#09101E]/85 px-3 py-3 text-[11px] backdrop-blur-md sm:gap-4 sm:px-5 sm:py-3.5 sm:text-xs">
+              <div className="min-w-0">
+                <dt className="truncate text-[#9AA5BA]">Kadar Nira</dt>
                 <dd className="mt-0.5 font-bold text-[#E7C37E]">Brix 70% Murni</dd>
               </div>
-              <div className="border-l border-white/15 pl-4">
-                <dt className="text-[#9AA5BA]">Legalitas Sampel</dt>
+              <div className="min-w-0 border-l border-white/15 pl-2.5 sm:pl-4">
+                <dt className="truncate text-[#9AA5BA]">Legalitas Sampel</dt>
                 <dd className="mt-0.5 font-bold text-white">NIB · Halal · PIRT</dd>
               </div>
-              <div className="border-l border-white/15 pl-4">
-                <dt className="text-[#9AA5BA]">Pengiriman</dt>
+              <div className="min-w-0 border-l border-white/15 pl-2.5 sm:pl-4">
+                <dt className="truncate text-[#9AA5BA]">Pengiriman</dt>
                 <dd className="mt-0.5 font-bold text-white">Nasional &amp; Kargo</dd>
               </div>
             </dl>

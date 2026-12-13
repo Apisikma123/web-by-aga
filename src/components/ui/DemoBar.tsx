@@ -172,27 +172,29 @@ export function DemoBar({ title }: DemoBarProps) {
           role="dialog"
           aria-modal="true"
           aria-label={`Pratinjau iPhone untuk ${title}`}
-          className="fixed inset-x-0 bottom-0 top-12 z-40 flex flex-col items-center justify-center overflow-y-auto bg-[#071419]/92 px-4 py-6 backdrop-blur-xl"
+          className="fixed inset-x-0 bottom-0 top-12 z-40 flex flex-col items-center overflow-y-auto bg-[#071419]/92 px-4 py-6 backdrop-blur-xl"
         >
-          <div className="mb-3 flex w-full max-w-[390px] items-center justify-between text-xs text-white/80">
-            <span className="font-semibold text-white">Pratinjau Interaktif iPhone (390 x 844)</span>
-            <button
-              type="button"
-              onClick={() => setIphoneMode(false)}
-              className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20"
-            >
-              <X className="size-3.5" aria-hidden="true" />
-              Tutup
-            </button>
-          </div>
+          <div className="my-auto flex w-full flex-col items-center">
+            <div className="mb-3 flex w-full max-w-[390px] items-center justify-between gap-2 text-xs text-white/80">
+              <span className="truncate font-semibold text-white">Pratinjau Interaktif iPhone (390 x 844)</span>
+              <button
+                type="button"
+                onClick={() => setIphoneMode(false)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20"
+              >
+                <X className="size-3.5" aria-hidden="true" />
+                Tutup
+              </button>
+            </div>
 
-          <IPhoneDeviceShell>
-            <iframe
-              src={`${pathname}?shot=1`}
-              title={`Simulasi iPhone ${title}`}
-              className="h-full w-full border-0 bg-white"
-            />
-          </IPhoneDeviceShell>
+            <IPhoneDeviceShell>
+              <iframe
+                src={`${pathname}?shot=1`}
+                title={`Simulasi iPhone ${title}`}
+                className="h-full w-full border-0 bg-white"
+              />
+            </IPhoneDeviceShell>
+          </div>
         </div>
       )}
     </>

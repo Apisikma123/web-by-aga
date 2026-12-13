@@ -196,7 +196,7 @@ export default function Interior() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F4] font-manrope text-[#182924]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F4F6F4] font-manrope text-[#182924]">
       <DemoBar title="Ruang Teduh Studio (Arsitektur & Interior)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#182924]/12 bg-[#F4F6F4]/95 backdrop-blur-sm`}>
@@ -289,7 +289,7 @@ export default function Interior() {
               </div>
             </div>
 
-            <dl className="grid grid-cols-3 gap-4 border-t border-white/20 pt-5 text-xs text-white/80 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+            <dl className="grid grid-cols-1 gap-3 border-t border-white/20 pt-5 text-xs text-white/80 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
               <div className="flex items-start gap-2.5">
                 <Layers className="mt-0.5 hidden size-4 shrink-0 text-[#C8D8D1] sm:block" aria-hidden="true" />
                 <div>

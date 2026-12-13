@@ -166,7 +166,7 @@ export default function MenuQrDemo() {
       : `Halo Kedai Kopi Senja (Demo Menu QR), saya ingin pesan untuk ${table}.`;
 
   return (
-    <div className="min-h-screen bg-[#F7F3EC] font-manrope text-[#231A15]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F7F3EC] font-manrope text-[#231A15]">
       <DemoBar title="Kedai Kopi Senja (Menu Digital + QR)" />
 
       {/* Full-Viewport Specialty Roastery Cover Hero (100dvh PC) */}

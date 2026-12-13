@@ -111,7 +111,7 @@ export default function RentalDemo() {
     tab === 'armada' ? 'Unit MPV terawat siap lepas kunci atau dengan sopir' : 'Kamar bersih dengan akses 24 jam dan Wi-Fi cepat';
 
   return (
-    <div className="min-h-screen bg-[#F3F6F8] font-grotesk text-[#0E1E2B]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F3F6F8] font-grotesk text-[#0E1E2B]">
       <DemoBar title="Nusantara Rent & Stay (Kost & Rental)" />
 
       {/* Full-Bleed Live-Switching Stay & Fleet Hero (100dvh PC) */}

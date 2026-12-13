@@ -35,7 +35,7 @@ export function Faq() {
             </p>
           </div>
 
-          <div className="flex gap-5 lg:hidden" role="tablist" aria-label="Kategori FAQ mobile">
+          <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-1.5 lg:hidden" role="tablist" aria-label="Kategori FAQ mobile">
             <button
               type="button"
               role="tab"

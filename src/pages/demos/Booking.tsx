@@ -87,7 +87,7 @@ export default function BookingDemo() {
   )})\n- Jadwal: ${date} pukul ${slot} WIB\n- Dokter: ${doctor}`;
 
   return (
-    <div className="min-h-screen bg-[#F5F8FC] font-sans text-[#0F172A]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F5F8FC] font-sans text-[#0F172A]">
       <DemoBar title="Klinik Gigi Senyum Prima (Booking WhatsApp Lite)" />
 
       {/* Top Clinical Header */}
@@ -164,18 +164,18 @@ export default function BookingDemo() {
               </div>
             </div>
 
-            <dl className="grid grid-cols-3 gap-4 rounded-2xl border border-white/15 bg-white/95 p-5 text-[#0F172A] backdrop-blur-md lg:col-span-5">
+            <dl className="grid grid-cols-1 gap-3 rounded-2xl border border-white/15 bg-white/95 p-4 text-[#0F172A] backdrop-blur-md sm:grid-cols-3 sm:gap-4 sm:p-5 lg:col-span-5">
               <div>
                 <dt className="text-[11px] font-medium text-[#64748B]">Dokter Praktik</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0F172A]">2 Dokter Gigi</dd>
+                <dd className="mt-0.5 text-sm font-bold text-[#0F172A] sm:mt-1">2 Dokter Gigi</dd>
               </div>
-              <div className="border-l border-[#E2E8F0] pl-3">
+              <div className="border-t border-[#E2E8F0] pt-2.5 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
                 <dt className="text-[11px] font-medium text-[#64748B]">Ruang Tindakan</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0F172A]">Privat &amp; Steril</dd>
+                <dd className="mt-0.5 text-sm font-bold text-[#0F172A] sm:mt-1">Privat &amp; Steril</dd>
               </div>
-              <div className="border-l border-[#E2E8F0] pl-3">
+              <div className="border-t border-[#E2E8F0] pt-2.5 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
                 <dt className="text-[11px] font-medium text-[#64748B]">Konfirmasi</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0F5257]">Otomatis WA</dd>
+                <dd className="mt-0.5 text-sm font-bold text-[#0F5257] sm:mt-1">Otomatis WA</dd>
               </div>
             </dl>
           </div>

@@ -61,7 +61,7 @@ export function AddOns() {
           <div
             role="tablist"
             aria-label="Kelompok layanan tambahan opsional"
-            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:overflow-visible"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:justify-end lg:overflow-visible"
           >
             {addonTabs.map((t) => {
               const selected = activeGroup === t.id;

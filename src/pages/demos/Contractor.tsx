@@ -129,7 +129,7 @@ export default function Contractor() {
   }
 
   return (
-    <div className="min-h-screen bg-white font-sans text-[#14181D]">
+    <div className="min-h-screen overflow-x-clip bg-white font-sans text-[#14181D]">
       <DemoBar title="Pilar Karya Konstruksi (Kontraktor & Jasa Profesional)" />
 
       <header className={`sticky ${headerTop} z-40 border-b-2 border-[#14181D] bg-white`}>
@@ -381,7 +381,7 @@ export default function Contractor() {
                 Acuan {formatRupiah(ratePerSqm)}/m2 ({simWork}, {simFloors} lantai, kelas {simTier}).
               </p>
 
-              <dl className="mt-5 grid grid-cols-3 gap-2 border-y border-[#14181D]/12 py-4 text-xs">
+              <dl className="mt-5 grid grid-cols-1 gap-2.5 border-y border-[#14181D]/12 py-4 text-xs sm:grid-cols-3 sm:gap-2">
                 <div>
                   <dt className="text-[#4B5563]">Struktur (40%)</dt>
                   <dd className="mt-1 font-bold tabular-nums">{formatRupiah(Math.round(estimatedTotal * 0.4))}</dd>

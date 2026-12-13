@@ -179,7 +179,7 @@ export default function Photography() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090B] font-sans text-[#F4F3EF]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#09090B] font-sans text-[#F4F3EF]">
       <DemoBar title="Kala Frame (Fotografi & Videografi)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#27272A] bg-[#09090B]/95 backdrop-blur-sm`}>
@@ -451,14 +451,14 @@ export default function Photography() {
                 })}
               </div>
 
-              <div className="flex items-center justify-between gap-4 border-t border-[#27272A] pt-4 lg:border-t-0 lg:pt-0">
-                <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#27272A] pt-4 lg:border-t-0 lg:pt-0">
+                <div className="min-w-0">
                   <p className="text-xs text-[#A1A1AA]">Total Estimasi ({currentPkg.title})</p>
-                  <p className="font-grotesk text-2xl font-bold tabular-nums text-white">{formatRupiah(grandTotal)}</p>
+                  <p className="font-grotesk text-xl font-bold tabular-nums text-white sm:text-2xl">{formatRupiah(grandTotal)}</p>
                 </div>
                 <a
                   href="#booking"
-                  className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-[#E0A44B] px-5 text-xs font-bold text-[#09090B] transition-base hover:bg-[#ebb768]"
+                  className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#E0A44B] px-5 text-xs font-bold text-[#09090B] transition-base hover:bg-[#ebb768]"
                 >
                   Lanjut Booking
                 </a>

@@ -113,7 +113,7 @@ export function OverviewBento() {
               })}
             </div>
 
-            <IPhoneShowcase glow={activeScene.glow} className="w-[282px] sm:w-[304px]">
+            <IPhoneShowcase glow={activeScene.glow} className="w-[282px] max-w-full sm:w-[304px]">
               <div className="flex h-full flex-col justify-between bg-[#F5F6F8] p-3.5 text-[#16171A]">
                 {scene === 'portal' && (
                   <>

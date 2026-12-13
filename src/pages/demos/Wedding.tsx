@@ -133,7 +133,7 @@ export default function Wedding() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAF7] font-manrope text-[#253324]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F8FAF7] font-manrope text-[#253324]">
       <DemoBar title="Sekar Wedding Organizer (Wedding & Event)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#253324]/10 bg-[#F8FAF7]/95 backdrop-blur-sm`}>
@@ -382,11 +382,11 @@ export default function Wedding() {
             <h2 className="font-cormorant text-3xl font-medium tracking-tight sm:text-5xl">
               Pilihan Pendampingan Acara
             </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
               {packages.map((pkg) => (
-                <article key={pkg.name} className="flex flex-col rounded-3xl border border-[#253324]/12 bg-[#F8FAF7] p-6">
+                <article key={pkg.name} className="flex min-w-0 flex-col rounded-3xl border border-[#253324]/12 bg-[#F8FAF7] p-6">
                   <p className="text-xs font-semibold text-[#546452]">{pkg.capacity}</p>
-                  <h3 className="mt-2 font-cormorant text-3xl font-medium">{pkg.name}</h3>
+                  <h3 className="mt-2 font-cormorant text-2xl font-medium sm:text-3xl">{pkg.name}</h3>
                   <p className="mt-1 text-sm font-bold text-[#354B34]">{pkg.guide}</p>
                   <p className="mt-3 text-sm leading-relaxed text-[#546452]">{pkg.summary}</p>
                   <ul className="mt-6 space-y-2.5 border-t border-[#253324]/10 pt-5 text-sm">
