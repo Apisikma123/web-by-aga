@@ -47,7 +47,7 @@ export const faqs = [
   },
   {
     q: 'Bagaimana jika saya sudah memiliki logo sendiri?',
-    a: 'Website akan memakai logo milik Anda, dan bantuan merapikan file logo sederhana menjadi PNG transparan diberikan gratis selama memungkinkan. Favicon dari logo pelanggan sudah termasuk di Paket Digital Lengkap. Tidak ada potongan harga jika pelanggan membawa logo sendiri karena Logo Simple memang bonus gratis untuk semua paket.',
+    a: 'Website akan memakai logo milik Anda, dan bantuan merapikan file logo sederhana menjadi PNG transparan diberikan gratis selama memungkinkan. Favicon dari logo pelanggan sudah termasuk di Paket Digital Lengkap. Tidak ada potongan harga jika pelanggan membawa logo sendiri karena Logo Simple (paket dasar) maupun Logo Profesional Rp200.000 -> Rp0 (Digital Lengkap) merupakan bonus gratis paket.',
   },
   {
     q: 'Apakah website dapat terhubung ke WhatsApp?',

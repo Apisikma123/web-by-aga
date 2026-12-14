@@ -431,7 +431,7 @@ export const transparencyDetails = [
   },
   {
     title: 'Server terpisah & anti-duplikasi',
-    text: 'Custom Web Application memakai Server Pro cPanel terpisah Rp400.000/tahun. Fitur yang sudah termasuk paket utama (seperti Logo Simple di semua paket, Pin Maps + QR di Mini/Digital Lengkap, atau SEO Dasar di Digital Lengkap) tidak akan dijual ulang.',
+    text: 'Custom Web Application memakai Server Pro cPanel terpisah Rp400.000/tahun. Fitur yang sudah termasuk paket utama (seperti Logo Simple/Profesional, Pin Maps + QR di Mini/Digital Lengkap, atau SEO Dasar di Digital Lengkap) tidak akan dijual ulang.',
   },
 ] as const;
 
@@ -554,7 +554,7 @@ export const pricingPolicies = [
   'Konsultasi awal gratis melalui WhatsApp untuk menentukan paket yang tepat sebelum kesepakatan tertulis.',
   'DP 50% berlaku dari harga jasa pembuatan website saja (bukan 50% dari total siap online), setelah kebutuhan, ruang lingkup, harga & jadwal disepakati tertulis.',
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
-  'Logo Simple gratis untuk semua paket; jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
+  'Logo Simple gratis untuk paket dasar & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
   'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap. Revisi Minor Ekstra: Rp30.000 per putaran kumpulan perubahan kecil.',
   'Setelah pelunasan selesai, source code/file website diserahkan lengkap dengan garansi perbaikan bug teknis 14 hari kalender. Perpanjangan domain + pengelolaan DNS mulai tahun ke-2 adalah Rp60.000/tahun.',
 ] as const;
