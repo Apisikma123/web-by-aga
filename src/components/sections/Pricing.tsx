@@ -207,8 +207,17 @@ function PackageCard({
               </dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt>Logo Simple (semua paket)</dt>
-              <dd className={`shrink-0 whitespace-nowrap font-semibold ${featured ? 'text-lime' : 'text-forest'}`}>Gratis (Rp0)</dd>
+              <dt>{pkg.id === 'PKG_DIGITAL_LENGKAP' ? 'Logo Profesional' : 'Logo Simple (semua paket)'}</dt>
+              <dd className={`shrink-0 whitespace-nowrap font-semibold tabular-nums ${featured ? 'text-lime' : 'text-forest'}`}>
+                {pkg.id === 'PKG_DIGITAL_LENGKAP' ? (
+                  <>
+                    <del className="mr-1.5 text-white/60 decoration-white/70">Rp200.000</del>
+                    <span>Rp0</span>
+                  </>
+                ) : (
+                  'Gratis (Rp0)'
+                )}
+              </dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt>Hosting bawaan ({bundle.hosting?.name ?? 'Cloudflare Static'})</dt>
@@ -495,11 +504,12 @@ export function Pricing() {
               <p className="mt-1 leading-relaxed text-ink-muted">
                 Selisih <strong className="text-forest">Rp210.000</strong> bukan diskon atau gimmick: Anda mendapat{' '}
                 <strong>
-                  struktur multi-bagian &amp; galeri proyek, Pin Google Maps + QR Code Usaha, Setup SEO Teknis,
-                  pendaftaran Google Search Console, Favicon, pratinjau share Open Graph, dan +2 revisi minor gratis
-                  (total 4x vs 2x di paket Entry &amp; Medium)
+                  struktur multi-bagian &amp; galeri proyek, Pin Google Maps + QR Code Usaha, Logo Profesional (
+                  <del className="opacity-65">Rp200.000</del> jadi Rp0), Setup SEO Teknis, pendaftaran Google Search
+                  Console, Favicon, pratinjau share Open Graph, dan +2 revisi minor gratis (total 4x vs 2x di paket
+                  Entry &amp; Medium)
                 </strong>
-                . <em>(Logo Simple gratis sudah termasuk di seluruh paket website.)</em>
+                . <em>(Paket lain tetap mendapat Logo Simple gratis.)</em>
               </p>
             </div>
             <button

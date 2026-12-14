@@ -187,12 +187,12 @@ export const pricingPackages: readonly PricingPackage[] = [
     summary:
       'Total siap online Rp700.000: jasa Rp660.000 (DP 50% jasa Rp330.000) + domain .my.id & pengaturan awal Rp40.000.',
     benefit:
-      'Selisih Rp210.000 dari Profil Usaha (Rp490.000) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, SEO teknis dasar, Search Console, Favicon, Open Graph & 4x revisi minor (total 4x vs 2x).',
+      'Selisih Rp210.000 dari Profil Usaha (Rp490.000) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, SEO teknis dasar, Search Console, Favicon, Open Graph, Logo Profesional (Rp200.000 jadi Rp0) & 4x revisi minor (total 4x vs 2x).',
     scope: [
       'Website profil multi-bagian, galeri proyek & dokumentasi kerja',
       'Pin Maps + QR Code terpasang siap pakai',
       'SEO teknis dasar & Google Search Console',
-      'Favicon, Open Graph & Logo Simple gratis',
+      'Favicon, Open Graph & Logo Profesional (Rp200.000 jadi Rp0)',
       '4x revisi minor gratis & garansi bug 14 hari',
     ],
     limits:
@@ -409,7 +409,7 @@ export const costComparisonRows = [
 ] as const;
 
 export const logoPolicyDetails = [
-  'Logo Simple gratis untuk semua paket website.',
+  'Logo Simple gratis untuk paket dasar; khusus Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (nilai Rp200.000 menjadi Rp0).',
   'Jika pelanggan sudah mempunyai logo, website akan menggunakan logo milik pelanggan.',
   'Bantuan merapikan file logo sederhana menjadi PNG transparan diberikan gratis selama memungkinkan.',
   'Pembuatan Favicon dari logo pelanggan sudah termasuk pada Paket Digital Lengkap.',
