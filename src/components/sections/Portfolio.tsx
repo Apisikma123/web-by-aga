@@ -1,5 +1,4 @@
-import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';

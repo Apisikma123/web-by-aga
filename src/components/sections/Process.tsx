@@ -1,8 +1,8 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
 import { ChatsCircle } from '@phosphor-icons/react/dist/ssr/ChatsCircle';
 import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
+import { CheckCircle } from '@phosphor-icons/react/dist/ssr/CheckCircle';
 import { RocketLaunch } from '@phosphor-icons/react/dist/ssr/RocketLaunch';
-import { CircleCheck } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { processSteps, terms } from '../../data/content';
 import { loadGsap } from '../../lib/gsap';
@@ -111,7 +111,7 @@ export function Process() {
               <ul className="mt-3 space-y-2.5">
                 {terms.map((t) => (
                   <li key={t} className="flex gap-2.5 text-xs leading-relaxed text-white/85">
-                    <CircleCheck className="mt-0.5 size-4 shrink-0 text-lime" strokeWidth={1.75} aria-hidden="true" />
+                    <CheckCircle className="mt-0.5 size-4 shrink-0 text-lime" weight="regular" aria-hidden="true" />
                     <span>{t}</span>
                   </li>
                 ))}

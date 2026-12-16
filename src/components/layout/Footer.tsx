@@ -51,7 +51,7 @@ export function Footer() {
             <li className="text-white/70">{siteConfig.owner}</li>
             <li>
               <WhatsAppLink message={waMessages.general} className={`${linkClass} disabled:opacity-60`}>
-                Chat WhatsApp Resmi
+                Diskusikan Proyek
               </WhatsAppLink>
             </li>
           </ul>
@@ -59,7 +59,7 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-6 text-sm text-white/55 sm:flex-row sm:justify-between">
+        <Container className="flex flex-col gap-2 py-6 text-sm text-white/75 sm:flex-row sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name} · Studio Pengembangan Website Bisnis.
           </p>

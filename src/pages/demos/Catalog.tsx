@@ -205,7 +205,7 @@ export default function Catalog() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F9FBF9] pb-16 font-sans text-[#13221D] md:pb-0">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F9FBF9] pb-16 font-sans text-[#13221D] md:pb-0">
       <DemoBar title="Rotan Lestari (Katalog Produk & UMKM)" />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#13221D]/10 bg-[#F9FBF9]/95 backdrop-blur-sm`}>
@@ -247,9 +247,9 @@ export default function Catalog() {
         {menu.open && (
           <nav aria-label="Menu mobile Rotan Lestari" className="border-t border-[#13221D]/10 bg-[#F9FBF9] px-4 py-4 md:hidden">
             <ul className="space-y-2 text-base font-medium">
-              <li><a href="#katalog" onClick={menu.close} className="block py-1.5">Katalog Produk</a></li>
-              <li><a href="#cara-pesan" onClick={menu.close} className="block py-1.5">Cara Pesan</a></li>
-              <li><a href="#tentang" onClick={menu.close} className="block py-1.5">Tentang Workshop</a></li>
+              <li><a href="#katalog" onClick={menu.close} className="flex min-h-11 items-center py-2">Katalog Produk</a></li>
+              <li><a href="#cara-pesan" onClick={menu.close} className="flex min-h-11 items-center py-2">Cara Pesan</a></li>
+              <li><a href="#tentang" onClick={menu.close} className="flex min-h-11 items-center py-2">Tentang Workshop</a></li>
             </ul>
           </nav>
         )}

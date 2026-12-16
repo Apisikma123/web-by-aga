@@ -129,7 +129,7 @@ export default function Contractor() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-white font-sans text-[#14181D]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-white font-sans text-[#14181D]">
       <DemoBar title="Pilar Karya Konstruksi (Kontraktor & Jasa Profesional)" />
 
       <header className={`sticky ${headerTop} z-40 border-b-2 border-[#14181D] bg-white`}>

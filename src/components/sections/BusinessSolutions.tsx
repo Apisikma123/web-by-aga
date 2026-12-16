@@ -1,4 +1,4 @@
-import { ArrowUpRight, Boxes, Briefcase, Building2, Construction, HardHat, Layers, Sparkles, Store, Truck, Wrench } from 'lucide-react';
+import { ArrowUpRight, Boxes, Briefcase, Building2, Construction, HardHat, Layers, ShieldCheck, Store, Truck, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { Container } from '../ui/Container';
@@ -30,7 +30,7 @@ const targetIndustries = [
     waMsg: waMessages.supplier,
   },
   {
-    icon: Sparkles,
+    icon: ShieldCheck,
     title: 'Cleaning & Facility Services',
     useCase: 'Menjelaskan cakupan layanan kebersihan komersial/sanitasi, dokumentasi pekerjaan, area layanan, dan tombol order.',
     demoPath: '/demo/laundry',

@@ -1182,7 +1182,7 @@ export default function CustomAppDemo() {
                                 type="button"
                                 onClick={() => setSelectedMonth(bar.month)}
                                 onMouseEnter={() => setSelectedMonth(bar.month)}
-                                className="group flex h-full flex-col items-center justify-end gap-1.5 focus:outline-none"
+                                className="group flex h-full flex-col items-center justify-end gap-1.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EF5A29]"
                                 aria-label={`${bar.month}: Omzet ${bar.revenue} juta, Biaya ${bar.cost} juta`}
                               >
                                 <div className="flex w-full flex-1 flex-col items-center justify-end gap-1">

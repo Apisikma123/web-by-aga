@@ -145,7 +145,7 @@ export default function BookingDemo() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9EE2DE]">
                 Demo Konsep · Praktik Dokter Gigi Keluarga &amp; Estetika
               </p>
-              <h1 className="font-cormorant mt-3 max-w-2xl text-balance text-4xl font-medium leading-[1.06] text-white sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="font-display mt-3 max-w-2xl text-balance text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">
                 Perawatan Gigi Tenang &amp; Terjadwal Tanpa Antre.
               </h1>
               <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-white/88 sm:text-base">

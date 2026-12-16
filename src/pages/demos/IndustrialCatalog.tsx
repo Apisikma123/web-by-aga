@@ -153,7 +153,7 @@ export default function IndustrialCatalog() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F5F7FA] font-sans text-[#0F172A]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F5F7FA] font-sans text-[#0F172A]">
       <DemoBar title="Prima Teknik Industrial Supply" />
 
       <header className="border-b border-[#DCE3EC] bg-white">

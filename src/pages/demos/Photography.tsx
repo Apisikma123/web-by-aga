@@ -1,4 +1,4 @@
-import { Camera, Check, CheckCircle2, ChevronLeft, ChevronRight, Film, Maximize2, Menu, Sparkles, X } from 'lucide-react';
+import { Aperture, Camera, Check, CheckCircle2, ChevronLeft, ChevronRight, Film, Maximize2, Menu, X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -87,7 +87,7 @@ const packages = [
   },
   {
     id: 'event',
-    icon: Sparkles,
+    icon: Aperture,
     title: 'Dokumentasi Acara & Pasangan',
     price: 3800000,
     duration: 'Liputan 8 jam',

@@ -1,13 +1,11 @@
+import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
+import { Check } from '@phosphor-icons/react/dist/ssr/Check';
+import { Coffee } from '@phosphor-icons/react/dist/ssr/Coffee';
 import { DeviceMobile } from '@phosphor-icons/react/dist/ssr/DeviceMobile';
 import { ShieldCheck as PhShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
+import { ShoppingBag } from '@phosphor-icons/react/dist/ssr/ShoppingBag';
+import { SquaresFour } from '@phosphor-icons/react/dist/ssr/SquaresFour';
 import { Storefront } from '@phosphor-icons/react/dist/ssr/Storefront';
-import {
-  ArrowUpRight,
-  Check,
-  Coffee,
-  LayoutDashboard,
-  ShoppingBag,
-} from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../ui/Container';
@@ -121,7 +119,7 @@ export function OverviewBento() {
                       <div className="flex items-center justify-between">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold">
                           <span className="grid size-6 place-items-center rounded-full bg-[#EF5A29] text-white">
-                            <LayoutDashboard className="size-3" aria-hidden="true" />
+                            <SquaresFour className="size-3" aria-hidden="true" />
                           </span>
                           AgaOps Portal
                         </span>

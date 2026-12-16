@@ -109,7 +109,7 @@ export default function Cargo() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#09131F] font-sans text-[#F1F5F9]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#09131F] font-sans text-[#F1F5F9]">
       <DemoBar title="Nusantara Cargo Logistics" />
 
       <main id="top">

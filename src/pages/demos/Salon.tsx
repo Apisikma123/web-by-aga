@@ -3,7 +3,6 @@ import { CheckCircle } from '@phosphor-icons/react/dist/ssr/CheckCircle';
 import { Clock } from '@phosphor-icons/react/dist/ssr/Clock';
 import { MapPin } from '@phosphor-icons/react/dist/ssr/MapPin';
 import { Scissors } from '@phosphor-icons/react/dist/ssr/Scissors';
-import { Sparkle } from '@phosphor-icons/react/dist/ssr/Sparkle';
 import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -188,7 +187,7 @@ export default function SalonDemo() {
       </header>
 
       <main>
-        {/* Full-Bleed Fashion Lookbook Cover (Centered Masthead + Editorial Treatment Ribbon — NO 50/50 split) */}
+        {/* Full-Bleed Fashion Lookbook Cover (Centered Masthead + Editorial Treatment Ribbon - NO 50/50 split) */}
         <section
           id="utama"
           className={`relative isolate flex w-full flex-col justify-between overflow-hidden border-b border-white/10 bg-[#111011] ${
@@ -284,7 +283,7 @@ export default function SalonDemo() {
                     }`}
                   >
                     {item.id === 'beauty' ? (
-                      <Sparkle className="size-4" aria-hidden="true" />
+                      <CheckCircle className="size-4" aria-hidden="true" />
                     ) : (
                       <Scissors className="size-4" aria-hidden="true" />
                     )}

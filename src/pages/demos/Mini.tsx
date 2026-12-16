@@ -7,7 +7,6 @@ import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
 interface MainService {
   readonly id: string;
-  readonly emoji: string;
   readonly name: string;
   readonly detail: string;
   readonly priceLabel: string;
@@ -16,21 +15,18 @@ interface MainService {
 const services: readonly MainService[] = [
   {
     id: 'petite',
-    emoji: '🌷',
     name: 'Buket Petite Segar',
     detail: '7 tangkai mawar + eucalyptus dengan balutan linen natural & kartu ucapan.',
     priceLabel: 'Mulai Rp165.000',
   },
   {
     id: 'signature',
-    emoji: '💐',
     name: 'Buket Signature Senandung',
     detail: '14 tangkai mawar & ranunculus warna peach-ivory, siap kirim same-day.',
     priceLabel: 'Mulai Rp285.000',
   },
   {
     id: 'standing',
-    emoji: '🪴',
     name: 'Standing & Hampers Meja',
     detail: 'Rangkaian vas keramik atau papan ucapan untuk pembukaan toko & acara kantor.',
     priceLabel: 'Mulai Rp450.000',
@@ -56,7 +52,7 @@ export default function MiniDemo() {
     <div className="min-h-[100dvh] overflow-x-clip bg-[#FAF8F6] font-sans text-[#1C161A]">
       <DemoBar title="Senandung Florist (Website Mini)" />
 
-      {/* Minimalist Full-Bleed Botanical Cover — 1 Halaman Ringkas */}
+      {/* Minimalist Full-Bleed Botanical Cover - 1 Halaman Ringkas */}
       <section
         className={`relative isolate flex w-full flex-col justify-between overflow-hidden bg-[#1B1519] text-[#FAF8F6] ${
           isShot ? 'min-h-[100dvh]' : 'min-h-[calc(100dvh-3rem)]'
@@ -98,8 +94,7 @@ export default function MiniDemo() {
 
         <div className="mx-auto flex w-full max-w-[1440px] flex-1 items-center px-4 py-14 sm:px-8 sm:py-16">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#E8B8A2]">
-              <span aria-hidden="true">💐</span>
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#E8B8A2]">
               Demo Konsep · Website Mini · Studio Bunga Segar
             </p>
             <h1 className="font-cormorant mt-3 text-balance text-4xl font-medium leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]">
@@ -116,7 +111,7 @@ export default function MiniDemo() {
                 message="Halo Senandung Florist (Demo Website Mini), saya ingin pesan rangkaian bunga. Boleh dibantu pilihan yang ready hari ini?"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#D1543A] px-6 text-sm font-bold text-white transition-base hover:bg-[#B8432B] sm:px-7"
               >
-                <span aria-hidden="true">💬</span>
+                <MessageCircle className="size-4" aria-hidden="true" />
                 Pesan via WhatsApp
               </WhatsAppLink>
               <a
@@ -153,9 +148,6 @@ export default function MiniDemo() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                       <h3 className="text-base font-bold text-[#1C161A]">
-                        <span aria-hidden="true" className="mr-1.5">
-                          {item.emoji}
-                        </span>
                         {item.name}
                       </h3>
                       <span className="text-xs font-bold text-[#8F3523] tabular-nums">{item.priceLabel}</span>

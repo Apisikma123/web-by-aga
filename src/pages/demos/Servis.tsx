@@ -569,8 +569,8 @@ export default function ServisDemo() {
           <div className="mx-auto mt-12 max-w-7xl border-t border-[#D9E4DE] px-4 pt-12 sm:px-8">
             <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#14533C]">
-                  <span aria-hidden="true">📸</span> Dokumentasi Pengerjaan
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#14533C]">
+                  Dokumentasi Pengerjaan
                 </p>
                 <h3 className="font-display mt-1.5 text-2xl font-bold tracking-[-0.02em] text-[#0E241E]">
                   Contoh Hasil Servis Lapangan &amp; Meja Kerja
@@ -596,7 +596,7 @@ export default function ServisDemo() {
                     <figure key={doc.title} className="overflow-hidden rounded-xl border border-[#D9E4DE] bg-white">
                       <img
                         src={doc.img}
-                        alt={`${doc.title} — ${doc.area}`}
+                        alt={`${doc.title} - ${doc.area}`}
                         width={600}
                         height={420}
                         loading="lazy"

@@ -106,7 +106,7 @@ export default function AlatBerat() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#121315] font-sans text-[#F3F4F6]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#121315] font-sans text-[#F3F4F6]">
       <DemoBar title="Garuda Heavy Equipment Rental" />
 
       <header className="border-b border-white/10 bg-[#121315]">

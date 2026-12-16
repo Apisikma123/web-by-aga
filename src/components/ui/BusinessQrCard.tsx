@@ -88,7 +88,7 @@ export function BusinessQrCard({
         <BusinessQrSvg seed={businessName} color={t.qr} />
         <div className="min-w-0 flex-1">
           <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${t.pill}`}>
-            <span aria-hidden="true">📍</span> Pin Maps &amp; QR Usaha
+            Pin Maps &amp; QR Usaha
           </span>
           <p className="mt-1.5 text-sm font-bold leading-snug">{businessName}</p>
           <p className={`mt-0.5 text-xs leading-relaxed ${t.muted}`}>{address}</p>

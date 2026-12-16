@@ -354,23 +354,20 @@ export function Hero() {
         {/* LAYER 4: Hero Copy & CTAs */}
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e7c37e]">
-              Web by Aga — Digital Studio · Thoughtful Design. Purposeful Development.
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
+              Web by Aga · Studio Website Bisnis
             </p>
             <h1
               id="hero-title"
-              className="font-grotesk max-w-4xl text-balance text-[2.05rem] font-medium leading-[1.08] tracking-[-0.025em] text-white sm:text-[3.15rem] lg:text-[3.85rem]"
+              className="font-grotesk max-w-4xl text-balance text-[2.05rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[3.15rem] lg:text-[3.85rem]"
             >
               Website usaha siap online mulai{' '}
-              <span className="font-cormorant font-medium italic text-[#e7c37e]">Rp200.000.</span>
+              <span className="italic text-[#e7c37e]">Rp200.000.</span>
             </h1>
 
-            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
-              <strong className="font-semibold text-white">
-                Website yang menampilkan kualitas bisnis Anda.
-              </strong>{' '}
-              Website profil, katalog, dan portofolio yang dirancang untuk bisnis yang ingin tampil lebih profesional
-              serta menyampaikan layanan dan hasil pekerjaan dengan lebih jelas.
+            <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
+              Website profil, katalog, dan portofolio untuk bisnis yang ingin tampil profesional serta mudah dihubungi
+              langsung lewat WhatsApp.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
@@ -395,11 +392,6 @@ export function Hero() {
                 Diskusikan Proyek
               </WhatsAppLink>
             </div>
-
-            <p className="mt-5 text-xs font-medium text-white/78">
-              Web profil perusahaan, website jasa, katalog produk, dan portofolio proyek — ditangani langsung oleh
-              Muhammad Aga Putra.
-            </p>
           </Container>
         </div>
 

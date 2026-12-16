@@ -176,7 +176,7 @@ export function Navbar() {
                 aria-hidden="true"
                 className="size-3.5"
               />
-              Konsultasi WhatsApp
+              Diskusikan Proyek
             </WhatsAppLink>
           </div>
           <button
@@ -224,7 +224,7 @@ export function Navbar() {
               aria-hidden="true"
               className="size-4"
             />
-            Konsultasi WhatsApp
+            Diskusikan Proyek
           </WhatsAppLink>
         </Container>
       </div>

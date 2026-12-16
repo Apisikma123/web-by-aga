@@ -7,8 +7,8 @@ export function FinalCta() {
     <section className="overflow-x-clip px-3 pb-3 sm:px-4 sm:pb-4" aria-labelledby="cta-title">
       <div className="scroll-expand-frame relative overflow-hidden rounded-3xl bg-forest px-5 py-20 text-center text-white sm:px-8 sm:py-28">
         <div className="relative z-10">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-lime/90">
-            Web by Aga — Digital Studio
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-lime/90">
+            Mulai Proyek
           </p>
           <h2 id="cta-title" className="font-display mx-auto max-w-3xl text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl">
             Siap membangun website yang mencerminkan kualitas bisnis Anda?

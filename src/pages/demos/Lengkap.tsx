@@ -136,7 +136,7 @@ export default function LengkapDemo() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E7C37E]">
             Demo Konsep · Profil B2B · Pin Maps · SEO Lokal
           </p>
-          <h1 className="font-cormorant mt-4 text-balance text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-5xl xl:text-[3.75rem]">
+          <h1 className="font-display mt-4 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
             Pasokan Gula Aren &amp; Bahan Pangan B2B Skala Nasional.
           </h1>
           <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-[#CBD3E2] sm:text-base">
@@ -194,10 +194,10 @@ export default function LengkapDemo() {
       {/* Product Lines & Supply Documentation */}
       <section id="produk" className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-16">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A6A1D]">
-            <span aria-hidden="true">📦</span> Galeri Produk &amp; Dokumentasi Pasokan
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#9A6A1D]">
+            Galeri Produk &amp; Dokumentasi Pasokan
           </p>
-          <h2 className="font-cormorant mt-2 text-3xl font-medium text-[#141A29] sm:text-4xl">
+          <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#141A29] sm:text-4xl">
             Produk Unggulan Siap Pasok Skala UMKM hingga Industri.
           </h2>
           <p className="mt-2 text-sm text-[#525D70]">
@@ -327,7 +327,7 @@ export default function LengkapDemo() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Nama usaha atau perusahaan Anda"
-                    className="mt-1 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/50"
+                    className="mt-1 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/70"
                   />
                 </div>
                 <div>

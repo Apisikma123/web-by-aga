@@ -12,7 +12,7 @@ const pillars = [
   {
     icon: ShieldCheck,
     title: 'Dikerjakan Langsung Tanpa Perantara',
-    text: `Setiap proyek ditangani langsung oleh ${siteConfig.owner} dari konsultasi awal hingga serah terima—komunikasi ringkas dan hasil konsisten.`,
+    text: `Setiap proyek ditangani langsung oleh ${siteConfig.owner} dari konsultasi awal hingga serah terima, sehingga komunikasi ringkas dan hasil konsisten.`,
   },
   {
     icon: Award,
@@ -30,8 +30,8 @@ export function BrandStory() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-6">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-              Web by Aga — Digital Studio
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
+              Tentang Studio
             </p>
             <h2
               id="story-title"
@@ -45,7 +45,7 @@ export function BrandStory() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
               Setiap proyek dimulai dengan memahami bisnis, menyusun struktur informasi, dan mengembangkan website
-              sesuai kebutuhan—dikomunikasikan langsung oleh {siteConfig.owner} tanpa perantara.
+              sesuai kebutuhan, dikomunikasikan langsung oleh {siteConfig.owner} tanpa perantara.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

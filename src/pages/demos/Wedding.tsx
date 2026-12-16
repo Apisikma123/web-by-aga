@@ -173,10 +173,10 @@ export default function Wedding() {
         {menu.open && (
           <nav aria-label="Menu mobile Sekar" className="border-t border-[#253324]/10 bg-[#F8FAF7] px-4 py-4 md:hidden">
             <ul className="space-y-2 text-base font-medium">
-              <li><a href="#galeri" onClick={menu.close} className="block py-1.5">Moodboard</a></li>
-              <li><a href="#rundown" onClick={menu.close} className="block py-1.5">Contoh Rundown</a></li>
-              <li><a href="#paket" onClick={menu.close} className="block py-1.5">Layanan</a></li>
-              <li><a href="#konsultasi" onClick={menu.close} className="block py-1.5">Konsultasi</a></li>
+              <li><a href="#galeri" onClick={menu.close} className="flex min-h-11 items-center py-2">Moodboard</a></li>
+              <li><a href="#rundown" onClick={menu.close} className="flex min-h-11 items-center py-2">Contoh Rundown</a></li>
+              <li><a href="#paket" onClick={menu.close} className="flex min-h-11 items-center py-2">Layanan</a></li>
+              <li><a href="#konsultasi" onClick={menu.close} className="flex min-h-11 items-center py-2">Konsultasi</a></li>
             </ul>
           </nav>
         )}

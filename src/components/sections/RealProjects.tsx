@@ -31,7 +31,7 @@ export function RealProjects() {
               Karya klien terverifikasi dengan domain aktif.
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Ditampilkan terpisah dari demo konsep—hanya proyek klien nyata dengan izin publikasi dan tautan aktif.
+              Ditampilkan terpisah dari demo konsep, hanya proyek klien nyata dengan izin publikasi dan tautan aktif.
             </p>
           </div>
 

@@ -1,8 +1,11 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
+import { Calculator } from '@phosphor-icons/react/dist/ssr/Calculator';
+import { Check } from '@phosphor-icons/react/dist/ssr/Check';
 import { Globe as PhGlobe } from '@phosphor-icons/react/dist/ssr/Globe';
 import { HardDrives } from '@phosphor-icons/react/dist/ssr/HardDrives';
 import { Package as PhPackage } from '@phosphor-icons/react/dist/ssr/Package';
-import { AlertCircle, ArrowUpRight, Calculator, Check } from 'lucide-react';
+import { WarningCircle } from '@phosphor-icons/react/dist/ssr/WarningCircle';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioItems } from '../../data/portfolio';
@@ -258,7 +261,7 @@ function PackageCard({
             >
               <Check
                 className={`mt-0.5 size-3.5 shrink-0 ${featured ? 'text-lime' : 'text-forest'}`}
-                strokeWidth={2.3}
+                weight="bold"
                 aria-hidden="true"
               />
               <span>{item}</span>
@@ -284,7 +287,7 @@ function PackageCard({
             '!min-h-10 min-w-0 flex-1 !px-3.5 !text-xs font-semibold sm:!px-4',
           )}
         >
-          Diskusikan Kebutuhan
+          Diskusikan Proyek
         </WhatsAppLink>
         {demo && (
           <Link
@@ -823,7 +826,7 @@ export function Pricing() {
                         role="status"
                         className="flex items-start gap-2 rounded-xl border border-forest/25 bg-mist px-3 py-2 text-xs leading-snug text-ink"
                       >
-                        <AlertCircle className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
+                        <WarningCircle className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
                         <p>{autoSwitchNotice ?? estimate.backendWarning}</p>
                       </div>
                     )}
@@ -1086,7 +1089,7 @@ export function Pricing() {
 
                   <div className="mt-3.5">
                     <WhatsAppLink message={waMessage} className={btn('lime', 'min-h-11 w-full text-xs font-bold')}>
-                      Diskusikan Kebutuhan Website
+                      Diskusikan Proyek
                     </WhatsAppLink>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
                       DP 50% murni dari harga jasa; domain &amp; server dibayar penuh sebelum aktivasi. Termasuk{' '}

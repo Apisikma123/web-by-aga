@@ -6,7 +6,6 @@ import { MapPin } from '@phosphor-icons/react/dist/ssr/MapPin';
 import { Minus } from '@phosphor-icons/react/dist/ssr/Minus';
 import { Plus } from '@phosphor-icons/react/dist/ssr/Plus';
 import { ShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
-import { Sparkle } from '@phosphor-icons/react/dist/ssr/Sparkle';
 import { Truck } from '@phosphor-icons/react/dist/ssr/Truck';
 import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { useEffect, useState } from 'react';
@@ -30,7 +29,7 @@ interface LaundryService {
 
 const laundryTabs: readonly { id: LaundryTab; label: string; Icon: typeof Basket }[] = [
   { id: 'kiloan', label: 'Laundry Kiloan & Satuan', Icon: Basket },
-  { id: 'sepatu', label: 'Cuci Sepatu & Helm', Icon: Sparkle },
+  { id: 'sepatu', label: 'Cuci Sepatu & Helm', Icon: CheckCircle },
   { id: 'homecare', label: 'Cuci Sofa & Cleaning', Icon: Broom },
 ];
 
@@ -502,7 +501,7 @@ export default function LaundryDemo() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                   <figcaption className="px-3.5 py-2.5 text-xs font-semibold text-[#0D1B2A]">
-                    <span aria-hidden="true">✨</span> Finishing Lipat &amp; Shoe Care
+                    Finishing Lipat &amp; Shoe Care
                   </figcaption>
                 </figure>
                 <figure className="overflow-hidden rounded-2xl border border-[#D8E2F0] bg-white shadow-soft">
@@ -516,7 +515,7 @@ export default function LaundryDemo() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                   <figcaption className="px-3.5 py-2.5 text-xs font-semibold text-[#0D1B2A]">
-                    <span aria-hidden="true">🧺</span> 1 Mesin 1 Pelanggan
+                    1 Mesin 1 Pelanggan
                   </figcaption>
                 </figure>
               </div>
