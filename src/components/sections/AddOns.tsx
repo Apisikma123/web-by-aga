@@ -23,7 +23,7 @@ const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_REVISI_EKSTRA: SlidersHorizontal,
   ADD_THEME_TOGGLE: PaintBrushBroad,
   ADD_BILINGUAL_ID_EN: Globe,
-  ADD_SEO_DASAR: MagnifyingGlass,
+  ADD_SEO_AUTHORITY: MagnifyingGlass,
   ADD_GOOGLE_ADS: TrendUp,
   ADD_META_ADS: Megaphone,
   ADD_SERVER_CARE: ShieldCheck,

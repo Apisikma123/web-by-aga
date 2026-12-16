@@ -187,16 +187,15 @@ export const pricingPackages: readonly PricingPackage[] = [
     summary:
       'Total siap online Rp700.000: jasa Rp660.000 (DP 50% jasa Rp330.000) + domain .my.id & pengaturan awal Rp40.000.',
     benefit:
-      'Selisih Rp210.000 dari Profil Usaha (Rp490.000) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, SEO teknis dasar, Search Console, Favicon, Open Graph, Logo Profesional (Rp200.000 jadi Rp0) & 4x revisi minor (total 4x vs 2x).',
+      'Selisih Rp210.000 dari Profil Usaha (Rp490.000) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp200.000 jadi Rp0) & 4x revisi minor (total 4x vs 2x).',
     scope: [
       'Website profil multi-bagian, galeri proyek & dokumentasi kerja',
       'Pin Maps + QR Code terpasang siap pakai',
-      'SEO teknis dasar & Google Search Console',
       'Favicon, Open Graph & Logo Profesional (Rp200.000 jadi Rp0)',
       '4x revisi minor gratis & garansi bug 14 hari',
     ],
     limits:
-      'Tidak termasuk sistem database, dashboard admin, pengelolaan SEO bulanan, dan sistem transaksi kompleks. SEO dasar tidak menjanjikan peringkat Google tertentu.',
+      'Tidak termasuk sistem database, dashboard admin, optimasi SEO (tersedia sebagai add-on terpisah untuk semua paket), dan sistem transaksi kompleks.',
   },
   {
     id: 'PKG_MENU_DIGITAL',
@@ -380,7 +379,7 @@ export const domainHostingOptions = {
       price: 700000,
       billing: 'per tahun',
       description:
-        'Jasa Paket Digital Lengkap Rp660.000 (DP 50% jasa Rp330.000) + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0. Sudah termasuk multi-bagian, galeri proyek, Maps & QR, SEO teknis, Search Console, Favicon, OG & 4x revisi.',
+        'Jasa Paket Digital Lengkap Rp660.000 (DP 50% jasa Rp330.000) + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0. Sudah termasuk multi-bagian, galeri proyek, Maps & QR, Favicon, OG & 4x revisi.',
     },
     {
       id: 'BND_COM_MAX',
@@ -431,7 +430,7 @@ export const transparencyDetails = [
   },
   {
     title: 'Server terpisah & anti-duplikasi',
-    text: 'Custom Web Application memakai Server Pro cPanel terpisah Rp400.000/tahun. Fitur yang sudah termasuk paket utama (seperti Logo Simple/Profesional, Pin Maps + QR di Mini/Digital Lengkap, atau SEO Dasar di Digital Lengkap) tidak akan dijual ulang.',
+    text: 'Custom Web Application memakai Server Pro cPanel terpisah Rp400.000/tahun. Fitur yang sudah termasuk paket utama (seperti Logo Simple/Profesional atau Pin Maps + QR di Mini/Digital Lengkap) tidak akan dijual ulang; optimasi SEO tersedia terpisah untuk seluruh paket.',
   },
 ] as const;
 
@@ -499,14 +498,15 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Cocok untuk supplier, kontraktor, dan bisnis wisata/B2B; untuk katalog sangat besar menyesuaikan ruang lingkup.',
   },
   {
-    id: 'ADD_SEO_DASAR',
-    name: 'SEO Dasar',
+    id: 'ADD_SEO_AUTHORITY',
+    name: 'SEO Advanced',
     category: 'marketing',
-    price: 149000,
+    price: 150000,
     billing: 'sekali bayar',
+    badge: 'Tier Tinggi · Full Setup',
     description:
-      'Merapikan struktur heading, meta title/description, sitemap, dan pendaftaran Google Search Console untuk paket selain Digital Lengkap.',
-    note: 'Tidak menjamin posisi atau ranking #1 di Google. Sudah termasuk di Paket Digital Lengkap sehingga tidak ditawarkan ulang di paket tersebut.',
+      'Optimasi SEO tingkat lanjut: riset kata kunci layanan & kota target, arsitektur heading H1–H3 & semantic HTML, Rich Schema Markup JSON-LD (LocalBusiness & Service), optimasi Core Web Vitals, XML Sitemap, canonical tag, dan full indexing Google Search Console.',
+    note: 'Tersedia sebagai toping terpisah Rp150.000 untuk semua paket (semua paket utama belum termasuk SEO). Fondasi SEO teknis tingkat lanjut tanpa klaim jaminan peringkat tertentu.',
   },
   {
     id: 'ADD_GOOGLE_ADS',

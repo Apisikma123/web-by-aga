@@ -67,9 +67,9 @@ const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
     'Bundling siap online Rp200.000: Jasa Rp99.000 (DP 50% Rp49.500, sisa Rp49.500) + Pin Maps & QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000.',
   PKG_PROFIL_USAHA:
-    'Pembanding inti (Business): Jasa Rp450.000 (DP 50% Rp225.000) + .my.id Rp40.000. Tepat bila hanya butuh 1 halaman profil dasar tanpa Maps/SEO.',
+    'Pembanding inti (Business): Jasa Rp450.000 (DP 50% Rp225.000) + .my.id Rp40.000. Tepat bila hanya butuh 1 halaman profil dasar tanpa galeri & Maps/QR.',
   PKG_DIGITAL_LENGKAP:
-    'Recommended Rp700.000: Tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, SEO Teknis, Search Console, Favicon, Open Graph & +2 revisi minor (total 4x vs 2x di Entry/Medium).',
+    'Recommended Rp700.000: Tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor (total 4x vs 2x di Entry/Medium).',
 };
 
 /** 3 Preset Utama di Kalkulator: Entry (Mini Rp200rb) · Anchor (Profil Usaha Rp490rb) · Recommended (Digital Lengkap Rp700rb). */
@@ -103,7 +103,7 @@ const quickPresets = [
     label: 'Recommended · Digital Lengkap',
     priceTag: 'Rp700.000',
     sub: 'Jasa Rp660.000 + .my.id & setup Rp40.000 + Cloudflare Rp0 (+Rp210rb dr Profil)',
-    note: 'Multi-bagian + Maps & QR, SEO Teknis, Search Console, Favicon, OG & 4x revisi · DP Rp330.000',
+    note: 'Multi-bagian + Maps & QR, Favicon, OG, Logo Pro & 4x revisi · DP Rp330.000',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -508,9 +508,8 @@ export function Pricing() {
                 Selisih <strong className="text-forest">Rp210.000</strong> bukan diskon atau gimmick: Anda mendapat{' '}
                 <strong>
                   struktur multi-bagian &amp; galeri proyek, Pin Google Maps + QR Code Usaha, Logo Profesional (
-                  <del className="opacity-65">Rp200.000</del> jadi Rp0), Setup SEO Teknis, pendaftaran Google Search
-                  Console, Favicon, pratinjau share Open Graph, dan +2 revisi minor gratis (total 4x vs 2x di paket
-                  Entry &amp; Medium)
+                  <del className="opacity-65">Rp200.000</del> jadi Rp0), Favicon, pratinjau share Open Graph, dan +2
+                  revisi minor gratis (total 4x vs 2x di paket Entry &amp; Medium)
                 </strong>
                 . <em>(Paket lain tetap mendapat Logo Simple gratis.)</em>
               </p>
@@ -840,8 +839,7 @@ export function Pricing() {
                         {pricingAddons.map((addon) => {
                           const isIncludedFree =
                             addon.id === 'ADD_LOGO_SIMPLE' ||
-                            (pkgId === 'PKG_DIGITAL_LENGKAP' &&
-                              ['ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR'].includes(addon.id));
+                            (pkgId === 'PKG_DIGITAL_LENGKAP' && addon.id === 'ADD_PIN_QR_BUNDLE');
                           const isLockedMini = pkgId === 'PKG_WEB_MINI' && addon.id === 'ADD_PIN_QR_BUNDLE';
                           const checked = isIncludedFree || selectedAddons.includes(addon.id);
                           const disabled = isIncludedFree || isLockedMini;

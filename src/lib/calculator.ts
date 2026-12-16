@@ -15,13 +15,13 @@ export const OWN_HOSTING_ID = 'OWN_HOSTING';
 /** Add-on yang sudah termasuk di dalam paket utama agar tidak terjual/tertagih dua kali. */
 export function getIncludedAddonIds(packageId: string): readonly string[] {
   if (packageId === 'PKG_WEB_MINI') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE'];
-  if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR'];
+  if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE'];
   return ['ADD_LOGO_SIMPLE'];
 }
 
 /** Add-on berbayar yang SUDAH tercakup dalam harga jasa paket (tidak boleh ditagihkan lagi). */
 export function getComplimentaryIncludedAddonIds(packageId: string): readonly string[] {
-  if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE', 'ADD_SEO_DASAR'];
+  if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE'];
   return ['ADD_LOGO_SIMPLE'];
 }
 
