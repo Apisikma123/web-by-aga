@@ -279,7 +279,7 @@ export default function ServisDemo() {
           <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 pb-10 pt-14 sm:px-8 lg:pb-12 lg:pt-16">
             <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-[#6EE7B7]/35 bg-[#0E3D2C]/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#A7F3D0]">
-                Demo Konsep · Layanan Teknisi Panggilan Area Kota
+                Demo Konsep: Layanan Teknisi Panggilan Area Kota
               </p>
               <h1 className="font-display mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl xl:text-[3.75rem]">
                 Teknisi Panggilan AC, Pompa, Elektronik &amp; Las.

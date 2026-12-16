@@ -203,7 +203,7 @@ export default function MenuQrDemo() {
         <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-end gap-10 px-4 pb-24 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#D89A56]">
-              Demo Konsep · Menu Digital + QR · Buka 07.30 - 22.00 WIB
+              Demo Konsep: Menu Digital + QR (07.30 - 22.00 WIB)
             </p>
             <h1 className="font-cormorant mt-4 text-balance text-5xl font-medium leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
               Seduhan Harian &amp; Croissant Panggang Pagi.

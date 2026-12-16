@@ -444,7 +444,7 @@ export function Pricing() {
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-                Pricing Architecture · 3 Pilihan Utama &amp; Solusi Khusus
+                3 Pilihan Utama &amp; Solusi Khusus
               </p>
               <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
                 Website usaha siap online mulai Rp200.000.

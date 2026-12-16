@@ -267,7 +267,7 @@ export default function Interior() {
           <div className="relative mx-auto grid w-full max-w-[1440px] gap-8 px-4 pb-12 pt-20 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:pb-16">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8D8D1]">
-                Demo Konsep · Studio Arsitektur &amp; Interior Tropis
+                Demo Konsep: Studio Arsitektur &amp; Interior Tropis
               </p>
               <h1 className="mt-3 max-w-2xl font-cormorant text-balance text-4xl font-medium leading-[1.06] tracking-[-0.02em] sm:text-6xl">
                 Ruang tinggal tenang, terang, dan bernapas mengikuti iklim tropis.

@@ -251,7 +251,7 @@ export default function Photography() {
           <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 pb-10 pt-20 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:pb-14">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E0A44B]">
-                Demo Konsep · {currentReel.exif}
+                Demo Konsep: {currentReel.exif}
               </p>
               <h1 className="mt-3 font-grotesk text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
                 Setiap momen direkam dengan komposisi jujur.

@@ -178,7 +178,7 @@ export default function Cargo() {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FB923C]">
-                  Demo Konsep · Freight Forwarding B2B Domestik
+                  Demo Konsep: Freight Forwarding B2B Domestik
                 </p>
                 <h1 className="font-archivo mt-4 max-w-3xl text-balance text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
                   Kargo Darat &amp; Laut Antar Pulau untuk Muatan B2B.

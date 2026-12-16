@@ -210,7 +210,7 @@ export default function SalonDemo() {
 
           <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 py-14 text-center sm:px-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D8A48F]">
-              Demo Konsep · Barbershop · Hair Salon · Beauty
+              Demo Konsep: Barbershop, Hair Salon &amp; Beauty
             </p>
             <h1 className="font-cormorant mt-4 text-balance text-5xl font-medium leading-[1.02] text-white sm:text-6xl xl:text-[4.75rem]">
               Grooming &amp; Salon <span className="inline-block pb-1 italic text-[#D8A48F]">Terjadwal.</span>

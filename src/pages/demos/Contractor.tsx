@@ -205,7 +205,7 @@ export default function Contractor() {
             <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <span className="inline-block border border-[#14181D] bg-[#F5B700] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181D]">
-                  Demo Konsep · Kontraktor Sipil &amp; Renovasi
+                  Demo Konsep: Kontraktor Sipil &amp; Renovasi
                 </span>
                 <h1 className="mt-4 font-archivo text-balance text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-[#14181D] sm:text-5xl xl:text-[3.6rem]">
                   Pembangunan Terukur, Jadwal Jelas, RAB Terbuka.

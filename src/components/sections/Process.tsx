@@ -88,7 +88,7 @@ export function Process() {
           {/* Kolom Kiri Sticky: Tipografi Bersih + Garis Progres + Ketentuan Terbuka */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime/90">
-              Our Approach · Discovery → Launch
+              Alur Pengerjaan Website
             </p>
             <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
               Pendekatan kerja 3 tahap dari riset hingga serah terima.

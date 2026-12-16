@@ -95,7 +95,7 @@ export default function MiniDemo() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-1 items-center px-4 py-14 sm:px-8 sm:py-16">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#E8B8A2]">
-              Demo Konsep · Website Mini · Studio Bunga Segar
+              Demo Konsep: Website Mini Studio Bunga Segar
             </p>
             <h1 className="font-cormorant mt-3 text-balance text-4xl font-medium leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]">
               Rangkaian Bunga Segar untuk Setiap Momen Berarti.

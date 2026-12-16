@@ -147,7 +147,7 @@ export default function RentalDemo() {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.16em] text-[#6EE7B7]">
               <ShieldCheck className="size-4" aria-hidden="true" />
-              Demo Konsep · Kost Eksklusif &amp; Rental Armada
+              Demo Konsep: Kost Eksklusif &amp; Rental Armada
             </p>
             <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Kamar Siap Huni &amp; Sewa Mobil Transparan.

@@ -209,7 +209,7 @@ export default function PercetakanDemo() {
         >
           <div className="mx-auto w-full max-w-[1440px] px-4 pb-8 pt-10 sm:px-8 lg:pb-10 lg:pt-12">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414]/20 pb-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C92A2A]">
-              <span>Demo Konsep · Percetakan · Kemasan · Konveksi</span>
+              <span>Demo Konsep: Percetakan, Kemasan &amp; Konveksi</span>
               <span className="text-[#4A4A46]">CMYK / OFFSET / SABLON / JAHIT</span>
             </div>
 

@@ -221,7 +221,7 @@ export default function LaundryDemo() {
         >
           <div className="mx-auto w-full max-w-4xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#C3D3E8] bg-white px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#1B56C6]">
-              Demo Konsep · Laundry · Shoe Care · Home Cleaning
+              Demo Konsep: Laundry, Shoe Care &amp; Home Cleaning
             </p>
             <h1 className="font-bricolage mt-4 text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#0D1B2A] sm:text-5xl xl:text-[3.5rem]">
               Laundry Express, Shoe Care &amp; Home Cleaning.

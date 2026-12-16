@@ -189,7 +189,7 @@ export default function PetCareDemo() {
           <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-14">
             <div className="lg:col-span-5">
               <p className="inline-flex rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#0F766E] shadow-soft">
-                Demo Konsep · Klinik Hewan &amp; Grooming
+                Demo Konsep: Klinik Hewan &amp; Grooming
               </p>
               <h1 className="font-bricolage mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#102A27] sm:text-5xl xl:text-[3.4rem]">
                 Perawatan Nyaman untuk Kucing &amp; Anjing.

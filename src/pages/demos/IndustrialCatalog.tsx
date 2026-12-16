@@ -208,7 +208,7 @@ export default function IndustrialCatalog() {
         >
           <div className="mx-auto w-full max-w-[1440px] px-4 pb-8 pt-10 sm:px-8 lg:pb-10 lg:pt-14">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#1D4ED8]">
-              Demo Konsep · Tools · Electrical · Safety K3 · Mechanical
+              Demo Konsep: Katalog Alat Teknik &amp; Safety K3
             </p>
             <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">

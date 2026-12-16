@@ -161,7 +161,7 @@ export default function AlatBerat() {
           <div className="flex flex-col justify-between border-white/10 px-6 py-12 sm:px-10 lg:border-r lg:px-16 lg:py-16">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#EAB308]">
-                Demo Konsep · Excavator · Forklift · Crane · Loader
+                Demo Konsep: Rental Alat Berat &amp; Proyek
               </p>
               <h1 className="font-archivo mt-5 max-w-xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl xl:text-6xl">
                 Sewa Alat Berat Siap Mobilisasi Proyek.

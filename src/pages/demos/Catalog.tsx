@@ -266,7 +266,7 @@ export default function Catalog() {
           <div className="mx-auto grid w-full max-w-[1440px] gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2E4A36]">
-                Demo Konsep · Katalog Langsung dari Bengkel Pengrajin
+                Demo Konsep: Katalog Produk Pengrajin
               </p>
               <h1 className="mt-3 font-cormorant text-balance text-5xl font-medium leading-[1.02] tracking-tight text-[#13221D] sm:text-6xl xl:text-[4.1rem]">
                 Kerajinan rotan fungsional, pilih dan pesan ke WhatsApp.

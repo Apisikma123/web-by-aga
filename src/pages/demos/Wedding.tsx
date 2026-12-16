@@ -206,7 +206,7 @@ export default function Wedding() {
 
           <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-8">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8E6D4]">
-              Demo Konsep · Perencana Pernikahan &amp; Acara Keluarga
+              Demo Konsep: Perencana Pernikahan &amp; Acara Keluarga
             </p>
             <h1 className="mt-4 pb-1 font-cormorant text-balance text-5xl font-medium leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
               Perayaan hangat, tertata, dan <em className="italic text-[#D8E6D4]">tenang dinikmati</em> bersama keluarga.

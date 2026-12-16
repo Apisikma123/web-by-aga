@@ -134,7 +134,7 @@ export default function LengkapDemo() {
       >
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 pb-8 pt-10 text-center sm:px-8 lg:pt-12">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E7C37E]">
-            Demo Konsep · Profil B2B · Pin Maps · SEO Lokal
+            Demo Konsep: Profil B2B, Pin Maps &amp; SEO Lokal
           </p>
           <h1 className="font-display mt-4 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
             Pasokan Gula Aren &amp; Bahan Pangan B2B Skala Nasional.

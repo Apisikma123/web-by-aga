@@ -238,7 +238,7 @@ export default function BengkelDemo() {
           <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-4 py-14 sm:px-8 lg:py-20">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F27441]">
-                Demo Konsep · Servis Motor · Mobil · Auto Detailing
+                Demo Konsep: Servis Motor, Mobil &amp; Auto Detailing
               </p>
               <h1 className="font-archivo mt-4 text-balance text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Bengkel Motor, Mobil &amp; Auto Detailing.
