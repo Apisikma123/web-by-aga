@@ -31,7 +31,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa biaya membuat website?',
-    a: `Paket siap online tahun ke-1 (Domain .my.id + pengaturan awal: ${formatRupiah(myIdDomain?.price ?? 40000)}, tahun ke-2 dst Perpanjangan domain + pengelolaan DNS: ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/tahun, Cloudflare Static Rp0): Pilihan Utama: Website Mini Rp200.000 (jasa pembuatan Rp99.000 [DP 50% jasa Rp49.500, sisa Rp49.500], Maps & QR Rp61.000 + .my.id Rp40.000 dibayar di awal = Rp150.500 awal), Profil Usaha Rp490.000 (jasa Rp450.000), Paket Digital Lengkap Rp700.000 (jasa Rp660.000); Solusi Khusus: Menu QR Rp290.000, Portofolio Rp490.000, Katalog & Kost/Rental Rp540.000, Booking WA Lite Rp640.000; Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
+    a: `Paket siap online tahun ke-1 (Domain .my.id + pengaturan awal: ${formatRupiah(myIdDomain?.price ?? 40000)}, tahun ke-2 dst Perpanjangan domain + pengelolaan DNS: ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/tahun, Cloudflare Static Rp0): Pilihan Utama: Website Mini Rp200.000 (jasa pembuatan Rp99.000 [DP 50% jasa Rp49.500, sisa Rp49.500], Maps & QR Rp61.000 + .my.id Rp40.000 dibayar di awal = Rp150.500 awal; tanpa form booking/galeri), Profil Usaha Rp490.000 (jasa Rp450.000), Paket Digital Lengkap Rp700.000 (jasa Rp660.000); Solusi Khusus: Menu QR Rp290.000, Booking WA Lite Rp390.000 (jasa Rp350.000), Portofolio Rp490.000, Katalog & Kost/Rental Rp540.000; Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
   },
   {
     q: 'Apakah DP 50% dihitung dari total siap online?',
@@ -75,6 +75,6 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa meminta fitur tambahan?',
-    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (Rp100.000/bln). Semua paket utama belum termasuk SEO sehingga dapat ditambahkan terpisah sesuai kebutuhan.',
+    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp150.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (Rp100.000/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
   },
 ] as const;

@@ -839,7 +839,8 @@ export function Pricing() {
                         {pricingAddons.map((addon) => {
                           const isIncludedFree =
                             addon.id === 'ADD_LOGO_SIMPLE' ||
-                            (pkgId === 'PKG_DIGITAL_LENGKAP' && addon.id === 'ADD_PIN_QR_BUNDLE');
+                            (pkgId === 'PKG_DIGITAL_LENGKAP' && addon.id === 'ADD_PIN_QR_BUNDLE') ||
+                            (pkgId === 'PKG_BOOKING_LITE' && addon.id === 'ADD_FORM_BOOKING');
                           const isLockedMini = pkgId === 'PKG_WEB_MINI' && addon.id === 'ADD_PIN_QR_BUNDLE';
                           const checked = isIncludedFree || selectedAddons.includes(addon.id);
                           const disabled = isIncludedFree || isLockedMini;

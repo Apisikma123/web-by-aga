@@ -16,12 +16,14 @@ export const OWN_HOSTING_ID = 'OWN_HOSTING';
 export function getIncludedAddonIds(packageId: string): readonly string[] {
   if (packageId === 'PKG_WEB_MINI') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE'];
   if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE'];
+  if (packageId === 'PKG_BOOKING_LITE') return ['ADD_LOGO_SIMPLE', 'ADD_FORM_BOOKING'];
   return ['ADD_LOGO_SIMPLE'];
 }
 
 /** Add-on berbayar yang SUDAH tercakup dalam harga jasa paket (tidak boleh ditagihkan lagi). */
 export function getComplimentaryIncludedAddonIds(packageId: string): readonly string[] {
   if (packageId === 'PKG_DIGITAL_LENGKAP') return ['ADD_LOGO_SIMPLE', 'ADD_PIN_QR_BUNDLE'];
+  if (packageId === 'PKG_BOOKING_LITE') return ['ADD_LOGO_SIMPLE', 'ADD_FORM_BOOKING'];
   return ['ADD_LOGO_SIMPLE'];
 }
 

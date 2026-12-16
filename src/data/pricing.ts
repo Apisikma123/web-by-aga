@@ -85,14 +85,15 @@ export const pricingPackages: readonly PricingPackage[] = [
     summary:
       'Total siap online Rp200.000: jasa Rp99.000 (DP 50% jasa Rp49.500) + Pin Maps & QR Rp61.000 + domain .my.id thn-1 Rp40.000.',
     benefit:
-      'Website satu halaman berisi profil usaha ringkas, layanan utama, tombol WhatsApp, Pin Google Maps + QR Code, Logo Simple gratis, dan 2x revisi minor.',
+      'Website 1 halaman super ringkas: profil usaha singkat, maks. 5 layanan utama (teks), tombol chat langsung WhatsApp, Pin Google Maps + QR Code, Logo Simple gratis, dan 2x revisi minor.',
     scope: [
-      'Website satu halaman & profil usaha ringkas',
-      'Informasi layanan utama & tombol WhatsApp',
+      'Website 1 halaman profil singkat & maks. 5 layanan utama (teks ringkas)',
+      'Tombol chat langsung ke WhatsApp (tanpa formulir input)',
       'Pin Google Maps + QR Code (terpasang di bundling Rp200.000)',
-      'Logo Simple gratis & 2x revisi minor',
+      'Logo Simple gratis & 2x revisi minor ringan',
     ],
-    limits: 'Tidak termasuk SEO, galeri proyek, Google Business Profile Setup, dan sistem katalog kompleks.',
+    limits:
+      'Batas ketat: tanpa formulir booking/reservasi, tanpa galeri proyek foto, tanpa katalog/filter produk, dan tanpa SEO. Tambahan formulir booking atau fitur lain memakai add-on berbayar/upgrade paket.',
   },
   {
     id: 'PKG_PROFIL_USAHA',
@@ -113,7 +114,8 @@ export const pricingPackages: readonly PricingPackage[] = [
       'Daftar layanan dasar, informasi kontak & tombol WhatsApp',
       'Logo Simple gratis & 2x revisi minor',
     ],
-    limits: 'Tidak termasuk galeri proyek, Pin Maps + QR, dan SEO teknis.',
+    limits:
+      '1 halaman profil perusahaan; tanpa galeri foto proyek, tanpa form booking jadwal, tanpa Pin Maps + QR, dan tanpa SEO (tersedia sebagai add-on).',
   },
   {
     id: 'PKG_PORTOFOLIO',
@@ -128,12 +130,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     benefit:
       'Menampilkan galeri proyek per kategori, rincian paket atau layanan, alur kerja, FAQ, dan tombol WhatsApp.',
     scope: [
-      'Galeri proyek per kategori',
+      'Galeri proyek terstruktur (input awal maks. 12 proyek/foto)',
       'Rincian paket atau layanan & alur kerja',
       'FAQ klien & tombol WhatsApp',
       'Logo Simple gratis & 2x revisi minor',
     ],
-    limits: 'Showcase statis tanpa CMS/panel login; pembaruan foto berkala dilakukan manual.',
+    limits:
+      'Showcase statis (input awal maks. 12 proyek/foto) tanpa CMS/panel login, tanpa form booking jadwal, & tanpa SEO.',
   },
   {
     id: 'PKG_KATALOG_PRODUK',
@@ -148,12 +151,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     benefit:
       'Etalase produk lengkap dengan pencarian produk, filter kategori, serta tombol WhatsApp dengan pesan otomatis berisi nama barang.',
     scope: [
-      'Etalase produk per kategori & pencarian produk',
+      'Etalase produk per kategori (input awal maks. 20 produk) & pencarian produk',
       'Filter kategori, harga & spesifikasi barang',
       'Tombol WhatsApp otomatis berisi nama barang',
       'Logo Simple gratis & 2x revisi minor',
     ],
-    limits: 'Bukan sistem e-commerce dengan checkout, pembayaran, dan manajemen stok otomatis.',
+    limits:
+      'Batas input awal maks. 20 produk; bukan sistem e-commerce dengan checkout, pembayaran, stok otomatis, atau SEO.',
   },
   {
     id: 'PKG_KOST_RENTAL',
@@ -168,12 +172,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     benefit:
       'Menyajikan daftar unit, alat, armada, atau kamar lengkap dengan spesifikasi, tarif, syarat sewa, dan tombol WhatsApp untuk pengecekan unit.',
     scope: [
-      'Daftar unit, alat, armada, atau kamar',
+      'Daftar unit, alat, armada, atau kamar (input awal maks. 20 unit)',
       'Spesifikasi unit, tarif & syarat sewa',
       'Tombol WhatsApp untuk pengecekan unit',
       'Logo Simple gratis & 2x revisi minor',
     ],
-    limits: 'Pengecekan ketersediaan unit dilakukan melalui WhatsApp, bukan sistem inventaris real-time.',
+    limits:
+      'Batas input awal maks. 20 unit; pengecekan ketersediaan lewat WhatsApp (bukan kunci jadwal otomatis/inventaris real-time atau SEO).',
   },
   {
     id: 'PKG_DIGITAL_LENGKAP',
@@ -189,13 +194,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     benefit:
       'Selisih Rp210.000 dari Profil Usaha (Rp490.000) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp200.000 jadi Rp0) & 4x revisi minor (total 4x vs 2x).',
     scope: [
-      'Website profil multi-bagian, galeri proyek & dokumentasi kerja',
+      'Website profil multi-bagian & galeri proyek (input awal maks. 15 proyek)',
       'Pin Maps + QR Code terpasang siap pakai',
       'Favicon, Open Graph & Logo Profesional (Rp200.000 jadi Rp0)',
       '4x revisi minor gratis & garansi bug 14 hari',
     ],
     limits:
-      'Tidak termasuk sistem database, dashboard admin, optimasi SEO (tersedia sebagai add-on terpisah untuk semua paket), dan sistem transaksi kompleks.',
+      'Input awal maks. 15 proyek; tidak termasuk database, dashboard admin, form booking jadwal (tersedia add-on), maupun SEO Advanced (tersedia add-on Rp150.000).',
   },
   {
     id: 'PKG_MENU_DIGITAL',
@@ -210,30 +215,32 @@ export const pricingPackages: readonly PricingPackage[] = [
     benefit:
       'Menu digital dengan foto, pengelompokan kategori menu, QR meja siap cetak, dan pemesanan menuju WhatsApp kasir.',
     scope: [
-      'Menu digital dengan foto & kategori menu',
+      'Menu digital dengan foto & kategori menu (input awal maks. 25 item)',
       'QR meja siap cetak & order ke WhatsApp kasir',
       'Logo Simple gratis & 2x revisi minor',
     ],
-    limits: 'Menu statis menuju WhatsApp kasir; tidak termasuk sistem kasir POS atau pembayaran otomatis.',
+    limits:
+      'Batas input awal maks. 25 item menu statis menuju WhatsApp kasir; tidak termasuk sistem POS, pembayaran otomatis, atau SEO.',
   },
   {
     id: 'PKG_BOOKING_LITE',
     name: 'Booking WhatsApp Lite',
     tier: 'specialist',
     tierLabel: 'SPECIALIST',
-    price: 600000,
+    price: 350000,
     group: 'sell',
-    targetNiche: 'Cleaning service, teknisi, servis panggilan, dan usaha jasa berbasis jadwal',
+    targetNiche: 'Cleaning service, teknisi, servis panggilan, klinik, & usaha jasa berbasis jadwal',
     summary:
-      'Total siap online Rp640.000: jasa Rp600.000 (DP 50% jasa Rp300.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp390.000: jasa Rp350.000 (DP 50% jasa Rp175.000) + domain .my.id & pengaturan awal Rp40.000.',
     benefit:
-      'Form pemilihan layanan, pemilihan tanggal dan jam, validasi input, dan format pemesanan otomatis ke WhatsApp admin.',
+      '1 halaman fokus jasa (maks. 8 layanan) dengan form pilih layanan, tanggal & jam, validasi input, dan format rekap booking otomatis ke WhatsApp admin.',
     scope: [
-      'Form pemilihan layanan, tanggal & jam',
-      'Validasi input & format pesan otomatis ke WhatsApp admin',
+      '1 halaman jasa fokus (maks. 8 layanan) & formulir pilih tanggal/jam',
+      'Validasi input & format pesan rekap otomatis ke WhatsApp admin',
       'Logo Simple gratis & 2x revisi minor',
     ],
-    limits: 'Validasi input bukan pengecekan ketersediaan jadwal secara otomatis.',
+    limits:
+      'Form mengirim pengajuan jadwal ke WA admin — TIDAK mengunci slot otomatis (slot tetap bisa dipilih orang lain sebelum dikonfirmasi admin); booking anti-nabrak wajib Custom Web App.',
   },
   {
     id: 'PKG_CUSTOM_APP',
@@ -255,7 +262,7 @@ export const pricingPackages: readonly PricingPackage[] = [
       '2x revisi desain awal sesuai spesifikasi & garansi bug 14 hari',
     ],
     limits:
-      'Menggunakan sistem quotation untuk kebutuhan kompleks; jangan disamakan dengan website statis biasa. Wajib memakai Server Pro cPanel Rp400.000/thn atau server backend milik Anda.',
+      'Satu-satunya paket untuk booking anti-nabrak (kunci slot otomatis di database), login admin, & inventaris real-time. Sistem quotation; wajib Server Pro cPanel Rp400.000/thn atau server backend milik Anda.',
   },
 ];
 
@@ -473,8 +480,19 @@ export const pricingAddons: readonly PricingAddon[] = [
     price: 30000,
     billing: 'per putaran',
     description:
-      'Tambahan revisi minor di luar kuota gratis paket (2x standar; 4x di Paket Digital Lengkap) untuk perubahan teks, foto, atau warna dalam struktur awal.',
-    note: 'Dihitung per satu putaran kumpulan perubahan kecil; tidak termasuk penambahan halaman baru atau fitur baru.',
+      'Tambahan revisi minor di luar kuota gratis paket (2x standar; 4x di Paket Digital Lengkap), maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran.',
+    note: 'Dihitung per 1 putaran perubahan ringan; tidak termasuk tambah halaman, rombak tata letak, atau penambahan fitur baru.',
+  },
+  {
+    id: 'ADD_FORM_BOOKING',
+    name: 'Form Booking WhatsApp',
+    category: 'features',
+    price: 150000,
+    billing: 'sekali bayar',
+    badge: 'Fitur Interaktif',
+    description:
+      'Penambahan formulir pilih layanan, tanggal, & jam beserta validasi input yang otomatis menyusun rekap pesan reservasi ke WhatsApp admin (tersedia untuk Mini, Profil, Portofolio, & Digital Lengkap).',
+    note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di paket Booking WhatsApp Lite sehingga tidak dijual ulang.',
   },
   {
     id: 'ADD_THEME_TOGGLE',
