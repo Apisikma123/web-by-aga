@@ -516,6 +516,17 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Cocok untuk supplier, kontraktor, dan bisnis wisata/B2B; untuk katalog sangat besar menyesuaikan ruang lingkup.',
   },
   {
+    id: 'ADD_SCROLL_3D_SEQ',
+    name: 'Efek Scroll 3D & Foto Sequence',
+    category: 'features',
+    price: 400000,
+    billing: 'sekali bayar',
+    badge: 'Visual Flagship · Premium',
+    description:
+      'Efek tampilan 3D atau rangkaian foto (seperti di website Web by Aga) yang bergerak dan berputar halus mengikuti arah scroll layar pengunjung — membuat produk atau layanan terlihat jauh lebih modern.',
+    note: 'Aset rangkaian foto atau file 3D disiapkan klien sesuai arahan frame (tidak termasuk syuting video atau pembuatan model 3D dari nol). Opsional berbayar di luar semua paket utama.',
+  },
+  {
     id: 'ADD_SEO_AUTHORITY',
     name: 'SEO Advanced',
     category: 'marketing',

@@ -24,6 +24,7 @@ const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_FORM_BOOKING: SlidersHorizontal,
   ADD_THEME_TOGGLE: PaintBrushBroad,
   ADD_BILINGUAL_ID_EN: Globe,
+  ADD_SCROLL_3D_SEQ: PaintBrushBroad,
   ADD_SEO_AUTHORITY: MagnifyingGlass,
   ADD_GOOGLE_ADS: TrendUp,
   ADD_META_ADS: Megaphone,
