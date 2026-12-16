@@ -220,7 +220,7 @@ export const pricingPackages: readonly PricingPackage[] = [
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
-      'Batas input awal maks. 25 item menu statis menuju WhatsApp kasir; tidak termasuk sistem POS, pembayaran otomatis, atau SEO.',
+      'Batas input awal maks. 25 item menu statis; QR yang didapat adalah QR meja menu (bukan Pin Google Maps Rp61.000). Tidak termasuk POS, pembayaran otomatis, atau SEO.',
   },
   {
     id: 'PKG_BOOKING_LITE',
@@ -487,12 +487,12 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_FORM_BOOKING',
     name: 'Form Booking WhatsApp',
     category: 'features',
-    price: 150000,
+    price: 200000,
     billing: 'sekali bayar',
     badge: 'Fitur Interaktif',
     description:
-      'Penambahan formulir pilih layanan, tanggal, & jam beserta validasi input yang otomatis menyusun rekap pesan reservasi ke WhatsApp admin (tersedia untuk Mini, Profil, Portofolio, & Digital Lengkap).',
-    note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di paket Booking WhatsApp Lite sehingga tidak dijual ulang.',
+      'Penambahan formulir pilih layanan, tanggal, & jam beserta validasi input yang otomatis menyusun rekap pesan reservasi ke WhatsApp admin (untuk paket selain Booking WA Lite).',
+    note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di Booking WhatsApp Lite Rp390.000 sehingga tidak dijual ulang.',
   },
   {
     id: 'ADD_THEME_TOGGLE',
