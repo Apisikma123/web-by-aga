@@ -90,7 +90,7 @@ export const pricingPackages: readonly PricingPackage[] = [
       'Website 1 halaman profil singkat & maks. 5 layanan utama (teks ringkas)',
       'Tombol chat langsung ke WhatsApp (tanpa formulir input)',
       'Pin Google Maps + QR Code (terpasang di bundling Rp200.000)',
-      'Logo Simple gratis & 2x revisi minor ringan',
+      'Logo Simple gratis & 2x revisi minor (maks. 3 poin ubahan ringan/putaran)',
     ],
     limits:
       'Batas ketat: tanpa formulir booking/reservasi, tanpa galeri proyek foto, tanpa katalog/filter produk, dan tanpa SEO. Tambahan formulir booking atau fitur lain memakai add-on berbayar/upgrade paket.',
@@ -111,7 +111,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     scope: [
       'Website profil perusahaan satu halaman konten lengkap',
       'Informasi perusahaan, deskripsi usaha & keunggulan',
-      'Daftar layanan dasar, informasi kontak & tombol WhatsApp',
+      'Daftar layanan dasar (maks. 6 poin), informasi kontak & tombol WhatsApp',
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
@@ -573,7 +573,8 @@ export const pricingPolicies = [
   'DP 50% berlaku dari harga jasa pembuatan website saja (bukan 50% dari total siap online), setelah kebutuhan, ruang lingkup, harga & jadwal disepakati tertulis.',
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
   'Logo Simple gratis untuk paket dasar & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
-  'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap. Revisi Minor Ekstra: Rp30.000 per putaran kumpulan perubahan kecil.',
+  'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Revisi Minor Ekstra: Rp30.000 per putaran.',
+  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp200.000, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
   'Setelah pelunasan selesai, source code/file website diserahkan lengkap dengan garansi perbaikan bug teknis 14 hari kalender. Perpanjangan domain + pengelolaan DNS mulai tahun ke-2 adalah Rp60.000/tahun.',
 ] as const;
 
