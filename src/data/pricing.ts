@@ -516,15 +516,26 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Cocok untuk supplier, kontraktor, dan bisnis wisata/B2B; untuk katalog sangat besar menyesuaikan ruang lingkup.',
   },
   {
-    id: 'ADD_SCROLL_3D_SEQ',
-    name: 'Efek Scroll 3D & Foto Sequence',
+    id: 'ADD_SCROLL_SEQUENCE',
+    name: 'Efek Foto Sequence (Animasi Scroll)',
     category: 'features',
-    price: 400000,
+    price: 850000,
     billing: 'sekali bayar',
-    badge: 'Visual Flagship · Premium',
+    badge: 'By Request · Teknis Berat',
     description:
-      'Efek tampilan 3D atau rangkaian foto (seperti di website Web by Aga) yang bergerak dan berputar halus mengikuti arah scroll layar pengunjung — membuat produk atau layanan terlihat jauh lebih modern.',
-    note: 'Aset rangkaian foto atau file 3D disiapkan klien sesuai arahan frame (tidak termasuk syuting video atau pembuatan model 3D dari nol). Opsional berbayar di luar semua paket utama.',
+      'Efek rangkaian puluhan foto berurutan (seperti di hero Web by Aga) yang bergerak halus mengikuti arah scroll layar pengunjung agar proses atau produk terlihat hidup.',
+    note: 'Hanya efek rangkaian foto (berbeda dari 3D). Aset frame foto/video disiapkan klien; tidak termasuk jasa syuting atau pemotretan.',
+  },
+  {
+    id: 'ADD_INTERACTIVE_3D',
+    name: 'Objek 3D Interaktif (WebGL)',
+    category: 'features',
+    price: 1200000,
+    billing: 'sekali bayar',
+    badge: 'Khusus · By Request',
+    description:
+      'Tampilan model 3D asli di halaman web yang bisa diputar atau bergerak saat pengunjung scroll/klik (cocok untuk produk fisik, properti, atau mesin).',
+    note: 'File model 3D siap pakai (.glb / .gltf) disediakan klien; belum termasuk jasa pembuatan/pemodelan objek 3D dari nol dan membutuhkan perangkat yang mendukung.',
   },
   {
     id: 'ADD_SEO_AUTHORITY',
