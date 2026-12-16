@@ -14,18 +14,6 @@ export function BrowserFrame({ src, alt, className = '', eager = false }: FrameP
     <div
       className={`overflow-hidden rounded-2xl bg-white shadow-[0_20px_50px_-20px_rgba(6,24,30,0.38)] ring-1 ring-black/10 ${className}`}
     >
-      <div
-        className="flex h-7 items-center justify-between border-b border-black/6 bg-[#F3F4F6] px-3 sm:h-8"
-        aria-hidden="true"
-      >
-        <div className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-[#FF5F56]" />
-          <span className="size-2 rounded-full bg-[#FFBD2E]" />
-          <span className="size-2 rounded-full bg-[#27C93F]" />
-        </div>
-        <span className="h-3.5 w-28 rounded-full bg-black/[0.06] sm:w-36" />
-        <span className="w-8" />
-      </div>
       <img
         src={src}
         srcSet={smSrc !== src ? `${smSrc} 560w, ${src} 1000w` : undefined}

@@ -24,8 +24,8 @@ export function RealProjects() {
       <Container>
         <div className="flex flex-col gap-4 border-b border-ink/12 pb-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-              Selected Work · Client Projects
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+              Proyek Klien Aktif
             </p>
             <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
               Karya klien terverifikasi dengan domain aktif.
@@ -80,12 +80,8 @@ export function RealProjects() {
                 >
                   <div className="overflow-hidden rounded-lg border border-ink/12 bg-white shadow-soft">
                     <div className="flex items-center justify-between border-b border-ink/10 bg-paper px-3 py-1.5 text-[10px] font-medium text-ink-muted">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="size-1.5 rounded-full bg-forest/40" aria-hidden="true" />
-                        <span className="size-1.5 rounded-full bg-accent/40" aria-hidden="true" />
-                        <span className="truncate font-mono text-[10px]">
-                          {item.liveUrl?.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                        </span>
+                      <span className="truncate font-mono text-[10px]">
+                        {item.liveUrl?.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                       </span>
                       <span className="font-semibold uppercase tracking-wider text-forest">{item.status}</span>
                     </div>

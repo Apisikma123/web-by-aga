@@ -158,9 +158,6 @@
   .hero-ray-pulse {
     animation: hero-ray-pulse 6.2s ease-in-out infinite alternate;
   }
-  .hero-particle-float {
-    animation: hero-particle-float var(--p-dur, 8s) ease-in-out var(--p-delay, 0s) infinite alternate;
-  }
 
   @keyframes hero-idle-breathe {
     from { transform: translate3d(0, -4px, 0) scale(1.008); }
@@ -169,10 +166,6 @@
   @keyframes hero-ray-pulse {
     from { opacity: 0.42; transform: scale(0.98); }
     to { opacity: 0.88; transform: scale(1.06); }
-  }
-  @keyframes hero-particle-float {
-    from { opacity: 0.28; transform: translate3d(0, 0, 0); }
-    to { opacity: 0.9; transform: translate3d(var(--p-dx, 8px), var(--p-dy, -24px), 0); }
   }
 }
 

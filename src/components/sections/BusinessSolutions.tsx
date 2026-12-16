@@ -109,9 +109,9 @@ export function BusinessSolutions() {
     <section id="solusi" className="section-stage overflow-x-clip border-b border-line bg-paper py-10 sm:py-12">
       <Container>
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
             <Building2 className="size-3.5" aria-hidden="true" />
-            What We Build · Fokus Industri
+            Fokus Industri
           </p>
           <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
             Website bisnis yang dibangun sesuai struktur usaha Anda.

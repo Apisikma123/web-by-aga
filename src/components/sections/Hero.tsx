@@ -1,37 +1,9 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { onFirstInteraction } from '../../lib/gsap';
 import { Container } from '../ui/Container';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
-
-interface ParticleSpec {
-  left: string;
-  top: string;
-  size: number;
-  warm: boolean;
-  dx: number;
-  dy: number;
-  duration: number;
-  delay: number;
-}
-
-const particles: readonly ParticleSpec[] = [
-  { left: '14%', top: '26%', size: 3, warm: false, dx: 9, dy: -26, duration: 7.4, delay: -1.1 },
-  { left: '21%', top: '42%', size: 2, warm: true, dx: -7, dy: -22, duration: 8.6, delay: -3.2 },
-  { left: '28%', top: '20%', size: 3, warm: false, dx: 11, dy: -30, duration: 9.4, delay: -0.5 },
-  { left: '35%', top: '54%', size: 2, warm: false, dx: -8, dy: -24, duration: 6.9, delay: -4.1 },
-  { left: '42%', top: '34%', size: 3, warm: true, dx: 7, dy: -20, duration: 10.2, delay: -2.0 },
-  { left: '48%', top: '66%', size: 3, warm: true, dx: 10, dy: -28, duration: 7.8, delay: -5.4 },
-  { left: '54%', top: '48%', size: 2, warm: false, dx: -6, dy: -24, duration: 9.1, delay: -1.8 },
-  { left: '61%', top: '62%', size: 3, warm: true, dx: 8, dy: -30, duration: 6.6, delay: -2.7 },
-  { left: '68%', top: '31%', size: 2, warm: false, dx: -10, dy: -26, duration: 8.5, delay: -0.9 },
-  { left: '74%', top: '57%', size: 3, warm: true, dx: 9, dy: -22, duration: 11.1, delay: -4.6 },
-  { left: '81%', top: '40%', size: 2, warm: false, dx: -7, dy: -25, duration: 7.5, delay: -3.3 },
-  { left: '87%', top: '69%', size: 3, warm: true, dx: 10, dy: -28, duration: 9.8, delay: -6.0 },
-  { left: '19%', top: '76%', size: 2, warm: false, dx: 8, dy: -23, duration: 8.8, delay: -3.8 },
-  { left: '51%', top: '80%', size: 2, warm: true, dx: -8, dy: -22, duration: 9.4, delay: -1.7 },
-];
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
   `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=5`;
@@ -41,7 +13,6 @@ export function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scrollMediaRef = useRef<HTMLDivElement>(null);
   const scrollRayRef = useRef<HTMLDivElement>(null);
-  const scrollParticlesRef = useRef<HTMLDivElement>(null);
   const scrollCopyRef = useRef<HTMLDivElement>(null);
   const scrollExitRef = useRef<HTMLDivElement>(null);
 
@@ -129,9 +100,6 @@ export function Hero() {
       }
       if (scrollRayRef.current) {
         scrollRayRef.current.style.transform = `translate3d(${(4 * p).toFixed(2)}%, ${(3 * p).toFixed(2)}%, 0) scale(${(1 + 0.1 * p).toFixed(4)})`;
-      }
-      if (scrollParticlesRef.current) {
-        scrollParticlesRef.current.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}%, 0) scale(${(1 + 0.06 * p).toFixed(4)})`;
       }
       if (scrollCopyRef.current) {
         const cp = Math.min(1, Math.max(0, (p - 0.06) / 0.66));
@@ -322,40 +290,11 @@ export function Hero() {
           />
         </div>
 
-        {/* LAYER 3: Floating Particles (outer Scroll + inner CSS GPU Idle) */}
-        <div
-          ref={scrollParticlesRef}
-          data-hero-scroll="particles"
-          className="pointer-events-none absolute inset-0 -z-10 will-change-transform"
-          aria-hidden="true"
-        >
-          {particles.map((p, i) => (
-            <span
-              key={i}
-              data-hero-particle
-              className="hero-particle-float absolute rounded-full will-change-transform"
-              style={
-                {
-                  left: p.left,
-                  top: p.top,
-                  width: `${p.size}px`,
-                  height: `${p.size}px`,
-                  backgroundColor: p.warm ? 'rgba(231, 195, 126, 0.92)' : 'rgba(148, 224, 238, 0.88)',
-                  '--p-dx': `${p.dx}px`,
-                  '--p-dy': `${p.dy}px`,
-                  '--p-dur': `${p.duration}s`,
-                  '--p-delay': `${p.delay}s`,
-                } as CSSProperties
-              }
-            />
-          ))}
-        </div>
-
-        {/* LAYER 4: Hero Copy & CTAs */}
+        {/* LAYER 3: Hero Copy & CTAs */}
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-              Web by Aga · Studio Website Bisnis
+              Studio Website Bisnis
             </p>
             <h1
               id="hero-title"
