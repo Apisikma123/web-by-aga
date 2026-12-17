@@ -220,7 +220,7 @@ for (const route of routes) {
 
   if (siteUrl) {
     const absUrl = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
-    const absOg = `${siteUrl}/images/og-cover.jpg?v=2`;
+    const absOg = `${siteUrl}/images/og-cover.jpg?v=3`;
     html = html
       .replace(
         '</head>',
