@@ -54,8 +54,7 @@ export function BrandStory() {
               yang jelas serta mudah dihubungi lewat WhatsApp.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Biaya jasa pembuatan dibayar sekali di awal dengan harga transparan mulai Rp200.000 (Website Mini) hingga
-              Paket Digital Lengkap Rp700.000, tanpa biaya bulanan wajib untuk jasa pembuatan.
+              Melayani usaha di seluruh Indonesia secara online, mulai dari Medan, Jakarta, Semarang, hingga kota lainnya. Biaya jasa pembuatan dibayar sekali di awal dengan harga transparan mulai Rp200.000 (Website Mini) hingga Paket Digital Lengkap Rp700.000, tanpa biaya bulanan wajib untuk jasa pembuatan.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

@@ -555,8 +555,13 @@ export interface RealProject {
   readonly category: ProjectCategory;
   readonly projectType: PortfolioClassification;
   readonly publicationStatus: PublicationStatus;
+  readonly location?: string;
   readonly businessContext?: string;
   readonly initialNeed?: string;
+  readonly challenge?: string;
+  readonly solution?: string;
+  readonly outcome?: string;
+  readonly techStack?: readonly string[];
   readonly summary: string;
   readonly features: readonly string[];
   readonly image: string;
@@ -573,8 +578,13 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    location: 'Semarang, Jawa Tengah',
     businessContext: 'Penyedia jasa cleaning service hunian & komersial di Semarang.',
     initialNeed: 'Merangkum jenis layanan bersih-bersih, wilayah pengerjaan Semarang, dan jalur pemesanan langsung ke WhatsApp.',
+    challenge: 'Calon pelanggan lokal sering membuka halaman dari HP dan membutuhkan rincian cakupan area serta tombol order cepat tanpa formulir rumit.',
+    solution: 'Membangun website profil dan layanan berbasis Next.js + TypeScript dengan struktur halaman ringan, kategori hunian/komersial, dan tombol WhatsApp langsung.',
+    outcome: 'Website aktif di fastclean.my.id dengan informasi layanan dan jalur pemesanan WhatsApp yang siap diakses dari perangkat mobile maupun desktop.',
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages'],
     summary:
       'Website profil dan pemesanan layanan cleaning service panggilan di Semarang dan sekitarnya untuk rumah, kost, apartemen, hingga perkantoran dengan tombol WhatsApp langsung.',
     features: ['Daftar layanan kebersihan komersial & hunian', 'Cakupan area pengerjaan Semarang', 'Tombol pemesanan WhatsApp langsung'],
@@ -588,8 +598,13 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    location: 'DKI Jakarta',
     businessContext: 'Layanan teknisi panggilan perbaikan dispenser & perangkat teknik di DKI Jakarta.',
     initialNeed: 'Mempermudah pelanggan memahami kendala teknis yang ditangani dan menghubungi teknisi sesuai wilayah Jakarta.',
+    challenge: 'Pelanggan yang mencari servis darurat di HP perlu mengetahui jenis kerusakan yang ditangani serta jangkauan wilayah 5 kota administrasi Jakarta.',
+    solution: 'Merancang landing page Next.js + React dengan panduan diagnosa kerusakan, cakupan wilayah DKI Jakarta, Schema.org LocalBusiness, dan tombol WhatsApp langsung.',
+    outcome: 'Halaman terbit aktif di www.pratama-tehnik.com dengan struktur layanan teknis dan pemesanan WhatsApp yang jelas.',
+    techStack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Schema.org'],
     summary:
       'Landing page jasa servis dispenser & layanan teknik panggilan se-DKI Jakarta dengan tombol pemesanan langsung ke WhatsApp, rincian kendala, dan SEO lokal.',
     features: ['Informasi layanan teknisi panggilan Jakarta', 'Rincian estimasi kerusakan', 'Integrasi tombol WhatsApp & SEO lokal'],
@@ -603,8 +618,13 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    location: 'Medan, Sumatera Utara',
     businessContext: 'Supplier logam dan material stainless steel industri B2B.',
     initialNeed: 'Memperbarui tampilan profil perusahaan PT serta menata katalog produk dan kontak bisnis B2B.',
+    challenge: 'Website lama perusahaan terhenti pengerjaannya dari vendor sebelumnya tanpa serah terima katalog material logam yang terstruktur dan aset gambar masih berat.',
+    solution: 'Mengambil alih maintenance codebase (HTML/PHP/CSS), membangun modul katalog produk (Stainless Steel, Aluminium, Brass, Copper), mengoptimasi aset gambar, dan memperbarui saluran kontak sales.',
+    outcome: 'Website resmi perusahaan kembali operasional penuh di www.wajamedan.com lengkap dengan modul katalog Our Products dan kontak B2B terverifikasi.',
+    techStack: ['HTML', 'PHP', 'CSS', 'WebP Optimization'],
     summary:
       'Pembaruan website supplier logam industri di Medan, mencakup modul katalog produk, kurasi gambar material, dan integrasi kontak B2B.',
     features: ['Profil perusahaan PT resmi', 'Modul katalog material logam industri', 'Kontak bisnis B2B langsung'],
@@ -618,8 +638,13 @@ export const realProjects: readonly RealProject[] = [
     projectType: 'CLIENT_PROJECT',
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
+    location: 'Medan / Deli Serdang (.ac.id)',
     businessContext: 'Portal program donasi buku perpustakaan pada institusi pendidikan (.ac.id).',
     initialNeed: 'Membangun aplikasi web dengan autentikasi Google, pengelolaan data real-time, dan unduh laporan.',
+    challenge: 'Pencatatan donasi buku manual menyulitkan pelacakan status penerimaan secara seketika dan pembuatan sertifikat/laporan donatur.',
+    solution: 'Mengembangkan aplikasi web berbasis Laravel dengan Google OAuth 2.0, siaran pembaruan data real-time via Laravel Reverb (WebSocket), serta ekspor laporan PDF otomatis.',
+    outcome: 'Sistem berjalan aktif pada subdomain resmi institusi donasi-buku.wbi.ac.id untuk pengelolaan donasi dan pelaporan perpustakaan.',
+    techStack: ['Laravel 13', 'Tailwind CSS', 'Alpine.js', 'Laravel Reverb', 'MySQL'],
     summary:
       'Platform donasi buku perpustakaan pada subdomain institusi pendidikan dengan login Google, pembaruan data real-time, dan unduh laporan otomatis.',
     features: ['Portal donasi buku institusi (.ac.id)', 'Autentikasi Google & pengelolaan data', 'Ekspor laporan donasi'],

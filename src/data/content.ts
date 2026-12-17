@@ -86,3 +86,22 @@ export const faqs = [
     a: 'Pilih cara yang paling pas: (1) Gabung dalam 1 website grup/holding (misalnya Paket Digital Lengkap Rp700.000 + add-on Halaman Cabang / Anak Usaha Rp250.000 per divisi tambahan, sudah dapat nomor WA & daftar layanan masing-masing), atau (2) Buat website terpisah per merek sesuai paket masing-masing usaha (bisa pakai 1 domain + subdomain gratis via Cloudflare, atau domain terpisah).',
   },
 ] as const;
+
+export const pricingFaqs = [
+  {
+    q: 'Apakah ada jasa website mulai Rp200.000 dan apa saja yang didapat?',
+    a: 'Ada. Paket Website Mini total Rp200.000 untuk tahun pertama (jasa Rp99.000, Pin Maps & QR Code Rp61.000, domain .my.id Rp40.000, Cloudflare Static Rp0). Anda mendapat halaman profil singkat satu layar, maksimal 5 layanan teks, dan tombol WhatsApp langsung. Belum termasuk galeri foto proyek, form booking, katalog multi-produk, atau layanan SEO.',
+  },
+  {
+    q: 'Apakah pembuatan website di Web by Aga ada biaya bulanan wajib?',
+    a: 'Tidak ada biaya bulanan wajib untuk 8 paket website statis berbasis Cloudflare Static (Rp0/bln). Biaya rutin tahun ke-2 hanya perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000 per tahun. Langganan opsional seperti Website Care Lite (Rp100.000/bln) hanya diambil jika Anda membutuhkannya.',
+  },
+  {
+    q: 'Bagaimana sistem pembayaran DP 50% dan garansi teknis?',
+    a: `Pembayaran dilakukan bertahap: DP ${paymentTerms.downPaymentPercent}% murni dari harga jasa plus biaya domain dan bundling infrastruktur di awal setelah lingkup dan harga disepakati tertulis. Pelunasan ${paymentTerms.finalPaymentPercent}% sisa jasa dibayar setelah website selesai diuji. Semua paket mendapat garansi perbaikan bug teknis ${paymentTerms.initialWarrantyDays} hari kalender.`,
+  },
+  {
+    q: 'Apakah paket website sudah termasuk optimasi SEO?',
+    a: 'Seluruh 9 paket dasar belum termasuk optimasi SEO lanjutan maupun Google Business Profile Setup. Jika membutuhkan riset keyword dan optimasi on-page tambahan, tersedia add-on SEO Advanced (Rp150.000) dan Google Business Profile Setup (Rp150.000) yang bersifat opsional.',
+  },
+] as const;

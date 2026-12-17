@@ -33,7 +33,15 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Jasa Landing Page Bisnis: https://web-by-aga.vercel.app/jasa-landing-page
 - Daftar Harga Pembuatan Website: https://web-by-aga.vercel.app/harga-pembuatan-website
 - Tentang Web by Aga: https://web-by-aga.vercel.app/tentang
-- Panduan Website UMKM: https://web-by-aga.vercel.app/panduan
+- Panduan Website UMKM (Indeks): https://web-by-aga.vercel.app/panduan
+- Panduan Biaya Pembuatan Website UMKM: https://web-by-aga.vercel.app/panduan/biaya-pembuatan-website-umkm
+- Rincian Website Mini Rp200.000: https://web-by-aga.vercel.app/panduan/website-mini-200rb
+- Website Mini vs Company Profile: https://web-by-aga.vercel.app/panduan/website-mini-vs-company-profile
+- Kapan UMKM Butuh Website Sendiri: https://web-by-aga.vercel.app/panduan/kapan-umkm-butuh-website
+- Website Katalog Produk vs Toko Online: https://web-by-aga.vercel.app/panduan/katalog-produk-vs-toko-online
+- Biaya Domain & Hosting Indonesia: https://web-by-aga.vercel.app/panduan/biaya-domain-hosting-indonesia
+- Checklist Company Profile Kontraktor & B2B: https://web-by-aga.vercel.app/panduan/company-profile-kontraktor-b2b
+- Cara Memilih Jasa Pembuatan Website Aman: https://web-by-aga.vercel.app/panduan/cara-memilih-jasa-website
 
 ## Proyek Klien Aktif Terverifikasi
 - Fastclean Cleaning Service (Semarang): https://fastclean.my.id/

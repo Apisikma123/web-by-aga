@@ -5,6 +5,7 @@ import { Container } from '../components/ui/Container';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
+import { siteConfig } from '../config/site';
 import { portfolioItems, realProjects } from '../data/portfolio';
 import { downPaymentLabel, formatRupiah, priceLabel, pricingPackages } from '../data/pricing';
 import { getRouteSeo } from '../data/seo';
@@ -288,7 +289,16 @@ export default function ServiceLandingPage() {
             <div className="rounded-2xl bg-forest p-6 text-white">
               <h2 className="font-display text-xl font-bold text-white">Siap Memulai Website Usaha Anda?</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
-                Konsultasi awal gratis bersama Muhammad Aga Putra untuk menentukan paket sesuai isi dan anggaran bisnis Anda.
+                Konsultasi awal gratis bersama{' '}
+                <a
+                  href={siteConfig.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white"
+                >
+                  {siteConfig.owner}
+                </a>{' '}
+                untuk menentukan paket sesuai isi dan anggaran bisnis Anda.
               </p>
               <WhatsAppLink
                 message={spec.waMessage}

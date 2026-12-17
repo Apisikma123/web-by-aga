@@ -1,4 +1,4 @@
-import { faqs } from './content';
+import { faqs, pricingFaqs } from './content';
 import { guideArticles, getGuideBySlug } from './guides';
 import { portfolioItems } from './portfolio';
 import { pricingPackages } from './pricing';
@@ -331,6 +331,18 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
       isPartOf: { '@id': `${cleanOrigin}/#website` },
       mainEntity: { '@id': `${cleanOrigin}/#organization` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: pricingFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
     });
     graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });

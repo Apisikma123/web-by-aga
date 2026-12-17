@@ -72,6 +72,11 @@ export const guideArticles: readonly GuideArticle[] = [
           'Website Mini dirancang sebagai halaman ringkas 1 layar penuh untuk bisnis yang hanya perlu menampilkan profil usaha, maksimal 5 layanan utama, Pin Google Maps + QR Code, dan tombol WhatsApp langsung. Karena bersifat statis dan tidak memerlukan database atau panel login admin, website dihosting di Cloudflare Static dengan biaya sewa hosting Rp0.',
           'Jika usaha Anda membutuhkan galeri foto proyek, filter katalog produk, atau halaman terstruktur multi-bagian, pilihan yang tepat adalah Profil Usaha Rp490.000, Katalog Produk Rp540.000, atau Paket Digital Lengkap Rp700.000.',
         ],
+        bullets: [
+          'Jasa Rp99.000 dibayar 1 kali (DP awal Rp49.500 + domain .my.id Rp40.000 + Pin Maps & QR Rp61.000 = Rp150.500 saat mulai, pelunasan Rp49.500 setelah selesai).',
+          'Tidak ada tagihan hosting bulanan karena berjalan di Cloudflare Static Rp0 selama domain aktif.',
+          'Cocok untuk usaha jasa lokal seperti teknisi panggilan, cuci AC, laundry, atau toko bunga yang hanya perlu 1 layar informasi jelas dan tombol WhatsApp.',
+        ],
       },
       {
         heading: '3. Apa yang Tidak Termasuk di Paket Standar?',
@@ -125,6 +130,11 @@ export const guideArticles: readonly GuideArticle[] = [
         paragraphs: [
           'Usaha panggilan seperti teknisi AC, tukang pompa, atau florist harian biasanya cukup memakai Website Mini karena pelanggan butuh nomor WhatsApp aktif, daftar singkat jasa, dan lokasi Maps. Sebaliknya, kontraktor sipil, supplier logam B2B seperti PT. Waja Mulia Indah, atau perusahaan jasa komersial membutuhkan halaman Company Profile agar pengadaan atau klien perusahaan percaya pada kapabilitas tim.',
         ],
+        bullets: [
+          'Pilih Website Mini Rp200.000 bila materi bisnis ringkas (maks. 5 layanan) dan fokus utama hanya klik WhatsApp dan lokasi Maps.',
+          'Pilih Profil Usaha Rp490.000 bila ingin halaman profil perusahaan rapi dengan maksimal 6 layanan.',
+          'Pilih Paket Digital Lengkap Rp700.000 bila membutuhkan portofolio proyek nyata hingga 15 dokumentasi, Favicon, Open Graph, dan Logo Profesional Rp0.',
+        ],
       },
     ],
     relatedServicePath: '/jasa-website-company-profile',
@@ -161,6 +171,11 @@ export const guideArticles: readonly GuideArticle[] = [
         heading: '2. Kapan Linktree Tidak Lagi Cukup?',
         paragraphs: [
           'Linktree cocok sebagai daftar tautan sementara, tetapi tidak menjelaskan nilai jasa Anda, tidak punya ruang spesifikasi layanan yang rapi, dan tetap memakai domain pihak ketiga. Dengan selisih biaya sekali bayar Rp200.000 di tahun pertama, Website Mini memberi usaha Anda alamat resmi sendiri beserta Pin Maps dan QR Code siap cetak.',
+        ],
+        bullets: [
+          'Tautan profil resmi mudah dikirim ke grup WhatsApp, proposal PDF, atau dipasang di profil Google Maps.',
+          'Domain sendiri (misalnya .my.id seperti fastclean.my.id atau .com seperti pratama-tehnik.com) lebih dipercaya saat dicari ulang di Google.',
+          'Calon pelanggan tidak tersesat ke iklan atau postingan pesaing di media sosial.',
         ],
       },
     ],
@@ -235,7 +250,7 @@ export const guideArticles: readonly GuideArticle[] = [
       {
         heading: '1. Memilih Ekstensi Domain Sesuai Jenis Usaha',
         paragraphs: [
-          'Untuk UMKM rintisan, teknisi panggilan, atau usaha lokal yang baru mulai online, .my.id sangat ekonomis (Rp40.000 tahun pertama, Rp60.000/tahun perpanjangan + pengelolaan DNS tahun kedua). Untuk CV/PT atau bisnis yang ingin alamat lebih umum di mata klien korporat, .com (Rp250.000 tahun pertama) atau .id (Rp270.000 tahun pertama) menjadi pilihan paling masuk akal.',
+          'Untuk UMKM rintisan, teknisi panggilan, atau usaha lokal yang baru mulai online, .my.id sangat ekonomis (Rp40.000 tahun pertama, Rp60.000/tahun perpanjangan + pengelolaan DNS tahun kedua), seperti yang digunakan Fastclean Cleaning Service di Semarang. Untuk CV/PT atau bisnis yang ingin alamat lebih umum di mata klien korporat, .com (Rp250.000 tahun pertama) seperti Pratama Tehnik Service dan PT. Waja Mulia Indah atau .id (Rp270.000 tahun pertama) menjadi pilihan paling masuk akal.',
         ],
         table: {
           headers: ['Opsi Domain', 'Tahun Pertama', 'Estimasi Tahun Ke-2+', 'Keterangan'],
@@ -259,6 +274,147 @@ export const guideArticles: readonly GuideArticle[] = [
     relatedServiceLabel: 'Buka Tabel Harga & Kalkulator Domain',
     relatedDemoSlugs: ['lengkap', 'cargo'],
     waMessage: 'Halo Aga, saya ingin bertanya soal pilihan domain .my.id/.com dan hosting untuk website bisnis saya.',
+  },
+  {
+    slug: 'website-mini-200rb',
+    title: 'Website Mini Rp200.000: Rincian Apa Saja yang Didapat dan Batasannya',
+    seoTitle: 'Website Mini Rp200.000: Rincian Fitur & Batasan | Web by Aga',
+    seoDescription:
+      'Penjelasan lengkap paket Website Mini Rp200.000 dari Web by Aga: komponen harga jasa Rp99.000, Pin Maps & QR Code Rp61.000, domain .my.id Rp40.000, hingga batasan fitur.',
+    category: 'Biaya & Paket',
+    publishedAt: '2026-12-17',
+    updatedAt: '2026-12-17',
+    readingMinutes: 4,
+    directAnswer:
+      'Paket Website Mini Rp200.000 di Web by Aga mencakup jasa pembuatan Rp99.000 (DP 50% Rp49.500), Pin Google Maps + QR Code Rp61.000, domain .my.id tahun pertama Rp40.000, dan Cloudflare Static Rp0. Hasilnya berupa 1 halaman profil ringkas dengan maksimal 5 layanan teks, tombol WhatsApp, Logo Simple gratis, dan 2x revisi minor.',
+    keyTakeaways: [
+      'Total Rp200.000 sudah siap online untuk tahun pertama tanpa biaya bulanan wajib.',
+      'Pembayaran awal cukup Rp150.500 (DP 50% jasa Rp49.500 + Maps/QR Rp61.000 + .my.id Rp40.000), pelunasan Rp49.500 dibayar setelah website jadi.',
+      'Tidak termasuk galeri foto proyek, katalog 20 produk, form booking jadwal, atau layanan SEO Advanced.',
+      'Cocok untuk usaha jasa lokal, teknisi panggilan, UMKM pemula, dan pemilik Linktree yang ingin tampil lebih resmi.',
+    ],
+    sections: [
+      {
+        heading: '1. Rincian Komponen Paket Website Mini Rp200.000',
+        paragraphs: [
+          'Banyak orang bertanya apakah harga Rp200.000 masih ditambah biaya domain atau hosting tersembunyi. Di Web by Aga, angka Rp200.000 adalah total bundling siap online tahun pertama dengan rincian berikut.',
+        ],
+        table: {
+          headers: ['Komponen', 'Biaya', 'Fungsi untuk Bisnis Anda'],
+          rows: [
+            ['Jasa Pembuatan Website Mini', 'Rp99.000 (1x bayar)', 'Desain & coding 1 halaman ringkas (DP 50% Rp49.500)'],
+            ['Pin Google Maps + QR Code', 'Rp61.000 (1x bayar)', 'Tautan peta lokasi usaha & file QR siap cetak untuk stiker/spanduk'],
+            ['Domain .my.id + Pengaturan Awal', 'Rp40.000 (Thn ke-1)', 'Alamat domain sendiri & pengaturan DNS (perpanjangan thn ke-2 Rp60.000)'],
+            ['Cloudflare Static + Logo Simple', 'Rp0', 'Hosting HTTPS cepat tanpa biaya bulanan + logo teks/ikon sederhana'],
+          ],
+        },
+      },
+      {
+        heading: '2. Batasan Ruang Lingkup yang Wajib Diketahui di Awal',
+        paragraphs: [
+          'Website Mini sengaja dibuat ramping agar terjangkau dan cepat selesai. Jika materi usaha Anda melebihi batasan berikut, lebih hemat memilih paket tingkat berikutnya daripada menumpuk banyak add-on.',
+        ],
+        bullets: [
+          'Maksimal 5 layanan inti dalam format teks ringkas.',
+          'Tanpa galeri foto proyek (untuk galeri proyek pilih Website Portofolio Rp490.000 atau Paket Digital Lengkap Rp700.000).',
+          'Tanpa katalog filter produk (untuk katalog pilih Paket Katalog Produk Rp540.000).',
+          'Tanpa form booking atau kunci slot jadwal (pilih Booking WhatsApp Lite Rp390.000 atau Custom Web Application).',
+          'Belum termasuk optimasi SEO Advanced (tersedia opsional Rp150.000).',
+        ],
+      },
+    ],
+    relatedServicePath: '/jasa-website-umkm',
+    relatedServiceLabel: 'Lihat Paket UMKM & Demo Website Mini',
+    relatedDemoSlugs: ['mini', 'servis', 'laundry'],
+    waMessage: 'Halo Aga, saya tertarik memesan Paket Website Mini Rp200.000 untuk usaha saya.',
+  },
+  {
+    slug: 'company-profile-kontraktor-b2b',
+    title: 'Checklist Website Company Profile untuk Kontraktor, Supplier & Bisnis B2B',
+    seoTitle: 'Checklist Website Company Profile Kontraktor & B2B | Web by Aga',
+    seoDescription:
+      'Elemen wajib website company profile untuk kontraktor, bengkel fabrikasi, supplier industri, dan perusahaan jasa B2B agar dipercaya tim procurement.',
+    category: 'B2B & Company Profile',
+    publishedAt: '2026-12-17',
+    updatedAt: '2026-12-17',
+    readingMinutes: 5,
+    directAnswer:
+      'Website company profile yang efektif untuk kontraktor dan supplier B2B harus memuat identitas badan usaha yang jelas, cakupan spesialisasi pekerjaan, dokumentasi proyek nyata atau spesifikasi material, area layanan, serta jalur kontak WhatsApp PIC dan email bisnis yang cepat merespons permintaan penawaran (RFQ).',
+    keyTakeaways: [
+      'Pembeli B2B dan bagian pengadaan mengecek kredibilitas vendor di Google sebelum mengundang presentasi atau meminta penawaran harga.',
+      'Pelajaran dari proyek klien PT. Waja Mulia Indah (supplier baja Medan) dan Pratama Tehnik Service (Jakarta): spesifikasi material dan daftar jasa yang tertata memperjelas kecocokan vendor.',
+      'Hindari klaim palsu seperti sertifikat ISO fiktif atau testimoni rekayasa; tampilkan foto kerja asli dan lingkup layanan aktual.',
+    ],
+    sections: [
+      {
+        heading: '1. Informasi Wajib di Halaman Company Profile B2B',
+        paragraphs: [
+          'Berbeda dengan toko ritel, klien perusahaan atau pemilik proyek konstruksi biasanya menilai kelayakan vendor dalam waktu singkat saat membuka link dari proposal atau WhatsApp.',
+        ],
+        bullets: [
+          'Ringkasan spesialisasi inti di layar pertama (misalnya konstruksi baja, MEP, HVAC komersial, atau distribusi material besi).',
+          'Daftar layanan atau lini produk terstruktur lengkap dengan satuan, tipe material, atau cakupan pekerjaan.',
+          'Dokumentasi proyek nyata atau contoh unit yang ditangani (maksimal 12 proyek di Website Portofolio Rp490.000 atau 15 proyek di Paket Digital Lengkap Rp700.000).',
+          'Wilayah layanan yang dilayani secara aktual agar klien tidak menebak jangkauan pengiriman atau tim lapangan.',
+          'Tombol Request for Quotation (RFQ) langsung ke WhatsApp admin atau sales teknis.',
+        ],
+      },
+      {
+        heading: '2. Domain & Paket yang Sesuai untuk Perusahaan CV / PT',
+        paragraphs: [
+          'Meskipun .my.id dapat dipakai untuk memulai, perusahaan berbentuk CV atau PT sering memilih domain .com (Rp250.000 thn-1) atau .co.id (Rp330.000 thn-1 dengan dokumen legalitas) agar terlihat lebih formal pada kop surat dan penawaran tender.',
+          'Untuk kebutuhan multi-divisi atau grup usaha dengan beberapa anak perusahaan, Web by Aga menyediakan Paket Digital Lengkap Rp700.000 ditambah add-on Halaman Cabang / Anak Usaha Rp250.000 per divisi dengan nomor WhatsApp masing-masing.',
+        ],
+      },
+    ],
+    relatedServicePath: '/jasa-website-company-profile',
+    relatedServiceLabel: 'Lihat Jasa Website Company Profile',
+    relatedDemoSlugs: ['contractor', 'industrial-catalog', 'lengkap'],
+    waMessage: 'Halo Aga, saya ingin membuat website company profile untuk perusahaan / kontraktor / supplier kami.',
+  },
+  {
+    slug: 'cara-memilih-jasa-website',
+    title: 'Cara Memilih Jasa Pembuatan Website UMKM yang Transparan untuk Kepercayaan Bisnis',
+    seoTitle: 'Cara Memilih Jasa Pembuatan Website UMKM Aman | Web by Aga',
+    seoDescription:
+      'Panduan mengecek penyedia jasa website untuk UMKM: cek kepemilikan domain, serah terima source code, skema DP, biaya tahunan, dan contoh karya nyata.',
+    category: 'Panduan Pemilik Bisnis',
+    publishedAt: '2026-12-17',
+    updatedAt: '2026-12-17',
+    readingMinutes: 4,
+    directAnswer:
+      'Sebelum memilih jasa pembuatan website UMKM, pastikan 5 hal ini tertulis jelas di awal: rincian biaya jasa vs domain/hosting, biaya perpanjangan tahun kedua, kepemilikan domain atas nama bisnis Anda, penyerahan source code setelah lunas, serta portofolio website klien asli yang masih aktif.',
+    keyTakeaways: [
+      'Waspadai penawaran murah tanpa rincian tagihan tahun kedua atau denda penguncian domain.',
+      'Pastikan Anda melihat contoh proyek klien yang benar-benar aktif, bukan sekadar mockup template.',
+      'Skema pembayaran bertahap seperti DP 50% murni dari jasa membuat risiko kedua pihak lebih adil.',
+    ],
+    sections: [
+      {
+        heading: '1. Daftar Pertanyaan Wajib Sebelum Membayar DP',
+        paragraphs: [
+          'Pemilik UMKM sering kecewa karena website terlihat murah di awal, lalu terkunci biaya perpanjangan tinggi atau tidak diberi akses saat ingin pindah pengelola. Tanyakan lima poin berikut sebelum sepakat bekerja sama.',
+        ],
+        bullets: [
+          'Berapa biaya jasa pembuatan, dan berapa biaya domain serta hosting secara terpisah?',
+          'Berapa biaya perpanjangan wajib pada tahun kedua dan tahun berikutnya?',
+          'Apakah domain terdaftar atas nama usaha kami, dan apakah source code diserahkan setelah pelunasan?',
+          'Berapa kuota revisi minor gratis, dan apa saja yang dihitung sebagai fitur tambahan?',
+          'Apakah ada garansi perbaikan bug teknis setelah website serah terima?',
+        ],
+      },
+      {
+        heading: '2. Standar Transparansi yang Diterapkan di Web by Aga',
+        paragraphs: [
+          'Di Web by Aga, ruang lingkup proyek, daftar paket, rincian biaya domain, dan estimasi waktu pengerjaan disepakati tertulis sebelum DP 50% dibayar. Semua proyek mendapat garansi perbaikan bug teknis 14 hari kalender dan serah terima source code penuh setelah pelunasan.',
+          'Anda juga dapat memeriksa langsung proyek klien aktif seperti Fastclean Cleaning Service, Pratama Tehnik Service, PT. Waja Mulia Indah, maupun portal Wilmar Buku sebelum mengambil keputusan.',
+        ],
+      },
+    ],
+    relatedServicePath: '/tentang',
+    relatedServiceLabel: 'Kenali Web by Aga & Proyek Klien Asli',
+    relatedDemoSlugs: ['lengkap', 'mini', 'booking'],
+    waMessage: 'Halo Aga, saya ingin konsultasi paket pembuatan website yang sesuai kebutuhan usaha kami.',
   },
 ];
 

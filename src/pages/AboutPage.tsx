@@ -52,16 +52,16 @@ export default function AboutPage() {
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Prinsip Kerja &amp; Komitmen Transparansi
+              Prinsip Kerja &amp; Jangkauan Layanan Indonesia
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              Banyak pelaku usaha kecewa karena membeli website murah yang ternyata memiliki biaya perpanjangan tinggi, kode yang terkunci, atau klaim ranking Google yang tidak realistis. Web by Aga menjalankan standar kerja terbuka sejak awal konsultasi:
+              Banyak pelaku usaha kecewa karena membeli website murah yang ternyata memiliki biaya perpanjangan tinggi, kode yang terkunci, atau klaim ranking Google yang tidak realistis. Web by Aga melayani pembuatan website UMKM, jasa lokal, kontraktor, dan supplier B2B di seluruh Indonesia secara online, termasuk klien aktif di Medan, DKI Jakarta, dan Semarang:
             </p>
             <ul className="mt-5 space-y-3">
               {[
                 'Dikerjakan langsung oleh Muhammad Aga Putra dari diskusi kebutuhan hingga serah terima file website.',
                 'Harga jasa, domain, hosting, dan batasan tiap paket tertulis terbuka sebelum pembayaran DP 50% jasa.',
-                'Tidak menjanjikan klaim palsu seperti jaminan kenaikan omzet pasti atau jaminan peringkat #1 Google.',
+                'Tidak menjanjikan klaim palsu seperti jaminan kenaikan omzet pasti, cabang fiktif, atau jaminan peringkat #1 Google.',
                 'Demo konsep (20 rute) selalu dipisahkan dengan jelas dari proyek klien aktif yang memiliki domain nyata.',
               ].map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
@@ -128,6 +128,7 @@ export default function AboutPage() {
                   </div>
                   <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-accent">
                     {proj.category} · {proj.status}
+                    {proj.location ? ` · ${proj.location}` : ''}
                   </p>
                   <h3 className="font-display mt-1 text-xl font-bold text-ink">{proj.title}</h3>
                   {proj.businessContext && (
@@ -138,9 +139,33 @@ export default function AboutPage() {
                       <strong className="text-ink">Kebutuhan awal:</strong> {proj.initialNeed}
                     </p>
                   )}
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                    <strong className="text-ink">Solusi yang dikerjakan:</strong> {proj.summary}
-                  </p>
+                  {proj.challenge && (
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      <strong className="text-ink">Tantangan:</strong> {proj.challenge}
+                    </p>
+                  )}
+                  {proj.solution && (
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      <strong className="text-ink">Solusi:</strong> {proj.solution}
+                    </p>
+                  )}
+                  {proj.outcome && (
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      <strong className="text-ink">Hasil pengerjaan:</strong> {proj.outcome}
+                    </p>
+                  )}
+                  {proj.techStack && proj.techStack.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {proj.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <ul className="mt-3 space-y-1 border-t border-line pt-3 text-xs text-ink">
                     {proj.features.map((feat) => (
                       <li key={feat} className="flex items-center gap-2">

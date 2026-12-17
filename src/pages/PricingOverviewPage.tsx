@@ -1,9 +1,10 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
+import { pricingFaqs } from '../data/content';
 import { waMessages } from '../config/site';
 import {
   costComparisonRows,
@@ -174,7 +175,7 @@ export default function PricingOverviewPage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-10 sm:py-14">
+      <section className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
@@ -188,6 +189,23 @@ export default function PricingOverviewPage() {
                 </li>
               ))}
             </ul>
+
+            <h2 className="font-display mt-10 text-2xl font-bold tracking-[-0.02em] text-ink">
+              Pertanyaan Seputar Harga &amp; Pembayaran
+            </h2>
+            <div className="mt-4 border-t border-line">
+              {pricingFaqs.map((f) => (
+                <details key={f.q} className="group border-b border-line">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
+                    <span>{f.q}</span>
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full text-forest group-open:rotate-45 group-open:bg-forest group-open:text-lime">
+                      <Plus className="size-4" aria-hidden="true" />
+                    </span>
+                  </summary>
+                  <p className="pb-4 pr-8 text-xs leading-relaxed text-ink-muted sm:text-sm">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
 
           <div className="lg:col-span-5">
