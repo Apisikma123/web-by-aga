@@ -76,31 +76,37 @@ const websiteSolutions = [
     name: 'Website Profil Perusahaan',
     desc: 'Halaman resmi berisi profil PT/CV, layanan utama, lokasi kantor, dan kontak WhatsApp/email bisnis.',
     pkgHint: 'BUSINESS · Profil Usaha (Jasa Rp450.000 / Thn-1 Rp490.000)',
+    to: '/jasa-website-company-profile',
   },
   {
     name: 'Website Jasa / Landing Page',
     desc: 'Fokus menjelaskan satu atau beberapa layanan secara ringkas agar calon klien cepat memahami penawaran.',
     pkgHint: 'ENTRY · Website Mini (Rp200.000) / RECOMMENDED · Digital Lengkap (Rp700.000)',
+    to: '/jasa-landing-page',
   },
   {
     name: 'Website Portofolio Proyek',
     desc: 'Galeri proyek terdokumentasi rapi untuk kontraktor, interior studio, foto/video, dan vendor event.',
     pkgHint: 'BUSINESS · Website Portofolio (Jasa Rp450.000 / Thn-1 Rp490.000)',
+    to: '/jasa-website-company-profile',
   },
   {
     name: 'Website Katalog Produk',
     desc: 'Etalase berfilter kategori dilengkapi spesifikasi teknis SKU dan tombol permintaan harga melalui WhatsApp.',
     pkgHint: 'BUSINESS · Katalog Produk (Jasa Rp500.000 / Thn-1 Rp540.000)',
+    to: '/jasa-website-katalog-produk',
   },
   {
     name: 'Menu Digital + QR',
     desc: 'Daftar menu atau paket katering berfoto per kategori lengkap dengan QR meja siap cetak dan order WhatsApp.',
     pkgHint: 'SPECIALIST · Menu Digital + QR (Jasa Rp250.000 / Thn-1 Rp290.000)',
+    to: '/jasa-website-umkm',
   },
   {
     name: 'Website Custom',
     desc: 'Sistem operasional khusus di luar template standar (kebutuhan teknis & biaya didiskusikan serta dihitung terpisah).',
     pkgHint: 'SPECIALIST · Custom Web Application (Jasa mulai Rp1.500.000)',
+    to: '/harga-pembuatan-website',
   },
 ] as const;
 
@@ -182,11 +188,18 @@ export function BusinessSolutions() {
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {websiteSolutions.map((sol) => (
-              <div key={sol.name} className="rounded-xl border border-line bg-white p-4">
-                <h4 className="font-display text-sm font-bold text-ink">{sol.name}</h4>
+              <Link
+                key={sol.name}
+                to={sol.to}
+                className="group rounded-xl border border-line bg-white p-4 transition-base hover:border-forest/45"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-display text-sm font-bold text-ink group-hover:text-forest">{sol.name}</h4>
+                  <ArrowUpRight className="size-3.5 shrink-0 text-forest" aria-hidden="true" />
+                </div>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">{sol.desc}</p>
                 <p className="mt-2 text-[11px] font-semibold text-forest">{sol.pkgHint}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

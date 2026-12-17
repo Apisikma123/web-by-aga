@@ -70,6 +70,10 @@ export const faqs = [
     a: 'Ya. Domain didaftarkan untuk usaha Anda dan bebas dipindahkan. Setelah pelunasan selesai, source code/file website diserahkan lengkap. Akses cPanel diberikan khusus apabila memilih paket hosting cPanel; untuk Cloudflare Static tanpa cPanel.',
   },
   {
+    q: 'Berapa lama pengerjaan website?',
+    a: 'Waktu pengerjaan disepakati tertulis di awal sebelum pembayaran DP 50% jasa, menyesuaikan paket yang dipilih serta kelengkapan materi dari Anda (profil singkat, daftar layanan atau produk, dan foto).',
+  },
+  {
     q: 'Berapa kali revisi gratis dan bagaimana jika error?',
     a: `Website Mini, Profil Usaha, 5 paket khusus, dan desain awal Custom mendapat ${revisionTerms.includedMinorRounds} putaran revisi minor gratis, sedangkan Paket Digital Lengkap mendapat ${revisionTerms.digitalLengkapMinorRounds} putaran revisi minor gratis. Revisi minor ekstra Rp${revisionTerms.additionalMinorRevisionFee.toLocaleString('id-ID')}/putaran. Semua paket mendapat garansi perbaikan bug teknis gratis selama ${paymentTerms.initialWarrantyDays} hari kalender setelah serah terima.`,
   },

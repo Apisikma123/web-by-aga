@@ -1,13 +1,23 @@
 import { StrictMode, Suspense } from 'react';
 import { renderToString } from 'react-dom/server';
-import { Navigate, Route, Routes, StaticRouter } from 'react-router-dom';
+import { Route, Routes, StaticRouter } from 'react-router-dom';
 import { RootLayout } from './components/layout/RootLayout';
+import { buildJsonLd, prerenderRoutes } from './data/seo';
+import AboutPage from './pages/AboutPage';
+import GuideDetailPage from './pages/GuideDetailPage';
+import GuidesIndexPage from './pages/GuidesIndexPage';
 import { Home } from './pages/Home';
+import NotFound from './pages/NotFound';
+import PricingOverviewPage from './pages/PricingOverviewPage';
+import ServiceLandingPage from './pages/ServiceLandingPage';
+import AlatBerat from './pages/demos/AlatBerat';
 import Bengkel from './pages/demos/Bengkel';
 import Booking from './pages/demos/Booking';
+import Cargo from './pages/demos/Cargo';
 import Catalog from './pages/demos/Catalog';
 import Contractor from './pages/demos/Contractor';
 import CustomApp from './pages/demos/CustomApp';
+import IndustrialCatalog from './pages/demos/IndustrialCatalog';
 import Interior from './pages/demos/Interior';
 import Laundry from './pages/demos/Laundry';
 import Lengkap from './pages/demos/Lengkap';
@@ -20,9 +30,8 @@ import Rental from './pages/demos/Rental';
 import Salon from './pages/demos/Salon';
 import Servis from './pages/demos/Servis';
 import Wedding from './pages/demos/Wedding';
-import Cargo from './pages/demos/Cargo';
-import AlatBerat from './pages/demos/AlatBerat';
-import IndustrialCatalog from './pages/demos/IndustrialCatalog';
+
+export { buildJsonLd, prerenderRoutes };
 
 export function render(url: string): string {
   return renderToString(
@@ -32,6 +41,16 @@ export function render(url: string): string {
           <Routes>
             <Route element={<RootLayout />}>
               <Route index element={<Home />} />
+              <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />
+              <Route path="jasa-website-company-profile" element={<ServiceLandingPage />} />
+              <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />
+              <Route path="jasa-landing-page" element={<ServiceLandingPage />} />
+              <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
+              <Route path="tentang" element={<AboutPage />} />
+              <Route path="panduan" element={<GuidesIndexPage />} />
+              <Route path="panduan/:slug" element={<GuideDetailPage />} />
+              <Route path="404" element={<NotFound />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
             <Route path="demo/servis" element={<Servis />} />
             <Route path="demo/laundry" element={<Laundry />} />
@@ -53,7 +72,6 @@ export function render(url: string): string {
             <Route path="demo/cargo" element={<Cargo />} />
             <Route path="demo/alat-berat" element={<AlatBerat />} />
             <Route path="demo/industrial-catalog" element={<IndustrialCatalog />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </StaticRouter>

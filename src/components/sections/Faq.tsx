@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { faqs } from '../../data/content';
 import { Container } from '../ui/Container';
 
@@ -70,6 +71,15 @@ export function Faq() {
           <div className={`${mobileGroup === 'proses' ? 'block' : 'hidden lg:block'}`}>
             {rightFaqs.map(renderItem)}
           </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-semibold text-forest">
+          <Link to="/harga-pembuatan-website" className="underline decoration-forest/35 hover:text-accent">
+            Lihat Rincian Harga Lengkap
+          </Link>
+          <Link to="/panduan" className="underline decoration-forest/35 hover:text-accent">
+            Baca Panduan Website UMKM
+          </Link>
         </div>
       </Container>
     </section>

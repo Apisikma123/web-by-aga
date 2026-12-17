@@ -1,7 +1,14 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { RootLayout } from './components/layout/RootLayout';
+import { buildJsonLd, DEFAULT_SITE_URL, getRouteSeo, normalizeRoutePath } from './data/seo';
+import AboutPage from './pages/AboutPage';
+import GuideDetailPage from './pages/GuideDetailPage';
+import GuidesIndexPage from './pages/GuidesIndexPage';
 import { Home } from './pages/Home';
+import NotFound from './pages/NotFound';
+import PricingOverviewPage from './pages/PricingOverviewPage';
+import ServiceLandingPage from './pages/ServiceLandingPage';
 
 const demos = {
   servis: lazy(() => import('./pages/demos/Servis')),
@@ -36,6 +43,40 @@ function scrollToHashTarget(hash: string, smooth: boolean) {
   window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
 }
 
+function SeoSync() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const cleanPath = normalizeRoutePath(pathname);
+    const meta = getRouteSeo(cleanPath);
+    const origin = window.location.origin.startsWith('http') ? window.location.origin : DEFAULT_SITE_URL;
+    const absUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
+
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', meta.robots);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', absUrl);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
+
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (meta.path === '/404') {
+      canon?.remove();
+    } else if (canon) {
+      canon.setAttribute('href', absUrl);
+    }
+
+    const ldScript = document.querySelector('script[type="application/ld+json"]');
+    if (ldScript) {
+      ldScript.textContent = buildJsonLd(cleanPath, origin);
+    }
+  }, [pathname]);
+
+  return null;
+}
+
 function ScrollManager() {
   const location = useLocation();
   const isFirst = useRef(true);
@@ -60,16 +101,26 @@ function ScrollManager() {
 export function AppRoutes() {
   return (
     <>
+      <SeoSync />
       <ScrollManager />
       <Suspense fallback={<div className="min-h-[100dvh]" />}>
         <Routes>
           <Route element={<RootLayout />}>
             <Route index element={<Home />} />
+            <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />
+            <Route path="jasa-website-company-profile" element={<ServiceLandingPage />} />
+            <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />
+            <Route path="jasa-landing-page" element={<ServiceLandingPage />} />
+            <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
+            <Route path="tentang" element={<AboutPage />} />
+            <Route path="panduan" element={<GuidesIndexPage />} />
+            <Route path="panduan/:slug" element={<GuideDetailPage />} />
+            <Route path="404" element={<NotFound />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
           {Object.entries(demos).map(([slug, Demo]) => (
             <Route key={slug} path={`demo/${slug}`} element={<Demo />} />
           ))}
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </>

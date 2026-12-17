@@ -1,6 +1,7 @@
 import { Check, Copy, MessageCircle, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { buildWhatsAppUrl, hasWhatsAppConfigured } from '../../config/site';
+import { trackWhatsAppClick } from '../../lib/analytics';
 
 interface WhatsAppLinkProps {
   message: string;
@@ -8,18 +9,20 @@ interface WhatsAppLinkProps {
   children: ReactNode;
   /** Di halaman demo, klik tetap membuka pratinjau pesan otomatis saat nomor WA belum diisi. */
   previewOnEmpty?: boolean;
+  /** Label konteks CTA untuk event tracking analitik. */
+  trackLabel?: string;
 }
 
 /**
- * Link WhatsApp dengan pesan otomatis. Jika nomor di src/config/site.ts
- * belum diisi: di landing utama nonaktif agar tidak ada link palsu; di halaman demo
- * membuka modal pratinjau pesan WA agar calon klien melihat langsung format pesannya.
+ * Link WhatsApp dengan pesan otomatis memakai semantic anchor `<a>` agar dapat diakses,
+ * diindeks, serta dilacak via event `whatsapp_click`.
  */
 export function WhatsAppLink({
   message,
   className,
   children,
   previewOnEmpty = false,
+  trackLabel = 'Diskusikan Proyek',
 }: WhatsAppLinkProps) {
   const configured = hasWhatsAppConfigured();
   const [open, setOpen] = useState(false);
@@ -117,19 +120,18 @@ export function WhatsAppLink({
     );
   }
 
-  const handleOpenWhatsApp = () => {
-    const targetUrl = buildWhatsAppUrl(message);
-    if (!targetUrl) return;
-    window.open(targetUrl, '_blank', 'noopener,noreferrer');
-  };
+  const targetUrl = buildWhatsAppUrl(message) ?? '#kontak';
 
   return (
-    <button
-      type="button"
-      onClick={handleOpenWhatsApp}
+    <a
+      href={targetUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="whatsapp"
+      onClick={() => trackWhatsAppClick({ label: trackLabel })}
       className={className ? `cursor-pointer ${className}` : 'cursor-pointer'}
     >
       {children}
-    </button>
+    </a>
   );
 }

@@ -1,28 +1,38 @@
 import { Link } from 'react-router-dom';
-import { navLinks, siteConfig, waMessages } from '../../config/site';
-import { portfolioItems } from '../../data/portfolio';
+import { siteConfig, waMessages } from '../../config/site';
+import { guideArticles } from '../../data/guides';
 import { Container } from '../ui/Container';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { Logo } from './Navbar';
 
-const linkClass = 'text-white/70 transition-base hover:text-white';
+const linkClass = 'text-white/75 transition-base hover:text-white';
+
+const serviceLinks = [
+  { label: 'Beranda', to: '/' },
+  { label: 'Jasa Website UMKM', to: '/jasa-website-umkm' },
+  { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
+  { label: 'Jasa Website Katalog Produk', to: '/jasa-website-katalog-produk' },
+  { label: 'Jasa Landing Page Bisnis', to: '/jasa-landing-page' },
+  { label: 'Harga Pembuatan Website', to: '/harga-pembuatan-website' },
+  { label: 'Tentang Web by Aga', to: '/tentang' },
+] as const;
 
 export function Footer() {
   return (
     <footer className="bg-forest pb-[env(safe-area-inset-bottom)] text-white">
-      <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_0.9fr]">
         <div className="space-y-4">
           <Logo light />
           <p className="max-w-xs text-[15px] leading-relaxed text-white/75">
-            {siteConfig.brandMessage} Studio pengembangan website bisnis oleh {siteConfig.owner}.
+            {siteConfig.brandMessage} Jasa pembuatan website UMKM dan bisnis di Indonesia oleh {siteConfig.owner}.
           </p>
           <p className="text-xs font-semibold tracking-wide text-lime/90">{siteConfig.tagline}</p>
         </div>
 
-        <nav aria-label="Navigasi footer">
-          <h2 className="text-sm font-semibold text-white">Navigasi</h2>
-          <ul className="mt-4 space-y-3 text-[15px]">
-            {navLinks.map((l) => (
+        <nav aria-label="Layanan Web by Aga">
+          <p className="text-sm font-semibold text-white">Layanan &amp; Halaman</p>
+          <ul className="mt-4 space-y-2.5 text-[14px]">
+            {serviceLinks.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className={linkClass}>
                   {l.label}
@@ -32,27 +42,47 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div>
-          <h2 className="text-sm font-semibold text-white">Contoh Website</h2>
-          <ul className="mt-4 space-y-3 text-[15px]">
-            {portfolioItems.map((p) => (
-              <li key={p.slug}>
-                <Link to={p.demoPath} className={linkClass}>
-                  {p.category}
+        <nav aria-label="Panduan dan Demo Konsep">
+          <p className="text-sm font-semibold text-white">Panduan &amp; Demo</p>
+          <ul className="mt-4 space-y-2.5 text-[14px]">
+            <li>
+              <Link to="/panduan" className={linkClass}>
+                Semua Panduan Website UMKM
+              </Link>
+            </li>
+            {guideArticles.slice(0, 4).map((g) => (
+              <li key={g.slug}>
+                <Link to={`/panduan/${g.slug}`} className={linkClass}>
+                  {g.title.split(':')[0]}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/#contoh" className={linkClass}>
+                20 Demo Konsep Usaha
+              </Link>
+            </li>
           </ul>
-        </div>
+        </nav>
 
         <div id="kontak">
-          <h2 className="text-sm font-semibold text-white">Kontak</h2>
-          <ul className="mt-4 space-y-3 text-[15px]">
-            <li className="text-white/70">{siteConfig.owner}</li>
+          <p className="text-sm font-semibold text-white">Kontak &amp; Ekosistem</p>
+          <ul className="mt-4 space-y-2.5 text-[14px]">
+            <li className="text-white/75">{siteConfig.owner}</li>
             <li>
-              <WhatsAppLink message={waMessages.general} className={`${linkClass} disabled:opacity-60`}>
-                Diskusikan Proyek
+              <WhatsAppLink message={waMessages.general} trackLabel="Footer Diskusikan Proyek" className={linkClass}>
+                Diskusikan Proyek (WhatsApp)
               </WhatsAppLink>
+            </li>
+            <li>
+              <a
+                href={siteConfig.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Portfolio Developer (porto-aga)
+              </a>
             </li>
           </ul>
         </div>
@@ -61,9 +91,9 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-2 py-6 text-sm text-white/75 sm:flex-row sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name} · Studio Pengembangan Website Bisnis.
+            &copy; {new Date().getFullYear()} {siteConfig.name} · Jasa Website UMKM &amp; Bisnis Indonesia.
           </p>
-          <p>Contoh website adalah konsep demo; daftar proyek merupakan karya Muhammad Aga Putra.</p>
+          <p>Contoh demo terpisah dari proyek klien nyata; harga transparan mulai Rp200.000.</p>
         </Container>
       </div>
     </footer>

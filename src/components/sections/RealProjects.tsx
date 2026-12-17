@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { realProjects, type ProjectCategory } from '../../data/portfolio';
 import { Container } from '../ui/Container';
 
@@ -31,7 +32,11 @@ export function RealProjects() {
               Karya klien terverifikasi dengan domain aktif.
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Ditampilkan terpisah dari demo konsep, hanya proyek klien nyata dengan izin publikasi dan tautan aktif.
+              Ditampilkan terpisah dari demo konsep, hanya proyek klien nyata dengan izin publikasi dan tautan aktif.{' '}
+              <Link to="/tentang" className="font-semibold text-forest underline decoration-forest/35 hover:text-accent">
+                Lihat studi kasus &amp; profil studio
+              </Link>
+              .
             </p>
           </div>
 
@@ -93,7 +98,6 @@ export function RealProjects() {
                         height={750}
                         loading={idx === 0 ? 'eager' : 'lazy'}
                         decoding="async"
-                        fetchPriority={idx === 0 ? 'high' : 'auto'}
                         className="h-full w-full object-cover object-top transition-base duration-500 group-hover:scale-[1.02]"
                       />
                     </div>

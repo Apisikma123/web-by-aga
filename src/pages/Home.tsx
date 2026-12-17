@@ -16,7 +16,6 @@ export function Home() {
   const homeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = 'Jasa Pembuatan Website Perusahaan, Kontraktor, Supplier & UMKM | Web by Aga';
     let alive = true;
     let revert: (() => void) | null = null;
 

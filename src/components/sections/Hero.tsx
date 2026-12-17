@@ -209,9 +209,13 @@ export function Hero() {
       pumpQueue();
     };
 
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lowBandwidth = Boolean(conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g');
+
     // Pre-warm 8 keyframe ringan setelah load agar swipe pertama di HP langsung gerak
     let warmTimer: number | null = null;
     const scheduleWarm = () => {
+      if (lowBandwidth) return;
       warmTimer = window.setTimeout(() => {
         if (!sequenceStarted) startSequenceLoad(false);
       }, 600);
@@ -222,11 +226,11 @@ export function Hero() {
       window.addEventListener('load', scheduleWarm, { once: true });
     }
 
-    // Unduh seluruh 64/94 frame segera saat interaksi pertama
+    // Unduh seluruh 64/94 frame segera saat interaksi pertama (lewati pada jaringan sangat lambat / Data Saver)
     const cancelInteract = onFirstInteraction(() => {
       sequenceStarted = true;
       if (warmTimer !== null) clearTimeout(warmTimer);
-      startSequenceLoad(true);
+      if (!lowBandwidth) startSequenceLoad(true);
     });
 
     return () => {
@@ -294,13 +298,13 @@ export function Hero() {
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-              Studio Website Bisnis
+              Web by Aga · Jasa Website Indonesia
             </p>
             <h1
               id="hero-title"
-              className="font-grotesk max-w-4xl text-balance text-[2.05rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[3.15rem] lg:text-[3.85rem]"
+              className="font-grotesk max-w-4xl text-balance text-[1.95rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[3rem] lg:text-[3.65rem]"
             >
-              Website usaha siap online mulai{' '}
+              Jasa pembuatan website UMKM &amp; bisnis siap online mulai{' '}
               <span className="italic text-[#e7c37e]">Rp200.000.</span>
             </h1>
 

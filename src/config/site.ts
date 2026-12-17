@@ -5,6 +5,7 @@ export interface SiteConfig {
   readonly brandMessage: string;
   /** Domain produksi tanpa slash akhir (diisi lewat env VITE_SITE_URL saat deploy). */
   readonly siteUrl: string;
+  readonly portfolioUrl: string;
   readonly whatsappConfigured: boolean;
 }
 
@@ -25,17 +26,18 @@ export const siteConfig: SiteConfig = {
   tagline: 'Thoughtful Design. Purposeful Development.',
   brandMessage: 'Website yang dirancang untuk menunjukkan kualitas bisnis Anda.',
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') ?? '',
+  portfolioUrl: 'https://porto-aga.vercel.app/',
   whatsappConfigured: WA_OBF.length > 0 || Boolean(import.meta.env.VITE_WHATSAPP_NUMBER),
 };
 
 export const navLinks = [
   { label: 'Beranda', to: '/' },
-  { label: 'Proyek', to: '/#proyek' },
+  { label: 'Website UMKM', to: '/jasa-website-umkm' },
   { label: 'Layanan', to: '/#solusi' },
+  { label: 'Harga', to: '/harga-pembuatan-website' },
   { label: 'Demo Konsep', to: '/#contoh' },
-  { label: 'Pendekatan', to: '/#proses' },
-  { label: 'Harga', to: '/#harga' },
-  { label: 'FAQ', to: '/#faq' },
+  { label: 'Panduan', to: '/panduan' },
+  { label: 'Tentang', to: '/tentang' },
 ] as const;
 
 export const waMessages = {

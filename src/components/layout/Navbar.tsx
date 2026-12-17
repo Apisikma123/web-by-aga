@@ -103,6 +103,12 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveTo(location.pathname.startsWith('/panduan') ? '/panduan' : location.pathname);
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
     const ids = navLinks
       .map((l) => (l.to.includes('#') ? l.to.split('#')[1] : undefined))
       .filter((id): id is string => Boolean(id));
@@ -141,7 +147,10 @@ export function Navbar() {
         <nav aria-label="Navigasi utama" className="hidden lg:block">
           <ul className="flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.07em] text-white/80 xl:gap-1.5 xl:text-xs">
             {navLinks.map((l) => {
-              const isActive = activeTo === l.to;
+              const isActive =
+                location.pathname === '/'
+                  ? activeTo === l.to
+                  : l.to === location.pathname || (l.to === '/panduan' && location.pathname.startsWith('/panduan'));
               return (
                 <li key={l.to}>
                   <Link

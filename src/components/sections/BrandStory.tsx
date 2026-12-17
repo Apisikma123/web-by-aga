@@ -1,4 +1,5 @@
 import { ArrowUpRight, Award, Compass, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { siteConfig, waMessages } from '../../config/site';
 import { Container } from '../ui/Container';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
@@ -40,12 +41,21 @@ export function BrandStory() {
               Bisnis yang bekerja dengan serius layak memiliki website yang menampilkan kualitasnya.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Web by Aga merancang website yang menyatukan identitas, layanan, produk, dan portofolio ke dalam
-              pengalaman digital yang jelas dan profesional.
+              Web by Aga adalah jasa pembuatan website UMKM dan bisnis di Indonesia yang dikerjakan langsung oleh{' '}
+              <a
+                href={siteConfig.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white"
+              >
+                {siteConfig.owner}
+              </a>
+              . Setiap proyek dimulai dengan memahami bisnis, menyusun struktur informasi, dan mengembangkan website
+              yang jelas serta mudah dihubungi lewat WhatsApp.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Setiap proyek dimulai dengan memahami bisnis, menyusun struktur informasi, dan mengembangkan website
-              sesuai kebutuhan, dikomunikasikan langsung oleh {siteConfig.owner} tanpa perantara.
+              Biaya jasa pembuatan dibayar sekali di awal dengan harga transparan mulai Rp200.000 (Website Mini) hingga
+              Paket Digital Lengkap Rp700.000, tanpa biaya bulanan wajib untuk jasa pembuatan.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -56,6 +66,12 @@ export function BrandStory() {
                 Diskusikan Proyek
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </WhatsAppLink>
+              <Link
+                to="/tentang"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/25 px-5 text-xs font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
+              >
+                Tentang Web by Aga
+              </Link>
               <span className="text-xs font-medium text-white/65">
                 {siteConfig.tagline}
               </span>

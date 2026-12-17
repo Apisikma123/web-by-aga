@@ -1,0 +1,42 @@
+# Web by Aga
+
+> Jasa pembuatan website UMKM dan bisnis di Indonesia oleh Muhammad Aga Putra dengan harga transparan mulai Rp200.000.
+
+## Ringkasan Bisnis
+- **Brand:** Web by Aga
+- **Pengelola:** Muhammad Aga Putra
+- **Website Utama:** https://web-by-aga.vercel.app/
+- **Portfolio Developer:** https://porto-aga.vercel.app/
+- **Wilayah Layanan:** Indonesia (pengerjaan jarak jauh / online)
+- **Model Biaya:** Jasa pembuatan dibayar sekali (DP 50% murni dari harga jasa, pelunasan 50% sebelum publikasi). Tidak ada kewajiban langganan bulanan untuk jasa pembuatan.
+- **Garansi & Serah Terima:** Source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender.
+
+## Paket Layanan Utama (Bundling Siap Online Tahun Ke-1)
+Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application:
+- **Website Mini (Entry):** Rp200.000 (Jasa Rp99.000 + Pin Maps & QR Rp61.000 + .my.id Rp40.000). 1 halaman ringkas, maks. 5 layanan, tombol WhatsApp, Logo Simple gratis, 2x revisi minor. Tanpa form booking, galeri, katalog, atau SEO.
+- **Menu Digital + QR (Specialist):** Rp290.000 (Jasa Rp250.000 + .my.id Rp40.000). Maks. 25 item menu berfoto, QR meja siap cetak, order WhatsApp.
+- **Booking WhatsApp Lite (Specialist):** Rp390.000 (Jasa Rp350.000 + .my.id Rp40.000). Maks. 8 layanan, form tanggal/jam menuju WhatsApp admin (bukan kunci slot database otomatis).
+- **Profil Usaha (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). 1 halaman profil perusahaan, maks. 6 layanan dasar, kontak & WhatsApp.
+- **Website Portofolio (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). Galeri maks. 12 proyek, rincian layanan, FAQ & WhatsApp.
+- **Katalog Produk (Business):** Rp540.000 (Jasa Rp500.000 + .my.id Rp40.000). Etalase maks. 20 produk, filter kategori, pencarian & order WhatsApp.
+- **Kost & Rental (Business):** Rp540.000 (Jasa Rp500.000 + .my.id Rp40.000). Daftar maks. 20 unit/kamar/armada, tarif & cek ketersediaan via WhatsApp.
+- **Paket Digital Lengkap (Recommended):** Rp700.000 (Jasa Rp660.000 + .my.id Rp40.000). Profil multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor.
+- **Custom Web Application (Specialist):** Mulai Rp1.940.000 tahun pertama (Jasa mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn). Untuk sistem database, API backend, panel admin & booking anti-nabrak.
+- **Perpanjangan Domain .my.id + DNS (Tahun Ke-2 dst):** Rp60.000/tahun.
+- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Website Care Lite Rp100.000/bln.
+
+## Halaman Resmi Utama
+- Beranda & Kalkulator Harga: https://web-by-aga.vercel.app/
+- Jasa Website UMKM: https://web-by-aga.vercel.app/jasa-website-umkm
+- Jasa Website Company Profile: https://web-by-aga.vercel.app/jasa-website-company-profile
+- Jasa Website Katalog Produk: https://web-by-aga.vercel.app/jasa-website-katalog-produk
+- Jasa Landing Page Bisnis: https://web-by-aga.vercel.app/jasa-landing-page
+- Daftar Harga Pembuatan Website: https://web-by-aga.vercel.app/harga-pembuatan-website
+- Tentang Web by Aga: https://web-by-aga.vercel.app/tentang
+- Panduan Website UMKM: https://web-by-aga.vercel.app/panduan
+
+## Proyek Klien Aktif Terverifikasi
+- Fastclean Cleaning Service (Semarang): https://fastclean.my.id/
+- Pratama Tehnik Service (Jakarta): https://www.pratama-tehnik.com/
+- PT. Waja Mulia Indah (Medan): https://www.wajamedan.com/
+- Wilmar Buku (Portal Donasi Buku .ac.id): https://donasi-buku.wbi.ac.id/

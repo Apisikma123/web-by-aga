@@ -105,7 +105,7 @@ export function Portfolio() {
               Demo konsep website untuk berbagai bidang usaha.
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">
-              Setiap kartu di bawah adalah <strong>Demo Konsep</strong> yang menunjukkan struktur halaman yang dapat dibangun. Proyek klien nyata ditampilkan terpisah di bagian <strong>Selected Work</strong> di atas.
+              Setiap kartu di bawah adalah <strong>Demo Konsep</strong> yang menunjukkan struktur halaman yang dapat dibangun. Proyek klien nyata ditampilkan terpisah di bagian <strong>Proyek Klien Aktif</strong> di atas.
             </p>
           </div>
 

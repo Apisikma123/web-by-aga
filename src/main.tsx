@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/globals.css';
 import App from './App';
+import { normalizeRoutePath } from './data/seo';
 
 const rootElement = document.getElementById('root');
 
@@ -15,9 +16,13 @@ const app = (
   </StrictMode>
 );
 
+const currentPath = normalizeRoutePath(window.location.pathname);
+const prerenderedPath = rootElement.dataset.prerendered;
+
 if (
-  rootElement.dataset.prerendered === '/' &&
-  window.location.pathname === '/' &&
+  prerenderedPath &&
+  prerenderedPath === currentPath &&
+  !currentPath.startsWith('/demo/') &&
   rootElement.hasChildNodes()
 ) {
   hydrateRoot(rootElement, app);

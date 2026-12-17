@@ -1,0 +1,237 @@
+import { ArrowUpRight, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { Container } from '../components/ui/Container';
+import { WhatsAppLink } from '../components/ui/WhatsAppLink';
+import { btn } from '../components/ui/button';
+import { waMessages } from '../config/site';
+import {
+  costComparisonRows,
+  domainHostingOptions,
+  downPaymentLabel,
+  formatRupiah,
+  priceLabel,
+  pricingAddons,
+  pricingPackages,
+  pricingPolicies,
+} from '../data/pricing';
+import { getRouteSeo } from '../data/seo';
+import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
+
+export default function PricingOverviewPage() {
+  const meta = getRouteSeo('/harga-pembuatan-website');
+
+  return (
+    <div className="bg-paper text-ink">
+      <section className="border-b border-white/10 bg-[#06181e] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
+        <Container>
+          <Breadcrumbs items={meta.breadcrumbs} dark />
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
+            Daftar Harga Resmi &amp; Transparan
+          </p>
+          <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
+            Harga Pembuatan Website UMKM &amp; Bisnis Mulai Rp200.000.
+          </h1>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+            Rincian lengkap 9 paket pembuatan website, skema DP 50% murni dari harga jasa, biaya domain .my.id maupun .com, pilihan hosting Cloudflare Static Rp0 atau cPanel, serta add-on opsional.
+          </p>
+          <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Biaya</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/90">
+              Total siap online tahun pertama mulai Rp200.000 untuk Website Mini (jasa Rp99.000 + Pin Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0), Profil Usaha Rp490.000, Katalog Produk Rp540.000, hingga Paket Digital Lengkap Rp700.000. Tahun kedua cukup perpanjang domain .my.id + DNS Rp60.000/tahun.
+            </p>
+          </div>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link to="/#kalkulator" className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}>
+              Buka Kalkulator Interaktif
+            </Link>
+            <WhatsAppLink
+              message={waMessages.pricing}
+              trackLabel="Pricing Page Hero"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
+            >
+              Diskusikan Proyek
+            </WhatsAppLink>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line bg-paper py-10 sm:py-14">
+        <Container>
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Tabel Lengkap 9 Paket Pembuatan Website
+          </h2>
+          <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
+            Semua paket statis menggunakan Domain .my.id Rp40.000 tahun ke-1 dan Cloudflare Static Rp0 sebagai konfigurasi standar.
+          </p>
+
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-white">
+            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-line bg-mist text-forest">
+                  <th className="px-4 py-3 font-bold">Paket</th>
+                  <th className="px-4 py-3 font-bold">Harga Jasa (1x)</th>
+                  <th className="px-4 py-3 font-bold">DP 50% Jasa</th>
+                  <th className="px-4 py-3 font-bold">Total Siap Online Thn-1</th>
+                  <th className="px-4 py-3 font-bold">Cakupan Utama &amp; Batasan</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {pricingPackages.map((pkg) => {
+                  const bundle = getStandardBundle(pkg.id);
+                  return (
+                    <tr key={pkg.id} className="align-top">
+                      <td className="px-4 py-3 font-bold text-ink">
+                        <span className="block">{pkg.name}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-accent">{pkg.tierLabel}</span>
+                      </td>
+                      <td className="px-4 py-3 font-semibold tabular-nums text-ink">{priceLabel(pkg)}</td>
+                      <td className="px-4 py-3 tabular-nums text-ink-muted">{downPaymentLabel(pkg)}</td>
+                      <td className="px-4 py-3 font-bold tabular-nums text-forest">
+                        {standardBundlePriceLabel(bundle)}
+                      </td>
+                      <td className="px-4 py-3 text-xs leading-relaxed text-ink-muted">
+                        <p className="text-ink">{pkg.benefit}</p>
+                        <p className="mt-1">
+                          <strong>Batasan:</strong> {pkg.limits}
+                        </p>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line bg-mist py-10 sm:py-14">
+        <Container className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Biaya Domain &amp; Hosting (Tahun Ke-1 vs Perpanjangan)
+            </h2>
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-line bg-paper text-forest">
+                    <th className="px-4 py-2.5 font-bold">Komponen</th>
+                    <th className="px-4 py-2.5 font-bold">Skema Pembayaran</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {costComparisonRows.map((row) => (
+                    <tr key={row.component}>
+                      <td className="px-4 py-2.5 font-semibold text-ink">{row.component}</td>
+                      <td className="px-4 py-2.5 text-ink-muted">{row.payment}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-4 space-y-2 rounded-2xl border border-line bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Opsi Ekstensi Domain</p>
+              {domainHostingOptions.domains.map((d) => (
+                <div key={d.id} className="flex items-baseline justify-between gap-3 border-b border-line pb-2 text-xs last:border-b-0 last:pb-0">
+                  <div>
+                    <span className="font-semibold text-ink">{d.name}</span>
+                    {d.renewalPrice && (
+                      <span className="block text-[11px] text-ink-muted">
+                        Perpanjangan tahun ke-2+: {formatRupiah(d.renewalPrice)}/tahun
+                      </span>
+                    )}
+                  </div>
+                  <span className="shrink-0 font-bold tabular-nums text-forest">
+                    {d.customPriceLabel ?? formatRupiah(d.price)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Daftar Layanan Tambahan (Add-On Opsional)
+            </h2>
+            <p className="mt-1.5 text-xs text-ink-muted">
+              Hanya ditambahkan jika usaha Anda membutuhkannya. Fitur yang sudah masuk di paket tidak dijual ulang.
+            </p>
+            <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white px-4">
+              {pricingAddons.map((a) => (
+                <div key={a.id} className="py-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-xs font-bold text-ink sm:text-sm">{a.name}</span>
+                    <span className="shrink-0 text-xs font-bold tabular-nums text-forest">
+                      {a.price === 0 ? 'Gratis' : `${formatRupiah(a.price)} (${a.billing})`}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-paper py-10 sm:py-14">
+        <Container className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Ketentuan Pembayaran, Revisi &amp; Kepemilikan
+            </h2>
+            <ul className="mt-4 space-y-2.5 rounded-2xl border border-line bg-mist p-5">
+              {pricingPolicies.map((policy) => (
+                <li key={policy} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
+                  <Check className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
+                  <span>{policy}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl bg-forest p-6 text-white">
+              <h2 className="font-display text-xl font-bold text-white">Bingung Memilih Paket?</h2>
+              <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
+                Ceritakan jenis usaha Anda lewat WhatsApp, kami bantu rekomendasikan paket paling pas tanpa memaksa add-on yang tidak diperlukan.
+              </p>
+              <WhatsAppLink
+                message={waMessages.pricing}
+                trackLabel="Pricing Bottom CTA"
+                className={btn('lime', 'mt-5 min-h-11 w-full text-xs font-bold sm:text-sm')}
+              >
+                Konsultasi Gratis via WhatsApp
+              </WhatsAppLink>
+            </div>
+            <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Pilih Layanan Berdasarkan Kebutuhan</p>
+              <ul className="mt-3 space-y-2 text-xs font-semibold text-forest sm:text-sm">
+                <li>
+                  <Link to="/jasa-website-umkm" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Jasa Website UMKM <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/jasa-website-company-profile" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Jasa Website Company Profile <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/jasa-website-katalog-produk" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Jasa Website Katalog Produk <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/jasa-landing-page" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Jasa Landing Page Bisnis <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
+}

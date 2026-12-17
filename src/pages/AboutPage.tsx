@@ -1,0 +1,194 @@
+import { ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { Container } from '../components/ui/Container';
+import { WhatsAppLink } from '../components/ui/WhatsAppLink';
+import { btn } from '../components/ui/button';
+import { siteConfig, waMessages } from '../config/site';
+import { realProjects } from '../data/portfolio';
+import { getRouteSeo } from '../data/seo';
+
+const publicProjects = realProjects.filter(
+  (p) => p.projectType === 'CLIENT_PROJECT' && p.publicationStatus === 'PUBLIC' && Boolean(p.liveUrl)
+);
+
+export default function AboutPage() {
+  const meta = getRouteSeo('/tentang');
+
+  return (
+    <div className="bg-paper text-ink">
+      <section className="border-b border-white/10 bg-[#06181e] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
+        <Container>
+          <Breadcrumbs items={meta.breadcrumbs} dark />
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
+            Tentang Web by Aga Indonesia
+          </p>
+          <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
+            Studio Pembuatan Website Bisnis &amp; UMKM oleh {siteConfig.owner}.
+          </h1>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+            Web by Aga membantu pelaku UMKM, penyedia jasa teknis, kontraktor, supplier B2B, dan usaha lokal di seluruh Indonesia memiliki website resmi yang jelas, cepat diakses dari HP, dan langsung terhubung ke WhatsApp.
+          </p>
+
+          <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Siapa Web by Aga?</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/90">
+              Web by Aga adalah layanan pembuatan website independen yang dikelola langsung oleh {siteConfig.owner} (developer di{' '}
+              <a
+                href={siteConfig.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white"
+              >
+                porto-aga.vercel.app
+              </a>
+              ). Paket siap online mulai Rp200.000 dengan biaya jasa sekali bayar, kepemilikan domain atas nama usaha klien, serta serah terima file website setelah pelunasan.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line bg-paper py-10 sm:py-14">
+        <Container className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Prinsip Kerja &amp; Komitmen Transparansi
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              Banyak pelaku usaha kecewa karena membeli website murah yang ternyata memiliki biaya perpanjangan tinggi, kode yang terkunci, atau klaim ranking Google yang tidak realistis. Web by Aga menjalankan standar kerja terbuka sejak awal konsultasi:
+            </p>
+            <ul className="mt-5 space-y-3">
+              {[
+                'Dikerjakan langsung oleh Muhammad Aga Putra dari diskusi kebutuhan hingga serah terima file website.',
+                'Harga jasa, domain, hosting, dan batasan tiap paket tertulis terbuka sebelum pembayaran DP 50% jasa.',
+                'Tidak menjanjikan klaim palsu seperti jaminan kenaikan omzet pasti atau jaminan peringkat #1 Google.',
+                'Demo konsep (20 rute) selalu dipisahkan dengan jelas dari proyek klien aktif yang memiliki domain nyata.',
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+                  <ShieldCheck className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-forest/20 bg-mist p-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Profil Developer</p>
+              <h3 className="font-display mt-1.5 text-xl font-bold text-ink">{siteConfig.owner}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                Software engineer dan pengembang web yang menangani arsitektur frontend, sistem informasi kampus/perusahaan, serta website bisnis untuk klien UMKM dan B2B Indonesia.
+              </p>
+              <div className="mt-5 flex flex-col gap-2.5">
+                <a
+                  href={siteConfig.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={btn('forest', 'min-h-11 w-full text-xs font-bold')}
+                >
+                  Lihat Portfolio Engineering (porto-aga.vercel.app)
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+                <WhatsAppLink
+                  message={waMessages.general}
+                  trackLabel="About Page WA"
+                  className={btn('outline', 'min-h-11 w-full bg-white text-xs font-bold')}
+                >
+                  Diskusikan Proyek via WhatsApp
+                </WhatsAppLink>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line bg-mist py-10 sm:py-14">
+        <Container>
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Studi Kasus Proyek Klien Aktif Terverifikasi
+          </h2>
+          <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
+            Hanya menampilkan proyek klien nyata yang berstatus publik dengan tautan aktif dan dapat diverifikasi langsung.
+          </p>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {publicProjects.map((proj) => (
+              <article key={proj.id} className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-soft">
+                <div>
+                  <div className="overflow-hidden rounded-xl border border-line bg-mist">
+                    <img
+                      src={proj.image}
+                      alt={`Tampilan proyek ${proj.title}`}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover object-top"
+                    />
+                  </div>
+                  <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-accent">
+                    {proj.category} · {proj.status}
+                  </p>
+                  <h3 className="font-display mt-1 text-xl font-bold text-ink">{proj.title}</h3>
+                  {proj.businessContext && (
+                    <p className="mt-1 text-xs font-semibold text-ink">{proj.businessContext}</p>
+                  )}
+                  {proj.initialNeed && (
+                    <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                      <strong className="text-ink">Kebutuhan awal:</strong> {proj.initialNeed}
+                    </p>
+                  )}
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                    <strong className="text-ink">Solusi yang dikerjakan:</strong> {proj.summary}
+                  </p>
+                  <ul className="mt-3 space-y-1 border-t border-line pt-3 text-xs text-ink">
+                    {proj.features.map((feat) => (
+                      <li key={feat} className="flex items-center gap-2">
+                        <Check className="size-3.5 shrink-0 text-forest" aria-hidden="true" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {proj.liveUrl && (
+                  <a
+                    href={proj.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                  >
+                    Buka Website Aktif ({proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')})
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-paper py-10 sm:py-12">
+        <Container className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-forest p-6 text-white sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h2 className="font-display text-2xl font-bold text-white">Ingin Melihat Pilihan Paket Layanan?</h2>
+            <p className="mt-1 text-xs text-white/80 sm:text-sm">
+              Bandingkan paket Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp540.000, hingga Digital Lengkap Rp700.000.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/harga-pembuatan-website" className={btn('lime', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
+              Lihat Daftar Harga
+            </Link>
+            <Link
+              to="/panduan"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-xs font-semibold text-white hover:border-[#e7c37e]"
+            >
+              Baca Panduan UMKM
+            </Link>
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
+}
