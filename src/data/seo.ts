@@ -183,9 +183,8 @@ function makeOrganizationEntity(origin: string) {
       '@id': `${PORTFOLIO_URL}#person`,
       name: FOUNDER_NAME,
       url: PORTFOLIO_URL,
-      sameAs: [PORTFOLIO_URL],
+      worksFor: { '@id': `${origin}/#organization` },
     },
-    sameAs: [PORTFOLIO_URL],
     areaServed: {
       '@type': 'Country',
       name: 'Indonesia',
