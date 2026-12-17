@@ -7,6 +7,13 @@ import { Logo } from './Navbar';
 
 const linkClass = 'text-white/75 transition-base hover:text-white';
 
+const footerGuides = [
+  guideArticles[0],
+  guideArticles[5],
+  guideArticles[1],
+  guideArticles[2],
+].filter((g): g is NonNullable<typeof g> => Boolean(g));
+
 const serviceLinks = [
   { label: 'Beranda', to: '/' },
   { label: 'Jasa Website UMKM', to: '/jasa-website-umkm' },
@@ -50,7 +57,7 @@ export function Footer() {
                 Semua Panduan Website UMKM
               </Link>
             </li>
-            {guideArticles.slice(0, 4).map((g) => (
+            {footerGuides.map((g) => (
               <li key={g.slug}>
                 <Link to={`/panduan/${g.slug}`} className={linkClass}>
                   {g.title.split(':')[0]}

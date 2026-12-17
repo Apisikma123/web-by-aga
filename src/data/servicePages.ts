@@ -46,7 +46,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     h1: 'Jasa Pembuatan Website UMKM Siap Online Mulai Rp200.000.',
     lead: 'Membantu usaha kecil, teknisi panggilan, kuliner, hingga jasa lokal memiliki alamat website resmi sendiri agar informasi layanan mudah dipahami dan pelanggan tinggal klik ke WhatsApp.',
     directAnswer:
-      'Web by Aga menyediakan paket pembuatan website UMKM mulai Rp200.000 (Website Mini) hingga Rp700.000 (Paket Digital Lengkap) untuk tahun pertama. Biaya jasa dibayar sekali dengan DP 50% dari harga jasa, tanpa kewajiban langganan bulanan, sudah termasuk domain .my.id tahun pertama dan hosting statis Rp0.',
+      'Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia juga Menu Digital + QR Rp290.000, Booking WhatsApp Lite Rp390.000, Profil Usaha Rp490.000, Katalog Produk Rp540.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000 dengan jasa sekali bayar (DP 50% murni dari harga jasa).',
     idealFor: [
       {
         title: 'Teknisi & Jasa Panggilan Lokal',

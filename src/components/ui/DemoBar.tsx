@@ -164,6 +164,21 @@ export function DemoBar({ title }: DemoBarProps) {
             </WhatsAppLink>
           </div>
         </div>
+        <div className="border-t border-white/10 bg-[#041217]/95 px-2.5 py-1.5 text-[11px] text-white/80 sm:px-8">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
+            <p className="leading-snug">
+              <strong className="text-[#e7c37e]">Demo Konsep Ilustrasi:</strong> Nama usaha, layanan, dan angka tarif di halaman contoh ini bersifat simulasi (bukan daftar harga paket Web by Aga).
+            </p>
+            <div className="flex shrink-0 items-center gap-3 font-semibold text-[#e7c37e]">
+              <Link to="/harga-pembuatan-website" className="underline decoration-[#e7c37e]/45 hover:text-white">
+                Harga Resmi (Mulai Rp200rb)
+              </Link>
+              <Link to="/jasa-website-umkm" className="underline decoration-[#e7c37e]/45 hover:text-white">
+                Jasa Website UMKM
+              </Link>
+            </div>
+          </div>
+        </div>
       </aside>
 
       {/* Interactive iPhone 16 Pro Preview Stage (works across all 11 demo routes) */}
