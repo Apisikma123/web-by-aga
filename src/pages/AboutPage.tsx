@@ -193,6 +193,69 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <section className="border-b border-line bg-paper py-10 sm:py-14">
+        <Container>
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Pengalaman Teknis dari Proyek Nyata di Lapangan
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-xs text-ink-muted sm:text-sm">
+            Pengerjaan klien lintas kota memberi standar praktis mengenai struktur website yang paling dibutuhkan usaha Indonesia.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <article className="rounded-2xl border border-line bg-mist p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-accent">Jasa Lokal &amp; Teknisi (Semarang &amp; Jakarta)</p>
+              <h3 className="font-display mt-1.5 text-lg font-bold text-ink">Kecepatan Akses &amp; Rute WhatsApp</h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                Dari pengerjaan Fastclean Cleaning Service dan Pratama Tehnik Service, pelanggan jasa lokal menilai kejelasan daftar layanan, area kerja kota, dan tombol WhatsApp langsung lebih penting daripada efek visual berat. Hosting statis Cloudflare menjaga halaman cepat dibuka di jaringan seluler dengan biaya server Rp0.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-line bg-mist p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-accent">Supplier &amp; Industri B2B (Medan)</p>
+              <h3 className="font-display mt-1.5 text-lg font-bold text-ink">Katalog Spesifikasi &amp; Kredibilitas Domain</h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                Pada PT. Waja Mulia Indah, tim pengadaan dan kontraktor membutuhkan profil badan usaha, katalog material yang rapi, serta domain resmi .com untuk memverifikasi keabsahan vendor sebelum mengajukan permintaan harga.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-line bg-mist p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-accent">Portal &amp; Aplikasi Khusus (.ac.id)</p>
+              <h3 className="font-display mt-1.5 text-lg font-bold text-ink">Pemisahan Statis vs Sistem Database</h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                Pengerjaan sistem terstruktur seperti portal donasi buku Wilmar Bisnis Indonesia (WBI) menegaskan perlunya memisahkan paket statis UMKM (mulai Rp200.000) dari sistem berdatabase dan login admin (Custom Web Application di Server Pro cPanel).
+              </p>
+            </article>
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-line bg-white p-5">
+            <h3 className="font-display text-base font-bold text-ink">Identitas &amp; Aset Resmi Web by Aga</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Seluruh penawaran harga Rp200.000 hingga Rp1.940.000+ dikelola konsisten oleh {siteConfig.owner} di{' '}
+              <a href="https://web-by-aga.vercel.app/" className="font-semibold text-forest underline decoration-forest/35">
+                web-by-aga.vercel.app
+              </a>
+              , terhubung dengan portofolio engineering{' '}
+              <a
+                href={siteConfig.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-forest underline decoration-forest/35"
+              >
+                porto-aga.vercel.app
+              </a>{' '}
+              dan profil developer{' '}
+              <a
+                href="https://github.com/Apisikma123"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-forest underline decoration-forest/35"
+              >
+                github.com/Apisikma123
+              </a>
+              .
+            </p>
+          </div>
+        </Container>
+      </section>
+
       <section className="bg-paper py-10 sm:py-12">
         <Container className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-forest p-6 text-white sm:flex-row sm:items-center sm:p-8">
           <div>

@@ -107,11 +107,53 @@ export default function PricingOverviewPage() {
       </section>
 
       <section className="border-b border-line bg-mist py-10 sm:py-14">
-        <Container className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+        <Container className="space-y-8">
+          <div className="rounded-2xl border border-line bg-white p-5 sm:p-6">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              Biaya Domain &amp; Hosting (Tahun Ke-1 vs Perpanjangan)
+              Perbandingan Model Biaya: Sekali Bayar vs Tahunan vs Bulanan
             </h2>
+            <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
+              Memahami pemisahan antara jasa pembuatan, sewa domain/hosting tahunan, dan biaya bulanan agar UMKM terhindar dari tagihan berulang yang tidak perlu.
+            </p>
+            <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-line bg-paper text-forest">
+                    <th className="px-4 py-3 font-bold">Model Biaya</th>
+                    <th className="px-4 py-3 font-bold">Yang Masuk Komponen Ini</th>
+                    <th className="px-4 py-3 font-bold">Nominal Resmi di Web by Aga</th>
+                    <th className="px-4 py-3 font-bold">Keterangan &amp; Kepemilikan</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  <tr>
+                    <td className="px-4 py-3 font-bold text-ink">Sekali Bayar (Jasa)</td>
+                    <td className="px-4 py-3 text-ink-muted">Desain, penyusunan konten, coding &amp; add-on satu kali</td>
+                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp99.000 - Rp660.000 (Custom mulai Rp1.500.000)</td>
+                    <td className="px-4 py-3 text-ink-muted">DP 50% murni dari jasa di awal, sisa 50% saat selesai. Source code diserahkan setelah lunas.</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-bold text-ink">Tahunan (Domain &amp; Server)</td>
+                    <td className="px-4 py-3 text-ink-muted">Nama domain (.my.id / .com / .id) dan Server cPanel (bila dipakai)</td>
+                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">.my.id Rp40.000 thn-1, Rp60.000/thn thn-2+; Cloudflare Rp0</td>
+                    <td className="px-4 py-3 text-ink-muted">Domain milik usaha Anda. Server Pro cPanel Rp400.000/thn hanya wajib untuk Custom Web Application.</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-bold text-ink">Bulanan (Opsional Saja)</td>
+                    <td className="px-4 py-3 text-ink-muted">Monitoring status web &amp; update teks/foto berkala (Website Care Lite)</td>
+                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite Rp100.000/bln; Iklan Rp600.000/bln)</td>
+                    <td className="px-4 py-3 text-ink-muted">Tidak wajib berlangganan setelah website live; 8 paket statis aktif tanpa iuran bulanan.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+                Biaya Domain &amp; Hosting (Tahun Ke-1 vs Perpanjangan)
+              </h2>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
@@ -171,6 +213,7 @@ export default function PricingOverviewPage() {
                 </div>
               ))}
             </div>
+          </div>
           </div>
         </Container>
       </section>

@@ -2,6 +2,7 @@ import { faqs, pricingFaqs } from './content';
 import { guideArticles, getGuideBySlug } from './guides';
 import { portfolioItems } from './portfolio';
 import { pricingPackages } from './pricing';
+import { getStandardBundle } from '../lib/calculator';
 import { getServicePageByPath, servicePages } from './servicePages';
 
 export const DEFAULT_SITE_URL = 'https://web-by-aga.vercel.app';
@@ -183,6 +184,7 @@ function makeOrganizationEntity(origin: string) {
       '@id': `${PORTFOLIO_URL}#person`,
       name: FOUNDER_NAME,
       url: PORTFOLIO_URL,
+      sameAs: ['https://github.com/Apisikma123'],
       worksFor: { '@id': `${origin}/#organization` },
     },
     areaServed: {
@@ -193,13 +195,16 @@ function makeOrganizationEntity(origin: string) {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Paket Jasa Pembuatan Website UMKM & Bisnis',
-      itemListElement: pricingPackages.map((pkg) => ({
-        '@type': 'Offer',
-        name: pkg.name,
-        description: pkg.summary,
-        price: String(pkg.price),
-        priceCurrency: 'IDR',
-      })),
+      itemListElement: pricingPackages.map((pkg) => {
+        const bundle = getStandardBundle(pkg.id);
+        return {
+          '@type': 'Offer',
+          name: `${pkg.name} (Bundling Siap Online Tahun Ke-1)`,
+          description: pkg.summary,
+          price: String(bundle.firstYearTotal),
+          priceCurrency: 'IDR',
+        };
+      }),
     },
   };
 }

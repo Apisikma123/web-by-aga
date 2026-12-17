@@ -67,7 +67,22 @@ export const guideArticles: readonly GuideArticle[] = [
         },
       },
       {
-        heading: '2. Kenapa Paket Website Mini Rp200.000 Bisa Terjangkau Tanpa Biaya Bulanan?',
+        heading: '2. Perbandingan Skema Sekali Bayar, Tahunan, dan Bulanan',
+        paragraphs: [
+          'Memahami skema pembayaran melindungi UMKM dari kesan murah di awal namun mahal di tahun berikutnya. Di Web by Aga, biaya jasa pembuatan tidak ditagih per bulan.',
+        ],
+        table: {
+          headers: ['Kategori Biaya', 'Status di Web by Aga', 'Rincian Nominal'],
+          rows: [
+            ['Jasa Pembuatan Website', 'Sekali Bayar (DP 50% jasa)', 'Rp99.000 (Mini) hingga Rp660.000 (Digital Lengkap); Custom mulai Rp1.500.000'],
+            ['Domain (.my.id / .com)', 'Tahunan (Milik Usaha Anda)', '.my.id Rp40.000 thn-1, perpanjangan + DNS Rp60.000/thn; .com Rp250.000 thn-1'],
+            ['Hosting Statis vs cPanel', 'Rp0 Statis / Tahunan cPanel', 'Cloudflare Static Rp0 (8 paket); Server Pro cPanel Rp400.000/thn khusus Custom App'],
+            ['Maintenance Bulanan', 'Opsional (Tidak Wajib)', 'Website Care Lite Rp100.000/bulan hanya jika Anda ingin tim membantu update rutin'],
+          ],
+        },
+      },
+      {
+        heading: '3. Kenapa Paket Website Mini Rp200.000 Bisa Terjangkau Tanpa Biaya Bulanan?',
         paragraphs: [
           'Website Mini dirancang sebagai halaman ringkas 1 layar penuh untuk bisnis yang hanya perlu menampilkan profil usaha, maksimal 5 layanan utama, Pin Google Maps + QR Code, dan tombol WhatsApp langsung. Karena bersifat statis dan tidak memerlukan database atau panel login admin, website dihosting di Cloudflare Static dengan biaya sewa hosting Rp0.',
           'Jika usaha Anda membutuhkan galeri foto proyek, filter katalog produk, atau halaman terstruktur multi-bagian, pilihan yang tepat adalah Profil Usaha Rp490.000, Katalog Produk Rp540.000, atau Paket Digital Lengkap Rp700.000.',
@@ -79,7 +94,7 @@ export const guideArticles: readonly GuideArticle[] = [
         ],
       },
       {
-        heading: '3. Apa yang Tidak Termasuk di Paket Standar?',
+        heading: '4. Apa yang Tidak Termasuk di Paket Standar?',
         paragraphs: [
           'Kejelasan batasan di awal menghindarkan salah paham saat pengerjaan. Semua paket utama belum termasuk optimasi SEO Advanced (tersedia opsional Rp150.000), penulisan artikel berkala, maupun sistem pembayaran otomatis atau kunci jadwal anti-nabrak (khusus Custom Web Application mulai Rp1.940.000 dengan Server Pro cPanel Rp400.000/tahun).',
         ],

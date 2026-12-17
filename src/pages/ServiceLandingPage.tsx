@@ -153,6 +153,37 @@ export default function ServiceLandingPage() {
               );
             })}
           </div>
+          <div className="mt-6 rounded-2xl border border-line bg-white p-5">
+            <h2 className="font-display text-lg font-bold text-ink">
+              Ringkasan Ketentuan Biaya, Perpanjangan &amp; Kepemilikan Website
+            </h2>
+            <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <p className="font-bold text-forest">Jasa Sekali Bayar (DP 50%)</p>
+                <p className="mt-1 text-ink-muted">
+                  DP 50% murni dari harga jasa setelah lingkup disepakati tertulis; pelunasan 50% sebelum publikasi.
+                </p>
+              </div>
+              <div>
+                <p className="font-bold text-forest">Biaya Tahun Ke-2+</p>
+                <p className="mt-1 text-ink-muted">
+                  Hanya perpanjangan domain (.my.id + DNS Rp60.000/tahun; .com estimasi Rp280.000/tahun). Cloudflare Static Rp0.
+                </p>
+              </div>
+              <div>
+                <p className="font-bold text-forest">Tanpa Bulanan Wajib</p>
+                <p className="mt-1 text-ink-muted">
+                  Tidak ada kewajiban langganan bulanan. Website Care Lite Rp100.000/bln atau SEO Advanced Rp150.000 hanya opsional.
+                </p>
+              </div>
+              <div>
+                <p className="font-bold text-forest">Hak Milik &amp; Garansi 14 Hari</p>
+                <p className="mt-1 text-ink-muted">
+                  Domain atas nama usaha Anda, file website / source code diserahkan saat lunas, dan garansi bug 14 hari.
+                </p>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
 

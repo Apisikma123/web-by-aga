@@ -1251,6 +1251,47 @@ export function Pricing() {
               </div>
             )}
           </div>
+
+          <div className="mt-5 rounded-2xl border border-forest/15 bg-white p-4 shadow-xs">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs font-bold uppercase tracking-wider text-forest">
+                Ringkasan Skema Pembayaran &amp; Kepemilikan Website
+              </p>
+              <Link
+                to="/harga-pembuatan-website"
+                className="inline-flex items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              >
+                Lihat rincian lengkap 9 paket &amp; perbandingan biaya
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-3 grid gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-xl border border-line bg-paper p-3">
+                <p className="font-bold text-ink">1. Jasa Sekali Bayar</p>
+                <p className="mt-1 text-ink-muted">
+                  Website Mini Rp200.000 (jasa Rp99rb + Maps/QR Rp61rb + .my.id Rp40rb). DP 50% murni dari harga jasa.
+                </p>
+              </div>
+              <div className="rounded-xl border border-line bg-paper p-3">
+                <p className="font-bold text-ink">2. Biaya Tahunan Jelas</p>
+                <p className="mt-1 text-ink-muted">
+                  Perpanjangan .my.id + DNS mulai tahun ke-2 adalah Rp60.000/tahun; hosting Cloudflare Static Rp0.
+                </p>
+              </div>
+              <div className="rounded-xl border border-line bg-paper p-3">
+                <p className="font-bold text-ink">3. Nol Bulanan Wajib</p>
+                <p className="mt-1 text-ink-muted">
+                  Tidak ada langganan bulanan wajib untuk 8 paket statis. Website Care Lite Rp100.000/bln hanya opsional.
+                </p>
+              </div>
+              <div className="rounded-xl border border-line bg-paper p-3">
+                <p className="font-bold text-ink">4. Aset &amp; Garansi 14 Hari</p>
+                <p className="mt-1 text-ink-muted">
+                  Domain atas nama bisnis Anda, source code diserahkan saat lunas 100%, plus garansi bug 14 hari kalender.
+                </p>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
     </>
