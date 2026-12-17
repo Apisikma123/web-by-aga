@@ -89,19 +89,31 @@ export const faqs = [
 
 export const pricingFaqs = [
   {
-    q: 'Apakah ada jasa website mulai Rp200.000 dan apa saja yang didapat?',
-    a: 'Ada. Paket Website Mini total Rp200.000 untuk tahun pertama (jasa Rp99.000, Pin Maps & QR Code Rp61.000, domain .my.id Rp40.000, Cloudflare Static Rp0). Anda mendapat halaman profil singkat satu layar, maksimal 5 layanan teks, dan tombol WhatsApp langsung. Belum termasuk galeri foto proyek, form booking, katalog multi-produk, atau layanan SEO.',
+    q: 'Berapa harga jasa Web by Aga dan apakah Web by Aga menyediakan website Rp200.000?',
+    a: 'Ya. Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini (terdiri dari jasa pembuatan Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Pembayaran jasa memakai skema DP 50% murni dari harga jasa (Rp49.500) ditambah biaya non-jasa di awal (Rp101.000), sehingga pembayaran awal Rp150.500 dan sisa Rp49.500 saat selesai. Untuk paket lebih lengkap tersedia Rp290.000 hingga Rp700.000, serta Custom Web Application mulai Rp1.940.000.',
   },
   {
-    q: 'Apakah pembuatan website di Web by Aga ada biaya bulanan wajib?',
-    a: 'Tidak ada biaya bulanan wajib untuk 8 paket website statis berbasis Cloudflare Static (Rp0/bln). Biaya rutin tahun ke-2 hanya perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000 per tahun. Langganan opsional seperti Website Care Lite (Rp100.000/bln) hanya diambil jika Anda membutuhkannya.',
+    q: 'Apa yang didapatkan dari website Rp200.000 (Website Mini) dan batasannya?',
+    a: 'Website Mini mencakup 1 halaman profil singkat, maksimal 5 layanan utama dalam format teks, tombol chat langsung ke WhatsApp, Pin Google Maps + QR Code siap cetak, Logo Simple gratis, 2 putaran revisi minor, serta garansi bug teknis 14 hari kalender. Batasannya: belum termasuk fitur SEO (add-on SEO Advanced Rp150.000 opsional), galeri foto proyek, katalog 20 produk, maupun formulir booking.',
   },
   {
-    q: 'Bagaimana sistem pembayaran DP 50% dan garansi teknis?',
-    a: `Pembayaran dilakukan bertahap: DP ${paymentTerms.downPaymentPercent}% murni dari harga jasa plus biaya domain dan bundling infrastruktur di awal setelah lingkup dan harga disepakati tertulis. Pelunasan ${paymentTerms.finalPaymentPercent}% sisa jasa dibayar setelah website selesai diuji. Semua paket mendapat garansi perbaikan bug teknis ${paymentTerms.initialWarrantyDays} hari kalender.`,
+    q: 'Berapa harga website company profile Web by Aga?',
+    a: 'Tersedia dua pilihan company profile untuk CV, PT, kontraktor, dan perusahaan jasa: paket Profil Usaha Rp490.000 total siap online tahun pertama (jasa Rp450.000, DP 50% Rp225.000, .my.id Rp40.000) untuk 1 halaman profil formal maks. 6 layanan; atau Paket Digital Lengkap Rp700.000 (jasa Rp660.000, DP 50% Rp330.000, .my.id Rp40.000) dengan struktur multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), dan 4x revisi minor. Ada pula Website Portofolio Rp490.000 untuk galeri maks. 12 proyek.',
   },
   {
-    q: 'Apakah paket website sudah termasuk optimasi SEO?',
-    a: 'Seluruh 9 paket dasar belum termasuk optimasi SEO lanjutan maupun Google Business Profile Setup. Jika membutuhkan riset keyword dan optimasi on-page tambahan, tersedia add-on SEO Advanced (Rp150.000) dan Google Business Profile Setup (Rp150.000) yang bersifat opsional.',
+    q: 'Berapa harga website katalog produk di Web by Aga?',
+    a: 'Paket Katalog Produk total Rp540.000 siap online tahun pertama (jasa Rp500.000 dengan DP 50% Rp250.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp540.000).',
+  },
+  {
+    q: 'Apakah Web by Aga memiliki layanan custom web application?',
+    a: `Ada. Paket Custom Web Application memiliki biaya jasa mulai Rp1.500.000 (DP ${paymentTerms.downPaymentPercent}% dari kesepakatan jasa) dan wajib memakai Server Pro cPanel Rp400.000/tahun ditambah domain (misalnya .my.id Rp40.000), sehingga total tahun pertama mulai Rp1.940.000. Dikhususkan untuk sistem berdatabase, API backend, login panel admin, dan booking jadwal anti-nabrak.`,
+  },
+  {
+    q: 'Apakah pembuatan website di Web by Aga ada biaya bulanan wajib atau perpanjangan?',
+    a: `Tidak ada biaya bulanan wajib untuk 8 paket statis karena menggunakan Cloudflare Static Rp0/bln. Biaya rutin tahun ke-2 adalah perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000/tahun (atau .com estimasi Rp280.000/tahun). Semua paket mencakup serah terima source code/file website setelah pelunasan dan garansi bug ${paymentTerms.initialWarrantyDays} hari. Add-on seperti SEO Advanced (Rp150.000) atau Website Care Lite (Rp100.000/bln) bersifat opsional.`,
+  },
+  {
+    q: 'Apa perbedaan Web by Aga dan portfolio Muhammad Aga Putra (porto-aga.vercel.app)?',
+    a: 'Web by Aga (web-by-aga.vercel.app) adalah layanan resmi jasa pembuatan website UMKM dan bisnis dengan paket transparan mulai Rp200.000 hingga Rp700.000 serta Custom Web Application mulai Rp1.940.000. Sedangkan porto-aga.vercel.app adalah portofolio personal founder Muhammad Aga Putra sebagai Software Engineer untuk kebutuhan karier dan kontrak engineering khusus, bukan daftar harga paket standar UMKM Web by Aga.',
   },
 ] as const;

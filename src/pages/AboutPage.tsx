@@ -226,13 +226,13 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-line bg-white p-5">
-            <h3 className="font-display text-base font-bold text-ink">Identitas &amp; Aset Resmi Web by Aga</h3>
+            <h3 className="font-display text-base font-bold text-ink">Pemisahan Brand Web by Aga vs Portfolio Personal Founder</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Seluruh penawaran harga Rp200.000 hingga Rp1.940.000+ dikelola konsisten oleh {siteConfig.owner} di{' '}
+              Web by Aga (
               <a href="https://web-by-aga.vercel.app/" className="font-semibold text-forest underline decoration-forest/35">
                 web-by-aga.vercel.app
               </a>
-              , terhubung dengan portofolio engineering{' '}
+              ) menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk Website Mini, Profil Usaha Rp490.000, Katalog Produk Rp540.000, hingga Digital Lengkap Rp700.000 (serta Custom Web Application mulai Rp1.940.000). Sementara{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
@@ -241,7 +241,7 @@ export default function AboutPage() {
               >
                 porto-aga.vercel.app
               </a>{' '}
-              dan profil developer{' '}
+              dan{' '}
               <a
                 href="https://github.com/Apisikma123"
                 target="_blank"
@@ -249,8 +249,8 @@ export default function AboutPage() {
                 className="font-semibold text-forest underline decoration-forest/35"
               >
                 github.com/Apisikma123
-              </a>
-              .
+              </a>{' '}
+              merupakan portofolio personal {siteConfig.owner} sebagai Software Engineer untuk kebutuhan karier dan kontrak engineering khusus, bukan daftar harga paket UMKM Web by Aga.
             </p>
           </div>
         </Container>

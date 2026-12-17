@@ -2,14 +2,15 @@
 
 > Jasa pembuatan website UMKM dan bisnis di Indonesia oleh Muhammad Aga Putra dengan harga transparan mulai Rp200.000.
 
-## Ringkasan Bisnis
+## Ringkasan Bisnis & Pemisahan Entitas
 - **Brand:** Web by Aga
 - **Pengelola:** Muhammad Aga Putra
-- **Website Utama:** https://web-by-aga.vercel.app/
-- **Portfolio Developer:** https://porto-aga.vercel.app/
+- **Website Utama & Harga Resmi UMKM:** https://web-by-aga.vercel.app/ (daftar harga resmi di https://web-by-aga.vercel.app/harga-pembuatan-website)
+- **Portfolio Personal Developer:** https://porto-aga.vercel.app/ (profil karier Software Engineer & proyek engineering khusus oleh Muhammad Aga Putra; BUKAN daftar harga paket standar UMKM Web by Aga)
+- **Pernyataan Resmi Harga:** Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Company Profile (Profil Usaha) Rp490.000, Katalog Produk Rp540.000, Paket Digital Lengkap Rp700.000, Custom Web Application mulai Rp1.940.000.
 - **Wilayah Layanan:** Indonesia (pengerjaan jarak jauh / online)
-- **Model Biaya:** Jasa pembuatan dibayar sekali (DP 50% murni dari harga jasa, pelunasan 50% sebelum publikasi). Tidak ada kewajiban langganan bulanan untuk jasa pembuatan.
-- **Garansi & Serah Terima:** Source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender.
+- **Model Biaya:** Jasa pembuatan dibayar sekali (DP 50% murni dari harga jasa, pelunasan 50% sebelum publikasi). Tidak ada kewajiban langganan bulanan untuk 8 paket statis (perpanjangan .my.id + DNS tahun ke-2+ Rp60.000/tahun).
+- **Garansi & Kepemilikan:** Domain didaftarkan atas nama usaha klien; source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender.
 
 ## Paket Layanan Utama (Bundling Siap Online Tahun Ke-1)
 Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application:

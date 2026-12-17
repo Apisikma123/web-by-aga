@@ -308,9 +308,8 @@ export function Hero() {
               <span className="italic text-[#e7c37e]">Rp200.000.</span>
             </h1>
 
-            <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
-              Website profil, katalog, dan portofolio untuk bisnis yang ingin tampil profesional serta mudah dihubungi
-              langsung lewat WhatsApp.
+            <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
+              Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Sekali bayar jasa, langsung terhubung WhatsApp.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
