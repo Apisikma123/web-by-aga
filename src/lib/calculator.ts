@@ -32,6 +32,7 @@ export interface CalculatorInput {
   readonly domainId: string;
   readonly hostingId: string;
   readonly addonIds: readonly string[];
+  readonly addonQuantities?: Readonly<Record<string, number>>;
 }
 
 export interface CalculatorResult {
@@ -42,6 +43,7 @@ export interface CalculatorResult {
   readonly hostingAdjustedForBackend: boolean;
   readonly backendWarning: string | null;
   readonly activeAddons: readonly PricingAddon[];
+  readonly addonQuantities: Readonly<Record<string, number>>;
   readonly oneTimeAddonTotal: number;
   readonly monthlyAddonTotal: number;
   /** Total biaya jasa pembuatan paket + add-on 1x bayar (nilai proyek penuh tahun pertama di luar domain/server). */
@@ -107,12 +109,18 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
     requestedSet.add('ADD_PIN_QR_BUNDLE');
   }
 
+  const addonQtyMap: Record<string, number> = {};
+  for (const addon of pricingAddons) {
+    const rawQty = input.addonQuantities?.[addon.id];
+    addonQtyMap[addon.id] = typeof rawQty === 'number' && rawQty > 0 ? Math.min(10, Math.floor(rawQty)) : 1;
+  }
+
   const activeAddons = pricingAddons.filter(
     (a) => requestedSet.has(a.id) && !complimentaryIds.includes(a.id)
   );
   const oneTimeAddonTotal = activeAddons
     .filter((a) => a.billing !== 'per bulan')
-    .reduce((sum, a) => sum + a.price, 0);
+    .reduce((sum, a) => sum + a.price * (addonQtyMap[a.id] ?? 1), 0);
   const monthlyAddonTotal = activeAddons
     .filter((a) => a.billing === 'per bulan')
     .reduce((sum, a) => sum + a.price, 0);
@@ -159,6 +167,7 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
     hostingAdjustedForBackend: resolved.adjusted,
     backendWarning,
     activeAddons,
+    addonQuantities: addonQtyMap,
     oneTimeAddonTotal,
     monthlyAddonTotal,
     serviceTotal,
@@ -214,7 +223,14 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
 
   if (res.activeAddons.length > 0) {
     lines.push(
-      `Add-on / setup awal: ${res.activeAddons.map((a) => `${a.name} (${formatRupiah(a.price)} ${a.billing})`).join(', ')}`
+      `Add-on / setup awal: ${res.activeAddons
+        .map((a) => {
+          const qty = res.addonQuantities[a.id] ?? 1;
+          return qty > 1
+            ? `${a.name} (${qty}x @ ${formatRupiah(a.price)} = ${formatRupiah(a.price * qty)})`
+            : `${a.name} (${formatRupiah(a.price)} ${a.billing})`;
+        })
+        .join(', ')}`
     );
   }
 

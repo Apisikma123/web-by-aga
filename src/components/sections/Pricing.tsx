@@ -368,6 +368,7 @@ export function Pricing() {
   const [domainId, setDomainId] = useState<string>('DOM_MY_ID');
   const [hostingId, setHostingId] = useState<string>('HOST_FREE');
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['ADD_PIN_QR_BUNDLE']);
+  const [branchCount, setBranchCount] = useState<number>(0);
   const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
   const [discoveryBiz, setDiscoveryBiz] = useState<string>('');
   const [discoveryGoal, setDiscoveryGoal] = useState<string>('Profil perusahaan / layanan');
@@ -407,6 +408,7 @@ export function Pricing() {
     setDomainId(p.domainId);
     setHostingId(p.hostingId);
     setSelectedAddons([...p.addonIds]);
+    setBranchCount(0);
     setAutoSwitchNotice(null);
   };
 
@@ -420,11 +422,19 @@ export function Pricing() {
     setSelectedAddons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
+  const effectiveAddonIds =
+    branchCount > 0 && !selectedAddons.includes('ADD_BRANCH_PAGE')
+      ? [...selectedAddons, 'ADD_BRANCH_PAGE']
+      : branchCount === 0
+        ? selectedAddons.filter((id) => id !== 'ADD_BRANCH_PAGE')
+        : selectedAddons;
+
   const estimate = computeEstimate({
     packageId: pkgId,
     domainId,
     hostingId,
-    addonIds: selectedAddons,
+    addonIds: effectiveAddonIds,
+    addonQuantities: branchCount > 0 ? { ADD_BRANCH_PAGE: branchCount } : undefined,
   });
 
   const baseWaMessage = buildCalculatorWaMessage(estimate);
@@ -837,6 +847,53 @@ export function Pricing() {
                       </p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {pricingAddons.map((addon) => {
+                          if (addon.id === 'ADD_BRANCH_PAGE') {
+                            const activeBranch = branchCount > 0;
+                            return (
+                              <div
+                                key={addon.id}
+                                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] transition-base ${
+                                  activeBranch
+                                    ? 'border-forest bg-forest text-white'
+                                    : 'border-ink/14 bg-paper text-ink'
+                                }`}
+                              >
+                                <span className="font-semibold">{addon.name}</span>
+                                <span className={`tabular-nums ${activeBranch ? 'text-lime' : 'text-ink-muted'}`}>
+                                  {activeBranch
+                                    ? `${branchCount}x · ${formatRupiah(addon.price * branchCount)}`
+                                    : `${formatRupiah(addon.price)}/divisi`}
+                                </span>
+                                <div className="ml-0.5 inline-flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    aria-label="Kurangi cabang anak usaha"
+                                    onClick={() => setBranchCount((c) => Math.max(0, c - 1))}
+                                    className={`grid size-5 place-items-center rounded border text-xs font-bold leading-none ${
+                                      activeBranch
+                                        ? 'border-white/30 bg-white/15 text-white hover:bg-white/25'
+                                        : 'border-ink/20 bg-white text-ink hover:border-forest'
+                                    }`}
+                                  >
+                                    −
+                                  </button>
+                                  <span className="min-w-3 text-center font-bold tabular-nums">{branchCount}</span>
+                                  <button
+                                    type="button"
+                                    aria-label="Tambah cabang anak usaha"
+                                    onClick={() => setBranchCount((c) => Math.min(10, c + 1))}
+                                    className={`grid size-5 place-items-center rounded border text-xs font-bold leading-none ${
+                                      activeBranch
+                                        ? 'border-white/30 bg-white/15 text-white hover:bg-white/25'
+                                        : 'border-ink/20 bg-white text-ink hover:border-forest'
+                                    }`}
+                                  >
+                                    +
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          }
                           const isIncludedFree =
                             addon.id === 'ADD_LOGO_SIMPLE' ||
                             (pkgId === 'PKG_DIGITAL_LENGKAP' && addon.id === 'ADD_PIN_QR_BUNDLE') ||
