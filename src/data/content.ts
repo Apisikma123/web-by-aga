@@ -75,6 +75,10 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa meminta fitur tambahan?',
-    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp200.000), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (Rp100.000/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
+    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp200.000), Halaman Cabang / Anak Usaha (Rp250.000/divisi), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (Rp100.000/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
+  },
+  {
+    q: 'Bagaimana jika saya punya 2 atau 3 anak usaha sekaligus?',
+    a: 'Pilih cara yang paling pas: (1) Gabung dalam 1 website grup/holding (misalnya Paket Digital Lengkap Rp700.000 + add-on Halaman Cabang / Anak Usaha Rp250.000 per divisi tambahan, sudah dapat nomor WA & daftar layanan masing-masing), atau (2) Buat website terpisah per merek sesuai paket masing-masing usaha (bisa pakai 1 domain + subdomain gratis via Cloudflare, atau domain terpisah).',
   },
 ] as const;

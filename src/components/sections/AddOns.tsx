@@ -22,6 +22,7 @@ const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_GMAPS_SETUP: MapPinArea,
   ADD_REVISI_EKSTRA: SlidersHorizontal,
   ADD_FORM_BOOKING: SlidersHorizontal,
+  ADD_BRANCH_PAGE: Globe,
   ADD_THEME_TOGGLE: PaintBrushBroad,
   ADD_BILINGUAL_ID_EN: Globe,
   ADD_SCROLL_SEQUENCE: PaintBrushBroad,

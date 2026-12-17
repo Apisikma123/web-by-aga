@@ -495,6 +495,17 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di Booking WhatsApp Lite Rp390.000 sehingga tidak dijual ulang.',
   },
   {
+    id: 'ADD_BRANCH_PAGE',
+    name: 'Halaman Cabang / Anak Usaha',
+    category: 'features',
+    price: 250000,
+    billing: 'sekali bayar',
+    badge: 'Multi-Usaha · Per Divisi',
+    description:
+      'Tambahan 1 halaman atau bagian khusus untuk anak usaha, cabang kota, atau divisi baru di dalam 1 website (profil singkat, maks. 6 layanan/produk, maks. 5 foto, & tombol WA masing-masing cabang).',
+    note: 'Berlaku per 1 divisi/anak usaha tambahan (misal 3 usaha dalam 1 grup = 1 paket utama + 2x Rp250.000). Jika ingin website & merek terpisah penuh, dihitung per masing-masing paket.',
+  },
+  {
     id: 'ADD_THEME_TOGGLE',
     name: 'Dark/Light Mode',
     category: 'features',
@@ -596,7 +607,8 @@ export const pricingPolicies = [
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
   'Logo Simple gratis untuk paket dasar & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
   'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Revisi Minor Ekstra: Rp30.000 per putaran.',
-  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp200.000, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
+  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
+  'Untuk klien dengan 2–3 anak usaha/cabang: dapat memakai 1 website grup + add-on Halaman Cabang/Anak Usaha (Rp250.000 per divisi tambahan), atau membuat website terpisah sesuai paket tiap usaha (subdomain di 1 domain utama gratis konfigurasi DNS di Cloudflare).',
   'Setelah pelunasan selesai, source code/file website diserahkan lengkap dengan garansi perbaikan bug teknis 14 hari kalender. Perpanjangan domain + pengelolaan DNS mulai tahun ke-2 adalah Rp60.000/tahun.',
 ] as const;
 
