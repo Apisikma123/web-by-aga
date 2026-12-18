@@ -48,11 +48,7 @@ export function Home() {
               });
             };
 
-            scrub('section:not(:first-child) h2', () => ({
-              from: { y: 26, scale: 0.98 },
-              to: { y: 0, scale: 1 },
-              end: 'top 66%',
-            }));
+            // Removed h2 vertical y:26 scrub so section headings never overlap sibling descriptions mid-scroll.
 
             scrub('.scroll-bento-left', () => ({
               from: { x: -dx * 0.6, y: 22 },
