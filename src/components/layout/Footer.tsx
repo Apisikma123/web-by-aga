@@ -21,7 +21,6 @@ const serviceLinks = [
   { label: 'Jasa Website Katalog Produk', to: '/jasa-website-katalog-produk' },
   { label: 'Jasa Landing Page Bisnis', to: '/jasa-landing-page' },
   { label: 'Harga Pembuatan Website', to: '/harga-pembuatan-website' },
-  { label: 'Jasa Website Medan', to: '/jasa-website-medan' },
   { label: 'Tentang Web by Aga', to: '/tentang' },
 ] as const;
 

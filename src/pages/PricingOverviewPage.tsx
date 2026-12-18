@@ -289,11 +289,6 @@ export default function PricingOverviewPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/jasa-website-medan" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
-                    Jasa Website Medan &amp; Sumatera Utara <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
                   <Link to="/panduan/biaya-domain-hosting-indonesia" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
                     Panduan Biaya Domain .my.id vs .com <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>

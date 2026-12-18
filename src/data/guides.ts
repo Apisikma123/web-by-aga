@@ -175,7 +175,7 @@ export const guideArticles: readonly GuideArticle[] = [
       'Media sosial efektif untuk konten harian, tetapi kurang rapi untuk daftar harga, spesifikasi produk, dan profil resmi.',
       'Linktree hanya menampung daftar tautan, sedangkan Website Mini Rp200.000 sudah memberi domain sendiri, rincian layanan, dan Pin Google Maps.',
       'Dengan domain sendiri (.my.id atau .com), link profil usaha mudah dibagikan di Google Business Profile, kartu nama, maupun penawaran WhatsApp.',
-      'Pelaku usaha lokal di Medan, Jabodetabek, hingga kota lain di Indonesia tetap bisa memesan secara remote dengan rincian paket transparan.',
+      'Pelaku usaha di Jabodetabek, Bandung, Surabaya, Semarang, hingga kota lain di Indonesia tetap bisa memesan secara remote dengan rincian paket transparan.',
     ],
     sections: [
       {
@@ -400,8 +400,8 @@ export const guideArticles: readonly GuideArticle[] = [
     ],
     relatedServicePath: '/jasa-website-company-profile',
     relatedServiceLabel: 'Lihat Jasa Website Company Profile',
-    secondaryServicePath: '/jasa-website-medan',
-    secondaryServiceLabel: 'Layanan Website Bisnis & Kontraktor Medan',
+    secondaryServicePath: '/harga-pembuatan-website',
+    secondaryServiceLabel: 'Lihat Harga Paket & Add-On B2B',
     relatedDemoSlugs: ['contractor', 'industrial-catalog', 'lengkap'],
     waMessage: 'Halo Aga, saya ingin membuat website company profile untuk perusahaan / kontraktor / supplier kami.',
   },
@@ -537,7 +537,7 @@ export const guideArticles: readonly GuideArticle[] = [
         bullets: [
           'Nama usaha resmi atau nama merek yang biasa dikenal pelanggan sekitar.',
           'Daftar layanan utama atau produk (maksimal 5 layanan untuk Website Mini, atau daftar foto/nama hingga 20 item untuk Katalog Produk).',
-          'Wilayah cakupan kerja (misalnya khusus Medan & Deli Serdang, Jabodetabek, atau pengiriman antarkota).',
+          'Wilayah cakupan kerja (misalnya Jabodetabek, Bandung, Surabaya, Semarang, atau pengiriman ke seluruh Indonesia).',
           'Nomor WhatsApp aktif tujuan pemesanan serta tautan Google Maps usaha jika sudah ada.',
           'Foto pekerjaan asli atau foto produk jelas dari kamera HP (tidak wajib foto studio).',
         ],

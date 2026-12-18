@@ -33,7 +33,6 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Jasa Website Katalog Produk: https://web-by-aga.vercel.app/jasa-website-katalog-produk
 - Jasa Landing Page Bisnis: https://web-by-aga.vercel.app/jasa-landing-page
 - Daftar Harga Pembuatan Website: https://web-by-aga.vercel.app/harga-pembuatan-website
-- Jasa Pembuatan Website Medan & Sumatera Utara: https://web-by-aga.vercel.app/jasa-website-medan
 - Tentang Web by Aga: https://web-by-aga.vercel.app/tentang
 - Panduan Website UMKM (Indeks): https://web-by-aga.vercel.app/panduan
 - Panduan Biaya Pembuatan Website UMKM: https://web-by-aga.vercel.app/panduan/biaya-pembuatan-website-umkm

@@ -53,7 +53,7 @@ export function BrandStory() {
               . Dimulai dari memetakan kendala usaha: layanan yang tersebar, pembeli B2B ragu, sampai katalog yang masih manual di chat.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Melayani Medan, Jakarta, Semarang, dan seluruh Indonesia secara online. Jasa 1x bayar mulai Rp200.000 (Website Mini) sampai aplikasi custom, tanpa biaya bulanan wajib.
+              Melayani bisnis dan UMKM di seluruh Indonesia secara online. Jasa 1x bayar mulai Rp200.000 (Website Mini) sampai aplikasi custom, tanpa biaya bulanan wajib.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

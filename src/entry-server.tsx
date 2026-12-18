@@ -7,7 +7,6 @@ import AboutPage from './pages/AboutPage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesIndexPage from './pages/GuidesIndexPage';
 import { Home } from './pages/Home';
-import LocalMedanPage from './pages/LocalMedanPage';
 import NotFound from './pages/NotFound';
 import PricingOverviewPage from './pages/PricingOverviewPage';
 import ServiceLandingPage from './pages/ServiceLandingPage';
@@ -47,7 +46,6 @@ export function render(url: string): string {
               <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />
               <Route path="jasa-landing-page" element={<ServiceLandingPage />} />
               <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
-              <Route path="jasa-website-medan" element={<LocalMedanPage />} />
               <Route path="tentang" element={<AboutPage />} />
               <Route path="panduan" element={<GuidesIndexPage />} />
               <Route path="panduan/:slug" element={<GuideDetailPage />} />

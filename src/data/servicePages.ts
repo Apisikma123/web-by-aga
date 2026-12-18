@@ -90,7 +90,6 @@ export const servicePages: readonly ServicePageSpec[] = [
       { label: 'Panduan Biaya Website UMKM', to: '/panduan/biaya-pembuatan-website-umkm' },
       { label: 'Kapan UMKM Butuh Website?', to: '/panduan/kapan-umkm-butuh-website' },
       { label: 'Persiapan Materi, Revisi & Update', to: '/panduan/persiapan-materi-revisi-update-website' },
-      { label: 'Jasa Website Medan & Sumut', to: '/jasa-website-medan' },
     ],
     faqs: [
       {
@@ -165,7 +164,6 @@ export const servicePages: readonly ServicePageSpec[] = [
       { label: 'Beda Landing Page vs Company Profile & Website Lama', to: '/panduan/perbedaan-landing-page-vs-company-profile' },
       { label: 'Beda Website Mini vs Company Profile', to: '/panduan/website-mini-vs-company-profile' },
       { label: 'Rincian Harga & Add-On B2B', to: '/harga-pembuatan-website' },
-      { label: 'Jasa Website Medan & Sumut', to: '/jasa-website-medan' },
     ],
     faqs: [
       {
