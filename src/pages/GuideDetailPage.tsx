@@ -70,7 +70,7 @@ export default function GuideDetailPage() {
 
       <section className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-8">
+          <div className="min-w-0 space-y-8 lg:col-span-8">
             <div className="rounded-2xl border border-line bg-mist p-5">
               <h2 className="font-display text-base font-bold text-ink sm:text-lg">Poin Penting</h2>
               <ul className="mt-3 space-y-2">
@@ -154,7 +154,7 @@ export default function GuideDetailPage() {
             )}
           </div>
 
-          <aside className="space-y-5 lg:col-span-4">
+          <aside className="min-w-0 space-y-5 lg:col-span-4">
             <div className="rounded-2xl bg-forest p-6 text-white">
               <h2 className="font-display text-lg font-bold text-white">Konsultasikan Website Bisnis Anda</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">

@@ -193,7 +193,7 @@ export default function PricingOverviewPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
               Daftar Layanan Tambahan (Add-On Opsional)
             </h2>
@@ -220,7 +220,7 @@ export default function PricingOverviewPage() {
 
       <section className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
               Ketentuan Pembayaran, Revisi &amp; Kepemilikan
             </h2>
@@ -251,7 +251,7 @@ export default function PricingOverviewPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-2xl bg-forest p-6 text-white">
               <h2 className="font-display text-xl font-bold text-white">Bingung Memilih Paket?</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">

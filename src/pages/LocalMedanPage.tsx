@@ -253,7 +253,7 @@ export default function LocalMedanPage() {
       {/* FAQ & INTERNAL LINKS */}
       <section className="bg-paper py-10 sm:py-14">
         <Container className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Pertanyaan Seputar Jasa Website Medan
             </h2>
@@ -272,7 +272,7 @@ export default function LocalMedanPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-2xl border border-line bg-mist p-5">
               <p className="text-xs font-bold uppercase tracking-wider text-accent">Halaman &amp; Panduan Terkait</p>
               <ul className="mt-3 space-y-2 text-xs font-semibold text-forest sm:text-sm">

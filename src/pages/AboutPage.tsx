@@ -50,7 +50,7 @@ export default function AboutPage() {
 
       <section className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Prinsip Kerja &amp; Jangkauan Layanan Indonesia
             </h2>
@@ -72,7 +72,7 @@ export default function AboutPage() {
             </ul>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-2xl border border-forest/20 bg-mist p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-accent">Profil Developer</p>
               <h3 className="font-display mt-1.5 text-xl font-bold text-ink">{siteConfig.owner}</h3>
@@ -84,10 +84,10 @@ export default function AboutPage() {
                   href={siteConfig.portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={btn('forest', 'min-h-11 w-full text-xs font-bold')}
+                  className={btn('forest', 'min-h-11 w-full whitespace-normal text-center text-xs font-bold')}
                 >
-                  Lihat Portfolio Engineering (porto-aga.vercel.app)
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  Portfolio Engineering (porto-aga.vercel.app)
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
                 </a>
                 <WhatsAppLink
                   message={waMessages.general}

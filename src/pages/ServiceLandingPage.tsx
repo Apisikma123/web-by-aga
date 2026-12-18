@@ -190,7 +190,7 @@ export default function ServiceLandingPage() {
       {/* COMPARISON TABLE & DELIVERABLES */}
       <section className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               {spec.comparisonTitle}
             </h2>
@@ -223,7 +223,7 @@ export default function ServiceLandingPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Yang Anda Terima
             </h2>
