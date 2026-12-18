@@ -86,9 +86,10 @@ export const servicePages: readonly ServicePageSpec[] = [
     clientProjectIds: ['fastclean', 'pratama-tehnik'],
     relatedLinks: [
       { label: 'Bandingkan Harga Semua Paket', to: '/harga-pembuatan-website' },
+      { label: 'Rincian Website Mini Rp200.000', to: '/panduan/website-mini-200rb' },
       { label: 'Panduan Biaya Website UMKM', to: '/panduan/biaya-pembuatan-website-umkm' },
       { label: 'Kapan UMKM Butuh Website?', to: '/panduan/kapan-umkm-butuh-website' },
-      { label: 'Jasa Website Katalog Produk', to: '/jasa-website-katalog-produk' },
+      { label: 'Jasa Website Medan & Sumut', to: '/jasa-website-medan' },
     ],
     faqs: [
       {
@@ -119,7 +120,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     serviceSchemaName: 'Jasa Website Company Profile & Profil Usaha',
     eyebrow: 'Profil Perusahaan, Kontraktor & B2B',
     h1: 'Jasa Website Company Profile & Profil Usaha Profesional.',
-    lead: 'Dirancang untuk PT, CV, kontraktor, supplier, dan perusahaan jasa di Indonesia agar calon klien mudah memeriksa kapabilitas, rekam jejak proyek, serta kontak resmi usaha Anda.',
+    lead: 'Dirancang untuk PT, CV, kontraktor, supplier, distributor, dan perusahaan jasa di Indonesia agar calon klien mudah memeriksa kapabilitas, rekam jejak proyek, serta kontak resmi usaha Anda.',
     directAnswer:
       'Paket Website Profil Usaha tersedia dengan total tahun pertama Rp490.000 (jasa Rp450.000 + .my.id Rp40.000) untuk 1 halaman profil bisnis formal. Jika perusahaan memerlukan profil multi-bagian lengkap dengan galeri hingga 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), dan 4x revisi minor, tersedia Paket Digital Lengkap Rp700.000.',
     idealFor: [
@@ -159,10 +160,10 @@ export const servicePages: readonly ServicePageSpec[] = [
     demoSlugs: ['lengkap', 'contractor', 'cargo', 'interior'],
     clientProjectIds: ['waja-mulia-indah', 'wilmarbuku'],
     relatedLinks: [
+      { label: 'Checklist Company Profile Kontraktor & B2B', to: '/panduan/company-profile-kontraktor-b2b' },
       { label: 'Beda Website Mini vs Company Profile', to: '/panduan/website-mini-vs-company-profile' },
       { label: 'Rincian Harga & Add-On B2B', to: '/harga-pembuatan-website' },
-      { label: 'Jasa Website Katalog Produk', to: '/jasa-website-katalog-produk' },
-      { label: 'Tentang Web by Aga', to: '/tentang' },
+      { label: 'Jasa Website Medan & Sumut', to: '/jasa-website-medan' },
     ],
     faqs: [
       {
@@ -195,10 +196,10 @@ export const servicePages: readonly ServicePageSpec[] = [
     h1: 'Jasa Pembuatan Website Katalog Produk Online Terhubung WhatsApp.',
     lead: 'Tampilkan daftar produk atau unit sewa Anda dalam etalase web berfilter kategori dan pencarian, lengkap dengan spesifikasi teknis serta tombol pesan yang otomatis mengisi nama barang ke WhatsApp.',
     directAnswer:
-      'Web by Aga menawarkan paket Website Katalog Produk seharga Rp540.000 tahun pertama (jasa Rp500.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0) untuk input awal hingga 20 produk. Tersedia pula paket Kost & Rental Rp540.000 untuk katalog unit alat berat, armada, maupun properti sewa.',
+      'Web by Aga menawarkan paket Website Katalog Produk seharga Rp540.000 tahun pertama (jasa Rp500.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0) untuk input awal hingga 20 produk. Cocok bagi distributor, supplier, dan pemilik toko yang ingin alternatif website toko online praktis tanpa keranjang pembayaran otomatis. Tersedia pula paket Kost & Rental Rp540.000 dan Custom Web Application mulai Rp1.940.000 bila membutuhkan toko online berdatabase penuh.',
     idealFor: [
       {
-        title: 'Supplier Alat Teknik, Safety & Material',
+        title: 'Supplier & Distributor Alat Teknik, Safety & Material',
         detail: 'Memudahkan bagian purchasing memeriksa tipe SKU, spesifikasi teknis, dan meminta penawaran harga lewat WhatsApp.',
       },
       {
@@ -251,6 +252,10 @@ export const servicePages: readonly ServicePageSpec[] = [
         q: 'Apakah cocok untuk produk yang harganya bergantung jumlah pembelian (MOQ)?',
         a: 'Sangat cocok. Anda dapat menampilkan estimasi harga atau label "Minta Penawaran" agar pembeli tetap melihat spesifikasi lengkap lalu berdiskusi langsung di WhatsApp.',
       },
+      {
+        q: 'Apakah tersedia layanan website toko online dengan checkout dan stok otomatis?',
+        a: 'Untuk etalase katalog produk dengan order langsung ke WhatsApp (tanpa login pembeli & tanpa ongkir otomatis) cukup memakai paket Katalog Produk Rp540.000. Jika usaha Anda memerlukan website toko online berdatabase penuh (keranjang belanja, akun member, admin manajemen stok/order, dan backend), tersedia paket Custom Web Application mulai Rp1.940.000 tahun pertama.',
+      },
     ],
     waMessage: waMessages.supplier,
   },
@@ -259,7 +264,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     navLabel: 'Landing Page',
     seoTitle: 'Jasa Pembuatan Landing Page Bisnis & WhatsApp | Web by Aga',
     seoDescription:
-      'Jasa pembuatan landing page bisnis terfokus mulai Rp200.000 (Website Mini) hingga Rp700.000 (Digital Lengkap). Jelas menjelaskan penawaran & konversi ke WhatsApp.',
+      'Jasa pembuatan landing page bisnis & WhatsApp mulai Rp200.000 hingga Rp700.000. Struktur jelas menjelaskan penawaran & mengarahkan klik ke WhatsApp.',
     serviceSchemaName: 'Jasa Pembuatan Landing Page Bisnis',
     eyebrow: 'Halaman Penawaran Terfokus',
     h1: 'Jasa Pembuatan Landing Page Bisnis yang Langsung Mengarah ke WhatsApp.',

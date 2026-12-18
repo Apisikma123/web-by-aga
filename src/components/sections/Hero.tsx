@@ -304,7 +304,7 @@ export function Hero() {
               id="hero-title"
               className="font-grotesk max-w-4xl text-balance text-[1.95rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[3rem] lg:text-[3.65rem]"
             >
-              Jasa pembuatan website UMKM &amp; bisnis siap online mulai{' '}
+              Jasa pembuatan website bisnis &amp; perusahaan siap online mulai{' '}
               <span className="italic text-[#e7c37e]">Rp200.000.</span>
             </h1>
 

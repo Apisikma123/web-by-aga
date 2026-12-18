@@ -23,7 +23,15 @@ export default function GuideDetailPage() {
   const demos = guide.relatedDemoSlugs
     .map((s) => portfolioItems.find((d) => d.slug === s))
     .filter((d): d is NonNullable<typeof d> => Boolean(d));
-  const otherGuides = guideArticles.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const currentIndex = guideArticles.findIndex((g) => g.slug === guide.slug);
+  const peers = guideArticles.filter((g) => g.slug !== guide.slug);
+  const rotatedIndices =
+    peers.length > 0
+      ? Array.from(new Set([0, 2, 4].map((offset) => (Math.max(currentIndex, 0) + offset) % peers.length)))
+      : [];
+  const otherGuides = rotatedIndices
+    .map((idx) => peers[idx])
+    .filter((item): item is (typeof peers)[number] => Boolean(item));
 
   return (
     <article className="bg-paper text-ink">
@@ -166,6 +174,15 @@ export default function GuideDetailPage() {
                 {guide.relatedServiceLabel}
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
+              {guide.secondaryServicePath && guide.secondaryServiceLabel && (
+                <Link
+                  to={guide.secondaryServicePath}
+                  className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-1 rounded-full border border-white/15 px-4 text-xs font-semibold text-white/90 hover:border-[#e7c37e]"
+                >
+                  {guide.secondaryServiceLabel}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              )}
             </div>
 
             <div className="rounded-2xl border border-line bg-mist p-5">

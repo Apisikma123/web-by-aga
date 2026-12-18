@@ -18,6 +18,8 @@ import { WhatsAppLink } from '../ui/WhatsAppLink';
 type SectorFilter = 'all' | BusinessSectorId;
 
 const packageById = new Map(pricingPackages.map((p) => [p.id, p]));
+const featuredDemoSlugs = new Set(['servis', 'contractor', 'industrial-catalog', 'cargo', 'alat-berat', 'mini']);
+const featuredDemos = portfolioItems.filter((item) => featuredDemoSlugs.has(item.slug));
 
 function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   const pkg = packageById.get(item.packageId);
@@ -85,7 +87,7 @@ export function Portfolio() {
 
   const visibleItems =
     sector === 'all'
-      ? portfolioItems
+      ? featuredDemos
       : portfolioItems.filter((item) => item.sectors.includes(sector));
 
   const activeSector = businessSectors.find((s) => s.id === sector);
@@ -182,11 +184,39 @@ export function Portfolio() {
           ))}
         </SnapCarousel>
 
+        {sector === 'all' && (
+          <details className="mt-4 rounded-xl border border-white/12 bg-white/[0.03] px-4 py-3 text-xs text-white/85">
+            <summary className="flex cursor-pointer items-center justify-between font-semibold text-[#e7c37e]">
+              <span>Lihat indeks lengkap 20 demo konsep per bidang usaha (filter tab di atas untuk pratinjau visual)</span>
+              <span className="text-[11px] font-normal text-white/70">Klik untuk buka/tutup</span>
+            </summary>
+            <div className="mt-3 grid gap-3 border-t border-white/10 pt-3 sm:grid-cols-2 lg:grid-cols-4">
+              {businessSectors.map((sec) => {
+                const secDemos = portfolioItems.filter((it) => it.sectors.includes(sec.id));
+                return (
+                  <div key={sec.id}>
+                    <p className="font-bold text-white">{sec.label}</p>
+                    <ul className="mt-1 space-y-1 text-[11px] text-white/75">
+                      {secDemos.map((d) => (
+                        <li key={d.slug}>
+                          <Link to={d.previewUrl} className="underline decoration-white/25 hover:text-[#e7c37e]">
+                            {d.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
+        )}
+
         <p
           data-testid="demo-scope-disclaimer"
           className="mt-3 border-t border-white/10 pt-2.5 text-[11px] leading-relaxed text-white/70"
         >
-          Demo merupakan contoh konsep dan kemampuan pengembangan Web by Aga. Struktur, warna, teks, dan fitur selalu disesuaikan untuk bidang usaha Anda sesuai cakupan paket yang dipilih.
+          Demo merupakan contoh konsep dan kemampuan pengembangan Web by Aga (6 demo unggulan tampil di carousel, seluruh 20 demo tersedia via filter sektor atau indeks). Struktur, warna, teks, dan fitur disesuaikan untuk bidang usaha Anda sesuai cakupan paket.
         </p>
       </Container>
     </section>

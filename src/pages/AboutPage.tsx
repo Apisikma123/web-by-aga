@@ -269,10 +269,16 @@ export default function AboutPage() {
               Lihat Daftar Harga
             </Link>
             <Link
-              to="/panduan"
+              to="/jasa-website-medan"
               className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-xs font-semibold text-white hover:border-[#e7c37e]"
             >
-              Baca Panduan UMKM
+              Jasa Website Medan
+            </Link>
+            <Link
+              to="/panduan/cara-memilih-jasa-website"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-xs font-semibold text-white hover:border-[#e7c37e]"
+            >
+              Cara Memilih Jasa Website
             </Link>
           </div>
         </Container>

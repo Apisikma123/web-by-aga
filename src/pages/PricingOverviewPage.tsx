@@ -31,7 +31,7 @@ export default function PricingOverviewPage() {
             Daftar Harga Resmi &amp; Transparan
           </p>
           <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
-            Harga Pembuatan Website UMKM &amp; Bisnis Mulai Rp200.000.
+            Harga &amp; Biaya Pembuatan Website Transparan Mulai Rp200.000.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Rincian lengkap 9 paket pembuatan website, skema DP 50% murni dari harga jasa, biaya domain .my.id maupun .com, pilihan hosting Cloudflare Static Rp0 atau cPanel, serta add-on opsional.
@@ -286,6 +286,21 @@ export default function PricingOverviewPage() {
                 <li>
                   <Link to="/jasa-landing-page" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
                     Jasa Landing Page Bisnis <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/jasa-website-medan" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Jasa Website Medan &amp; Sumatera Utara <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/panduan/biaya-domain-hosting-indonesia" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Panduan Biaya Domain .my.id vs .com <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/panduan/cara-memilih-jasa-website" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Cara Memilih Jasa Website Transparan <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </li>
               </ul>

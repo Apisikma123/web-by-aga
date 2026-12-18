@@ -10,6 +10,31 @@ declare global {
   }
 }
 
+let analyticsInitialized = false;
+
+/**
+ * Mengaktifkan Google Analytics 4 secara aman hanya jika VITE_GA_MEASUREMENT_ID
+ * valid disediakan melalui environment variable saat build/deploy (tanpa ID hardcode).
+ */
+export function initOptionalAnalytics(): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || analyticsInitialized) return;
+  const rawId = ((import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) ?? '').trim();
+  if (!/^G-[A-Z0-9]{6,14}$/i.test(rawId)) return;
+
+  analyticsInitialized = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag(...args: unknown[]) {
+    window.dataLayer?.push(args);
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', rawId, { anonymize_ip: true });
+
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(rawId)}`;
+  document.head.appendChild(s);
+}
+
 /**
  * Mengirim event klik WhatsApp ke layer analitik bila GA4/GTM sudah aktif,
  * serta CustomEvent DOM untuk listener internal tanpa Measurement ID hardcode.

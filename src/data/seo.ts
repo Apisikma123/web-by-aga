@@ -26,12 +26,31 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1';
 const DEMO_ROBOTS = 'noindex, follow';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
+export const localMedanFaqs = [
+  {
+    q: 'Apakah Web by Aga melayani jasa pembuatan website di Medan dan Sumatera Utara?',
+    a: 'Ya. Pendiri Web by Aga (Muhammad Aga Putra) berbasis di Medan, Sumatera Utara, dengan pengalaman pembaruan situs perusahaan B2B di Medan (PT. Waja Mulia Indah) serta pengembangan portal sistem institusi di Medan/Deli Serdang. Seluruh konsultasi, review desain, dan serah terima berjalan terstruktur secara online tanpa biaya survei tambahan.',
+  },
+  {
+    q: 'Apakah Web by Aga memiliki kantor fisik untuk kunjungan tanpa janji temu?',
+    a: 'Web by Aga beroperasi secara independen berbasis layanan online/remote dari Medan tanpa membuka kantor walk-in ritel. Diskusi kebutuhan, pengiriman materi, pratinjau draf, dan garansi bug 14 hari kalender ditangani langsung melalui WhatsApp resmi.',
+  },
+  {
+    q: 'Berapa harga pembuatan website untuk usaha dan perusahaan di Medan?',
+    a: 'Harga resmi Web by Aga sama di seluruh Indonesia: Website Mini Rp200.000 siap online tahun pertama, Menu Digital + QR Rp290.000, Booking WhatsApp Lite Rp390.000, Profil Usaha Rp490.000, Website Portofolio Rp490.000, Katalog Produk Rp540.000, Kost & Rental Rp540.000, Paket Digital Lengkap Rp700.000, dan Custom Web Application mulai Rp1.940.000.',
+  },
+  {
+    q: 'Apakah klien di Medan mendapatkan hak milik domain dan source code penuh?',
+    a: 'Ya. Domain (.my.id, .com, .id, atau .co.id) didaftarkan atas nama usaha Anda dan source code/file website diserahkan lengkap setelah pelunasan 100%, disertai garansi perbaikan bug teknis 14 hari kalender.',
+  },
+] as const;
+
 const homeMeta: SeoRouteMeta = {
   path: '/',
   outFile: 'index.html',
-  title: 'Jasa Pembuatan Website UMKM & Bisnis | Web by Aga',
+  title: 'Web by Aga | Jasa Pembuatan Website Bisnis & Perusahaan Indonesia',
   description:
-    'Web by Aga: jasa pembuatan website UMKM, profil usaha, katalog produk, dan landing page mulai Rp200.000. Sekali bayar jasa, terhubung ke WhatsApp.',
+    'Jasa pembuatan website bisnis, profil perusahaan, katalog produk, dan landing page WhatsApp di Indonesia mulai Rp200.000. Jasa sekali bayar dan transparan.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
@@ -58,15 +77,29 @@ const staticCorePages: readonly SeoRouteMeta[] = [
   {
     path: '/harga-pembuatan-website',
     outFile: 'harga-pembuatan-website/index.html',
-    title: 'Harga Pembuatan Website UMKM Mulai Rp200rb | Web by Aga',
+    title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
     description:
-      'Daftar harga transparan pembuatan website UMKM & bisnis mulai Rp200.000 (Website Mini) hingga Rp700.000 (Digital Lengkap). Jasa 1x bayar, DP 50%, tanpa bulanan wajib.',
+      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp540.000, Digital Lengkap Rp700.000, DP 50% jasa.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Beranda', path: '/' },
       { name: 'Harga Pembuatan Website', path: '/harga-pembuatan-website' },
+    ],
+  },
+  {
+    path: '/jasa-website-medan',
+    outFile: 'jasa-website-medan/index.html',
+    title: 'Jasa Pembuatan Website Medan & Sumatera Utara | Web by Aga',
+    description:
+      'Jasa pembuatan website dan web developer di Medan & Sumatera Utara oleh Muhammad Aga Putra. Mulai Rp200.000 siap online tahun pertama, sekali bayar jasa.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.8',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Beranda', path: '/' },
+      { name: 'Jasa Website Medan', path: '/jasa-website-medan' },
     ],
   },
   {
@@ -303,6 +336,45 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
         acceptedAnswer: {
           '@type': 'Answer',
           text: f.a,
+        },
+      })),
+    });
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  }
+
+  if (cleanPath === '/jasa-website-medan') {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'id-ID',
+      isPartOf: { '@id': `${cleanOrigin}/#website` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    });
+    graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
+    graph.push({
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Jasa Pembuatan Website Medan & Sumatera Utara',
+      description: meta.description,
+      provider: { '@id': `${cleanOrigin}/#organization` },
+      areaServed: [
+        { '@type': 'City', name: 'Medan' },
+        { '@type': 'AdministrativeArea', name: 'Sumatera Utara' },
+      ],
+      url: pageUrl,
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: localMedanFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
         },
       })),
     });

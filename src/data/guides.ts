@@ -22,6 +22,8 @@ export interface GuideArticle {
   readonly sections: readonly GuideSection[];
   readonly relatedServicePath: string;
   readonly relatedServiceLabel: string;
+  readonly secondaryServicePath?: string;
+  readonly secondaryServiceLabel?: string;
   readonly relatedDemoSlugs: readonly string[];
   readonly waMessage: string;
 }
@@ -165,14 +167,15 @@ export const guideArticles: readonly GuideArticle[] = [
       'Tanda usaha UMKM perlu pindah dari Linktree atau Instagram ke website domain sendiri agar lebih rapi, terpercaya, dan mudah dicari di Google.',
     category: 'Strategi UMKM',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    readingMinutes: 4,
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
     directAnswer:
       'UMKM membutuhkan website sendiri ketika admin mulai kewalahan menjawab pertanyaan berulang di WhatsApp tentang daftar harga dan layanan, saat pelanggan mencari nama jasa di Google namun hanya menemukan media sosial yang tidak terstruktur, atau ketika bisnis ingin tampak resmi di mata pembeli korporat dan B2B.',
     keyTakeaways: [
       'Media sosial efektif untuk konten harian, tetapi kurang rapi untuk daftar harga, spesifikasi produk, dan profil resmi.',
       'Linktree hanya menampung daftar tautan, sedangkan Website Mini Rp200.000 sudah memberi domain sendiri, rincian layanan, dan Pin Google Maps.',
       'Dengan domain sendiri (.my.id atau .com), link profil usaha mudah dibagikan di Google Business Profile, kartu nama, maupun penawaran WhatsApp.',
+      'Pelaku usaha lokal di Medan, Jabodetabek, hingga kota lain di Indonesia tetap bisa memesan secara remote dengan rincian paket transparan.',
     ],
     sections: [
       {
@@ -185,12 +188,19 @@ export const guideArticles: readonly GuideArticle[] = [
       {
         heading: '2. Kapan Linktree Tidak Lagi Cukup?',
         paragraphs: [
-          'Linktree cocok sebagai daftar tautan sementara, tetapi tidak menjelaskan nilai jasa Anda, tidak punya ruang spesifikasi layanan yang rapi, dan tetap memakai domain pihak ketiga. Dengan selisih biaya sekali bayar Rp200.000 di tahun pertama, Website Mini memberi usaha Anda alamat resmi sendiri beserta Pin Maps dan QR Code siap cetak.',
+          'Linktree cocok sebagai daftar tautan sementara, tetapi tidak menjelaskan nilai jasa Anda, tidak punya ruang spesifikasi layanan yang rapi, dan tetap memakai domain pihak ketiga. Dengan total tahun pertama Rp200.000 sekali bayar jasa, Website Mini memberi usaha Anda alamat resmi sendiri beserta Pin Maps dan QR Code siap cetak.',
         ],
         bullets: [
           'Tautan profil resmi mudah dikirim ke grup WhatsApp, proposal PDF, atau dipasang di profil Google Maps.',
           'Domain sendiri (misalnya .my.id seperti fastclean.my.id atau .com seperti pratama-tehnik.com) lebih dipercaya saat dicari ulang di Google.',
           'Calon pelanggan tidak tersesat ke iklan atau postingan pesaing di media sosial.',
+          'Ketika usaha mulai masuk ke pengadaan kantor atau kerja sama B2B, website sendiri memisahkan profil resmi perusahaan dari akun media sosial.',
+        ],
+      },
+      {
+        heading: '3. Checklist Pindah dari Bio Sosial Media ke Website Pertama',
+        paragraphs: [
+          'Anda tidak perlu menyiapkan puluhan halaman terlebih dahulu. Cukup siapkan 3 sampai 5 layanan utama, wilayah operasional, nomor WhatsApp aktif, serta tautan Google Maps usaha agar halaman pertama langsung bisa dipakai berjualan.',
         ],
       },
     ],
@@ -204,11 +214,11 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Perbedaan Website Katalog Produk WhatsApp dan Toko Online E-Commerce',
     seoTitle: 'Website Katalog Produk vs Toko Online | Web by Aga',
     seoDescription:
-      'Pahami kapan UMKM dan supplier B2B cukup pakai Website Katalog Produk WhatsApp Rp540.000 dan kapan perlu sistem toko online berdatabase.',
+      'Beda Website Katalog Produk WhatsApp Rp540.000 dan toko online database untuk UMKM & supplier B2B Indonesia.',
     category: 'Katalog & Penjualan',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    readingMinutes: 4,
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
     directAnswer:
       'Website Katalog Produk (Rp540.000) menampilkan foto, kategori, spesifikasi teknis, dan tombol pesan otomatis ke WhatsApp tanpa fitur pembayaran otomatis atau potongan stok database. Toko online e-commerce penuh memiliki login akun pembeli, ongkir otomatis, dan payment gateway, yang di Web by Aga masuk kategori Custom Web Application (mulai Rp1.940.000).',
     keyTakeaways: [
@@ -237,6 +247,11 @@ export const guideArticles: readonly GuideArticle[] = [
         paragraphs: [
           'Pada demo konsep Prima Teknik Industrial Supply dan Rotan Lestari, pengunjung dapat menyaring kategori, membuka spesifikasi barang, lalu menekan tombol pesan yang otomatis mengisi nama produk ke chat WhatsApp. Admin langsung tahu barang apa yang ditanyakan tanpa perlu meminta screenshot ulang.',
         ],
+        bullets: [
+          'Supplier & distributor dapat mengelompokkan SKU berdasarkan material, ukuran, atau minimal order (MOQ).',
+          'Setiap item dapat dilengkapi catatan estimasi waktu produksi atau ketersediaan pengiriman antarkota.',
+          'Jika di kemudian hari usaha membutuhkan akun reseller atau stok otomatis, sistem dapat ditingkatkan ke Custom Web Application.',
+        ],
       },
     ],
     relatedServicePath: '/jasa-website-katalog-produk',
@@ -249,17 +264,18 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Penjelasan Transparan Biaya Domain, Hosting, dan Perpanjangan Website Tahun Kedua',
     seoTitle: 'Biaya Domain, Hosting & Perpanjangan Tahun Ke-2 | Web by Aga',
     seoDescription:
-      'Pahami perbedaan domain .my.id vs .com, hosting Cloudflare Static Rp0 vs Server Pro cPanel, serta biaya perpanjangan tahun kedua agar tidak terjebak biaya tersembunyi.',
+      'Beda domain .my.id vs .com, Cloudflare Static Rp0 vs cPanel, dan biaya perpanjangan website tahun ke-2 di Web by Aga.',
     category: 'Domain & Hosting',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    readingMinutes: 4,
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
     directAnswer:
       'Pada paket standar Web by Aga, tahun pertama menggunakan Domain .my.id + pengaturan awal Rp40.000 dan Cloudflare Static Rp0. Mulai tahun kedua, biaya perpanjangan domain .my.id beserta pengelolaan DNS adalah Rp60.000/tahun. Pilihan ekstensi .com (Rp250.000 thn-1, estimasi Rp280.000 thn-2) dan Server cPanel tersedia jika membutuhkan email bisnis atau database.',
     keyTakeaways: [
       'Jasa pembuatan website tidak diperpanjang tiap tahun; yang diperpanjang hanyalah sewa nama domain (dan server cPanel bila memilih paket cPanel).',
       'Kepemilikan domain tetap atas nama usaha Anda dan bebas dipindahkan.',
       'Setelah pelunasan 100%, file website dan source code diserahkan lengkap kepada klien.',
+      'Tidak ada biaya penahanan akun atau denda transfer ketika Anda ingin mengelola domain secara mandiri.',
     ],
     sections: [
       {
@@ -295,7 +311,7 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Website Mini Rp200.000: Rincian Apa Saja yang Didapat dan Batasannya',
     seoTitle: 'Website Mini Rp200.000: Rincian Fitur & Batasan | Web by Aga',
     seoDescription:
-      'Penjelasan lengkap paket Website Mini Rp200.000 dari Web by Aga: komponen harga jasa Rp99.000, Pin Maps & QR Code Rp61.000, domain .my.id Rp40.000, hingga batasan fitur.',
+      'Rincian paket Website Mini Rp200.000 Web by Aga: jasa Rp99.000, Pin Maps & QR Rp61.000, domain .my.id Rp40.000, dan batasannya.',
     category: 'Biaya & Paket',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-17',
@@ -384,6 +400,8 @@ export const guideArticles: readonly GuideArticle[] = [
     ],
     relatedServicePath: '/jasa-website-company-profile',
     relatedServiceLabel: 'Lihat Jasa Website Company Profile',
+    secondaryServicePath: '/jasa-website-medan',
+    secondaryServiceLabel: 'Layanan Website Bisnis & Kontraktor Medan',
     relatedDemoSlugs: ['contractor', 'industrial-catalog', 'lengkap'],
     waMessage: 'Halo Aga, saya ingin membuat website company profile untuk perusahaan / kontraktor / supplier kami.',
   },
@@ -392,17 +410,18 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Cara Memilih Jasa Pembuatan Website UMKM yang Transparan untuk Kepercayaan Bisnis',
     seoTitle: 'Cara Memilih Jasa Pembuatan Website UMKM Aman | Web by Aga',
     seoDescription:
-      'Panduan mengecek penyedia jasa website untuk UMKM: cek kepemilikan domain, serah terima source code, skema DP, biaya tahunan, dan contoh karya nyata.',
+      'Panduan cek jasa website UMKM aman: kepemilikan domain, serah terima source code, skema DP, biaya tahunan, dan karya nyata.',
     category: 'Panduan Pemilik Bisnis',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    readingMinutes: 4,
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
     directAnswer:
       'Sebelum memilih jasa pembuatan website UMKM, pastikan 5 hal ini tertulis jelas di awal: rincian biaya jasa vs domain/hosting, biaya perpanjangan tahun kedua, kepemilikan domain atas nama bisnis Anda, penyerahan source code setelah lunas, serta portofolio website klien asli yang masih aktif.',
     keyTakeaways: [
       'Waspadai penawaran murah tanpa rincian tagihan tahun kedua atau denda penguncian domain.',
       'Pastikan Anda melihat contoh proyek klien yang benar-benar aktif, bukan sekadar mockup template.',
       'Skema pembayaran bertahap seperti DP 50% murni dari jasa membuat risiko kedua pihak lebih adil.',
+      'Mintalah pemisahan tegas antara contoh demo konsep dan website klien komersial yang live.',
     ],
     sections: [
       {
@@ -422,12 +441,20 @@ export const guideArticles: readonly GuideArticle[] = [
         heading: '2. Standar Transparansi yang Diterapkan di Web by Aga',
         paragraphs: [
           'Di Web by Aga, ruang lingkup proyek, daftar paket, rincian biaya domain, dan estimasi waktu pengerjaan disepakati tertulis sebelum DP 50% dibayar. Semua proyek mendapat garansi perbaikan bug teknis 14 hari kalender dan serah terima source code penuh setelah pelunasan.',
-          'Anda juga dapat memeriksa langsung proyek klien aktif seperti Fastclean Cleaning Service, Pratama Tehnik Service, PT. Waja Mulia Indah, maupun portal Wilmar Buku sebelum mengambil keputusan.',
+          'Anda juga dapat memeriksa langsung proyek klien aktif seperti Fastclean Cleaning Service (Semarang), Pratama Tehnik Service (Jakarta), PT. Waja Mulia Indah (Medan), maupun portal Wilmar Buku sebelum mengambil keputusan.',
+        ],
+      },
+      {
+        heading: '3. Cara Membedakan Jasa Website Remote yang Terpercaya',
+        paragraphs: [
+          'Sebagian besar kolaborasi pembuatan website UMKM saat ini berjalan jarak jauh melalui WhatsApp agar usaha di kota mana pun tetap efisien. Pastikan pengembang mencantumkan rincian paket di halaman resmi, identitas founder yang jelas, serta hasil karya yang bisa diklik langsung oleh calon pelanggan.',
         ],
       },
     ],
     relatedServicePath: '/tentang',
     relatedServiceLabel: 'Kenali Web by Aga & Proyek Klien Asli',
+    secondaryServicePath: '/harga-pembuatan-website',
+    secondaryServiceLabel: 'Buka Daftar Harga & Ketentuan Resmi',
     relatedDemoSlugs: ['lengkap', 'mini', 'booking'],
     waMessage: 'Halo Aga, saya ingin konsultasi paket pembuatan website yang sesuai kebutuhan usaha kami.',
   },

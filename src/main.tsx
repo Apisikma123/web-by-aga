@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/globals.css';
 import App from './App';
+import { initOptionalAnalytics } from './lib/analytics';
 import { normalizeRoutePath } from './data/seo';
 
 const rootElement = document.getElementById('root');
@@ -9,6 +10,8 @@ const rootElement = document.getElementById('root');
 if (!rootElement) {
   throw new Error('Root element #root tidak ditemukan.');
 }
+
+initOptionalAnalytics();
 
 const app = (
   <StrictMode>
