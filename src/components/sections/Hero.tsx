@@ -308,8 +308,8 @@ export function Hero() {
               <span className="italic text-[#e7c37e]">kebutuhan bisnis Anda.</span>
             </h1>
 
-            <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
-              Kami tidak sekadar membuat website. Kami memahami kendala usaha Anda, merancang struktur layanan atau katalog produk yang tepat, dan membangun website atau aplikasi web yang membantu pelanggan memahami, mempercayai, serta menghubungi bisnis Anda lewat WhatsApp. Pilihan paket tersedia mulai dari Website Mini Rp200.000 hingga sistem custom.
+            <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
+              Kami membantu memetakan kendala bisnis Anda terlebih dulu, lalu membangun website perusahaan, katalog produk, atau sistem web yang memudahkan klien percaya dan menghubungi WhatsApp. Paket tersedia mulai Rp200.000.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
