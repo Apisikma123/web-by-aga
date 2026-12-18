@@ -458,6 +458,113 @@ export const guideArticles: readonly GuideArticle[] = [
     relatedDemoSlugs: ['lengkap', 'mini', 'booking'],
     waMessage: 'Halo Aga, saya ingin konsultasi paket pembuatan website yang sesuai kebutuhan usaha kami.',
   },
+  {
+    slug: 'perbedaan-landing-page-vs-company-profile',
+    title: 'Perbedaan Landing Page vs Company Profile & Kapan Memperbaiki Website Lama Usaha',
+    seoTitle: 'Landing Page vs Company Profile & Solusi Web Lama | Web by Aga',
+    seoDescription:
+      'Pahami beda Landing Page dan Company Profile untuk bisnis Indonesia, serta kapan memperbaiki atau mengganti website lama yang lambat.',
+    category: 'Strategi & Solusi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
+    directAnswer:
+      'Pilih Landing Page jika bisnis ingin memfokuskan pengunjung pada satu penawaran atau kontak WhatsApp cepat (mulai Rp200.000 di Website Mini atau Rp390.000 dengan form Booking WhatsApp Lite). Pilih Company Profile (Rp490.000 hingga Rp700.000) jika butuh profil badan usaha, rekam jejak proyek, dan verifikasi kredibilitas untuk tender atau pembeli B2B. Untuk website lama yang lambat atau terhenti dari vendor sebelumnya, evaluasi perbaikan aset dahulu sebelum memutuskan bangun ulang.',
+    keyTakeaways: [
+      'Landing Page meminimalkan menu bercabang agar pengunjung iklan atau media sosial langsung mengambil satu tindakan ke WhatsApp.',
+      'Company Profile memberi gambaran menyeluruh tentang siapa pengelola usaha, layanan apa yang ditangani, serta contoh proyek nyata.',
+      'Pada perbaikan website lama seperti kasus PT. Waja Mulia Indah di Medan, merapikan codebase yang ada dan mengompresi gambar ke WebP bisa jauh lebih hemat daripada mengganti sistem dari nol tanpa alasan.',
+      'Bila website lama terkunci di vendor lama tanpa akses domain atau berjalan di hosting lambat berbiaya tinggi, pemindahan ke arsitektur statis Cloudflare Static Rp0 sering lebih sehat secara jangka panjang.',
+    ],
+    sections: [
+      {
+        heading: '1. Kapan Usaha Memilih Landing Page vs Company Profile?',
+        paragraphs: [
+          'Pemilik usaha sering kebingungan saat ditanya apakah ingin membuat landing page atau website company profile. Keduanya tidak harus mahal, tetapi mempunyai tugas yang berbeda saat dibuka calon pelanggan.',
+        ],
+        table: {
+          headers: ['Aspek', 'Landing Page (Mini Rp200rb / Booking WA Rp390rb)', 'Company Profile (Profil Usaha Rp490rb / Digital Lengkap Rp700rb)'],
+          rows: [
+            ['Fokus Halaman', 'Satu jasa utama, satu promo, atau satu alur konsultasi cepat', 'Profil perusahaan, keunggulan, layanan multi-kategori & portofolio'],
+            ['Audiens Terbanyak', 'Pelanggan individu dari Google Search lokal, Maps, atau Ads', 'Bagian pengadaan, mitra proyek, kontraktor & pembeli B2B'],
+            ['Contoh Penggunaan', 'Servis panggilan, klinik, booking jadwal, penawaran jasa tunggal', 'Supplier baja/material, kontraktor sipil, perusahaan distribusi & jasa'],
+          ],
+        },
+      },
+      {
+        heading: '2. Website Lama Lambat atau Ditinggal Vendor: Perbaiki atau Buat Ulang?',
+        paragraphs: [
+          'Tidak semua website lama harus langsung dibuang. Pada penanganan PT. Waja Mulia Indah di Medan, kendala utamanya adalah pengerjaan vendor sebelumnya berhenti dan aset gambar masih berat. Langkah pertama yang diambil di Web by Aga adalah mengecek kepemilikan domain serta akses source code lebih dulu.',
+        ],
+        bullets: [
+          'Perbaiki aset dan struktur yang ada bila kode lama masih bersih, domain dipegang penuh oleh pemilik usaha, dan hanya perlu pembaruan katalog atau kompresi gambar.',
+          'Bangun ulang ke halaman statis (Cloudflare Static Rp0) bila website lama terlalu berat, memakai builder berbayar mahal tiap bulan, atau akses panelnya tidak diserahkan oleh vendor sebelumnya.',
+          'Pastikan sebelum mulai perbaikan, Anda mengetahui di akun siapa domain aktif saat ini terdaftar.',
+        ],
+      },
+    ],
+    relatedServicePath: '/jasa-landing-page',
+    relatedServiceLabel: 'Lihat Jasa Landing Page Bisnis',
+    secondaryServicePath: '/jasa-website-company-profile',
+    secondaryServiceLabel: 'Bandingkan dengan Company Profile',
+    relatedDemoSlugs: ['booking', 'contractor', 'lengkap'],
+    waMessage: 'Halo Aga, saya ingin konsultasi apakah usaha saya lebih cocok Landing Page, Company Profile, atau perbaikan website lama.',
+  },
+  {
+    slug: 'persiapan-materi-revisi-update-website',
+    title: 'Persiapan Sebelum Buat Website, Alur Revisi 2x/4x, dan Cara Update Konten Setelah Live',
+    seoTitle: 'Persiapan Materi, Revisi & Cara Update Website | Web by Aga',
+    seoDescription:
+      'Checklist materi yang disiapkan sebelum memesan website, cara kerja kuota revisi minor, dan opsi update harga atau foto setelah website online.',
+    category: 'Panduan Pemilik Bisnis',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
+    directAnswer:
+      'Sebelum pengerjaan dimulai di Web by Aga, pemilik usaha tidak perlu menyiapkan naskah sempurna: cukup kirim nama usaha, daftar 3-5 layanan/produk utama, nomor WhatsApp aktif, lokasi atau wilayah kerja, dan foto asli seadanya dari HP. Setelah jadi dan lunas, seluruh source code diserahkan kepada klien, sehingga perubahan konten kecil bisa diedit mandiri, via Revisi Ekstra (Rp30.000 per putaran maks. 3 poin), atau lewat Website Care Lite (Rp100.000/bulan) tanpa kewajiban langganan.',
+    keyTakeaways: [
+      'Materi awal dikirim lewat WhatsApp berupa poin ringkas; susunan kalimat halaman dirapikan oleh developer.',
+      'Revisi minor gratis diberikan 2 putaran pada paket dasar/khusus dan 4 putaran pada Paket Digital Lengkap sebelum serah terima.',
+      'Setelah website terbit, Anda tidak dikunci harus membayar biaya bulanan untuk sekadar ganti nomor atau memperbarui harga.',
+      'Domain tetap didaftarkan atas identitas usaha Anda dan bisa dipindahkan kapan saja.',
+    ],
+    sections: [
+      {
+        heading: '1. Daftar Materi Sederhana yang Disiapkan Sebelum Pembayaran DP',
+        paragraphs: [
+          'Banyak pemilik UMKM menunda pembuatan website berbulan-bulan karena merasa belum punya foto studio atau brosur resmi. Padahal materi berikut sudah cukup untuk memulai pengerjaan tahap pertama:',
+        ],
+        bullets: [
+          'Nama usaha resmi atau nama merek yang biasa dikenal pelanggan sekitar.',
+          'Daftar layanan utama atau produk (maksimal 5 layanan untuk Website Mini, atau daftar foto/nama hingga 20 item untuk Katalog Produk).',
+          'Wilayah cakupan kerja (misalnya khusus Medan & Deli Serdang, Jabodetabek, atau pengiriman antarkota).',
+          'Nomor WhatsApp aktif tujuan pemesanan serta tautan Google Maps usaha jika sudah ada.',
+          'Foto pekerjaan asli atau foto produk jelas dari kamera HP (tidak wajib foto studio).',
+        ],
+      },
+      {
+        heading: '2. Cara Kerja Kuota Revisi & Opsi Pembaruan Setelah Website Live',
+        paragraphs: [
+          'Selama proses pengerjaan sebelum publikasi, Anda meninjau draf link pratinjau memakai kuota revisi minor gratis (2 putaran standar, 4 putaran Paket Digital Lengkap) untuk merapikan teks, nomor kontak, atau susunan item.',
+          'Setelah serah terima 100% dan garansi perbaikan bug teknis 14 hari berjalan, ada 3 cara terbuka bila sewaktu-waktu ada harga atau foto baru:',
+        ],
+        table: {
+          headers: ['Opsi Pembaruan Pasca-Live', 'Biaya', 'Cocok untuk Kebutuhan'],
+          rows: [
+            ['Kelola Mandiri dari Source Code', 'Rp0 (file diserahkan penuh saat lunas)', 'Pemilik atau admin internal yang terbiasa mengedit teks/gambar sendiri'],
+            ['Revisi Ekstra Sesekali', 'Rp30.000 per putaran (maks. 3 poin minor)', 'Ubah harga, tambah promo musiman, atau ganti foto beberapa bulan sekali'],
+            ['Website Care Lite (Opsional)', 'Rp100.000 / bulan (tanpa kontrak wajib)', 'Usaha yang rutin mengganti konten/promo setiap bulan tanpa ingin mengurus file'],
+          ],
+        },
+      },
+    ],
+    relatedServicePath: '/harga-pembuatan-website',
+    relatedServiceLabel: 'Lihat Harga Paket, Revisi & Kebijakan Kepemilikan',
+    secondaryServicePath: '/jasa-website-umkm',
+    secondaryServiceLabel: 'Lihat Pilihan Paket UMKM',
+    relatedDemoSlugs: ['mini', 'lengkap', 'industrial-catalog'],
+    waMessage: 'Halo Aga, saya sudah menyiapkan data usaha dan ingin konsultasi pembuatan website.',
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

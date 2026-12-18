@@ -207,7 +207,9 @@ function makeOrganizationEntity(origin: string) {
     url: `${origin}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${origin}/logo.svg`,
+      url: `${origin}/web-by-aga-icon.png`,
+      width: 512,
+      height: 512,
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:

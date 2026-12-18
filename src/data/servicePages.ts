@@ -89,6 +89,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       { label: 'Rincian Website Mini Rp200.000', to: '/panduan/website-mini-200rb' },
       { label: 'Panduan Biaya Website UMKM', to: '/panduan/biaya-pembuatan-website-umkm' },
       { label: 'Kapan UMKM Butuh Website?', to: '/panduan/kapan-umkm-butuh-website' },
+      { label: 'Persiapan Materi, Revisi & Update', to: '/panduan/persiapan-materi-revisi-update-website' },
       { label: 'Jasa Website Medan & Sumut', to: '/jasa-website-medan' },
     ],
     faqs: [
@@ -161,6 +162,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     clientProjectIds: ['waja-mulia-indah', 'wilmarbuku'],
     relatedLinks: [
       { label: 'Checklist Company Profile Kontraktor & B2B', to: '/panduan/company-profile-kontraktor-b2b' },
+      { label: 'Beda Landing Page vs Company Profile & Website Lama', to: '/panduan/perbedaan-landing-page-vs-company-profile' },
       { label: 'Beda Website Mini vs Company Profile', to: '/panduan/website-mini-vs-company-profile' },
       { label: 'Rincian Harga & Add-On B2B', to: '/harga-pembuatan-website' },
       { label: 'Jasa Website Medan & Sumut', to: '/jasa-website-medan' },
@@ -169,6 +171,10 @@ export const servicePages: readonly ServicePageSpec[] = [
       {
         q: 'Berapa biaya pembuatan website company profile di Web by Aga?',
         a: 'Paket Profil Usaha 1 halaman mulai Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000) dan Paket Digital Lengkap mulai Rp700.000 tahun pertama (jasa Rp660.000 + .my.id Rp40.000). Jika memilih domain .com, biaya domain menjadi Rp250.000/tahun.',
+      },
+      {
+        q: 'Bagaimana jika perusahaan sudah punya website lama yang lambat atau terhenti dari vendor sebelumnya?',
+        a: 'Jika domain masih aktif, Web by Aga memeriksa apakah struktur lama cukup dirapikan dan dioptimasi gambarnya (seperti penanganan PT. Waja Mulia Indah) atau lebih hemat dibangun ulang ke halaman statis modern tanpa biaya server bulanan berat.',
       },
       {
         q: 'Apakah bisa memakai domain .co.id atau .com untuk PT/CV?',
@@ -235,6 +241,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     clientProjectIds: ['waja-mulia-indah'],
     relatedLinks: [
       { label: 'Beda Katalog Produk vs Toko Online', to: '/panduan/katalog-produk-vs-toko-online' },
+      { label: 'Persiapan Materi, Revisi & Update Konten', to: '/panduan/persiapan-materi-revisi-update-website' },
       { label: 'Lihat Harga Paket & Add-On', to: '/harga-pembuatan-website' },
       { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
       { label: 'Jasa Website UMKM', to: '/jasa-website-umkm' },
@@ -286,13 +293,13 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
     ],
     packageIds: ['PKG_WEB_MINI', 'PKG_BOOKING_LITE', 'PKG_DIGITAL_LENGKAP'],
-    comparisonTitle: 'Pilihan Paket untuk Kebutuhan Landing Page',
-    comparisonHeaders: ['Kriteria', 'Website Mini (Rp200.000)', 'Booking WA Lite (Rp390.000)', 'Digital Lengkap (Rp700.000)'],
+    comparisonTitle: 'Perbedaan Landing Page vs Company Profile untuk Bisnis Baru',
+    comparisonHeaders: ['Kebutuhan Bisnis', 'Landing Page Fokus (Mini Rp200rb / Booking WA Rp390rb)', 'Company Profile (Profil Usaha Rp490rb / Lengkap Rp700rb)'],
     comparisonRows: [
-      ['Fokus Konten', '1 layar profil + maks. 5 layanan', '1 halaman jasa + maks. 8 layanan', 'Multi-bagian + galeri maks. 15 proyek'],
-      ['Formulir Input ke WA', 'Tanpa form (tombol chat langsung)', 'Form pilih layanan, tanggal & jam', 'Add-on opsional Form Booking Rp200.000'],
-      ['SEO & Ads Setup', 'Add-on opsional (SEO Rp150rb / Ads Rp250rb)', 'Add-on opsional', 'Add-on opsional'],
-      ['Favicon & Open Graph Share', 'Belum termasuk', 'Belum termasuk', 'Sudah termasuk'],
+      ['Tujuan Utama', 'Fokus 1 penawaran jasa, promo, atau form ke WhatsApp', 'Menjelaskan profil CV/PT, rekam jejak proyek & kredibilitas'],
+      ['Formulir & Alur', 'Tombol WA langsung atau Form tanggal/jam (Rp390rb)', 'Struktur profil + layanan + galeri maks. 15 proyek (Rp700rb)'],
+      ['Kesesuaian Iklan & B2B', 'Cocok untuk trafik iklan Google/Meta Ads & jasa cepat', 'Cocok untuk proposal tender, purchasing, & klien korporat'],
+      ['Favicon, OG & Revisi', 'Logo Simple · 2x revisi minor (Digital Lengkap Rp700rb)', 'Digital Lengkap mencakup Favicon, OG, Logo Pro Rp0 & 4x revisi'],
     ],
     deliverables: [
       'Struktur copywriting jelas: penawaran utama, manfaat layanan, FAQ, dan CTA WhatsApp',
@@ -303,10 +310,10 @@ export const servicePages: readonly ServicePageSpec[] = [
     demoSlugs: ['mini', 'booking', 'bengkel', 'servis'],
     clientProjectIds: ['pratama-tehnik', 'fastclean'],
     relatedLinks: [
+      { label: 'Panduan Landing Page vs Company Profile & Website Lama', to: '/panduan/perbedaan-landing-page-vs-company-profile' },
       { label: 'Bandingkan Semua Harga Paket', to: '/harga-pembuatan-website' },
       { label: 'Jasa Website UMKM', to: '/jasa-website-umkm' },
       { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
-      { label: 'Panduan Biaya Website UMKM', to: '/panduan/biaya-pembuatan-website-umkm' },
     ],
     faqs: [
       {

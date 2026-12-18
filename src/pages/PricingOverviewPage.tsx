@@ -303,6 +303,11 @@ export default function PricingOverviewPage() {
                     Cara Memilih Jasa Website Transparan <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </li>
+                <li>
+                  <Link to="/panduan/persiapan-materi-revisi-update-website" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Persiapan Materi, Revisi &amp; Update Konten <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

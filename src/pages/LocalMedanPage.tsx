@@ -206,6 +206,50 @@ export default function LocalMedanPage() {
         </Container>
       </section>
 
+      {/* MEDAN PROBLEM-SOLUTION & PREPARATION */}
+      <section className="border-b border-line bg-paper py-10 sm:py-14">
+        <Container>
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Masalah Umum Usaha di Medan &amp; Persiapan Awal
+          </h2>
+          <p className="mt-1.5 max-w-3xl text-xs text-ink-muted sm:text-sm">
+            Banyak pelaku usaha di Medan menunda pembuatan website karena bingung memperbaiki website lama dari vendor sebelumnya atau khawatir harus menyiapkan materi yang rumit.
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <article className="rounded-2xl border border-line bg-mist p-5">
+              <h3 className="font-display text-lg font-bold text-ink">
+                1. Website Lama Lambat atau Terhenti dari Vendor Sebelumnya
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                Sebagaimana penanganan PT. Waja Mulia Indah di Medan, perbaikan tidak selalu memaksa biaya bangun sistem baru yang mahal. Kami memeriksa apakah domain masih dipegang perusahaan, lalu memilih merapikan struktur &amp; kompresi gambar atau memindahkan halaman statis ke Cloudflare Static Rp0 agar lebih cepat diakses lewat HP.
+              </p>
+              <Link
+                to="/panduan/perbedaan-landing-page-vs-company-profile"
+                className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              >
+                Baca Kapan Memperbaiki Website Lama vs Buat Ulang
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="rounded-2xl border border-line bg-mist p-5">
+              <h3 className="font-display text-lg font-bold text-ink">
+                2. Materi Sederhana Sebelum Mulai &amp; Kebebasan Update Konten
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                Anda cukup mengirim poin layanan/produk, nomor WhatsApp aktif, lokasi atau cakupan area Medan/Sumut, dan foto asli dari HP tanpa harus menulis naskah sempurna. Setelah lunas, seluruh file source code diserahkan lengkap, jadi perubahan kecil di masa depan bisa diedit sendiri, lewat Revisi Ekstra Rp30.000, atau Website Care Lite Rp100.000/bulan bila dibutuhkan.
+              </p>
+              <Link
+                to="/panduan/persiapan-materi-revisi-update-website"
+                className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              >
+                Buka Checklist Materi Awal &amp; Alur Update
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
+        </Container>
+      </section>
+
       {/* FAQ & INTERNAL LINKS */}
       <section className="bg-paper py-10 sm:py-14">
         <Container className="grid gap-10 lg:grid-cols-12">
@@ -255,6 +299,16 @@ export default function LocalMedanPage() {
                 <li>
                   <Link to="/panduan/cara-memilih-jasa-website" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
                     Cara Memilih Jasa Website Transparan <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/panduan/persiapan-materi-revisi-update-website" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Checklist Materi Awal, Revisi &amp; Update Konten <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/panduan/perbedaan-landing-page-vs-company-profile" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Beda Landing Page vs Company Profile <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </li>
               </ul>

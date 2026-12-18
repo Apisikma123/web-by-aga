@@ -32,7 +32,7 @@ export function RealProjects() {
               Karya klien terverifikasi dengan domain aktif.
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Ditampilkan terpisah dari demo konsep, hanya proyek klien nyata dengan izin publikasi dan tautan aktif.{' '}
+              Ditampilkan terpisah dari demo konsep: 3 proyek klien komersial aktif serta 1 proyek institusi pendidikan (.ac.id) dengan izin publikasi.{' '}
               <Link to="/tentang" className="font-semibold text-forest underline decoration-forest/35 hover:text-accent">
                 Lihat studi kasus &amp; profil studio
               </Link>

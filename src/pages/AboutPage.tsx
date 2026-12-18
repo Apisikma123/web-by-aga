@@ -280,6 +280,12 @@ export default function AboutPage() {
             >
               Cara Memilih Jasa Website
             </Link>
+            <Link
+              to="/panduan/persiapan-materi-revisi-update-website"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-xs font-semibold text-white hover:border-[#e7c37e]"
+            >
+              Persiapan Materi &amp; Alur Update
+            </Link>
           </div>
         </Container>
       </section>

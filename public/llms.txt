@@ -44,9 +44,11 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Biaya Domain & Hosting Indonesia: https://web-by-aga.vercel.app/panduan/biaya-domain-hosting-indonesia
 - Checklist Company Profile Kontraktor & B2B: https://web-by-aga.vercel.app/panduan/company-profile-kontraktor-b2b
 - Cara Memilih Jasa Pembuatan Website Aman: https://web-by-aga.vercel.app/panduan/cara-memilih-jasa-website
+- Landing Page vs Company Profile & Website Lama: https://web-by-aga.vercel.app/panduan/perbedaan-landing-page-vs-company-profile
+- Persiapan Materi, Alur Revisi & Update Konten: https://web-by-aga.vercel.app/panduan/persiapan-materi-revisi-update-website
 
-## Proyek Klien Aktif Terverifikasi
-- Fastclean Cleaning Service (Semarang): https://fastclean.my.id/
-- Pratama Tehnik Service (Jakarta): https://www.pratama-tehnik.com/
-- PT. Waja Mulia Indah (Medan): https://www.wajamedan.com/
-- Wilmar Buku (Portal Donasi Buku .ac.id): https://donasi-buku.wbi.ac.id/
+## Proyek Klien Komersial & Proyek Institusi Terverifikasi
+- Fastclean Cleaning Service (Klien Komersial, Semarang): https://fastclean.my.id/
+- Pratama Tehnik Service (Klien Komersial, Jakarta): https://www.pratama-tehnik.com/
+- PT. Waja Mulia Indah (Klien Komersial, Medan): https://www.wajamedan.com/
+- Wilmar Buku (Proyek Institusi / PKL .ac.id, Deli Serdang): https://donasi-buku.wbi.ac.id/
