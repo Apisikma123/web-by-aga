@@ -8,65 +8,65 @@ const targetIndustries = [
   {
     icon: HardHat,
     title: 'Kontraktor & Engineering',
-    useCase: 'Menyajikan rekam jejak proyek, daftar keahlian sipil/MEP/baja, legalitas PT/CV, dan formulir ajukan survei.',
+    useCase: 'Profil PT/CV, rekam jejak proyek sipil/MEP/baja, & form survei.',
     demoPath: '/demo/contractor',
-    ctaLabel: 'Diskusikan Website Profil Perusahaan',
+    ctaLabel: 'Konsultasi Website Profil',
     waMsg: waMessages.contractor,
   },
   {
     icon: Wrench,
     title: 'Jasa Teknis & Maintenance',
-    useCase: 'Merangkum jenis pengerjaan (AC/HVAC, listrik, CCTV, pompa, fire protection), area panggilan, dan kontak WhatsApp.',
+    useCase: 'Daftar servis (AC, listrik, CCTV, pompa), cakupan area, & tombol WA.',
     demoPath: '/demo/servis',
-    ctaLabel: 'Buat Website untuk Menampilkan Layanan Anda',
+    ctaLabel: 'Konsultasi Website Jasa',
     waMsg: waMessages.technical,
   },
   {
     icon: Boxes,
     title: 'Supplier & Distributor B2B',
-    useCase: 'Menampilkan katalog kategori SKU, spesifikasi teknis, minimum order, dan jalur permintaan penawaran (RFQ).',
+    useCase: 'Katalog kategori SKU, spesifikasi material, MOQ, & tombol RFQ.',
     demoPath: '/demo/industrial-catalog',
-    ctaLabel: 'Diskusikan Website Katalog Produk Anda',
+    ctaLabel: 'Konsultasi Katalog B2B',
     waMsg: waMessages.supplier,
   },
   {
     icon: ShieldCheck,
     title: 'Cleaning & Facility Services',
-    useCase: 'Menjelaskan cakupan layanan kebersihan komersial/sanitasi, dokumentasi pekerjaan, area layanan, dan tombol order.',
+    useCase: 'Cakupan layanan komersial/hunian, area pengerjaan, & order WA.',
     demoPath: '/demo/laundry',
-    ctaLabel: 'Konsultasi Website Layanan Komersial',
+    ctaLabel: 'Konsultasi Website Layanan',
     waMsg: waMessages.general,
   },
   {
     icon: Truck,
     title: 'Rental & Logistik',
-    useCase: 'Menampilkan daftar armada/alat berat, kapasitas tonase, cakupan rute pengiriman domestik, serta form cek ketersediaan.',
+    useCase: 'Daftar armada/alat berat, tonase, rute kirim, & cek unit via WA.',
     demoPath: '/demo/cargo',
-    ctaLabel: 'Kembangkan Profil Digital Perusahaan Logistik Anda',
+    ctaLabel: 'Konsultasi Website Armada',
     waMsg: waMessages.logistics,
   },
   {
     icon: Layers,
     title: 'Interior & Manufacturing',
-    useCase: 'Memamerkan galeri hasil proyek custom furniture/interior, spesifikasi bahan cetak/konveksi, dan alur konsultasi.',
+    useCase: 'Galeri proyek custom furniture/interior, bahan, & konsultasi WA.',
     demoPath: '/demo/interior',
-    ctaLabel: 'Diskusikan Website Portofolio Proyek Anda',
+    ctaLabel: 'Konsultasi Website Portofolio',
     waMsg: waMessages.general,
   },
   {
     icon: Briefcase,
     title: 'Perusahaan Jasa Profesional',
-    useCase: 'Menampilkan profil resmi perusahaan, bidang keahlian, alur konsultasi, dan penjadwalan pertemuan klien.',
+    useCase: 'Profil resmi badan usaha, bidang keahlian, & jadwal temu klien.',
     demoPath: '/demo/lengkap',
-    ctaLabel: 'Diskusikan Website Profil Profesional',
+    ctaLabel: 'Konsultasi Profil Usaha',
     waMsg: waMessages.general,
   },
   {
     icon: Store,
     title: 'UMKM & Bisnis Layanan Lokal',
-    useCase: 'Menyajikan katalog ringkas, menu digital QR, jadwal reservasi, serta tombol pesan langsung ke WhatsApp.',
+    useCase: 'Etalase produk ringkas, menu QR, reservasi, & order langsung ke WA.',
     demoPath: '/demo/percetakan',
-    ctaLabel: 'Mulai Kehadiran Digital Bisnis Anda',
+    ctaLabel: 'Konsultasi Website UMKM',
     waMsg: waMessages.pricing,
   },
 ] as const;
@@ -126,10 +126,10 @@ export function BusinessSolutions() {
             Fokus Industri
           </p>
           <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-            Solusi web yang disesuaikan dengan kendala &amp; industri usaha Anda.
+            Dibangun sesuai kendala &amp; bidang usaha Anda.
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-            Selain UMKM lokal, struktur halaman disiapkan untuk kebutuhan perusahaan jasa, kontraktor, supplier, hingga distributor yang membutuhkan tampilan terpercaya.
+            Pilih contoh sesuai industri usaha Anda atau langsung konsultasi kebutuhan spesifik.
           </p>
         </div>
 

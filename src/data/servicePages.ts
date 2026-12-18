@@ -44,9 +44,9 @@ export const servicePages: readonly ServicePageSpec[] = [
     serviceSchemaName: 'Jasa Pembuatan Website UMKM',
     eyebrow: 'Solusi Digital untuk UMKM Indonesia',
     h1: 'Jasa Pembuatan Website UMKM Siap Online Mulai Rp200.000.',
-    lead: 'Membantu usaha kecil, teknisi panggilan, kuliner, hingga jasa lokal memiliki alamat website resmi sendiri agar informasi layanan mudah dipahami dan pelanggan tinggal klik ke WhatsApp.',
+    lead: 'Website resmi untuk usaha kecil, teknisi, kuliner, hingga jasa lokal agar pelanggan cepat paham layanan Anda dan langsung klik WhatsApp.',
     directAnswer:
-      'Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia juga Menu Digital + QR Rp290.000, Booking WhatsApp Lite Rp390.000, Profil Usaha Rp490.000, Katalog Produk Rp540.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000 dengan jasa sekali bayar (DP 50% murni dari harga jasa).',
+      'Paket Website Mini Rp200.000 siap online tahun pertama (jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, tanpa SEO). Tersedia juga Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha Rp490.000, Katalog Rp540.000, Digital Lengkap Rp700.000, dan Custom App mulai Rp1.940.000 (jasa 1x bayar, DP 50% jasa).',
     idealFor: [
       {
         title: 'Teknisi & Jasa Panggilan Lokal',
@@ -121,9 +121,9 @@ export const servicePages: readonly ServicePageSpec[] = [
     serviceSchemaName: 'Jasa Website Company Profile & Profil Usaha',
     eyebrow: 'Profil Perusahaan, Kontraktor & B2B',
     h1: 'Jasa Website Company Profile & Profil Usaha Profesional.',
-    lead: 'Dirancang untuk PT, CV, kontraktor, supplier, distributor, dan perusahaan jasa di Indonesia agar calon klien mudah memeriksa kapabilitas, rekam jejak proyek, serta kontak resmi usaha Anda.',
+    lead: 'Profil resmi PT, CV, kontraktor, supplier, dan distributor agar tim pengadaan cepat cek kapabilitas, portofolio proyek, dan kontak bisnis Anda.',
     directAnswer:
-      'Paket Website Profil Usaha tersedia dengan total tahun pertama Rp490.000 (jasa Rp450.000 + .my.id Rp40.000) untuk 1 halaman profil bisnis formal. Jika perusahaan memerlukan profil multi-bagian lengkap dengan galeri hingga 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), dan 4x revisi minor, tersedia Paket Digital Lengkap Rp700.000.',
+      'Profil Usaha mulai Rp490.000 tahun pertama (1 halaman formal, jasa Rp450.000 + .my.id Rp40.000). Butuh multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Pro (Rp0), dan 4x revisi minor? Pilih Paket Digital Lengkap Rp700.000.',
     idealFor: [
       {
         title: 'Kontraktor Sipil, MEP & Renovasi',
@@ -200,9 +200,9 @@ export const servicePages: readonly ServicePageSpec[] = [
     serviceSchemaName: 'Jasa Pembuatan Website Katalog Produk Online',
     eyebrow: 'Etalase Digital B2B & Retail',
     h1: 'Jasa Pembuatan Website Katalog Produk Online Terhubung WhatsApp.',
-    lead: 'Tampilkan daftar produk atau unit sewa Anda dalam etalase web berfilter kategori dan pencarian, lengkap dengan spesifikasi teknis serta tombol pesan yang otomatis mengisi nama barang ke WhatsApp.',
+    lead: 'Etalase web berfilter kategori dan pencarian SKU, lengkap spesifikasi teknis dan tombol order yang otomatis mengisi nama produk ke WhatsApp.',
     directAnswer:
-      'Web by Aga menawarkan paket Website Katalog Produk seharga Rp540.000 tahun pertama (jasa Rp500.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0) untuk input awal hingga 20 produk. Cocok bagi distributor, supplier, dan pemilik toko yang ingin alternatif website toko online praktis tanpa keranjang pembayaran otomatis. Tersedia pula paket Kost & Rental Rp540.000 dan Custom Web Application mulai Rp1.940.000 bila membutuhkan toko online berdatabase penuh.',
+      'Paket Katalog Produk Rp540.000 tahun pertama (jasa Rp500.000 + .my.id Rp40.000 + Cloudflare Rp0) untuk input awal maks. 20 produk. Tersedia pula Kost & Rental Rp540.000 dan Custom Web Application mulai Rp1.940.000 untuk toko online database penuh.',
     idealFor: [
       {
         title: 'Supplier & Distributor Alat Teknik, Safety & Material',
@@ -276,9 +276,9 @@ export const servicePages: readonly ServicePageSpec[] = [
     serviceSchemaName: 'Jasa Pembuatan Landing Page Bisnis',
     eyebrow: 'Halaman Penawaran Terfokus',
     h1: 'Jasa Pembuatan Landing Page Bisnis yang Langsung Mengarah ke WhatsApp.',
-    lead: 'Cocok untuk usaha jasa, penawaran spesifik, maupun kampanye iklan yang membutuhkan satu halaman terstruktur untuk menjelaskan manfaat layanan dan mendorong pengunjung langsung menghubungi WhatsApp.',
+    lead: 'Satu halaman fokus untuk kampanye iklan atau layanan utama agar pengunjung cepat paham penawaran dan langsung klik ke WhatsApp.',
     directAnswer:
-      'Pembuatan landing page bisnis di Web by Aga tersedia mulai Rp200.000 untuk Website Mini 1 halaman ringkas, Rp390.000 untuk Booking WhatsApp Lite (dilengkapi form layanan, tanggal & jam), hingga Rp700.000 untuk Paket Digital Lengkap dengan struktur multi-bagian, galeri proyek, Favicon, Open Graph, dan 4x revisi minor.',
+      'Mulai Rp200.000 (Website Mini 1 halaman), Rp390.000 (Booking WhatsApp Lite dengan form layanan, tanggal & jam), hingga Rp700.000 (Paket Digital Lengkap dengan galeri proyek, Favicon, Open Graph, dan 4x revisi minor).',
     idealFor: [
       {
         title: 'Landing Page Penawaran Jasa Utama',

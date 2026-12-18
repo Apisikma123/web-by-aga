@@ -34,13 +34,13 @@ export default function LocalMedanPage() {
             Jasa Pembuatan Website Medan &amp; Sumatera Utara Mulai Rp200.000.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Layanan pembuatan website UMKM, company profile PT/CV, katalog produk, dan landing page WhatsApp untuk pelaku usaha di Kota Medan, Deli Serdang, dan Sumatera Utara, dikelola langsung oleh web developer berbasis di Medan ({siteConfig.owner}).
+            Website UMKM, company profile PT/CV, katalog produk, dan landing page WhatsApp untuk usaha di Medan, Deli Serdang, &amp; Sumatera Utara oleh {siteConfig.owner}.
           </p>
 
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Layanan Lokal Medan</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Paket Medan</p>
             <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-              Web by Aga menyediakan jasa pembuatan website bisnis dan UMKM di Medan dengan total biaya siap online tahun pertama mulai Rp200.000 untuk Website Mini, Profil Usaha Rp490.000, Katalog Produk Rp540.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000. Konsultasi dan pengerjaan dilakukan secara online dan terstruktur langsung bersama {siteConfig.owner}.
+              Total siap online tahun pertama mulai Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Produk Rp540.000, Digital Lengkap Rp700.000, hingga Custom App mulai Rp1.940.000. Konsultasi &amp; pengerjaan jarak jauh langsung lewat WhatsApp bersama {siteConfig.owner}.
             </p>
           </div>
 

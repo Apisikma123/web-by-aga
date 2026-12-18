@@ -18,20 +18,20 @@ const valueRows = [
   {
     icon: Storefront,
     tone: 'petrol' as const,
-    title: 'Pelanggan langsung lihat layanan dan harga',
-    text: 'Tidak perlu membalas chat berulang kali hanya untuk mengirim foto produk, daftar menu, atau daftar tarif.',
+    title: 'Layanan & tarif langsung terbaca',
+    text: 'Stop kirim foto menu atau daftar harga satu-satu lewat chat.',
   },
   {
     icon: DeviceMobile,
     tone: 'champagne' as const,
-    title: 'Tampil rapi di HP dan terhubung ke WhatsApp',
-    text: 'Pengunjung cukup sentuh tombol pesan, lalu isi pesanan atau data booking otomatis rapi ke WhatsApp admin.',
+    title: 'Nyaman di HP & tombol WhatsApp',
+    text: 'Pengunjung klik pesan, data order langsung tersusun rapi ke WA admin.',
   },
   {
     icon: PhShieldCheck,
     tone: 'ivory' as const,
-    title: 'Biaya jelas sekali bayar, tanpa biaya bulanan wajib',
-    text: 'Skema DP 50% di awal, maksimal 2 putaran revisi minor gratis, garansi perbaikan bug 14 hari, dan estimasi domain/hosting transparan.',
+    title: 'Jasa 1x bayar, tanpa bulanan wajib',
+    text: 'DP 50% jasa di awal, gratis 2x revisi minor (4x Digital Lengkap), garansi bug 14 hari.',
   },
 ] as const;
 
@@ -59,7 +59,7 @@ export function OverviewBento() {
               Dirancang Sesuai Masalah Usaha · {''}Dikerjakan Langsung oleh Muhammad Aga Putra
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.14] tracking-[-0.025em] text-ink sm:text-[2.45rem]">
-              Informasi usaha yang jelas membantu calon klien percaya sebelum menghubungi admin.
+              Usaha jelas, klien lebih yakin sebelum chat admin.
             </h2>
 
             <ul className="mt-7 divide-y divide-line border-y border-line">

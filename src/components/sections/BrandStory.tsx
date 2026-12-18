@@ -7,18 +7,18 @@ import { WhatsAppLink } from '../ui/WhatsAppLink';
 const pillars = [
   {
     icon: Compass,
-    title: 'Ruang Tamu Digital yang Jelas',
-    text: 'Merangkum layanan, rincian pekerjaan, dan portofolio di satu alamat resmi sehingga calon klien paham kapasitas usaha Anda sebelum menghubungi.',
+    title: 'Info Usaha Rapi dalam 1 Link',
+    text: 'Layanan, harga, dan portofolio tersusun jelas sebelum calon klien chat.',
   },
   {
     icon: ShieldCheck,
     title: 'Dikerjakan Langsung Tanpa Perantara',
-    text: `Setiap proyek ditangani langsung oleh ${siteConfig.owner} dari konsultasi awal hingga serah terima, sehingga komunikasi ringkas dan hasil konsisten.`,
+    text: `Ditangani langsung oleh ${siteConfig.owner} dari konsultasi hingga serah terima.`,
   },
   {
     icon: Award,
-    title: 'Aset Resmi Milik Usaha Anda',
-    text: 'Domain didaftarkan untuk bisnis Anda dengan biaya jasa sekali bayar di awal, tanpa ikatan langganan bulanan wajib.',
+    title: 'Milik Anda, Jasa 1x Bayar',
+    text: 'Domain atas nama usaha Anda, source code diserahkan, tanpa langganan bulanan wajib.',
   },
 ] as const;
 
@@ -38,10 +38,10 @@ export function BrandStory() {
               id="story-title"
               className="font-display mt-3 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl"
             >
-              Kami tidak sekadar membuat halaman online, tetapi merapikan cara bisnis Anda dijelaskan.
+              Bukan sekadar bikin website, kami bereskan cara bisnis Anda dijelaskan.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Web by Aga adalah layanan pengembangan website dan sistem web bisnis yang dikelola langsung oleh{' '}
+              Dikelola langsung oleh{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
@@ -50,10 +50,10 @@ export function BrandStory() {
               >
                 {siteConfig.owner}
               </a>
-              . Setiap pengerjaan dimulai dari memetakan kendala usaha: informasi layanan yang tersebar, klien B2B yang kesulitan memverifikasi vendor, hingga katalog produk yang masih dikirim manual lewat chat.
+              . Dimulai dari memetakan kendala usaha: layanan yang tersebar, pembeli B2B ragu, sampai katalog yang masih manual di chat.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Melayani perusahaan dan UMKM dari Medan, Sumatera Utara hingga berbagai kota di Indonesia secara online. Mulai dari profil ringkas (Website Mini Rp200.000), Profil Usaha, Katalog Produk, hingga Custom Web Application berdatabase, seluruh biaya dan ruang lingkupnya dibuka sejak awal tanpa langganan bulanan wajib.
+              Melayani Medan, Jakarta, Semarang, dan seluruh Indonesia secara online. Jasa 1x bayar mulai Rp200.000 (Website Mini) sampai aplikasi custom, tanpa biaya bulanan wajib.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

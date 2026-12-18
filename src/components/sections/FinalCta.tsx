@@ -11,10 +11,10 @@ export function FinalCta() {
             Mulai Proyek
           </p>
           <h2 id="cta-title" className="font-display mx-auto max-w-3xl text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl">
-            Siap merancang solusi website sesuai kendala bisnis Anda?
+            Punya kendala website atau mau bikin baru?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Ceritakan kondisi usaha, website lama, atau target pelanggan Anda saat ini. Konsultasi awal bersama Muhammad Aga Putra gratis sebelum menyepakati paket.
+            Konsultasi gratis langsung dengan Muhammad Aga Putra lewat WhatsApp sebelum pilih paket.
           </p>
           <WhatsAppLink message={waMessages.general} className={btn('lime', 'mt-9 min-h-14 px-8 text-base font-bold')}>
             <img

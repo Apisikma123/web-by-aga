@@ -111,7 +111,7 @@ export function RealProjects() {
                         {num} / {item.category}
                       </span>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-forest">
-                        Client Project
+                        {item.status}
                       </span>
                     </div>
 
