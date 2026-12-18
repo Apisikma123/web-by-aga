@@ -48,9 +48,9 @@ export const localMedanFaqs = [
 const homeMeta: SeoRouteMeta = {
   path: '/',
   outFile: 'index.html',
-  title: 'Web by Aga | Solusi Website & Sistem Digital Bisnis Indonesia',
+  title: 'Web by Aga | Jasa Pembuatan Website Bisnis & Solusi Digital',
   description:
-    'Penyedia solusi website perusahaan, profil usaha, katalog produk, dan aplikasi web bisnis oleh Muhammad Aga Putra. Terstruktur sesuai kebutuhan usaha, paket mulai Rp200.000.',
+    'Jasa pembuatan website bisnis dan perusahaan, katalog produk, serta aplikasi web oleh Muhammad Aga Putra. Solusi sesuai kendala usaha, mulai Rp200.000.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
