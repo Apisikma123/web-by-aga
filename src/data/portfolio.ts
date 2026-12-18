@@ -560,6 +560,7 @@ export interface RealProject {
   readonly initialNeed?: string;
   readonly challenge?: string;
   readonly solution?: string;
+  readonly technicalConsideration?: string;
   readonly outcome?: string;
   readonly techStack?: readonly string[];
   readonly summary: string;
@@ -583,6 +584,7 @@ export const realProjects: readonly RealProject[] = [
     initialNeed: 'Merangkum jenis layanan bersih-bersih, wilayah pengerjaan Semarang, dan jalur pemesanan langsung ke WhatsApp.',
     challenge: 'Calon pelanggan lokal sering membuka halaman dari HP dan membutuhkan rincian cakupan area serta tombol order cepat tanpa formulir rumit.',
     solution: 'Membangun website profil dan layanan berbasis Next.js + TypeScript dengan struktur halaman ringan, kategori hunian/komersial, dan tombol WhatsApp langsung.',
+    technicalConsideration: 'Dipilih arsitektur statis di Cloudflare Pages tanpa biaya server bulanan agar halaman cepat dimuat melalui koneksi seluler di lapangan.',
     outcome: 'Website aktif di fastclean.my.id dengan informasi layanan dan jalur pemesanan WhatsApp yang siap diakses dari perangkat mobile maupun desktop.',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages'],
     summary:
@@ -603,6 +605,7 @@ export const realProjects: readonly RealProject[] = [
     initialNeed: 'Mempermudah pelanggan memahami kendala teknis yang ditangani dan menghubungi teknisi sesuai wilayah Jakarta.',
     challenge: 'Pelanggan yang mencari servis darurat di HP perlu mengetahui jenis kerusakan yang ditangani serta jangkauan wilayah 5 kota administrasi Jakarta.',
     solution: 'Merancang landing page Next.js + React dengan panduan diagnosa kerusakan, cakupan wilayah DKI Jakarta, Schema.org LocalBusiness, dan tombol WhatsApp langsung.',
+    technicalConsideration: 'Mengelompokkan gejala kerusakan di bagian atas halaman dan memakai skema JSON-LD terstruktur agar calon klien tidak ragu sebelum menghubungi teknisi.',
     outcome: 'Halaman terbit aktif di www.pratama-tehnik.com dengan struktur layanan teknis dan pemesanan WhatsApp yang jelas.',
     techStack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Schema.org'],
     summary:
@@ -623,6 +626,7 @@ export const realProjects: readonly RealProject[] = [
     initialNeed: 'Memperbarui tampilan profil perusahaan PT serta menata katalog produk dan kontak bisnis B2B.',
     challenge: 'Website lama perusahaan terhenti pengerjaannya dari vendor sebelumnya tanpa serah terima katalog material logam yang terstruktur dan aset gambar masih berat.',
     solution: 'Mengambil alih maintenance codebase (HTML/PHP/CSS), membangun modul katalog produk (Stainless Steel, Aluminium, Brass, Copper), mengoptimasi aset gambar, dan memperbarui saluran kontak sales.',
+    technicalConsideration: 'Mempertahankan kerangka codebase yang masih layak sambil memindahkan aset gambar ke format WebP ringan agar perbaikan selesai efisien tanpa biaya bangun ulang yang tidak perlu.',
     outcome: 'Website resmi perusahaan kembali operasional penuh di www.wajamedan.com lengkap dengan modul katalog Our Products dan kontak B2B terverifikasi.',
     techStack: ['HTML', 'PHP', 'CSS', 'WebP Optimization'],
     summary:
@@ -643,6 +647,7 @@ export const realProjects: readonly RealProject[] = [
     initialNeed: 'Membangun aplikasi web dengan autentikasi Google, pengelolaan data real-time, dan unduh laporan.',
     challenge: 'Pencatatan donasi buku manual menyulitkan pelacakan status penerimaan secara seketika dan pembuatan sertifikat/laporan donatur.',
     solution: 'Mengembangkan aplikasi web berbasis Laravel dengan Google OAuth 2.0, siaran pembaruan data real-time via Laravel Reverb (WebSocket), serta ekspor laporan PDF otomatis.',
+    technicalConsideration: 'Proyek institusi/PKL ini membutuhkan autentikasi akun Google, database MySQL relasional, dan pelaporan terstruktur; contoh nyata mengapa aplikasi web berdatabase dipisah dari paket statis bisnis biasa.',
     outcome: 'Sistem berjalan aktif pada subdomain resmi institusi donasi-buku.wbi.ac.id untuk pengelolaan donasi dan pelaporan perpustakaan.',
     techStack: ['Laravel 13', 'Tailwind CSS', 'Alpine.js', 'Laravel Reverb', 'MySQL'],
     summary:

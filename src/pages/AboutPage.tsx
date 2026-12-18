@@ -149,6 +149,11 @@ export default function AboutPage() {
                       <strong className="text-ink">Solusi:</strong> {proj.solution}
                     </p>
                   )}
+                  {proj.technicalConsideration && (
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      <strong className="text-ink">Pertimbangan teknis:</strong> {proj.technicalConsideration}
+                    </p>
+                  )}
                   {proj.outcome && (
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                       <strong className="text-ink">Hasil pengerjaan:</strong> {proj.outcome}

@@ -110,17 +110,94 @@ const websiteSolutions = [
   },
 ] as const;
 
+const businessChallenges = [
+  {
+    area: 'Kredibilitas Perusahaan',
+    problem: 'Layanan perusahaan sulit dipahami dan portofolio kerja belum tersaji secara resmi.',
+    solution: 'Profil badan usaha PT/CV, daftar kapabilitas, dokumentasi proyek nyata, dan domain perusahaan resmi.',
+    to: '/jasa-website-company-profile',
+    linkLabel: 'Solusi Company Profile',
+  },
+  {
+    area: 'Komunikasi Pelanggan',
+    problem: 'Admin berulang kali menjelaskan tarif, jam buka, dan rincian dasar lewat chat manual.',
+    solution: 'Halaman informasi terstruktur dengan cakupan wilayah dan tombol pesan terarah langsung ke WhatsApp.',
+    to: '/jasa-website-umkm',
+    linkLabel: 'Solusi Komunikasi Layanan',
+  },
+  {
+    area: 'Katalog Produk & Supplier',
+    problem: 'Puluhan SKU, spesifikasi teknis, dan MOQ masih tersebar di PDF berat atau foto galeri HP.',
+    solution: 'Etalase katalog berfilter kategori, kolom pencarian, dan tombol permintaan penawaran (RFQ) WhatsApp.',
+    to: '/jasa-website-katalog-produk',
+    linkLabel: 'Solusi Katalog Produk',
+  },
+  {
+    area: 'Konversi & Efektivitas Halaman',
+    problem: 'Website sudah online namun pengunjung bingung harus melangkah ke mana saat membukanya di HP.',
+    solution: 'Evaluasi alur masalah, struktur penawaran di layar pertama, dan CTA WhatsApp yang jelas.',
+    to: '/panduan/kenapa-website-belum-menghasilkan-pelanggan',
+    linkLabel: 'Diagnosa Masalah Konversi',
+  },
+  {
+    area: 'Website Lama Terbengkalai',
+    problem: 'Website lambat, tampilan tidak rapi di smartphone, atau terhenti pengerjaannya dari vendor lama.',
+    solution: 'Audit akses domain & codebase terlebih dulu untuk memutuskan perbaikan aset atau migrasi statis.',
+    to: '/panduan/perbedaan-landing-page-vs-company-profile',
+    linkLabel: 'Panduan Perbaikan Web Lama',
+  },
+  {
+    area: 'Digitalisasi Operasional',
+    problem: 'Bisnis butuh dashboard admin, manajemen stok/inventaris, atau alur booking anti-bentrok.',
+    solution: 'Arsitektur aplikasi web berdatabase dan API khusus pada Server Pro cPanel di luar paket statis.',
+    to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
+    linkLabel: 'Kapan Butuh Sistem Custom',
+  },
+] as const;
+
 export function BusinessSolutions() {
   return (
     <section id="solusi" className="section-stage overflow-x-clip border-b border-line bg-paper py-10 sm:py-12">
       <Container>
+        <div className="mb-10 rounded-2xl border border-forest/15 bg-mist p-6 sm:p-7">
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+              Masalah Bisnis &amp; Solusi Digital
+            </p>
+            <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-3xl">
+              Setiap website dimulai dari memetakan kendala bisnis Anda.
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Sebelum memilih paket atau teknologi, kenali lebih dulu masalah yang ingin diselesaikan oleh usaha Anda.
+            </p>
+          </div>
+          <div className="mt-6 grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+            {businessChallenges.map((c) => (
+              <article key={c.area} className="flex flex-col justify-between rounded-xl border border-line bg-white p-4">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-accent">{c.area}</p>
+                  <p className="mt-1.5 text-xs font-semibold text-ink">{c.problem}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{c.solution}</p>
+                </div>
+                <Link
+                  to={c.to}
+                  className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                >
+                  {c.linkLabel}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
             <Building2 className="size-3.5" aria-hidden="true" />
             Fokus Industri
           </p>
           <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-            Website bisnis yang dibangun sesuai struktur usaha Anda.
+            Solusi web yang disesuaikan dengan karakter industri Anda.
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
             Selain UMKM lokal, struktur halaman disiapkan untuk kebutuhan perusahaan jasa, kontraktor, supplier, hingga distributor yang membutuhkan tampilan terpercaya.

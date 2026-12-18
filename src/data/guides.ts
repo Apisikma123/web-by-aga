@@ -565,6 +565,113 @@ export const guideArticles: readonly GuideArticle[] = [
     relatedDemoSlugs: ['mini', 'lengkap', 'industrial-catalog'],
     waMessage: 'Halo Aga, saya sudah menyiapkan data usaha dan ingin konsultasi pembuatan website.',
   },
+  {
+    slug: 'kenapa-website-belum-menghasilkan-pelanggan',
+    title: 'Kenapa Website Perusahaan Belum Menghasilkan Pelanggan & Cara Evaluasinya',
+    seoTitle: 'Kenapa Website Tidak Menghasilkan Pelanggan | Web by Aga',
+    seoDescription:
+      'Penyebab website bisnis sudah online tetapi belum menghasilkan inquiry WhatsApp, dampak ke penjualan, dan langkah evaluasi terstruktur sebelum redesign.',
+    category: 'Konversi & Strategi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
+    directAnswer:
+      'Website yang sudah online tidak otomatis mendatangkan inquiry bila pengunjung tidak langsung menangkap jasa utama dalam 5 detik pertama, tidak melihat contoh pekerjaan nyata, kesulitan menavigasi di layar HP, belum memiliki tombol WhatsApp yang terstruktur per kebutuhan, atau memang belum mendapat trafik dari Google maupun iklan. Evaluasi dilakukan per komponen sebelum memutuskan perubahan.',
+    keyTakeaways: [
+      'Website hanyalah wadah presentasi dan jalur kontak; sumber pengunjung tetap berasal dari Google Search, tautan profil usaha, Maps, maupun iklan.',
+      'Masalah yang paling sering ditemukan di lapangan adalah layanan ditulis terlalu abstrak tanpa cakupan area, spesifikasi, atau bukti proyek nyata.',
+      'Jangan mengubah seluruh desain secara acak sebelum mengecek sumber trafik, kejelasan penawaran di layar pertama, dan keterbacaan di HP.',
+      'Event klik WhatsApp dapat dipantau melalui analytics bila pemilik usaha memilih menggunakan GA4 (VITE_GA_MEASUREMENT_ID) atau UTM iklan.',
+    ],
+    sections: [
+      {
+        heading: '1. Masalah & Penyebab: Mengapa Pengunjung Tidak Menghubungi Admin?',
+        paragraphs: [
+          'Banyak pemilik usaha mengira website rusak karena tidak ada chat masuk setelah sebulan online. Padahal secara teknis ada dua jalur penyebab yang harus dipisahkan: masalah kunjungan (belum ada yang membuka website) dan masalah penyampaian (website dibuka, tetapi pengunjung ragu menghubungi).',
+        ],
+        bullets: [
+          'Target pengunjung tidak sesuai dengan kata kunci atau materi iklan yang dipakai.',
+          'Penawaran di bagian atas halaman hanya berisi slogan umum tanpa menjelaskan jasa apa yang dikerjakan dan area pelayanannya.',
+          'Tidak ada contoh proyek nyata, foto pekerjaan, atau perbedaan paket/spesifikasi untuk dinilai oleh pembeli B2B.',
+          'Tombol WhatsApp tersembunyi di bawah halaman atau tata letak tabel sulit dibaca di layar smartphone.',
+          'Trafik organik belum terbentuk karena halaman baru terbit, belum terindeks, atau tidak dioptimasi kata kunci.',
+        ],
+      },
+      {
+        heading: '2. Dampak, Solusi Terstruktur & Bukti Pengerjaan Nyata',
+        paragraphs: [
+          'Akibatnya, anggaran iklan terbuang atau calon klien dari Google beralih ke penyedia jasa lain yang profilnya lebih cepat dipahami. Pada pengerjaan Pratama Tehnik Service di Jakarta dan Fastclean Cleaning Service di Semarang, halaman dipecah per jenis keluhan/layanan serta area kerja agar pengunjung dari HP langsung melihat kecocokan sebelum menekan tombol WhatsApp.',
+        ],
+        table: {
+          headers: ['Temuan Evaluasi', 'Langkah Perbaikan', 'Solusi Terkait Web by Aga'],
+          rows: [
+            ['Belum ada struktur layanan & WA di HP', 'Rapikan halaman penawaran tunggal + FAQ keberatan + CTA WhatsApp', 'Website Mini (Rp200.000) / Landing Page / Booking WA Lite (Rp390.000)'],
+            ['Pembeli B2B meragukan kapasitas vendor', 'Lengkapi profil badan usaha, galeri proyek & domain .com/.co.id', 'Profil Usaha (Rp490.000) / Paket Digital Lengkap (Rp700.000)'],
+            ['Trafik belum masuk dari pencarian/iklan', 'Siapkan struktur konten menjawab pertanyaan + setup analitik/iklan opsional', 'Add-on SEO Advanced (Rp150.000) / Google & Meta Ads Setup (Rp250.000)'],
+          ],
+        },
+      },
+    ],
+    relatedServicePath: '/jasa-landing-page',
+    relatedServiceLabel: 'Lihat Solusi Landing Page & Konversi WhatsApp',
+    secondaryServicePath: '/jasa-website-company-profile',
+    secondaryServiceLabel: 'Lihat Solusi Company Profile B2B',
+    relatedDemoSlugs: ['servis', 'booking', 'lengkap'],
+    waMessage: 'Halo Aga, website usaha kami sudah ada tetapi belum menghasilkan inquiry. Saya ingin diskusi evaluasinya.',
+  },
+  {
+    slug: 'kapan-bisnis-butuh-aplikasi-web-custom',
+    title: 'Kapan Bisnis Membutuhkan Aplikasi Web Custom, Dashboard Admin, & Database Operasional',
+    seoTitle: 'Kapan Bisnis Butuh Aplikasi Web Custom | Web by Aga',
+    seoDescription:
+      'Kenali batas paket website statis vs kapan bisnis membutuhkan Custom Web Application (mulai Rp1.940.000) dengan database, dashboard admin, dan sistem booking.',
+    category: 'Digitalisasi Operasional',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    readingMinutes: 5,
+    directAnswer:
+      'Paket website statis (Rp200.000 hingga Rp700.000 di Cloudflare Static Rp0) cukup jika tujuan utama bisnis adalah profil usaha, etalase katalog, dan mengarahkan pesanan ke WhatsApp admin. Bisnis baru wajib beralih ke Custom Web Application (jasa mulai Rp1.500.000 + Server Pro cPanel Rp400.000/thn + domain, total tahun ke-1 mulai Rp1.940.000) ketika membutuhkan login akun, penyimpanan data di database, kunci slot jadwal anti-bentrok, manajemen stok real-time, atau dashboard laporan admin.',
+    keyTakeaways: [
+      'Website informasi biasa tidak seharusnya dipaksa memakai server database berat jika cukup dilayani form WhatsApp.',
+      'Booking WhatsApp Lite (Rp390.000) hanya mengirim pilihan tanggal dan jam ke chat WhatsApp admin untuk konfirmasi manual, tidak mengunci jadwal di server.',
+      'Pengalaman pengembangan portal institusi Wilmar Buku (Laravel + MySQL + Reverb WebSocket + Google OAuth) dan dashboard internal WBI Inventaris menjadi contoh penerapan sistem berdatabase yang terpisah jelas dari paket statis UMKM.',
+    ],
+    sections: [
+      {
+        heading: '1. Masalah Operasional yang Tidak Bisa Diselesaikan Website Statis',
+        paragraphs: [
+          'Sebagian bisnis awalnya memesan website profil atau booking sederhana, lalu seiring pertumbuhan tim mulai kewalahan mencatat ratusan transaksi atau jadwal yang sering bentrok di spreadsheet manual.',
+        ],
+        bullets: [
+          'Pelanggan perlu login melihat status pesanan, riwayat donasi/tagihan, atau mengunduh bukti laporan PDF otomatis.',
+          'Jadwal layanan/ruangan/armada harus langsung terkunci otomatis saat terisi agar dua pelanggan tidak memesan jam yang sama.',
+          'Admin internal perlu mencatat mutasi aset, inventaris barang masuk-keluar, atau rekap stok antar unit kerja.',
+          'Diperlukan integrasi API pihak ketiga, autentikasi OAuth, atau pembaruan data real-time di dashboard.',
+        ],
+      },
+      {
+        heading: '2. Perbandingan Arsitektur Statis vs Custom Web Application',
+        paragraphs: [
+          'Di Web by Aga, pemisahan infrastruktur ini dibuka sejak konsultasi agar pemilik usaha tidak membayar server tahunan kalau belum membutuhkannya, dan sebaliknya tidak kecewa memakai paket statis untuk alur operasional yang butuh database.',
+        ],
+        table: {
+          headers: ['Kebutuhan Operasional', 'Paket Statis (Rp200.000 - Rp700.000)', 'Custom Web Application (Mulai Rp1.940.000 Thn-1)'],
+          rows: [
+            ['Penyimpanan Database & Login Admin', 'Tidak termasuk', 'Ya (MySQL / backend sesuai spesifikasi sistem)'],
+            ['Sistem Booking Jadwal', 'Rekap tanggal/jam via Form WhatsApp (konfirmasi manual)', 'Booking anti-bentrok dengan cek ketersediaan real-time'],
+            ['Infrastruktur Server', 'Cloudflare Static Rp0/bln', 'Wajib Server Pro cPanel Rp400.000/thn (+ akses cPanel penuh)'],
+            ['Skema Biaya Jasa', 'Rp99.000 - Rp660.000 (1x bayar, DP 50% jasa)', 'Mulai Rp1.500.000 sesuai ruang lingkup (DP 50% kesepakatan jasa)'],
+          ],
+        },
+      },
+    ],
+    relatedServicePath: '/harga-pembuatan-website',
+    relatedServiceLabel: 'Lihat Rincian Custom App & Server Pro cPanel',
+    secondaryServicePath: '/jasa-website-katalog-produk',
+    secondaryServiceLabel: 'Lihat Alternatif Katalog Statis WhatsApp',
+    relatedDemoSlugs: ['custom-app', 'booking', 'industrial-catalog'],
+    waMessage: 'Halo Aga, usaha kami membutuhkan sistem web custom / dashboard / database. Saya ingin mendiskusikan alurnya.',
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

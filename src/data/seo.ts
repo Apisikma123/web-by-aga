@@ -48,9 +48,9 @@ export const localMedanFaqs = [
 const homeMeta: SeoRouteMeta = {
   path: '/',
   outFile: 'index.html',
-  title: 'Web by Aga | Jasa Pembuatan Website Bisnis & Perusahaan Indonesia',
+  title: 'Web by Aga | Solusi Website & Sistem Digital Bisnis Indonesia',
   description:
-    'Jasa pembuatan website bisnis, profil perusahaan, katalog produk, dan landing page WhatsApp di Indonesia mulai Rp200.000. Jasa sekali bayar dan transparan.',
+    'Penyedia solusi website perusahaan, profil usaha, katalog produk, dan aplikasi web bisnis oleh Muhammad Aga Putra. Terstruktur sesuai kebutuhan usaha, paket mulai Rp200.000.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
@@ -213,7 +213,7 @@ function makeOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'Jasa pembuatan website UMKM, profil usaha, company profile, katalog produk, dan landing page di Indonesia dengan harga transparan mulai Rp200.000.',
+      'Penyedia solusi digital dan jasa pembuatan website perusahaan, profil usaha, katalog produk, dan aplikasi web di Indonesia dengan paket transparan mulai Rp200.000.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -275,7 +275,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
       name: BRAND_NAME,
       inLanguage: 'id-ID',
       description:
-        'Jasa pembuatan website UMKM dan bisnis profesional Indonesia dengan harga transparan mulai Rp200.000.',
+        'Beyond Websites. We Build Business Solutions: solusi website perusahaan, profil usaha, katalog produk, dan sistem web bisnis di Indonesia mulai Rp200.000.',
       publisher: { '@id': `${cleanOrigin}/#organization` },
     },
     makeOrganizationEntity(cleanOrigin),

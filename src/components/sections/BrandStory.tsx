@@ -32,16 +32,16 @@ export function BrandStory() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-              Tentang Studio
+              Beyond Websites · Business Problem Solver
             </p>
             <h2
               id="story-title"
               className="font-display mt-3 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl"
             >
-              Bisnis yang bekerja dengan serius layak memiliki website yang menampilkan kualitasnya.
+              Kami tidak sekadar membuat halaman online, tetapi merapikan cara bisnis Anda dijelaskan.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Web by Aga adalah jasa pembuatan website UMKM dan bisnis di Indonesia yang dikerjakan langsung oleh{' '}
+              Web by Aga adalah layanan pengembangan website dan sistem web bisnis yang dikelola langsung oleh{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
@@ -50,11 +50,10 @@ export function BrandStory() {
               >
                 {siteConfig.owner}
               </a>
-              . Setiap proyek dimulai dengan memahami bisnis, menyusun struktur informasi, dan mengembangkan website
-              yang jelas serta mudah dihubungi lewat WhatsApp.
+              . Setiap pengerjaan dimulai dari memetakan kendala usaha: informasi layanan yang tersebar, klien B2B yang kesulitan memverifikasi vendor, hingga katalog produk yang masih dikirim manual lewat chat.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Melayani usaha di seluruh Indonesia secara online, mulai dari Medan, Jakarta, Semarang, hingga kota lainnya. Biaya jasa pembuatan dibayar sekali di awal dengan harga transparan mulai Rp200.000 (Website Mini) hingga Paket Digital Lengkap Rp700.000, tanpa biaya bulanan wajib untuk jasa pembuatan.
+              Melayani perusahaan dan UMKM dari Medan, Sumatera Utara hingga berbagai kota di Indonesia secara online. Mulai dari profil ringkas (Website Mini Rp200.000), Profil Usaha, Katalog Produk, hingga Custom Web Application berdatabase, seluruh biaya dan ruang lingkupnya dibuka sejak awal tanpa langganan bulanan wajib.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

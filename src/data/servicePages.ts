@@ -241,6 +241,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     clientProjectIds: ['waja-mulia-indah'],
     relatedLinks: [
       { label: 'Beda Katalog Produk vs Toko Online', to: '/panduan/katalog-produk-vs-toko-online' },
+      { label: 'Kapan Bisnis Butuh Aplikasi Web Custom?', to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom' },
       { label: 'Persiapan Materi, Revisi & Update Konten', to: '/panduan/persiapan-materi-revisi-update-website' },
       { label: 'Lihat Harga Paket & Add-On', to: '/harga-pembuatan-website' },
       { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
@@ -310,9 +311,9 @@ export const servicePages: readonly ServicePageSpec[] = [
     demoSlugs: ['mini', 'booking', 'bengkel', 'servis'],
     clientProjectIds: ['pratama-tehnik', 'fastclean'],
     relatedLinks: [
+      { label: 'Kenapa Website Belum Menghasilkan Pelanggan?', to: '/panduan/kenapa-website-belum-menghasilkan-pelanggan' },
       { label: 'Panduan Landing Page vs Company Profile & Website Lama', to: '/panduan/perbedaan-landing-page-vs-company-profile' },
       { label: 'Bandingkan Semua Harga Paket', to: '/harga-pembuatan-website' },
-      { label: 'Jasa Website UMKM', to: '/jasa-website-umkm' },
       { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
     ],
     faqs: [
