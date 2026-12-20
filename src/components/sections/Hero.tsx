@@ -298,18 +298,18 @@ export function Hero() {
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-              Web by Aga · Beyond Websites. We Build Business Solutions.
+              Web by Aga · Slot Mingguan Terbatas
             </p>
             <h1
               id="hero-title"
               className="font-grotesk max-w-4xl text-balance text-[1.95rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[3rem] lg:text-[3.65rem]"
             >
-              Solusi website &amp; sistem digital sesuai{' '}
-              <span className="italic text-[#e7c37e]">kebutuhan bisnis Anda.</span>
+              Website &amp; sistem digital{' '}
+              <span className="italic text-[#e7c37e]">disesuaikan bisnis Anda.</span>
             </h1>
 
-            <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
-              Kami rapikan info usaha, katalog, hingga sistem web Anda agar klien cepat paham dan langsung chat WhatsApp. Paket mulai Rp200.000.
+            <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
+              Profil, katalog, hingga sistem web—rapi di 1 link, langsung chat WhatsApp. Mulai Rp200.000.
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
@@ -331,7 +331,7 @@ export function Hero() {
                   aria-hidden="true"
                   className="size-4"
                 />
-                Diskusikan Proyek
+                Konsultasi Slot Terbatas
               </WhatsAppLink>
             </div>
           </Container>

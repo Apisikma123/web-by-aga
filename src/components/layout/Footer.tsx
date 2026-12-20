@@ -83,6 +83,16 @@ export function Footer() {
             </li>
             <li>
               <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Instagram (@website_by_aga)
+              </a>
+            </li>
+            <li>
+              <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"

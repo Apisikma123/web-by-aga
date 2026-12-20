@@ -14,15 +14,15 @@ const comDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_COM');
 export const processSteps = [
   {
     title: '1. Discovery & Proposal',
-    text: 'Pahami model usaha dan kumpulkan materi awal, lalu terima struktur halaman, estimasi jadwal, serta rincian biaya jasa, domain & server tertulis sebelum kesepakatan DP 50% jasa.',
+    text: 'Kirim profil & materi usaha, lalu terima struktur halaman, jadwal, serta rincian investasi tertulis sebelum DP 50% jasa.',
   },
   {
     title: '2. Desain & Pengembangan',
-    text: `Bangun website responsif lintas HP hingga desktop dengan integrasi WhatsApp, lalu tinjau bersama memakai kuota revisi minor gratis (${revisionTerms.includedMinorRounds} putaran pada Website Mini, Profil Usaha & paket khusus; ${revisionTerms.digitalLengkapMinorRounds} putaran pada Paket Digital Lengkap).`,
+    text: `Bangun website responsif + tombol WhatsApp, lalu tinjau dengan ${revisionTerms.includedMinorRounds}x revisi minor gratis (${revisionTerms.digitalLengkapMinorRounds}x di Digital Lengkap).`,
   },
   {
     title: '3. Finalisasi & Launch',
-    text: `Pelunasan 50%, publikasi ke domain resmi usaha Anda, serah terima file/source code (plus cPanel pada paket server cPanel), dan garansi bug teknis ${paymentTerms.initialWarrantyDays} hari.`,
+    text: `Pelunasan 50%, domain resmi aktif, serah terima source code, dan garansi bug ${paymentTerms.initialWarrantyDays} hari.`,
   },
 ] as const;
 
@@ -30,16 +30,16 @@ export const terms = pricingPolicies;
 
 export const faqs = [
   {
-    q: 'Berapa biaya membuat website?',
-    a: `Paket siap online tahun ke-1 (Domain .my.id + pengaturan awal: ${formatRupiah(myIdDomain?.price ?? 40000)}, tahun ke-2 dst Perpanjangan domain + pengelolaan DNS: ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/tahun, Cloudflare Static Rp0): Pilihan Utama: Website Mini Rp200.000 (jasa pembuatan Rp99.000 [DP 50% jasa Rp49.500, sisa Rp49.500], Maps & QR Rp61.000 + .my.id Rp40.000 dibayar di awal = Rp150.500 awal; tanpa form booking/galeri), Profil Usaha Rp490.000 (jasa Rp450.000), Paket Digital Lengkap Rp700.000 (jasa Rp660.000); Solusi Khusus: Menu QR Rp290.000, Booking WA Lite Rp390.000 (jasa Rp350.000), Portofolio Rp490.000, Katalog & Kost/Rental Rp540.000; Custom Web Application mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)} dengan Server Pro cPanel.`,
+    q: 'Berapa investasi membuat website?',
+    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha & Portofolio Rp490.000, Katalog & Kost/Rental Rp540.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
   },
   {
     q: 'Apakah DP 50% dihitung dari total siap online?',
-    a: 'Tidak. DP 50% hanya dihitung dari harga jasa pembuatan website, bukan dari total siap online. Biaya domain, Server Pro cPanel, atau komponen awal seperti Pin Maps + QR pada paket Website Mini dibayar penuh di awal sebelum aktivasi.',
+    a: 'Tidak. DP 50% murni dari harga jasa. Domain, Server Pro cPanel, dan Maps/QR dibayar di awal sebelum aktivasi.',
   },
   {
-    q: 'Apakah biaya website dibayar sekali atau bulanan?',
-    a: 'Biaya jasa pembuatan website dibayar sekali saja (DP 50% jasa di awal dan pelunasan 50% sebelum website dipublikasikan). Tidak ada kewajiban langganan bulanan untuk jasa pembuatan.',
+    q: 'Apakah investasi website dibayar sekali atau bulanan?',
+    a: 'Jasa pembuatan dibayar 1x saja (DP 50% awal, 50% sebelum launch). Tidak ada langganan bulanan wajib.',
   },
   {
     q: 'Apakah tersedia contoh website?',
@@ -47,7 +47,7 @@ export const faqs = [
   },
   {
     q: 'Bagaimana jika saya sudah memiliki logo sendiri?',
-    a: 'Website akan memakai logo milik Anda, dan bantuan merapikan file logo sederhana menjadi PNG transparan diberikan gratis selama memungkinkan. Favicon dari logo pelanggan sudah termasuk di Paket Digital Lengkap. Tidak ada potongan harga jika pelanggan membawa logo sendiri karena Logo Simple (paket dasar) maupun Logo Profesional Rp200.000 -> Rp0 (Digital Lengkap) merupakan bonus gratis paket.',
+    a: 'Website akan memakai logo milik Anda, dan bantuan merapikan file logo sederhana menjadi PNG transparan diberikan gratis selama memungkinkan. Favicon dari logo pelanggan sudah termasuk di Paket Digital Lengkap. Tidak ada potongan harga jika pelanggan membawa logo sendiri karena Logo Simple (paket esensial) maupun Logo Profesional Rp200.000 -> Rp0 (Digital Lengkap) merupakan bonus gratis paket.',
   },
   {
     q: 'Apakah website dapat terhubung ke WhatsApp?',
@@ -55,11 +55,11 @@ export const faqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Ya. Total siap online tahun ke-1 sudah termasuk jasa + Domain .my.id + pengaturan awal: ${formatRupiah(myIdDomain?.price ?? 40000)} + Cloudflare Static (Rp0), sedangkan Custom Web Application memakai Server Pro cPanel terpisah (Rp400.000/thn). Tahun ke-2 dst: Perpanjangan domain + pengelolaan DNS: ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/tahun (renewal, bantuan DNS, pengingat masa aktif & konfigurasi dasar; hak milik domain penuh). Opsi .com (${formatRupiah(comDomain?.price ?? 250000)}/thn) tersedia di kalkulator.`,
+    a: `Ya. Total siap online tahun ke-1 sudah termasuk jasa + Domain .my.id + pengaturan awal: ${formatRupiah(myIdDomain?.price ?? 40000)} + Cloudflare Static (Rp0), sedangkan Custom Web Application memakai Server Pro cPanel terpisah (Rp400.000/thn). Tahun ke-2 dst: Perpanjangan domain + pengelolaan DNS: ${formatRupiah(myIdDomain?.renewalPrice ?? 60000)}/tahun (renewal, bantuan DNS, pengingat masa aktif & konfigurasi esensial; hak milik domain penuh). Opsi .com (${formatRupiah(comDomain?.price ?? 250000)}/thn) tersedia di kalkulator.`,
   },
   {
     q: 'Apakah saya bisa menggunakan domain sendiri?',
-    a: 'Bisa. Jika Anda sudah memiliki domain atau hosting aktif sendiri, Anda cukup membayar biaya jasa pembuatan website saja dan kami bantu arahkan pengaturannya.',
+    a: 'Bisa. Jika Anda sudah memiliki domain atau hosting aktif sendiri, Anda cukup berinvestasi pada jasa pembuatan website saja dan kami bantu arahkan pengaturannya.',
   },
   {
     q: 'Apakah website bisa dibuka melalui HP?',
@@ -90,7 +90,7 @@ export const faqs = [
 export const pricingFaqs = [
   {
     q: 'Berapa harga jasa Web by Aga dan apakah Web by Aga menyediakan website Rp200.000?',
-    a: 'Ya. Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini (terdiri dari jasa pembuatan Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Pembayaran jasa memakai skema DP 50% murni dari harga jasa (Rp49.500) ditambah biaya non-jasa di awal (Rp101.000), sehingga pembayaran awal Rp150.500 dan sisa Rp49.500 saat selesai. Untuk paket lebih lengkap tersedia Rp290.000 hingga Rp700.000, serta Custom Web Application mulai Rp1.940.000.',
+    a: 'Ya. Web by Aga menyediakan jasa pembuatan website UMKM dengan total investasi siap online tahun pertama mulai Rp200.000 untuk paket Website Mini (terdiri dari jasa pembuatan Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Pembayaran jasa memakai skema DP 50% murni dari harga jasa (Rp49.500) ditambah komponen non-jasa di awal (Rp101.000), sehingga pembayaran awal Rp150.500 dan sisa Rp49.500 saat selesai. Untuk paket lebih lengkap tersedia Rp290.000 hingga Rp700.000, serta Custom Web Application mulai Rp1.940.000.',
   },
   {
     q: 'Apa yang didapatkan dari website Rp200.000 (Website Mini) dan batasannya?',
@@ -106,14 +106,14 @@ export const pricingFaqs = [
   },
   {
     q: 'Apakah Web by Aga memiliki layanan custom web application?',
-    a: `Ada. Paket Custom Web Application memiliki biaya jasa mulai Rp1.500.000 (DP ${paymentTerms.downPaymentPercent}% dari kesepakatan jasa) dan wajib memakai Server Pro cPanel Rp400.000/tahun ditambah domain (misalnya .my.id Rp40.000), sehingga total tahun pertama mulai Rp1.940.000. Dikhususkan untuk sistem berdatabase, API backend, login panel admin, dan booking jadwal anti-nabrak.`,
+    a: `Ada. Paket Custom Web Application memiliki investasi jasa mulai Rp1.500.000 (DP ${paymentTerms.downPaymentPercent}% dari kesepakatan jasa) dan wajib memakai Server Pro cPanel Rp400.000/tahun ditambah domain (misalnya .my.id Rp40.000), sehingga total tahun pertama mulai Rp1.940.000. Dikhususkan untuk sistem berdatabase, API backend, login panel admin, dan booking jadwal anti-nabrak.`,
   },
   {
-    q: 'Apakah pembuatan website di Web by Aga ada biaya bulanan wajib atau perpanjangan?',
-    a: `Tidak ada biaya bulanan wajib untuk 8 paket statis karena menggunakan Cloudflare Static Rp0/bln. Biaya rutin tahun ke-2 adalah perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000/tahun (atau .com estimasi Rp280.000/tahun). Semua paket mencakup serah terima source code/file website setelah pelunasan dan garansi bug ${paymentTerms.initialWarrantyDays} hari. Add-on seperti SEO Advanced (Rp150.000) atau Website Care Lite (Rp100.000/bln) bersifat opsional.`,
+    q: 'Apakah pembuatan website di Web by Aga ada investasi bulanan wajib atau perpanjangan?',
+    a: `Tidak ada investasi bulanan wajib untuk 8 paket statis karena menggunakan Cloudflare Static Rp0/bln. Investasi rutin tahun ke-2 adalah perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000/tahun (atau .com estimasi Rp280.000/tahun). Semua paket mencakup serah terima source code/file website setelah pelunasan dan garansi bug ${paymentTerms.initialWarrantyDays} hari. Add-on seperti SEO Advanced (Rp150.000) atau Website Care Lite (Rp100.000/bln) bersifat opsional.`,
   },
   {
     q: 'Apa perbedaan Web by Aga dan portfolio Muhammad Aga Putra (porto-aga.vercel.app)?',
-    a: 'Web by Aga (web-by-aga.vercel.app) adalah layanan resmi jasa pembuatan website UMKM dan bisnis dengan paket transparan mulai Rp200.000 hingga Rp700.000 serta Custom Web Application mulai Rp1.940.000. Sedangkan porto-aga.vercel.app adalah portofolio personal founder Muhammad Aga Putra sebagai Software Engineer untuk kebutuhan karier dan kontrak engineering khusus, bukan daftar harga paket standar UMKM Web by Aga.',
+    a: 'Web by Aga (web-by-aga.vercel.app) adalah layanan resmi jasa pembuatan website UMKM dan bisnis dengan paket transparan mulai Rp200.000 hingga Rp700.000 serta Custom Web Application mulai Rp1.940.000. Sedangkan porto-aga.vercel.app adalah portofolio personal founder Muhammad Aga Putra sebagai Software Engineer untuk kebutuhan karier dan kontrak engineering khusus, bukan daftar harga paket disesuaikan UMKM Web by Aga.',
   },
 ] as const;

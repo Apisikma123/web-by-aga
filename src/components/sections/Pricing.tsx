@@ -67,7 +67,7 @@ const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
     'Bundling siap online Rp200.000: Jasa Rp99.000 (DP 50% Rp49.500, sisa Rp49.500) + Pin Maps & QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000.',
   PKG_PROFIL_USAHA:
-    'Pembanding inti (Business): Jasa Rp450.000 (DP 50% Rp225.000) + .my.id Rp40.000. Tepat bila hanya butuh 1 halaman profil dasar tanpa galeri & Maps/QR.',
+    'Pembanding inti (Business): Jasa Rp450.000 (DP 50% Rp225.000) + .my.id Rp40.000. Tepat bila hanya butuh 1 halaman profil esensial tanpa galeri & Maps/QR.',
   PKG_DIGITAL_LENGKAP:
     'Recommended Rp700.000: Tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor (total 4x vs 2x di Entry/Medium).',
 };
@@ -91,7 +91,7 @@ const quickPresets = [
     label: 'Anchor · Profil Usaha',
     priceTag: 'Rp490.000',
     sub: 'Jasa Profil Usaha Rp450.000 + .my.id & setup Rp40.000 + Cloudflare Rp0',
-    note: '1 halaman profil dasar · DP 50% jasa Rp225.000 (+ .my.id Rp40rb awal) · Thn 2+ Rp60.000/thn',
+    note: '1 halaman profil esensial · DP 50% jasa Rp225.000 (+ .my.id Rp40rb awal) · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -287,7 +287,7 @@ function PackageCard({
             '!min-h-10 min-w-0 flex-1 !px-3.5 !text-xs font-semibold sm:!px-4',
           )}
         >
-          Diskusikan Proyek
+          Konsultasi Slot Terbatas
         </WhatsAppLink>
         {demo && (
           <Link
@@ -454,15 +454,14 @@ export function Pricing() {
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-                3 Pilihan Utama &amp; Solusi Khusus
+                3 Pilihan Utama &amp; Solusi Disesuaikan · Kuota Mingguan Terbatas
               </p>
               <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Website usaha siap online mulai Rp200.000.
+                Investasi website usaha siap online mulai Rp200.000.
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Harga jasa 1x bayar + <strong>Domain .my.id + pengaturan awal: Rp40.000</strong> (tahun ke-2+{' '}
-                <strong>Rp60.000/tahun</strong> perpanjangan + pengelolaan DNS) &amp; Cloudflare Static{' '}
-                <strong>Rp0</strong>. Pilih dari 3 paket utama atau solusi khusus di bawah.
+                Investasi jasa 1x bayar + <strong>.my.id Rp40.000</strong> (Thn 2+ Rp60.000/thn) &amp; Cloudflare Static{' '}
+                <strong>Rp0</strong>.
               </p>
             </div>
 
@@ -542,7 +541,7 @@ export function Pricing() {
                   Paket spesialis sesuai jenis usaha (sudah termasuk .my.id Rp40.000 &amp; Cloudflare Rp0)
                 </h3>
               </div>
-              <span className="text-xs text-ink-muted">DP tetap 50% murni dari biaya jasa pembuatan</span>
+              <span className="text-xs text-ink-muted">DP tetap 50% murni dari investasi jasa pembuatan</span>
             </div>
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -660,10 +659,7 @@ export function Pricing() {
                 Bandingkan paket atau hitung estimasi tahun pertama.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                <strong>Entry Website Mini Rp200.000</strong> (.my.id + Pin Maps &amp; QR),{' '}
-                <strong>Business Profil Usaha Rp490.000</strong> (.my.id), hingga{' '}
-                <strong>Recommended Paket Digital Lengkap Rp700.000</strong> (.my.id). Semua transparan biaya jasa, DP
-                50% jasa, domain, server &amp; perpanjangan tahun ke-2.
+                Dari <strong>Website Mini Rp200.000</strong> hingga <strong>Digital Lengkap Rp700.000</strong>—DP 50% murni dari jasa.
               </p>
             </div>
 
@@ -674,7 +670,7 @@ export function Pricing() {
             >
               {(
                 [
-                  { id: 'calc', label: 'Hitung Biaya' },
+                  { id: 'calc', label: 'Hitung Investasi' },
                   { id: 'infra', label: 'Paket Domain & Hosting' },
                   { id: 'transparency', label: 'Aturan & Kepemilikan' },
                 ] as const
@@ -1002,7 +998,7 @@ export function Pricing() {
                   <div>
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{estimate.pkg.name}</h3>
-                      <span className="text-xs text-white/70">Ringkasan biaya</span>
+                      <span className="text-xs text-white/70">Ringkasan investasi</span>
                     </div>
 
                     <div className="mt-2.5 border-t border-white/15 pt-2.5">
@@ -1129,7 +1125,7 @@ export function Pricing() {
                         </span>
                       </div>
                       <p className="mt-1 text-[10px] leading-snug text-white/70">
-                        Termasuk pemrosesan perpanjangan, bantuan DNS, pengingat masa aktif &amp; konfigurasi dasar
+                        Termasuk pemrosesan perpanjangan, bantuan DNS, pengingat masa aktif &amp; konfigurasi esensial
                         (kepemilikan domain tetap atas nama usaha Anda).
                       </p>
                       {estimate.monthlyAddonTotal > 0 && (
@@ -1145,7 +1141,7 @@ export function Pricing() {
 
                   <div className="mt-3.5">
                     <WhatsAppLink message={waMessage} className={btn('lime', 'min-h-11 w-full text-xs font-bold')}>
-                      Diskusikan Proyek
+                      Konsultasi Slot Terbatas
                     </WhatsAppLink>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
                       DP 50% murni dari harga jasa; domain &amp; server dibayar penuh sebelum aktivasi. Termasuk{' '}
@@ -1170,7 +1166,7 @@ export function Pricing() {
                     <strong>Tahun 1 vs Perpanjangan Domain:</strong>{' '}
                     <strong className="text-forest">Domain .my.id + pengaturan awal: Rp40.000</strong>; tahun ke-2 dst{' '}
                     <strong className="text-forest">Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun</strong>{' '}
-                    (renewal, bantuan DNS, pengingat &amp; konfigurasi dasar). <strong className="text-forest">.com</strong>{' '}
+                    (renewal, bantuan DNS, pengingat &amp; konfigurasi esensial). <strong className="text-forest">.com</strong>{' '}
                     = <strong className="tabular-nums text-forest">Rp250.000</strong>/thn.
                   </div>
                   <div className="rounded-2xl border border-forest/20 bg-white px-4 py-2.5 text-xs text-ink shadow-xs">
@@ -1261,7 +1257,7 @@ export function Pricing() {
                 to="/harga-pembuatan-website"
                 className="inline-flex items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
               >
-                Lihat rincian lengkap 9 paket &amp; perbandingan biaya
+                Lihat rincian lengkap 9 paket &amp; perbandingan investasi
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -1273,7 +1269,7 @@ export function Pricing() {
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-paper p-3">
-                <p className="font-bold text-ink">2. Biaya Tahunan Jelas</p>
+                <p className="font-bold text-ink">2. Investasi Tahunan Jelas</p>
                 <p className="mt-1 text-ink-muted">
                   Perpanjangan .my.id + DNS mulai tahun ke-2 adalah Rp60.000/tahun; hosting Cloudflare Static Rp0.
                 </p>

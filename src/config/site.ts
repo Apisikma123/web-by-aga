@@ -6,6 +6,7 @@ export interface SiteConfig {
   /** Domain produksi tanpa slash akhir (diisi lewat env VITE_SITE_URL saat deploy). */
   readonly siteUrl: string;
   readonly portfolioUrl: string;
+  readonly instagramUrl: string;
   readonly whatsappConfigured: boolean;
 }
 
@@ -27,6 +28,7 @@ export const siteConfig: SiteConfig = {
   brandMessage: 'Website yang dirancang untuk menunjukkan kualitas bisnis Anda.',
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') ?? '',
   portfolioUrl: 'https://porto-aga.vercel.app/',
+  instagramUrl: 'https://www.instagram.com/website_by_aga/',
   whatsappConfigured: WA_OBF.length > 0 || Boolean(import.meta.env.VITE_WHATSAPP_NUMBER),
 };
 

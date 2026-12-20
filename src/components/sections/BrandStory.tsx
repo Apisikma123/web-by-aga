@@ -7,18 +7,18 @@ import { WhatsAppLink } from '../ui/WhatsAppLink';
 const pillars = [
   {
     icon: Compass,
-    title: 'Info Usaha Rapi dalam 1 Link',
-    text: 'Layanan, harga, dan portofolio tersusun jelas sebelum calon klien chat.',
+    title: 'Info Usaha Rapi di 1 Link',
+    text: 'Layanan, harga, & portofolio jelas sebelum klien chat.',
   },
   {
     icon: ShieldCheck,
-    title: 'Dikerjakan Langsung Tanpa Perantara',
-    text: `Ditangani langsung oleh ${siteConfig.owner} dari konsultasi hingga serah terima.`,
+    title: 'Langsung Tanpa Perantara',
+    text: `Ditangani ${siteConfig.owner} dari konsep hingga online.`,
   },
   {
     icon: Award,
-    title: 'Milik Anda, Jasa 1x Bayar',
-    text: 'Domain atas nama usaha Anda, source code diserahkan, tanpa langganan bulanan wajib.',
+    title: 'Milik Anda, Investasi 1x',
+    text: 'Domain milik usaha Anda & source code diserahkan penuh.',
   },
 ] as const;
 
@@ -32,16 +32,16 @@ export function BrandStory() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-              Beyond Websites · Business Problem Solver
+              Beyond Websites · Solusi Bisnis
             </p>
             <h2
               id="story-title"
               className="font-display mt-3 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl"
             >
-              Bukan sekadar bikin website, kami bereskan cara bisnis Anda dijelaskan.
+              Bereskan cara bisnis Anda dijelaskan.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Dikelola langsung oleh{' '}
+              Dikelola{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
@@ -50,10 +50,7 @@ export function BrandStory() {
               >
                 {siteConfig.owner}
               </a>
-              . Dimulai dari memetakan kendala usaha: layanan yang tersebar, pembeli B2B ragu, sampai katalog yang masih manual di chat.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Melayani bisnis dan UMKM di seluruh Indonesia secara online. Jasa 1x bayar mulai Rp200.000 (Website Mini) sampai aplikasi custom, tanpa biaya bulanan wajib.
+              . Melayani UMKM &amp; perusahaan se-Indonesia—investasi 1x bayar mulai Rp200.000, tanpa langganan bulanan wajib.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -61,7 +58,7 @@ export function BrandStory() {
                 message={waMessages.general}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e7c37e] px-6 text-xs font-bold text-[#06181e] transition-base hover:bg-white sm:text-sm"
               >
-                Diskusikan Proyek
+                Konsultasi Slot Terbatas
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </WhatsAppLink>
               <Link

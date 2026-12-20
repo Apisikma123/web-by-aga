@@ -74,30 +74,30 @@ const targetIndustries = [
 const websiteSolutions = [
   {
     name: 'Website Profil Perusahaan',
-    problem: 'Kendala kredibilitas PT/CV & portofolio vendor.',
-    desc: 'Halaman resmi berisi profil usaha, layanan utama, dokumentasi proyek, lokasi, dan kontak WhatsApp/email bisnis.',
-    pkgHint: 'BUSINESS · Profil Usaha (Jasa Rp450.000 / Thn-1 Rp490.000)',
+    problem: 'Kredibilitas PT/CV & portofolio vendor.',
+    desc: 'Profil resmi, layanan utama, dokumentasi proyek, dan kontak WA bisnis.',
+    pkgHint: 'BUSINESS · Profil Usaha (Rp490.000 Thn-1)',
     to: '/jasa-website-company-profile',
   },
   {
     name: 'Website Jasa / Landing Page',
-    problem: 'Kendala admin menjawab pertanyaan dasar berulang kali.',
-    desc: 'Fokus menjelaskan penawaran, alur perbaikan website lama, dan tombol konsultasi langsung ke WhatsApp.',
-    pkgHint: 'ENTRY · Website Mini (Rp200.000) / RECOMMENDED · Digital Lengkap (Rp700.000)',
+    problem: 'Admin lelah jawab pertanyaan berulang.',
+    desc: 'Penawaran ringkas, layanan esensial, dan tombol chat WA langsung.',
+    pkgHint: 'ENTRY · Mini (Rp200.000) / Digital Lengkap (Rp700.000)',
     to: '/jasa-landing-page',
   },
   {
     name: 'Website Portofolio Proyek',
-    problem: 'Kendala hasil proyek tercecer di chat atau media sosial.',
-    desc: 'Galeri proyek terdokumentasi rapi untuk kontraktor, interior studio, foto/video, dan vendor event.',
-    pkgHint: 'BUSINESS · Website Portofolio (Jasa Rp450.000 / Thn-1 Rp490.000)',
+    problem: 'Hasil proyek tercecer di chat atau IG.',
+    desc: 'Galeri proyek rapi untuk kontraktor, interior, foto/video, dan EO.',
+    pkgHint: 'BUSINESS · Website Portofolio (Rp490.000 Thn-1)',
     to: '/jasa-website-company-profile',
   },
   {
     name: 'Website Katalog Produk',
-    problem: 'Kendala puluhan SKU & spesifikasi masih dikirim via PDF berat.',
-    desc: 'Etalase berfilter kategori dilengkapi spesifikasi teknis SKU dan tombol permintaan harga (RFQ) melalui WhatsApp.',
-    pkgHint: 'BUSINESS · Katalog Produk (Jasa Rp500.000 / Thn-1 Rp540.000)',
+    problem: 'Kirim katalog masih pakai PDF berat.',
+    desc: 'Etalase kategori, spek SKU, dan tombol permintaan harga (RFQ) ke WA.',
+    pkgHint: 'BUSINESS · Katalog Produk (Rp540.000 Thn-1)',
     to: '/jasa-website-katalog-produk',
   },
   {
@@ -180,7 +180,7 @@ export function BusinessSolutions() {
                 Jenis Website yang Dapat Dibuat
               </h3>
               <p className="mt-1 text-xs text-ink-muted sm:text-sm">
-                Pilih format yang tepat untuk usaha Anda; kebutuhan di luar paket dasar dapat dibahas terpisah.
+                Pilih format yang tepat untuk usaha Anda; kebutuhan di luar paket esensial dapat dibahas terpisah.
               </p>
             </div>
             <Link

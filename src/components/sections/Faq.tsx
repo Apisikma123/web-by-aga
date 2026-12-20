@@ -31,8 +31,7 @@ export function Faq() {
               Pertanyaan yang sering ditanyakan.
             </h2>
             <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-              Jawaban langsung soal biaya, DP jasa vs total siap online, domain, kebijakan logo, revisi minor gratis
-              (2x standar, 4x Digital Lengkap), dan serah terima source code.
+              Ringkas soal investasi, DP 50% jasa, domain, revisi gratis, dan serah terima source code.
             </p>
           </div>
 
@@ -46,7 +45,7 @@ export function Faq() {
                 mobileGroup === 'biaya' ? 'text-forest' : 'text-ink-muted'
               }`}
             >
-              Biaya & Domain ({leftFaqs.length})
+              Investasi & Domain ({leftFaqs.length})
               {mobileGroup === 'biaya' && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-forest" />}
             </button>
             <button

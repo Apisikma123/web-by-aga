@@ -107,11 +107,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     summary:
       'Total siap online Rp490.000: jasa Rp450.000 (DP 50% jasa Rp225.000) + domain .my.id & pengaturan awal Rp40.000.',
     benefit:
-      'Website profil perusahaan satu halaman dengan konten lebih lengkap mencakup info perusahaan, keunggulan, layanan dasar, kontak, WhatsApp, dan 2x revisi minor.',
+      'Website profil perusahaan satu halaman dengan konten lebih lengkap mencakup info perusahaan, keunggulan, layanan esensial, kontak, WhatsApp, dan 2x revisi minor.',
     scope: [
       'Website profil perusahaan satu halaman konten lengkap',
       'Informasi perusahaan, deskripsi usaha & keunggulan',
-      'Daftar layanan dasar (maks. 6 poin), informasi kontak & tombol WhatsApp',
+      'Daftar layanan esensial (maks. 6 poin), informasi kontak & tombol WhatsApp',
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
@@ -267,7 +267,7 @@ export const pricingPackages: readonly PricingPackage[] = [
 ];
 
 export const domainHostingOptions = {
-  note: 'DP 50% merupakan DP dari harga jasa pembuatan website, bukan 50% dari total siap online. Biaya domain dan hosting berbayar dibayar penuh di awal sebelum aktivasi. Tarif perpanjangan tahun ke-2 mengikuti harga layanan yang berlaku.',
+  note: 'DP 50% merupakan DP dari harga jasa pembuatan website, bukan 50% dari total siap online. Investasi domain dan hosting berbayar dibayar penuh di awal sebelum aktivasi. Tarif perpanjangan tahun ke-2 mengikuti harga layanan yang berlaku.',
   domains: [
     {
       id: 'DOM_MY_ID',
@@ -277,7 +277,7 @@ export const domainHostingOptions = {
       billing: 'per tahun',
       badge: 'Pengaturan Awal Thn Ke-1',
       description:
-        'Domain .my.id + pengaturan awal tahun pertama: Rp40.000. Mulai tahun kedua: Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun (pemrosesan renewal, bantuan DNS, pengingat masa aktif & konfigurasi dasar; hak milik domain penuh milik klien).',
+        'Domain .my.id + pengaturan awal tahun pertama: Rp40.000. Mulai tahun kedua: Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun (pemrosesan renewal, bantuan DNS, pengingat masa aktif & konfigurasi esensial; hak milik domain penuh milik klien).',
     },
     {
       id: 'DOM_COM',
@@ -336,7 +336,7 @@ export const domainHostingOptions = {
       bundleDiscount: 30000,
       supportsBackend: false,
       description:
-        'Kapasitas 1 GB dengan akses cPanel, SSL HTTPS, dan akun email domain dasar sesuai kuota penyedia server. Cocok untuk website profil atau katalog statis.',
+        'Kapasitas 1 GB dengan akses cPanel, SSL HTTPS, dan akun email domain esensial sesuai kuota penyedia server. Cocok untuk website profil atau katalog statis.',
     },
     {
       id: 'HOST_MEDIUM',
@@ -415,7 +415,7 @@ export const costComparisonRows = [
 ] as const;
 
 export const logoPolicyDetails = [
-  'Logo Simple gratis untuk paket dasar; khusus Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (nilai Rp200.000 menjadi Rp0).',
+  'Logo Simple gratis untuk paket esensial; khusus Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (nilai Rp200.000 menjadi Rp0).',
   'Jika pelanggan sudah mempunyai logo, website akan menggunakan logo milik pelanggan.',
   'Bantuan merapikan file logo sederhana menjadi PNG transparan diberikan gratis selama memungkinkan.',
   'Pembuatan Favicon dari logo pelanggan sudah termasuk pada Paket Digital Lengkap.',
@@ -429,11 +429,11 @@ export const transparencyDetails = [
   },
   {
     title: 'DP 50% jasa vs total siap online',
-    text: 'DP 50% dihitung dari harga jasa pembuatan website saja (bukan 50% dari total siap online). Biaya domain, Server Pro/cPanel, atau add-on awal yang sudah termasuk bundling dibayar penuh di awal sebelum aktivasi.',
+    text: 'DP 50% dihitung dari harga jasa pembuatan website saja (bukan 50% dari total siap online). Investasi domain, Server Pro/cPanel, atau add-on awal yang sudah termasuk bundling dibayar penuh di awal sebelum aktivasi.',
   },
   {
     title: 'Domain tahun kedua & DNS',
-    text: 'Perpanjangan domain .my.id dan pengelolaan DNS mulai tahun kedua adalah Rp60.000/tahun (pemrosesan renewal, bantuan DNS, pengingat masa aktif & konfigurasi dasar). Kepemilikan domain tetap atas nama usaha Anda.',
+    text: 'Perpanjangan domain .my.id dan pengelolaan DNS mulai tahun kedua adalah Rp60.000/tahun (pemrosesan renewal, bantuan DNS, pengingat masa aktif & konfigurasi esensial). Kepemilikan domain tetap atas nama usaha Anda.',
   },
   {
     title: 'Server terpisah & anti-duplikasi',
@@ -480,7 +480,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     price: 30000,
     billing: 'per putaran',
     description:
-      'Tambahan revisi minor di luar kuota gratis paket (2x standar; 4x di Paket Digital Lengkap), maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran.',
+      'Tambahan revisi minor di luar kuota gratis paket (2x disesuaikan; 4x di Paket Digital Lengkap), maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran.',
     note: 'Dihitung per 1 putaran perubahan ringan; tidak termasuk tambah halaman, rombak tata letak, atau penambahan fitur baru.',
   },
   {
@@ -605,7 +605,7 @@ export const pricingPolicies = [
   'Konsultasi awal gratis melalui WhatsApp untuk menentukan paket yang tepat sebelum kesepakatan tertulis.',
   'DP 50% berlaku dari harga jasa pembuatan website saja (bukan 50% dari total siap online), setelah kebutuhan, ruang lingkup, harga & jadwal disepakati tertulis.',
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
-  'Logo Simple gratis untuk paket dasar & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
+  'Logo Simple gratis untuk paket esensial & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
   'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Revisi Minor Ekstra: Rp30.000 per putaran.',
   'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
   'Untuk klien dengan 2–3 anak usaha/cabang: dapat memakai 1 website grup + add-on Halaman Cabang/Anak Usaha (Rp250.000 per divisi tambahan), atau membuat website terpisah sesuai paket tiap usaha (subdomain di 1 domain utama gratis konfigurasi DNS di Cloudflare).',

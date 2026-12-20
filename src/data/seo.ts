@@ -7,6 +7,7 @@ import { getServicePageByPath, servicePages } from './servicePages';
 
 export const DEFAULT_SITE_URL = 'https://web-by-aga.vercel.app';
 export const PORTFOLIO_URL = 'https://porto-aga.vercel.app/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/website_by_aga/';
 export const BRAND_NAME = 'Web by Aga';
 export const FOUNDER_NAME = 'Muhammad Aga Putra';
 export const OG_IMAGE_PATH = '/images/og-cover.jpg?v=3';
@@ -172,6 +173,7 @@ function makeOrganizationEntity(origin: string) {
     name: BRAND_NAME,
     alternateName: 'Web by Aga Indonesia',
     url: `${origin}/`,
+    sameAs: [INSTAGRAM_URL],
     logo: {
       '@type': 'ImageObject',
       url: `${origin}/web-by-aga-icon.png`,
