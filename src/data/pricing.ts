@@ -580,6 +580,50 @@ export const pricingAddons: readonly PricingAddon[] = [
     note: 'Tidak termasuk saldo iklan dan materi iklan disediakan klien. Tidak menjanjikan hasil leads atau penjualan tertentu.',
   },
   {
+    id: 'ADD_VIDEO_STORY_1',
+    name: 'Video Animasi Storytelling (1 Video)',
+    category: 'marketing',
+    price: 25000,
+    billing: 'sekali bayar',
+    badge: 'Reels / TikTok / FB',
+    description:
+      '1 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook pembuka, dan CTA.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+  },
+  {
+    id: 'ADD_VIDEO_STORY_3',
+    name: 'Video Animasi Storytelling (3 Video)',
+    category: 'marketing',
+    price: 70000,
+    billing: 'sekali bayar',
+    badge: 'Hemat Rp5rb',
+    description:
+      'Paket 3 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook, dan CTA.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+  },
+  {
+    id: 'ADD_VIDEO_STORY_5',
+    name: 'Video Animasi Storytelling (5 Video)',
+    category: 'marketing',
+    price: 120000,
+    billing: 'sekali bayar',
+    badge: 'Hemat Rp5rb',
+    description:
+      'Paket 5 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook, dan CTA.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+  },
+  {
+    id: 'ADD_VIDEO_STORY_10',
+    name: 'Video Animasi Storytelling (10 Video)',
+    category: 'marketing',
+    price: 200000,
+    billing: 'sekali bayar',
+    badge: 'Hemat Rp50rb',
+    description:
+      'Paket 10 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook, dan CTA.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+  },
+  {
     id: 'ADD_SERVER_CARE',
     name: 'Website Care Lite',
     category: 'care',
