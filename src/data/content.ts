@@ -14,7 +14,7 @@ const comDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_COM');
 export const processSteps = [
   {
     title: '1. Discovery & Proposal',
-    text: 'Kirim profil & materi usaha, lalu terima struktur halaman, jadwal, serta rincian investasi tertulis sebelum DP 50% jasa.',
+    text: 'Kirim profil & materi usaha, lalu terima struktur halaman, jadwal, serta rincian investasi tertulis sebelum DP 50%.',
   },
   {
     title: '2. Desain & Pengembangan',
@@ -31,11 +31,11 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa investasi membuat website?',
-    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha & Portofolio Rp490.000, Katalog & Kost/Rental Rp540.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
+    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha, Portofolio, Katalog & Kost/Rental Rp490.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
   },
   {
-    q: 'Apakah DP 50% dihitung dari total siap online?',
-    a: 'Tidak. DP 50% murni dari harga jasa. Domain, Server Pro cPanel, dan Maps/QR dibayar di awal sebelum aktivasi.',
+    q: 'Bagaimana skema pembayaran DP 50% / pelunasan 50%?',
+    a: 'Pembayaran dibagi 50/50 dari total investasi tahun pertama: DP 50% dibayar di awal sebelum pengerjaan dimulai (contoh Website Mini Rp200.000 -> DP awal Rp100.000), dan pelunasan 50% sisanya (Rp100.000) dibayar setelah website selesai sebelum live.',
   },
   {
     q: 'Apakah investasi website dibayar sekali atau bulanan?',
@@ -71,7 +71,7 @@ export const faqs = [
   },
   {
     q: 'Berapa lama pengerjaan website?',
-    a: 'Waktu pengerjaan disepakati tertulis di awal sebelum pembayaran DP 50% jasa, menyesuaikan paket yang dipilih serta kelengkapan materi dari Anda (profil singkat, daftar layanan atau produk, dan foto).',
+    a: 'Waktu pengerjaan disepakati tertulis di awal sebelum pembayaran DP 50%, menyesuaikan paket yang dipilih serta kelengkapan materi dari Anda (profil singkat, daftar layanan atau produk, dan foto).',
   },
   {
     q: 'Berapa kali revisi gratis dan bagaimana jika error?',
@@ -79,7 +79,7 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa meminta fitur tambahan?',
-    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp200.000), Halaman Cabang / Anak Usaha (Rp250.000/divisi), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (Rp100.000/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
+    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp100.000), Halaman Cabang / Anak Usaha (Rp250.000/divisi), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (Rp100.000/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
   },
   {
     q: 'Bagaimana jika saya punya 2 atau 3 anak usaha sekaligus?',
@@ -90,7 +90,7 @@ export const faqs = [
 export const pricingFaqs = [
   {
     q: 'Berapa harga jasa Web by Aga dan apakah Web by Aga menyediakan website Rp200.000?',
-    a: 'Ya. Web by Aga menyediakan jasa pembuatan website UMKM dengan total investasi siap online tahun pertama mulai Rp200.000 untuk paket Website Mini (terdiri dari jasa pembuatan Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Pembayaran jasa memakai skema DP 50% murni dari harga jasa (Rp49.500) ditambah komponen non-jasa di awal (Rp101.000), sehingga pembayaran awal Rp150.500 dan sisa Rp49.500 saat selesai. Untuk paket lebih lengkap tersedia Rp290.000 hingga Rp700.000, serta Custom Web Application mulai Rp1.940.000.',
+    a: 'Ya. Web by Aga menyediakan jasa pembuatan website UMKM dengan total investasi siap online tahun pertama mulai Rp200.000 untuk paket Website Mini (terdiri dari jasa pembuatan Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Pembayaran memakai skema 50/50 (DP 50% di awal Rp100.000 dan pelunasan 50% Rp100.000 setelah selesai sebelum live). Untuk paket lebih lengkap tersedia Rp290.000 hingga Rp700.000, serta Custom Web Application mulai Rp1.940.000.',
   },
   {
     q: 'Apa yang didapatkan dari website Rp200.000 (Website Mini) dan batasannya?',
@@ -98,15 +98,15 @@ export const pricingFaqs = [
   },
   {
     q: 'Berapa harga website company profile Web by Aga?',
-    a: 'Tersedia dua pilihan company profile untuk CV, PT, kontraktor, dan perusahaan jasa: paket Profil Usaha Rp490.000 total siap online tahun pertama (jasa Rp450.000, DP 50% Rp225.000, .my.id Rp40.000) untuk 1 halaman profil formal maks. 6 layanan; atau Paket Digital Lengkap Rp700.000 (jasa Rp660.000, DP 50% Rp330.000, .my.id Rp40.000) dengan struktur multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), dan 4x revisi minor. Ada pula Website Portofolio Rp490.000 untuk galeri maks. 12 proyek.',
+    a: 'Tersedia dua pilihan company profile untuk CV, PT, kontraktor, dan perusahaan jasa: paket Profil Usaha Rp490.000 total siap online tahun pertama (skema 50/50: DP Rp245.000, pelunasan Rp245.000) untuk 1 halaman profil formal maks. 6 layanan; atau Paket Digital Lengkap Rp700.000 (skema 50/50: DP Rp350.000, pelunasan Rp350.000) dengan struktur multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), dan 4x revisi minor. Ada pula Website Portofolio Rp490.000 untuk galeri maks. 12 proyek.',
   },
   {
     q: 'Berapa harga website katalog produk di Web by Aga?',
-    a: 'Paket Katalog Produk total Rp540.000 siap online tahun pertama (jasa Rp500.000 dengan DP 50% Rp250.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp540.000).',
+    a: 'Paket Katalog Produk total Rp490.000 siap online tahun pertama (jasa Rp450.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, skema 50/50: DP Rp245.000, lunas Rp245.000). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp490.000).',
   },
   {
     q: 'Apakah Web by Aga memiliki layanan custom web application?',
-    a: `Ada. Paket Custom Web Application memiliki investasi jasa mulai Rp1.500.000 (DP ${paymentTerms.downPaymentPercent}% dari kesepakatan jasa) dan wajib memakai Server Pro cPanel Rp400.000/tahun ditambah domain (misalnya .my.id Rp40.000), sehingga total tahun pertama mulai Rp1.940.000. Dikhususkan untuk sistem berdatabase, API backend, login panel admin, dan booking jadwal anti-nabrak.`,
+    a: `Ada. Paket Custom Web Application memiliki investasi jasa mulai Rp1.500.000 dan wajib memakai Server Pro cPanel Rp400.000/tahun ditambah domain (misalnya .my.id Rp40.000), sehingga total tahun pertama mulai Rp1.940.000 (skema DP ${paymentTerms.downPaymentPercent}% awal & ${paymentTerms.finalPaymentPercent}% pelunasan). Dikhususkan untuk sistem berdatabase, API backend, login panel admin, dan booking jadwal anti-nabrak.`,
   },
   {
     q: 'Apakah pembuatan website di Web by Aga ada investasi bulanan wajib atau perpanjangan?',

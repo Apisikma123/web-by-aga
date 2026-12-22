@@ -7,7 +7,7 @@ import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { siteConfig } from '../config/site';
 import { portfolioItems, realProjects } from '../data/portfolio';
-import { downPaymentLabel, formatRupiah, priceLabel, pricingPackages } from '../data/pricing';
+import { formatRupiah, priceLabel, pricingPackages } from '../data/pricing';
 import { getRouteSeo } from '../data/seo';
 import { getServicePageByPath } from '../data/servicePages';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
@@ -125,9 +125,10 @@ export default function ServiceLandingPage() {
                       </p>
                     </div>
                     <p className="mt-1 text-[11px] text-ink-muted">
-                      Jasa {priceLabel(pkg)} (DP 50% jasa: {downPaymentLabel(pkg)}) + .my.id{' '}
+                      Skema 50/50: DP awal {pkg.startingFrom ? '50%' : formatRupiah(bundle.initialUpfrontTotal)} + Lunas{' '}
+                      {pkg.startingFrom ? '50%' : formatRupiah(bundle.finalPaymentAmount)} (Jasa {priceLabel(pkg)} + .my.id{' '}
                       {formatRupiah(bundle.domainFirstYear)}
-                      {bundle.hostingFirstYear > 0 ? ` + Server ${formatRupiah(bundle.hostingFirstYear)}` : ''}
+                      {bundle.hostingFirstYear > 0 ? ` + Server ${formatRupiah(bundle.hostingFirstYear)}` : ''})
                     </p>
                     <p className="mt-2.5 text-xs leading-relaxed text-ink">{pkg.benefit}</p>
                     <ul className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs text-ink">
@@ -159,9 +160,9 @@ export default function ServiceLandingPage() {
             </h2>
             <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <p className="font-bold text-forest">Jasa Sekali Bayar (DP 50%)</p>
+                <p className="font-bold text-forest">Pembayaran 2 Tahap (50/50)</p>
                 <p className="mt-1 text-ink-muted">
-                  DP 50% murni dari harga jasa setelah lingkup disepakati tertulis; pelunasan 50% sebelum publikasi.
+                  DP 50% di awal setelah lingkup disepakati tertulis; pelunasan 50% setelah website selesai sebelum publikasi.
                 </p>
               </div>
               <div>

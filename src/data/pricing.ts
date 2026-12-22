@@ -83,7 +83,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     targetNiche:
       'Website pertama untuk teknisi, tukang panggilan, cleaning, servis AC, listrik, CCTV, pompa air, dan UMKM sederhana',
     summary:
-      'Total siap online Rp200.000: jasa Rp99.000 (DP 50% jasa Rp49.500) + Pin Maps & QR Rp61.000 + domain .my.id thn-1 Rp40.000.',
+      'Total siap online Rp200.000 (jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id thn-1 Rp40.000) — DP 50% awal Rp100.000, pelunasan Rp100.000.',
     benefit:
       'Website 1 halaman super ringkas: profil usaha singkat, maks. 5 layanan utama (teks), tombol chat langsung WhatsApp, Pin Google Maps + QR Code, Logo Simple gratis, dan 2x revisi minor.',
     scope: [
@@ -105,7 +105,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     targetNiche:
       'CV, PT, kontraktor, perusahaan jasa, bengkel las, dan bisnis yang ingin memiliki profil usaha online lebih profesional',
     summary:
-      'Total siap online Rp490.000: jasa Rp450.000 (DP 50% jasa Rp225.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
     benefit:
       'Website profil perusahaan satu halaman dengan konten lebih lengkap mencakup info perusahaan, keunggulan, layanan esensial, kontak, WhatsApp, dan 2x revisi minor.',
     scope: [
@@ -126,7 +126,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     group: 'start',
     targetNiche: 'Kontraktor, bengkel las, jasa renovasi, fotografer, dan jasa kreatif',
     summary:
-      'Total siap online Rp490.000: jasa Rp450.000 (DP 50% jasa Rp225.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
     benefit:
       'Menampilkan galeri proyek per kategori, rincian paket atau layanan, alur kerja, FAQ, dan tombol WhatsApp.',
     scope: [
@@ -143,11 +143,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Katalog Produk',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 500000,
+    price: 450000,
     group: 'sell',
     targetNiche: 'Supplier, distributor, packaging, kardus custom, konveksi, dan toko B2B',
     summary:
-      'Total siap online Rp540.000: jasa Rp500.000 (DP 50% jasa Rp250.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
     benefit:
       'Etalase produk lengkap dengan pencarian produk, filter kategori, serta tombol WhatsApp dengan pesan otomatis berisi nama barang.',
     scope: [
@@ -164,11 +164,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Kost & Rental',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 500000,
+    price: 450000,
     group: 'sell',
     targetNiche: 'Rental scaffolding, alat berat, molen, genset, armada, dan usaha kost',
     summary:
-      'Total siap online Rp540.000: jasa Rp500.000 (DP 50% jasa Rp250.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
     benefit:
       'Menyajikan daftar unit, alat, armada, atau kamar lengkap dengan spesifikasi, tarif, syarat sewa, dan tombol WhatsApp untuk pengecekan unit.',
     scope: [
@@ -190,7 +190,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     targetNiche:
       'Perusahaan, kontraktor, supplier, distributor, dan bisnis yang membutuhkan presentasi online lebih lengkap',
     summary:
-      'Total siap online Rp700.000: jasa Rp660.000 (DP 50% jasa Rp330.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp700.000 (jasa Rp660.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp350.000, lunas Rp350.000.',
     benefit:
       'Selisih Rp210.000 dari Profil Usaha (Rp490.000) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp200.000 jadi Rp0) & 4x revisi minor (total 4x vs 2x).',
     scope: [
@@ -211,7 +211,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     group: 'sell',
     targetNiche: 'Restoran, kafe, warung, dan bisnis kuliner',
     summary:
-      'Total siap online Rp290.000: jasa Rp250.000 (DP 50% jasa Rp125.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp290.000 (jasa Rp250.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp145.000, lunas Rp145.000.',
     benefit:
       'Menu digital dengan foto, pengelompokan kategori menu, QR meja siap cetak, dan pemesanan menuju WhatsApp kasir.',
     scope: [
@@ -231,7 +231,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     group: 'sell',
     targetNiche: 'Cleaning service, teknisi, servis panggilan, klinik, & usaha jasa berbasis jadwal',
     summary:
-      'Total siap online Rp390.000: jasa Rp350.000 (DP 50% jasa Rp175.000) + domain .my.id & pengaturan awal Rp40.000.',
+      'Total siap online Rp390.000 (jasa Rp350.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp195.000, lunas Rp195.000.',
     benefit:
       '1 halaman fokus jasa (maks. 8 layanan) dengan form pilih layanan, tanggal & jam, validasi input, dan format rekap booking otomatis ke WhatsApp admin.',
     scope: [
@@ -253,7 +253,7 @@ export const pricingPackages: readonly PricingPackage[] = [
     requiresBackend: true,
     targetNiche: 'Operasional internal, pencatatan order, inventaris, atau alur kerja khusus',
     summary:
-      'Total tahun pertama mulai Rp1.940.000: jasa mulai Rp1.500.000 (DP jasa 50%) + domain .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn.',
+      'Total tahun pertama mulai Rp1.940.000 (jasa mulai Rp1.500.000 + domain .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn), skema DP 50% awal & pelunasan 50% sebelum live.',
     benefit:
       'Sistem aplikasi web dengan database aktif, API backend, dan panel admin yang dikembangkan sesuai alur operasional usaha Anda.',
     scope: [
@@ -267,7 +267,7 @@ export const pricingPackages: readonly PricingPackage[] = [
 ];
 
 export const domainHostingOptions = {
-  note: 'DP 50% merupakan DP dari harga jasa pembuatan website, bukan 50% dari total siap online. Investasi domain dan hosting berbayar dibayar penuh di awal sebelum aktivasi. Tarif perpanjangan tahun ke-2 mengikuti harga layanan yang berlaku.',
+  note: 'Pembayaran menggunakan skema 50/50 dari total proyek tahun pertama (DP 50% di awal sebelum pengerjaan, pelunasan 50% setelah website selesai sebelum live). Tarif perpanjangan tahun ke-2 mengikuti harga layanan yang berlaku.',
   domains: [
     {
       id: 'DOM_MY_ID',
@@ -378,7 +378,7 @@ export const domainHostingOptions = {
       price: 200000,
       billing: 'per tahun',
       description:
-        'Jasa Website Mini Rp99.000 (DP 50% jasa Rp49.500, sisa Rp49.500) + Pin Maps + QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (Rp150.500 dibayar di awal).',
+        'Jasa Website Mini Rp99.000 + Pin Maps + QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp100.000 awal, lunas Rp100.000 sebelum live).',
     },
     {
       id: 'BND_LENGKAP_MYID',
@@ -386,7 +386,7 @@ export const domainHostingOptions = {
       price: 700000,
       billing: 'per tahun',
       description:
-        'Jasa Paket Digital Lengkap Rp660.000 (DP 50% jasa Rp330.000) + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0. Sudah termasuk multi-bagian, galeri proyek, Maps & QR, Favicon, OG & 4x revisi.',
+        'Jasa Paket Digital Lengkap Rp660.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp350.000 awal, lunas Rp350.000). Multi-bagian, galeri proyek, Maps & QR, Favicon, OG & 4x revisi.',
     },
     {
       id: 'BND_COM_MAX',
@@ -401,7 +401,7 @@ export const domainHostingOptions = {
 } as const;
 
 export const costComparisonRows = [
-  { component: 'Jasa pembuatan website', payment: 'Sekali bayar (DP 50% dari harga jasa, sisa 50% sebelum live)' },
+  { component: 'Total paket siap online (thn ke-1)', payment: 'Sekali bayar skema 50/50 (DP 50% di awal, pelunasan 50% sebelum live)' },
   {
     component: 'Domain .my.id + pengaturan awal',
     payment: 'Tahun ke-1 Rp40.000; perpanjangan + pengelolaan DNS tahun ke-2+ Rp60.000/tahun',
@@ -428,8 +428,8 @@ export const transparencyDetails = [
     text: 'Cloudflare Static Rp0, Domain .my.id + pengaturan awal tahun pertama Rp40.000, garansi bug teknis 14 hari, dan serah terima source code setelah pelunasan 100%.',
   },
   {
-    title: 'DP 50% jasa vs total siap online',
-    text: 'DP 50% dihitung dari harga jasa pembuatan website saja (bukan 50% dari total siap online). Investasi domain, Server Pro/cPanel, atau add-on awal yang sudah termasuk bundling dibayar penuh di awal sebelum aktivasi.',
+    title: 'Skema bayar 50% awal, 50% lunas',
+    text: 'Pembayaran dibagi dua tahap yang ringkas: DP 50% dari total paket tahun pertama di awal pengerjaan (contoh Website Mini Rp200.000 -> DP Rp100.000), lalu pelunasan 50% sisanya (Rp100.000) dibayar setelah website selesai sebelum live.',
   },
   {
     title: 'Domain tahun kedua & DNS',
@@ -487,7 +487,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_FORM_BOOKING',
     name: 'Form Booking WhatsApp',
     category: 'features',
-    price: 200000,
+    price: 100000,
     billing: 'sekali bayar',
     badge: 'Fitur Interaktif',
     description:
@@ -603,11 +603,11 @@ export const pricingAddons: readonly PricingAddon[] = [
 
 export const pricingPolicies = [
   'Konsultasi awal gratis melalui WhatsApp untuk menentukan paket yang tepat sebelum kesepakatan tertulis.',
-  'DP 50% berlaku dari harga jasa pembuatan website saja (bukan 50% dari total siap online), setelah kebutuhan, ruang lingkup, harga & jadwal disepakati tertulis.',
+  'Skema pembayaran 50/50: DP 50% dari total investasi tahun pertama dibayar di awal setelah kebutuhan, ruang lingkup, harga & jadwal disepakati tertulis, lalu pelunasan 50% setelah website selesai sebelum live.',
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
   'Logo Simple gratis untuk paket esensial & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
   'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Revisi Minor Ekstra: Rp30.000 per putaran.',
-  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
+  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp100.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
   'Untuk klien dengan 2–3 anak usaha/cabang: dapat memakai 1 website grup + add-on Halaman Cabang/Anak Usaha (Rp250.000 per divisi tambahan), atau membuat website terpisah sesuai paket tiap usaha (subdomain di 1 domain utama gratis konfigurasi DNS di Cloudflare).',
   'Setelah pelunasan selesai, source code/file website diserahkan lengkap dengan garansi perbaikan bug teknis 14 hari kalender. Perpanjangan domain + pengelolaan DNS mulai tahun ke-2 adalah Rp60.000/tahun.',
 ] as const;

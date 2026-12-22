@@ -46,7 +46,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     h1: 'Jasa Pembuatan Website UMKM Siap Online Mulai Rp200.000.',
     lead: 'Website resmi untuk usaha kecil, teknisi, kuliner, hingga jasa lokal agar pelanggan cepat paham layanan Anda dan langsung klik WhatsApp.',
     directAnswer:
-      'Paket Website Mini Rp200.000 siap online tahun pertama (jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, tanpa SEO). Tersedia juga Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha Rp490.000, Katalog Rp540.000, Digital Lengkap Rp700.000, dan Custom App mulai Rp1.940.000 (jasa 1x bayar, DP 50% jasa).',
+      'Paket Website Mini Rp200.000 siap online tahun pertama (jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, tanpa SEO). Tersedia juga Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha Rp490.000, Katalog Rp490.000, Digital Lengkap Rp700.000, dan Custom App mulai Rp1.940.000 (skema bayar 50/50).',
     idealFor: [
       {
         title: 'Teknisi & Jasa Panggilan Lokal',
@@ -98,7 +98,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Berapa pembayaran awal untuk memesan Website Mini?',
-        a: 'Pembayaran awal sebesar Rp150.500, terdiri dari DP 50% jasa pembuatan (Rp49.500) ditambah biaya non-jasa yang dibayar penuh di awal (Pin Maps & QR Rp61.000 + Domain .my.id Rp40.000). Sisa Rp49.500 dilunasi sebelum website dipublikasikan.',
+        a: 'Dengan skema 50/50, pembayaran awal (DP 50%) cukup Rp100.000 sebelum pengerjaan dimulai, lalu pelunasan 50% sebesar Rp100.000 setelah website selesai sebelum dipublikasikan.',
       },
       {
         q: 'Apakah ada biaya bulanan setelah website online?',
@@ -194,13 +194,13 @@ export const servicePages: readonly ServicePageSpec[] = [
     navLabel: 'Katalog Produk',
     seoTitle: 'Jasa Pembuatan Website Katalog Produk Online | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website katalog produk online mulai Rp540.000. Dilengkapi filter kategori, pencarian SKU, spesifikasi barang, dan order otomatis ke WhatsApp.',
+      'Jasa pembuatan website katalog produk online mulai Rp490.000. Dilengkapi filter kategori, pencarian SKU, spesifikasi barang, dan order otomatis ke WhatsApp.',
     serviceSchemaName: 'Jasa Pembuatan Website Katalog Produk Online',
     eyebrow: 'Etalase Digital B2B & Retail',
     h1: 'Jasa Pembuatan Website Katalog Produk Online Terhubung WhatsApp.',
     lead: 'Etalase web berfilter kategori dan pencarian SKU, lengkap spesifikasi teknis dan tombol order yang otomatis mengisi nama produk ke WhatsApp.',
     directAnswer:
-      'Paket Katalog Produk Rp540.000 tahun pertama (jasa Rp500.000 + .my.id Rp40.000 + Cloudflare Rp0) untuk input awal maks. 20 produk. Tersedia pula Kost & Rental Rp540.000 dan Custom Web Application mulai Rp1.940.000 untuk toko online database penuh.',
+      'Paket Katalog Produk Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000 + Cloudflare Rp0) untuk input awal maks. 20 produk. Tersedia pula Kost & Rental Rp490.000 dan Custom Web Application mulai Rp1.940.000 untuk toko online database penuh.',
     idealFor: [
       {
         title: 'Supplier & Distributor Alat Teknik, Safety & Material',
@@ -216,12 +216,12 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         title: 'Rental Alat Berat, Armada & Kost',
-        detail: 'Paket Kost & Rental Rp540.000 menampilkan spesifikasi unit, tarif harian/bulanan, serta tombol cek ketersediaan via WhatsApp.',
+        detail: 'Paket Kost & Rental Rp490.000 menampilkan spesifikasi unit, tarif harian/bulanan, serta tombol cek ketersediaan via WhatsApp.',
       },
     ],
     packageIds: ['PKG_KATALOG_PRODUK', 'PKG_KOST_RENTAL', 'PKG_CUSTOM_APP'],
     comparisonTitle: 'Katalog Produk WhatsApp vs Sistem E-Commerce Custom',
-    comparisonHeaders: ['Fitur', 'Katalog Produk (Rp540.000)', 'Custom Web Application (Mulai Rp1.940.000)'],
+    comparisonHeaders: ['Fitur', 'Katalog Produk (Rp490.000)', 'Custom Web Application (Mulai Rp1.940.000)'],
     comparisonRows: [
       ['Kapasitas Awal', 'Input awal maks. 20 produk/unit', 'Menyesuaikan spesifikasi & database'],
       ['Filter & Pencarian Produk', 'Sudah termasuk (kategori, cari barang)', 'Tersedia sesuai rancangan'],
@@ -247,12 +247,12 @@ export const servicePages: readonly ServicePageSpec[] = [
     ],
     faqs: [
       {
-        q: 'Berapa banyak produk yang bisa dimasukkan di paket Katalog Produk Rp540.000?',
+        q: 'Berapa banyak produk yang bisa dimasukkan di paket Katalog Produk Rp490.000?',
         a: 'Paket Katalog Produk mencakup input awal maksimal 20 produk beserta kategori, harga atau keterangan spesifikasi, dan foto yang Anda sediakan.',
       },
       {
-        q: 'Apakah pelanggan bisa langsung bayar otomatis lewat QRIS/Virtual Account di paket Rp540.000?',
-        a: 'Tidak. Paket Katalog Produk Rp540.000 adalah etalase statis yang mengarahkan pesanan beserta nama barang ke WhatsApp Anda. Sistem pembayaran otomatis, akun member, atau manajemen stok database masuk ke paket Custom Web Application.',
+        q: 'Apakah pelanggan bisa langsung bayar otomatis lewat QRIS/Virtual Account di paket Rp490.000?',
+        a: 'Tidak. Paket Katalog Produk Rp490.000 adalah etalase statis yang mengarahkan pesanan beserta nama barang ke WhatsApp Anda. Sistem pembayaran otomatis, akun member, atau manajemen stok database masuk ke paket Custom Web Application.',
       },
       {
         q: 'Apakah cocok untuk produk yang harganya bergantung jumlah pembelian (MOQ)?',
@@ -260,7 +260,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Apakah tersedia layanan website toko online dengan checkout dan stok otomatis?',
-        a: 'Untuk etalase katalog produk dengan order langsung ke WhatsApp (tanpa login pembeli & tanpa ongkir otomatis) cukup memakai paket Katalog Produk Rp540.000. Jika usaha Anda memerlukan website toko online berdatabase penuh (keranjang belanja, akun member, admin manajemen stok/order, dan backend), tersedia paket Custom Web Application mulai Rp1.940.000 tahun pertama.',
+        a: 'Untuk etalase katalog produk dengan order langsung ke WhatsApp (tanpa login pembeli & tanpa ongkir otomatis) cukup memakai paket Katalog Produk Rp490.000. Jika usaha Anda memerlukan website toko online berdatabase penuh (keranjang belanja, akun member, admin manajemen stok/order, dan backend), tersedia paket Custom Web Application mulai Rp1.940.000 tahun pertama.',
       },
     ],
     waMessage: waMessages.supplier,
@@ -325,7 +325,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Berapa lama proses pembuatan landing page?',
-        a: 'Jadwal pengerjaan disepakati tertulis sebelum DP 50% jasa dibayarkan, menyesuaikan paket pilihan dan kesiapan materi (profil singkat, daftar harga/layanan, dan foto) dari Anda.',
+        a: 'Jadwal pengerjaan disepakati tertulis sebelum DP 50% dibayarkan, menyesuaikan paket pilihan dan kesiapan materi (profil singkat, daftar harga/layanan, dan foto) dari Anda.',
       },
     ],
     waMessage: waMessages.technical,

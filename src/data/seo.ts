@@ -61,7 +61,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     outFile: 'harga-pembuatan-website/index.html',
     title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp540.000, Digital Lengkap Rp700.000, DP 50% jasa.',
+      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp490.000, Digital Lengkap Rp700.000, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',

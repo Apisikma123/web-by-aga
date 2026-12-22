@@ -9,7 +9,6 @@ import { waMessages } from '../config/site';
 import {
   costComparisonRows,
   domainHostingOptions,
-  downPaymentLabel,
   formatRupiah,
   priceLabel,
   pricingAddons,
@@ -34,12 +33,12 @@ export default function PricingOverviewPage() {
             Harga &amp; Biaya Pembuatan Website Transparan Mulai Rp200.000.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Rincian lengkap 9 paket pembuatan website, skema DP 50% murni dari harga jasa, biaya domain .my.id maupun .com, pilihan hosting Cloudflare Static Rp0 atau cPanel, serta add-on opsional.
+            Rincian lengkap 9 paket pembuatan website, skema pembayaran 50/50 (DP 50% di awal &amp; pelunasan 50% sebelum live), biaya domain .my.id maupun .com, pilihan hosting Cloudflare Static Rp0 atau cPanel, serta add-on opsional.
           </p>
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Biaya Resmi Web by Aga</p>
             <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-              Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia Profil Usaha Rp490.000, Katalog Produk Rp540.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000. DP 50% murni dari harga jasa, perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
+              Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia Profil Usaha Rp490.000, Katalog Produk Rp490.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000. Skema pembayaran 50/50 (DP 50% di awal, 50% saat selesai sebelum live), perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
             </p>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -72,7 +71,7 @@ export default function PricingOverviewPage() {
                 <tr className="border-b border-line bg-mist text-forest">
                   <th className="px-4 py-3 font-bold">Paket</th>
                   <th className="px-4 py-3 font-bold">Harga Jasa (1x)</th>
-                  <th className="px-4 py-3 font-bold">DP 50% Jasa</th>
+                  <th className="px-4 py-3 font-bold">DP 50% Awal</th>
                   <th className="px-4 py-3 font-bold">Total Siap Online Thn-1</th>
                   <th className="px-4 py-3 font-bold">Cakupan Utama &amp; Batasan</th>
                 </tr>
@@ -87,7 +86,9 @@ export default function PricingOverviewPage() {
                         <span className="text-[10px] font-bold uppercase tracking-wider text-accent">{pkg.tierLabel}</span>
                       </td>
                       <td className="px-4 py-3 font-semibold tabular-nums text-ink">{priceLabel(pkg)}</td>
-                      <td className="px-4 py-3 tabular-nums text-ink-muted">{downPaymentLabel(pkg)}</td>
+                      <td className="px-4 py-3 tabular-nums text-ink-muted">
+                        {pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(bundle.initialUpfrontTotal)}
+                      </td>
                       <td className="px-4 py-3 font-bold tabular-nums text-forest">
                         {standardBundlePriceLabel(bundle)}
                       </td>
@@ -130,7 +131,7 @@ export default function PricingOverviewPage() {
                     <td className="px-4 py-3 font-bold text-ink">Sekali Bayar (Jasa)</td>
                     <td className="px-4 py-3 text-ink-muted">Desain, penyusunan konten, coding &amp; add-on satu kali</td>
                     <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp99.000 - Rp660.000 (Custom mulai Rp1.500.000)</td>
-                    <td className="px-4 py-3 text-ink-muted">DP 50% murni dari jasa di awal, sisa 50% saat selesai. Source code diserahkan setelah lunas.</td>
+                    <td className="px-4 py-3 text-ink-muted">DP 50% dari total paket di awal, pelunasan 50% saat selesai sebelum live. Source code diserahkan setelah lunas.</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-bold text-ink">Tahunan (Domain &amp; Server)</td>

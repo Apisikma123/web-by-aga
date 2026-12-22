@@ -48,14 +48,16 @@ export interface CalculatorResult {
   readonly monthlyAddonTotal: number;
   /** Total biaya jasa pembuatan paket + add-on 1x bayar (nilai proyek penuh tahun pertama di luar domain/server). */
   readonly serviceTotal: number;
-  /** DP 50% murni dari biaya jasa pembuatan website (pkg.price). */
+  /** Pembayaran tahap 1: DP 50% dari total paket tahun pertama (sebelum pengerjaan). */
   readonly serviceDpAmount: number;
-  /** Sisa pelunasan 50% murni biaya jasa pembuatan website. */
+  /** Pembayaran tahap 2: Pelunasan 50% dari total paket tahun pertama (setelah selesai, sebelum live). */
   readonly serviceFinalAmount: number;
-  /** Biaya add-on/setup 1x bayar + domain + hosting bersih yang dibayar penuh di awal sesuai kebijakan tertulis. */
+  /** Total non-jasa (add-on 1x + domain + hosting thn-1) untuk transparansi rincian komponen. */
   readonly upfrontNonServiceTotal: number;
-  /** Total pembayaran awal saat mulai proyek (DP 50% jasa + biaya add-on/setup 1x + domain + hosting). */
+  /** Total pembayaran awal saat mulai proyek (DP 50% dari total paket tahun pertama). */
   readonly initialUpfrontTotal: number;
+  /** Total pelunasan setelah website selesai, sebelum live (50% sisanya). */
+  readonly finalPaymentAmount: number;
   readonly domainFirstYear: number;
   readonly hostingFirstYear: number;
   /** Diskon bundling tahun pertama (hanya 1x jika domain >= Rp200rb + hosting berbayar). */
@@ -125,11 +127,8 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
     .filter((a) => a.billing === 'per bulan')
     .reduce((sum, a) => sum + a.price, 0);
 
-  // DP 50% & pelunasan 50% dihitung khusus dari biaya jasa pembuatan website (pkg.price).
-  // Add-on/bundling Maps+QR, domain, dan hosting dibayar penuh di awal sesuai kebijakan tertulis.
+  // Skema pembayaran 50/50: DP 50% dari total proyek tahun pertama di awal, pelunasan 50% setelah selesai sebelum live.
   const serviceTotal = pkg.price + oneTimeAddonTotal;
-  const serviceDpAmount = Math.round(pkg.price * 0.5);
-  const serviceFinalAmount = pkg.price - serviceDpAmount;
 
   // Biaya domain & hosting dipisah dan diskon bundling hanya dihitung 1x jika syarat terpenuhi
   const domainFirstYear = domain?.price ?? 0;
@@ -140,8 +139,11 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
 
   const annualFirstYearNet = Math.max(0, domainFirstYear + hostingFirstYear - bundleDiscount);
   const upfrontNonServiceTotal = oneTimeAddonTotal + annualFirstYearNet;
-  const initialUpfrontTotal = serviceDpAmount + upfrontNonServiceTotal;
   const firstYearTotal = serviceTotal + annualFirstYearNet;
+  const initialUpfrontTotal = Math.round(firstYearTotal * 0.5);
+  const finalPaymentAmount = firstYearTotal - initialUpfrontTotal;
+  const serviceDpAmount = initialUpfrontTotal;
+  const serviceFinalAmount = finalPaymentAmount;
 
   // Estimasi perpanjangan tahun berikutnya (tanpa biaya jasa web & tanpa diskon tahun pertama)
   const domainRenewal = domain?.renewalPrice ?? domainFirstYear;
@@ -175,6 +177,7 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
     serviceFinalAmount,
     upfrontNonServiceTotal,
     initialUpfrontTotal,
+    finalPaymentAmount,
     domainFirstYear,
     hostingFirstYear,
     bundleDiscount,
@@ -247,15 +250,10 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
     }`
   );
   lines.push(
-    `DP 50% jasa pembuatan: ${res.pkg.startingFrom ? '50% dari kesepakatan jasa' : formatRupiah(res.serviceDpAmount)} (sisa ${
-      res.pkg.startingFrom ? '50%' : formatRupiah(res.serviceFinalAmount)
-    } sebelum live)`
+    `Skema bayar 50/50 — DP 50% awal: ${res.pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(res.initialUpfrontTotal)} | Pelunasan 50% sebelum live: ${
+      res.pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(res.finalPaymentAmount)
+    }`
   );
-  if (res.upfrontNonServiceTotal > 0 && !res.pkg.startingFrom) {
-    lines.push(
-      `Biaya add-on/setup awal + domain & hosting (dibayar penuh di awal): ${formatRupiah(res.upfrontNonServiceTotal)} -> Total awal: ${formatRupiah(res.initialUpfrontTotal)}`
-    );
-  }
   const renewalLabel = res.hasCustomDomainQuote
     ? 'Menyesuaikan tarif registrar'
     : res.domain?.id === 'DOM_MY_ID' && (!res.hosting || res.hostingFirstYear === 0)

@@ -40,10 +40,10 @@ export const guideArticles: readonly GuideArticle[] = [
     updatedAt: '2026-12-17',
     readingMinutes: 5,
     directAnswer:
-      'Di Web by Aga, biaya membuat website UMKM siap online pada tahun pertama dimulai dari Rp200.000 untuk Website Mini (sudah termasuk jasa Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Untuk profil usaha lengkap tersedia paket Rp490.000 hingga Rp700.000 dengan jasa sekali bayar dan DP 50% murni dari harga jasa.',
+      'Di Web by Aga, biaya membuat website UMKM siap online pada tahun pertama dimulai dari Rp200.000 untuk Website Mini (sudah termasuk jasa Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Untuk profil usaha lengkap tersedia paket Rp490.000 hingga Rp700.000 dengan skema bayar 50/50 (DP 50% awal & pelunasan 50% sebelum live).',
     keyTakeaways: [
       'Jasa pembuatan website dibayar sekali saja, tidak ada kewajiban langganan bulanan.',
-      'DP 50% hanya dihitung dari harga jasa pembuatan, bukan dari total bundling domain dan server.',
+      'Pembayaran menggunakan skema 50/50: DP 50% di awal dari total investasi proyek, dan pelunasan 50% setelah website jadi.',
       'Website statis memakai Cloudflare Static Rp0 selama domain aktif; tahun kedua cukup perpanjang domain .my.id + DNS Rp60.000/tahun.',
       'Semua paket dasar mendapat Logo Simple gratis, sedangkan Paket Digital Lengkap mendapat upgrade Logo Profesional Rp0 dan 4x revisi minor.',
     ],
@@ -55,16 +55,16 @@ export const guideArticles: readonly GuideArticle[] = [
           'Memisahkan ketiga komponen ini membuat Anda mudah menghitung biaya awal maupun biaya perpanjangan tahun berikutnya secara jujur.',
         ],
         table: {
-          headers: ['Paket Siap Online (Thn Ke-1)', 'Harga Jasa (1x Bayar)', 'DP 50% Jasa', 'Total Thn Ke-1 (.my.id)', 'Cocok Untuk'],
+          headers: ['Paket Siap Online (Thn Ke-1)', 'Harga Jasa (1x Bayar)', 'DP 50% Awal', 'Total Thn Ke-1 (.my.id)', 'Cocok Untuk'],
           rows: [
-            ['Website Mini', 'Rp99.000', 'Rp49.500', 'Rp200.000 (incl. Maps & QR Rp61rb)', 'Teknisi panggilan, florist, bisnis 1 halaman'],
-            ['Menu Digital + QR', 'Rp250.000', 'Rp125.000', 'Rp290.000', 'Kafe, kedai kopi, katering, restoran'],
-            ['Booking WhatsApp Lite', 'Rp350.000', 'Rp175.000', 'Rp390.000', 'Klinik, bengkel, salon, cleaning service'],
-            ['Profil Usaha', 'Rp450.000', 'Rp225.000', 'Rp490.000', 'CV, PT, kontraktor, usaha jasa lokal'],
-            ['Website Portofolio', 'Rp450.000', 'Rp225.000', 'Rp490.000', 'Kontraktor interior, las, fotografer, WO'],
-            ['Katalog Produk', 'Rp500.000', 'Rp250.000', 'Rp540.000', 'Supplier B2B, grosir, produsen kerajinan'],
-            ['Kost & Rental', 'Rp500.000', 'Rp250.000', 'Rp540.000', 'Rental alat berat, armada, kost eksklusif'],
-            ['Paket Digital Lengkap', 'Rp660.000', 'Rp330.000', 'Rp700.000', 'Perusahaan & bisnis butuh presentasi penuh'],
+            ['Website Mini', 'Rp99.000', 'Rp100.000', 'Rp200.000 (incl. Maps & QR Rp61rb)', 'Teknisi panggilan, florist, bisnis 1 halaman'],
+            ['Menu Digital + QR', 'Rp250.000', 'Rp145.000', 'Rp290.000', 'Kafe, kedai kopi, katering, restoran'],
+            ['Booking WhatsApp Lite', 'Rp350.000', 'Rp195.000', 'Rp390.000', 'Klinik, bengkel, salon, cleaning service'],
+            ['Profil Usaha', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'CV, PT, kontraktor, usaha jasa lokal'],
+            ['Website Portofolio', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'Kontraktor interior, las, fotografer, WO'],
+            ['Katalog Produk', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'Supplier B2B, grosir, produsen kerajinan'],
+            ['Kost & Rental', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'Rental alat berat, armada, kost eksklusif'],
+            ['Paket Digital Lengkap', 'Rp660.000', 'Rp350.000', 'Rp700.000', 'Perusahaan & bisnis butuh presentasi penuh'],
           ],
         },
       },
@@ -76,7 +76,7 @@ export const guideArticles: readonly GuideArticle[] = [
         table: {
           headers: ['Kategori Biaya', 'Status di Web by Aga', 'Rincian Nominal'],
           rows: [
-            ['Jasa Pembuatan Website', 'Sekali Bayar (DP 50% jasa)', 'Rp99.000 (Mini) hingga Rp660.000 (Digital Lengkap); Custom mulai Rp1.500.000'],
+            ['Jasa Pembuatan Website', 'Sekali Bayar (Skema 50/50)', 'Rp99.000 (Mini) hingga Rp660.000 (Digital Lengkap); Custom mulai Rp1.500.000'],
             ['Domain (.my.id / .com)', 'Tahunan (Milik Usaha Anda)', '.my.id Rp40.000 thn-1, perpanjangan + DNS Rp60.000/thn; .com Rp250.000 thn-1'],
             ['Hosting Statis vs cPanel', 'Rp0 Statis / Tahunan cPanel', 'Cloudflare Static Rp0 (8 paket); Server Pro cPanel Rp400.000/thn khusus Custom App'],
             ['Maintenance Bulanan', 'Opsional (Tidak Wajib)', 'Website Care Lite Rp100.000/bulan hanya jika Anda ingin tim membantu update rutin'],
@@ -87,10 +87,10 @@ export const guideArticles: readonly GuideArticle[] = [
         heading: '3. Kenapa Paket Website Mini Rp200.000 Bisa Terjangkau Tanpa Biaya Bulanan?',
         paragraphs: [
           'Website Mini dirancang sebagai halaman ringkas 1 layar penuh untuk bisnis yang hanya perlu menampilkan profil usaha, maksimal 5 layanan utama, Pin Google Maps + QR Code, dan tombol WhatsApp langsung. Karena bersifat statis dan tidak memerlukan database atau panel login admin, website dihosting di Cloudflare Static dengan biaya sewa hosting Rp0.',
-          'Jika usaha Anda membutuhkan galeri foto proyek, filter katalog produk, atau halaman terstruktur multi-bagian, pilihan yang tepat adalah Profil Usaha Rp490.000, Katalog Produk Rp540.000, atau Paket Digital Lengkap Rp700.000.',
+          'Jika usaha Anda membutuhkan galeri foto proyek, filter katalog produk, atau halaman terstruktur multi-bagian, pilihan yang tepat adalah Profil Usaha Rp490.000, Katalog Produk Rp490.000, atau Paket Digital Lengkap Rp700.000.',
         ],
         bullets: [
-          'Jasa Rp99.000 dibayar 1 kali (DP awal Rp49.500 + domain .my.id Rp40.000 + Pin Maps & QR Rp61.000 = Rp150.500 saat mulai, pelunasan Rp49.500 setelah selesai).',
+          'Paket Website Mini Rp200.000 dibayar mudah dalam dua tahap (50/50): DP awal Rp100.000 sebelum pengerjaan, dan pelunasan Rp100.000 setelah selesai.',
           'Tidak ada tagihan hosting bulanan karena berjalan di Cloudflare Static Rp0 selama domain aktif.',
           'Cocok untuk usaha jasa lokal seperti teknisi panggilan, cuci AC, laundry, atau toko bunga yang hanya perlu 1 layar informasi jelas dan tombol WhatsApp.',
         ],
@@ -214,16 +214,16 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Perbedaan Website Katalog Produk WhatsApp dan Toko Online E-Commerce',
     seoTitle: 'Website Katalog Produk vs Toko Online | Web by Aga',
     seoDescription:
-      'Beda Website Katalog Produk WhatsApp Rp540.000 dan toko online database untuk UMKM & supplier B2B Indonesia.',
+      'Beda Website Katalog Produk WhatsApp Rp490.000 dan toko online database untuk UMKM & supplier B2B Indonesia.',
     category: 'Katalog & Penjualan',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-18',
     readingMinutes: 5,
     directAnswer:
-      'Website Katalog Produk (Rp540.000) menampilkan foto, kategori, spesifikasi teknis, dan tombol pesan otomatis ke WhatsApp tanpa fitur pembayaran otomatis atau potongan stok database. Toko online e-commerce penuh memiliki login akun pembeli, ongkir otomatis, dan payment gateway, yang di Web by Aga masuk kategori Custom Web Application (mulai Rp1.940.000).',
+      'Website Katalog Produk (Rp490.000) menampilkan foto, kategori, spesifikasi teknis, dan tombol pesan otomatis ke WhatsApp tanpa fitur pembayaran otomatis atau potongan stok database. Toko online e-commerce penuh memiliki login akun pembeli, ongkir otomatis, dan payment gateway, yang di Web by Aga masuk kategori Custom Web Application (mulai Rp1.940.000).',
     keyTakeaways: [
       'Supplier B2B, produsen kardus/kemasan, konveksi, dan penjual produk custom lebih cocok memakai Website Katalog WhatsApp karena harga sering bergantung kuantitas (MOQ) dan negosiasi ongkir.',
-      'Paket Katalog Produk Rp540.000 mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan pesan WhatsApp berisi nama barang.',
+      'Paket Katalog Produk Rp490.000 mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan pesan WhatsApp berisi nama barang.',
       'Pelanggan bisa memilih barang dengan rapi tanpa Anda harus membayar komisi transaksi marketplace.',
     ],
     sections: [
@@ -233,7 +233,7 @@ export const guideArticles: readonly GuideArticle[] = [
           'Jika produk Anda dijual dalam jumlah grosir, memiliki varian ukuran khusus, atau ongkos kirimnya perlu dihitung terpisah seperti material teknik, furniture rotan, atau percetakan kemasan, checkout otomatis sering kali justru menghambat pembeli. Pembeli B2B lebih nyaman memilih item lalu mengirim permintaan penawaran langsung ke WhatsApp sales.',
         ],
         table: {
-          headers: ['Kebutuhan', 'Katalog Produk WhatsApp (Rp540.000)', 'Custom Web Application (Mulai Rp1.940.000)'],
+          headers: ['Kebutuhan', 'Katalog Produk WhatsApp (Rp490.000)', 'Custom Web Application (Mulai Rp1.940.000)'],
           rows: [
             ['Tampilan Kategori & Pencarian', 'Sudah termasuk (maks. 20 produk awal)', 'Sesuai spesifikasi sistem'],
             ['Alur Pemesanan', 'Rekap produk & varian ke WhatsApp', 'Database order, login admin & API backend'],
@@ -317,10 +317,10 @@ export const guideArticles: readonly GuideArticle[] = [
     updatedAt: '2026-12-17',
     readingMinutes: 4,
     directAnswer:
-      'Paket Website Mini Rp200.000 di Web by Aga mencakup jasa pembuatan Rp99.000 (DP 50% Rp49.500), Pin Google Maps + QR Code Rp61.000, domain .my.id tahun pertama Rp40.000, dan Cloudflare Static Rp0. Hasilnya berupa 1 halaman profil ringkas dengan maksimal 5 layanan teks, tombol WhatsApp, Logo Simple gratis, dan 2x revisi minor.',
+      'Paket Website Mini Rp200.000 di Web by Aga mencakup jasa pembuatan Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id tahun pertama Rp40.000, dan Cloudflare Static Rp0 dengan skema bayar 50/50 (DP Rp100.000 awal, lunas Rp100.000). Hasilnya berupa 1 halaman profil ringkas dengan maksimal 5 layanan teks, tombol WhatsApp, Logo Simple gratis, dan 2x revisi minor.',
     keyTakeaways: [
       'Total Rp200.000 sudah siap online untuk tahun pertama tanpa biaya bulanan wajib.',
-      'Pembayaran awal cukup Rp150.500 (DP 50% jasa Rp49.500 + Maps/QR Rp61.000 + .my.id Rp40.000), pelunasan Rp49.500 dibayar setelah website jadi.',
+      'Skema pembayaran 50/50: DP awal Rp100.000 sebelum pengerjaan, lalu pelunasan Rp100.000 dibayar setelah website jadi.',
       'Tidak termasuk galeri foto proyek, katalog 20 produk, form booking jadwal, atau layanan SEO Advanced.',
       'Cocok untuk usaha jasa lokal, teknisi panggilan, UMKM pemula, dan pemilik Linktree yang ingin tampil lebih resmi.',
     ],
@@ -333,7 +333,7 @@ export const guideArticles: readonly GuideArticle[] = [
         table: {
           headers: ['Komponen', 'Biaya', 'Fungsi untuk Bisnis Anda'],
           rows: [
-            ['Jasa Pembuatan Website Mini', 'Rp99.000 (1x bayar)', 'Desain & coding 1 halaman ringkas (DP 50% Rp49.500)'],
+            ['Jasa Pembuatan Website Mini', 'Rp99.000 (1x bayar)', 'Desain & coding 1 halaman ringkas (skema bundling 50/50)'],
             ['Pin Google Maps + QR Code', 'Rp61.000 (1x bayar)', 'Tautan peta lokasi usaha & file QR siap cetak untuk stiker/spanduk'],
             ['Domain .my.id + Pengaturan Awal', 'Rp40.000 (Thn ke-1)', 'Alamat domain sendiri & pengaturan DNS (perpanjangan thn ke-2 Rp60.000)'],
             ['Cloudflare Static + Logo Simple', 'Rp0', 'Hosting HTTPS cepat tanpa biaya bulanan + logo teks/ikon sederhana'],
@@ -348,7 +348,7 @@ export const guideArticles: readonly GuideArticle[] = [
         bullets: [
           'Maksimal 5 layanan inti dalam format teks ringkas.',
           'Tanpa galeri foto proyek (untuk galeri proyek pilih Website Portofolio Rp490.000 atau Paket Digital Lengkap Rp700.000).',
-          'Tanpa katalog filter produk (untuk katalog pilih Paket Katalog Produk Rp540.000).',
+          'Tanpa katalog filter produk (untuk katalog pilih Paket Katalog Produk Rp490.000).',
           'Tanpa form booking atau kunci slot jadwal (pilih Booking WhatsApp Lite Rp390.000 atau Custom Web Application).',
           'Belum termasuk optimasi SEO Advanced (tersedia opsional Rp150.000).',
         ],
@@ -420,7 +420,7 @@ export const guideArticles: readonly GuideArticle[] = [
     keyTakeaways: [
       'Waspadai penawaran murah tanpa rincian tagihan tahun kedua atau denda penguncian domain.',
       'Pastikan Anda melihat contoh proyek klien yang benar-benar aktif, bukan sekadar mockup template.',
-      'Skema pembayaran bertahap seperti DP 50% murni dari jasa membuat risiko kedua pihak lebih adil.',
+      'Skema pembayaran bertahap 50/50 (DP 50% awal, 50% setelah jadi) membuat risiko kedua pihak lebih adil.',
       'Mintalah pemisahan tegas antara contoh demo konsep dan website klien komersial yang live.',
     ],
     sections: [
@@ -660,7 +660,7 @@ export const guideArticles: readonly GuideArticle[] = [
             ['Penyimpanan Database & Login Admin', 'Tidak termasuk', 'Ya (MySQL / backend sesuai spesifikasi sistem)'],
             ['Sistem Booking Jadwal', 'Rekap tanggal/jam via Form WhatsApp (konfirmasi manual)', 'Booking anti-bentrok dengan cek ketersediaan real-time'],
             ['Infrastruktur Server', 'Cloudflare Static Rp0/bln', 'Wajib Server Pro cPanel Rp400.000/thn (+ akses cPanel penuh)'],
-            ['Skema Biaya Jasa', 'Rp99.000 - Rp660.000 (1x bayar, DP 50% jasa)', 'Mulai Rp1.500.000 sesuai ruang lingkup (DP 50% kesepakatan jasa)'],
+            ['Skema Biaya Jasa', 'Rp99.000 - Rp660.000 (1x bayar, skema 50/50)', 'Mulai Rp1.500.000 sesuai ruang lingkup (DP 50% & pelunasan 50%)'],
           ],
         },
       },

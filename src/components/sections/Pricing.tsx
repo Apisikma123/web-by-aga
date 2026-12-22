@@ -12,7 +12,6 @@ import { portfolioItems } from '../../data/portfolio';
 import {
   costComparisonRows,
   domainHostingOptions,
-  downPaymentLabel,
   entryPackageIds,
   formatRupiah,
   logoPolicyDetails,
@@ -65,11 +64,11 @@ const customPackage = pricingPackages.find((p) => p.id === 'PKG_CUSTOM_APP');
 /** Panduan faktual tiap paket utama (DP murni 50% jasa pembuatan; selisih Digital Lengkap Rp210rb tanpa double-count). */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Bundling siap online Rp200.000: Jasa Rp99.000 (DP 50% Rp49.500, sisa Rp49.500) + Pin Maps & QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000.',
+    'Bundling siap online Rp200.000 (skema 50/50: DP Rp100.000 awal, pelunasan Rp100.000 sebelum live): Jasa Rp99.000 + Pin Maps & QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000.',
   PKG_PROFIL_USAHA:
-    'Pembanding inti (Business): Jasa Rp450.000 (DP 50% Rp225.000) + .my.id Rp40.000. Tepat bila hanya butuh 1 halaman profil esensial tanpa galeri & Maps/QR.',
+    'Pembanding inti (Business) Rp490.000 (DP 50% Rp245.000, sisa Rp245.000): Jasa Rp450.000 + .my.id Rp40.000. Tepat bila hanya butuh 1 halaman profil esensial tanpa galeri & Maps/QR.',
   PKG_DIGITAL_LENGKAP:
-    'Recommended Rp700.000: Tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor (total 4x vs 2x di Entry/Medium).',
+    'Recommended Rp700.000 (DP 50% Rp350.000, sisa Rp350.000): Tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor.',
 };
 
 /** 3 Preset Utama di Kalkulator: Entry (Mini Rp200rb) · Anchor (Profil Usaha Rp490rb) · Recommended (Digital Lengkap Rp700rb). */
@@ -79,7 +78,7 @@ const quickPresets = [
     label: 'Entry · Website Mini',
     priceTag: 'Rp200.000',
     sub: 'Jasa Rp99.000 + Maps & QR Rp61.000 + .my.id & setup Rp40.000',
-    note: 'DP 50% jasa Rp49.500 + Maps/QR & domain Rp101.000 (Rp150.500 awal) · Thn 2+ Rp60.000/thn',
+    note: 'DP 50% awal Rp100.000 · Pelunasan Rp100.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -91,7 +90,7 @@ const quickPresets = [
     label: 'Anchor · Profil Usaha',
     priceTag: 'Rp490.000',
     sub: 'Jasa Profil Usaha Rp450.000 + .my.id & setup Rp40.000 + Cloudflare Rp0',
-    note: '1 halaman profil esensial · DP 50% jasa Rp225.000 (+ .my.id Rp40rb awal) · Thn 2+ Rp60.000/thn',
+    note: '1 halaman profil esensial · DP 50% Rp245.000 · Pelunasan Rp245.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -103,7 +102,7 @@ const quickPresets = [
     label: 'Recommended · Digital Lengkap',
     priceTag: 'Rp700.000',
     sub: 'Jasa Rp660.000 + .my.id & setup Rp40.000 + Cloudflare Rp0 (+Rp210rb dr Profil)',
-    note: 'Multi-bagian + Maps & QR, Favicon, OG, Logo Pro & 4x revisi · DP Rp330.000',
+    note: 'Multi-bagian + Maps & QR, Favicon, OG, Logo Pro & 4x revisi · DP 50% Rp350.000',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -186,7 +185,7 @@ function PackageCard({
           </div>
           <dl className={`mt-2 space-y-0.5 text-[11px] ${featured ? 'text-white/85' : 'text-ink-muted'}`}>
             <div className="flex justify-between gap-2">
-              <dt>{`Jasa buat (DP 50%: ${downPaymentLabel(pkg)})`}</dt>
+              <dt>Jasa pembuatan (1x bayar)</dt>
               <dd className={`shrink-0 whitespace-nowrap font-semibold tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
                 {priceLabel(pkg)}
               </dd>
@@ -236,9 +235,9 @@ function PackageCard({
             </div>
           </dl>
           <p className={`mt-1.5 text-[10px] ${featured ? 'text-white/70' : 'text-ink-muted'}`}>
-            {bundle.oneTimeAddonTotal > 0
-              ? `Bayar awal ${formatRupiah(bundle.initialUpfrontTotal)} (DP 50% jasa ${formatRupiah(bundle.serviceDpAmount)} + Maps/QR & domain ${formatRupiah(bundle.upfrontNonServiceTotal)}); sisa jasa ${formatRupiah(bundle.serviceFinalAmount)} saat selesai.`
-              : `Jasa sekali bayar (DP 50%: ${downPaymentLabel(pkg)} + domain dibayar di awal sebelum aktivasi).`}
+            {pkg.startingFrom
+              ? `Skema 50/50 dari kesepakatan proyek (DP 50% di awal, pelunasan 50% sebelum live).`
+              : `Skema 50/50: DP 50% awal ${formatRupiah(bundle.initialUpfrontTotal)}; pelunasan 50% ${formatRupiah(bundle.finalPaymentAmount)} setelah web selesai.`}
           </p>
         </div>
 
@@ -561,7 +560,8 @@ export function Pricing() {
                         </span>
                       </div>
                       <p className="mt-0.5 text-[10px] text-ink-muted tabular-nums">
-                        Jasa {formatRupiah(sp.price)} (DP {downPaymentLabel(sp)}) + .my.id Rp40.000
+                        DP 50% awal {formatRupiah(spBundle.initialUpfrontTotal)} · Lunas{' '}
+                        {formatRupiah(spBundle.finalPaymentAmount)} (Jasa {formatRupiah(sp.price)} + .my.id Rp40.000)
                       </p>
                       <p className="mt-2 text-[11px] leading-snug text-ink">{sp.benefit}</p>
                       <p className="mt-1 text-[10px] leading-snug text-ink-muted">
@@ -1002,26 +1002,26 @@ export function Pricing() {
                     </div>
 
                     <div className="mt-2.5 border-t border-white/15 pt-2.5">
-                      <p className="text-[11px] font-semibold text-white/70">A. Jasa pembuatan (bayar 1x saja)</p>
+                      <p className="text-[11px] font-semibold text-white/70">A. Pembayaran 2 tahap (50/50 total proyek)</p>
                       <dl className="mt-1.5 space-y-1 text-xs">
                         <div className="flex justify-between gap-3">
                           <dt className="text-white/85">Harga jasa paket</dt>
                           <dd className="font-semibold tabular-nums">{priceLabel(estimate.pkg)}</dd>
                         </div>
                         <div className="flex justify-between gap-3 text-lime">
-                          <dt className="font-semibold">Bayar di awal (DP 50% jasa)</dt>
+                          <dt className="font-semibold">Tahap 1 · Bayar di awal (DP 50%)</dt>
                           <dd className="font-bold tabular-nums" data-testid="calc-dp-jasa">
                             {estimate.pkg.startingFrom
-                              ? '50% dari kesepakatan jasa'
-                              : formatRupiah(estimate.serviceDpAmount)}
+                              ? '50% dari total kesepakatan'
+                              : formatRupiah(estimate.initialUpfrontTotal)}
                           </dd>
                         </div>
                         <div className="flex justify-between gap-3 text-[11px] text-white/75">
-                          <dt>Bayar saat selesai (sisa 50% jasa)</dt>
+                          <dt>Tahap 2 · Pelunasan 50% (sebelum live)</dt>
                           <dd className="font-semibold tabular-nums">
                             {estimate.pkg.startingFrom
-                              ? '50% dari kesepakatan jasa'
-                              : formatRupiah(estimate.serviceFinalAmount)}
+                              ? '50% dari total kesepakatan'
+                              : formatRupiah(estimate.finalPaymentAmount)}
                           </dd>
                         </div>
                       </dl>
@@ -1029,7 +1029,7 @@ export function Pricing() {
 
                     <div className="mt-2.5 border-t border-white/15 pt-2.5">
                       <p className="text-[11px] font-semibold text-white/70">
-                        B. Tambahan awal, domain &amp; hosting (dibayar penuh di awal)
+                        B. Rincian tambahan, domain &amp; hosting (masuk total thn-1)
                       </p>
                       <dl className="mt-1.5 space-y-1 text-xs">
                         {estimate.oneTimeAddonTotal > 0 && (
@@ -1074,7 +1074,7 @@ export function Pricing() {
                         )}
                         {!estimate.pkg.startingFrom && (
                           <div className="flex justify-between gap-3 border-t border-white/10 pt-1 font-semibold text-white">
-                            <dt>Total bayar di awal (DP jasa + awal)</dt>
+                            <dt>Total bayar di awal (DP 50%)</dt>
                             <dd className="tabular-nums">{formatRupiah(estimate.initialUpfrontTotal)}</dd>
                           </div>
                         )}
@@ -1144,7 +1144,7 @@ export function Pricing() {
                       Konsultasi Slot Terbatas
                     </WhatsAppLink>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
-                      DP 50% murni dari harga jasa; domain &amp; server dibayar penuh sebelum aktivasi. Termasuk{' '}
+                      Pembayaran 50/50: DP 50% di awal pengerjaan, pelunasan 50% setelah website selesai sebelum live. Termasuk{' '}
                       {estimate.pkg.id === 'PKG_DIGITAL_LENGKAP' ? '4' : '2'} putaran revisi minor gratis &amp; garansi
                       bug 14 hari.{' '}
                       {estimate.hosting && estimate.hostingFirstYear > 0
