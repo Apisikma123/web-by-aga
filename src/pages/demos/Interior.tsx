@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calculator, CheckCircle2, Compass, Layers, Menu, SunMedium, X } from 'lucide-react';
+import { ArrowUpRight, Calculator, CheckCircle, Compass, Stack, List, Sun, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -228,7 +228,7 @@ export default function Interior() {
               aria-label={menu.open ? 'Tutup menu studio' : 'Buka menu studio'}
               className="grid size-10 place-items-center rounded-sm border border-[#182924]/20 md:hidden"
             >
-              {menu.open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {menu.open ? <X className="size-5" /> : <List className="size-5" />}
             </button>
           </div>
         </div>
@@ -291,14 +291,14 @@ export default function Interior() {
 
             <dl className="grid grid-cols-1 gap-3 border-t border-white/20 pt-5 text-xs text-white/80 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
               <div className="flex items-start gap-2.5">
-                <Layers className="mt-0.5 hidden size-4 shrink-0 text-[#C8D8D1] sm:block" aria-hidden="true" />
+                <Stack className="mt-0.5 hidden size-4 shrink-0 text-[#C8D8D1] sm:block" aria-hidden="true" />
                 <div>
                   <dt className="font-semibold text-white">Material Jujur</dt>
                   <dd className="mt-0.5">Jati oven, teraso, batu andesit</dd>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <SunMedium className="mt-0.5 hidden size-4 shrink-0 text-[#C8D8D1] sm:block" aria-hidden="true" />
+                <Sun className="mt-0.5 hidden size-4 shrink-0 text-[#C8D8D1] sm:block" aria-hidden="true" />
                 <div>
                   <dt className="font-semibold text-white">Cahaya Alami</dt>
                   <dd className="mt-0.5">Orientasi matahari & ventilasi silang</dd>
@@ -567,7 +567,7 @@ export default function Interior() {
               {submitted ? (
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-[#182924]">
-                    <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
+                    <CheckCircle className="size-5 shrink-0" aria-hidden="true" />
                     <h3 className="text-lg font-semibold">Ringkasan Konsultasi Dicatat</h3>
                   </div>
                   <p className="text-sm leading-relaxed text-[#4C5E57]">

@@ -1,4 +1,4 @@
-import { Check, Eye, Menu, MessageCircle, Minus, Plus, Search, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
+import { Check, Eye, List, ChatCircle, Minus, Plus, MagnifyingGlass, ShoppingBag, Trash, Truck, X } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -239,7 +239,7 @@ export default function Catalog() {
               aria-label={menu.open ? 'Tutup menu Rotan Lestari' : 'Buka menu Rotan Lestari'}
               className="grid size-10 place-items-center rounded-full border border-[#13221D]/15 md:hidden"
             >
-              {menu.open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {menu.open ? <X className="size-5" /> : <List className="size-5" />}
             </button>
           </div>
         </div>
@@ -363,7 +363,7 @@ export default function Catalog() {
           </div>
         </section>
 
-        {/* Catalog Grid with Search, Category Filter & Price Sort */}
+        {/* Catalog Grid with MagnifyingGlass, Category Filter & Price Sort */}
         <section id="katalog" className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -375,7 +375,7 @@ export default function Catalog() {
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#4D5E58]" aria-hidden="true" />
+                <MagnifyingGlass className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#4D5E58]" aria-hidden="true" />
                 <input
                   type="search"
                   value={query}
@@ -701,7 +701,7 @@ export default function Catalog() {
                             aria-label={`Hapus ${product.name}`}
                             className="ml-auto text-[#4D5E58] hover:text-red-700"
                           >
-                            <Trash2 className="size-4" />
+                            <Trash className="size-4" />
                           </button>
                         </div>
                       </div>
@@ -763,7 +763,7 @@ export default function Catalog() {
                 onClick={sendCartOrder}
                 className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#145344] px-5 text-sm font-semibold text-white transition-base hover:bg-[#0f3f33] disabled:opacity-45"
               >
-                <MessageCircle className="size-4" aria-hidden="true" />
+                <ChatCircle className="size-4" aria-hidden="true" />
                 Kirim Pesanan via WhatsApp
               </button>
             </div>

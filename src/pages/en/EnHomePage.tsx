@@ -1,121 +1,85 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Code2,
+  CheckCircle,
+  Code,
   Compass,
-  FlaskConical,
+  Flask,
   GraduationCap,
   Plus,
   ShieldCheck,
-} from 'lucide-react';
-import { useEffect, useRef } from 'react';
+} from '@phosphor-icons/react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Hero } from '../../components/sections/Hero';
-import { BrowserFrame } from '../../components/ui/DeviceFrames';
+import { BrowserFrame, PhoneFrame } from '../../components/ui/DeviceFrames';
 import { Container } from '../../components/ui/Container';
 import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
+import { Reveal } from '../../components/ui/MotionPrimitives';
+import { StaticVsCustomDiagram, WorkflowProcessDiagram } from '../../components/ui/VisualDiagrams';
 import { enPricingTiers } from '../../data/en/pricing';
-import { enProcessWorkflow } from '../../data/en/process';
 import { enServices } from '../../data/en/services';
 import { enConceptDemos, enSite, enVerifiedProjects } from '../../data/en/site';
 import { trackEvent } from '../../lib/analytics';
-import { loadGsap, onFirstInteraction } from '../../lib/gsap';
+
+type PortfolioTab = 'commercial' | 'institutional' | 'concepts';
 
 const trustFacts = [
   {
-    icon: Code2,
+    icon: Code,
     text: `Direct communication with ${enSite.developer}`,
   },
   {
     icon: Compass,
-    text: 'Written project scope & transparent costs before work starts',
+    text: 'Written scope and fixed starting prices agreed before work begins',
   },
   {
     icon: ShieldCheck,
-    text: 'Clear source code ownership & structured handover terms',
+    text: 'Full domain ownership and clean source code handover',
   },
 ] as const;
 
 const homeFaqs = [
   {
-    q: 'Why work directly with one developer instead of a large multi-layer agency?',
-    a: 'You communicate directly with me from initial planning through source code handover. There are no account managers, agency retainers, or hidden layers of outsourcing.',
+    q: 'Why work directly with one developer instead of a multi-layer agency?',
+    a: 'You speak directly with me from planning through final source code handover. There are no account managers, recurring studio retainers, or hidden layers of outsourcing.',
   },
   {
-    q: 'Are the listed USD figures final fixed-price quotes for unlimited pages?',
-    a: 'No. The USD amounts shown here ($350 to From $2,500) are starting prices with clear page, product, unit, and revision limits. Every project gets a clear written scope before you pay any deposit.',
+    q: 'Are the listed USD figures final quotes for unlimited pages?',
+    a: 'No. The USD amounts shown here ($350 to From $2,500) are starting prices with defined page, SKU, equipment unit, and revision limits. Every project gets a written scope quote before you pay a deposit.',
   },
   {
     q: 'Which industries and countries do you work with?',
-    a: 'I work remotely from Indonesia with businesses worldwide across industries and sizes, including solo owners, retail, food & beverage, hospitality, consultants, contractors, suppliers, and companies needing custom web software.',
+    a: 'I work remotely from Indonesia with businesses worldwide across industries and sizes, including solo owners, retail shops, restaurants, hospitality venues, consultants, contractors, suppliers, and teams needing custom web software.',
   },
   {
     q: 'Do you build both simple business websites and custom web applications?',
-    a: 'Yes. Business profiles, landing pages, menus, portfolios, product catalogs, and fleet showcases run on fast static hosting without mandatory monthly retainers. User logins, live booking locks, ecommerce checkouts, and databases are scoped separately as Custom Business Web Applications.',
+    a: 'Yes. Profiles, landing pages, menus, portfolios, product catalogs, and rental showcases run on fast static hosting without mandatory monthly fees. Logins, live booking locks, ecommerce checkouts, and SQL databases are scoped separately under Custom Business Web Applications.',
   },
   {
     q: 'Who owns the domain name and source code once launched?',
-    a: 'You register and own your domain in your business account. Upon final milestone settlement, I hand over the complete source repository and deployment documentation directly to you.',
+    a: 'Your business registers and owns its domain directly. Upon final balance settlement, I transfer the complete source repository and handover notes straight to you.',
   },
 ] as const;
 
 export default function EnHomePage() {
-  const pageRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let alive = true;
-    let revert: (() => void) | null = null;
-
-    const cancelInteract = onFirstInteraction(() => {
-      void loadGsap().then(({ gsap }) => {
-        if (!alive || !pageRef.current) return;
-        const mm = gsap.matchMedia();
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          const ctx = gsap.context(() => {
-            gsap.utils.toArray<HTMLElement>('.en-reveal').forEach((el) => {
-              gsap.fromTo(
-                el,
-                { opacity: 0, y: 18 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.55,
-                  ease: 'power2.out',
-                  scrollTrigger: {
-                    trigger: el,
-                    start: 'top 90%',
-                    once: true,
-                  },
-                }
-              );
-            });
-          }, pageRef);
-          return () => ctx.revert();
-        });
-        revert = () => mm.revert();
-      });
-    });
-
-    return () => {
-      alive = false;
-      cancelInteract();
-      revert?.();
-    };
-  }, []);
-
+  const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('commercial');
   const commercialProjects = enVerifiedProjects.filter((p) => p.classification === 'Commercial Client');
   const institutionalProject = enVerifiedProjects.find(
     (p) => p.classification === 'Institutional / Academic Project'
   );
-  const [leadCommercial, ...otherCommercial] = commercialProjects;
+  const [selectedClientIdx, setSelectedClientIdx] = useState(0);
+  const activeCommercial = commercialProjects[selectedClientIdx] ?? commercialProjects[0];
+
+  const fixedTiers = enPricingTiers.filter((t) => t.id !== 'en-custom-app');
+  const customTier = enPricingTiers.find((t) => t.id === 'en-custom-app');
 
   return (
-    <div ref={pageRef} className="bg-paper text-ink">
+    <div className="bg-paper text-ink">
       {/* 1. HERO & DIRECT VALUE PROPOSITION */}
       <Hero
-        eyebrow="Web by Aga · Independent Web Developer"
+        eyebrow="Web by Aga · Independent Web Studio"
         titleLead="A website that makes your business"
         titleAccent="easier to understand."
         subtitle={enSite.subheadline}
@@ -140,7 +104,7 @@ export default function EnHomePage() {
               return (
                 <li key={fact.text} className="flex items-center gap-3 text-xs font-semibold text-ink sm:text-sm">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-forest text-[#e7c37e]">
-                    <Icon size={20} strokeWidth={2} aria-hidden="true" />
+                    <Icon size={20} weight="bold" aria-hidden="true" />
                   </span>
                   <span>{fact.text}</span>
                 </li>
@@ -150,63 +114,58 @@ export default function EnHomePage() {
         </Container>
       </section>
 
-      {/* 3. GLOBAL 10 SOLUTION CATEGORIES & FEATURED SCOPE BLUEPRINTS */}
+      {/* 3. BUSINESS SOLUTION FAMILIES (ASYMMETRIC EDITORIAL LAYOUT MATCHING REF 02) */}
       <section className="border-b border-line bg-paper py-14 sm:py-20">
         <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:sticky lg:top-24 lg:col-span-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                10 Solution Categories by Business Need
+                10 Solution Categories
               </p>
-              <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-                Built for businesses worldwide across all industries and sizes.
+              <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl">
+                Built around how your business operates.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-                Every website or web solution is scoped around your actual business goals, content, and workflow rather than restricted to any single industry.
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                Every website is scoped around your goals, content, and customer workflow, rather than forced into one narrow industry template.
               </p>
+              <Link
+                to="/en/services"
+                className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              >
+                Explore all 10 business categories
+                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+              </Link>
             </div>
-            <Link
-              to="/en/services"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
-            >
-              Explore All 10 Solution Categories
-              <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-            </Link>
+
+            <div className="lg:col-span-8">
+              <EnSolutionGrid cardTone="mist" />
+            </div>
           </div>
 
-          <div className="mt-8">
-            <EnSolutionGrid cardTone="mist" />
-          </div>
-
-          <div className="mt-12 border-t border-line pt-10">
+          <Reveal className="mt-14 border-t border-line pt-12">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Core Service Blueprints
-              </p>
-              <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                Detailed scope guides across common project types.
+              <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Detailed scope guides across common project types
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Every website is scoped around your goals and content. Alongside general business sites, I also build technical industrial catalogs, fleet rental sites, and custom database web applications.
+                Inspect exact deliverables, maximum page/item caps, and exclusions across each core build track before requesting a quote.
               </p>
             </div>
 
-            <div className="mt-7 grid gap-6 md:grid-cols-2">
+            <div className="mt-7 grid gap-5 md:grid-cols-2">
               {enServices.map((service) => (
                 <article
                   key={service.slug}
-                  className="en-reveal flex flex-col justify-between rounded-2xl border border-ink/14 bg-white p-6 shadow-soft transition-base hover:border-forest/40"
+                  className="flex flex-col justify-between rounded-2xl border border-ink/14 bg-white p-6 shadow-soft transition-base hover:border-forest/40"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
-                        {service.startingPriceBadge}
-                      </span>
-                    </div>
-                    <h4 className="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-ink">
+                    <span className="inline-block rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
+                      {service.startingPriceBadge}
+                    </span>
+                    <h4 className="font-display mt-3 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                       {service.title}
                     </h4>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
@@ -215,330 +174,401 @@ export default function EnHomePage() {
                       className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                     >
                       Scope &amp; Deliverables
-                      <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                      <ArrowRight size={15} weight="bold" aria-hidden="true" />
                     </Link>
                     <Link
                       to={`/en/inquiry?service=${service.slug}`}
                       className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-forest"
                     >
                       Request a Project Quote
-                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </Link>
                   </div>
                 </article>
               ))}
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
-      {/* 4. SELECTED COMMERCIAL CASE STUDIES */}
+      {/* 4. SELECTED PORTFOLIO WITH DESKTOP + MOBILE LIVE CAPTURES (MATCHING REF 03) */}
       <section className="border-b border-line bg-mist py-14 sm:py-20">
         <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Verified Commercial Clients
-              </p>
-              <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-                Selected client websites operating on live domains.
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-xl">
+              <h2 className="font-display text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl">
+                Built for Clarity &amp; Real Inquiries
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                Factual build scope and verified technical stack only. No invented traffic, conversion, or revenue numbers.
+                Commercial client websites, institutional academic work, and interactive concept demos are separated transparently. No invented traffic or conversion figures.
               </p>
             </div>
-            <Link
-              to="/en/work"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
+
+            <div
+              role="tablist"
+              aria-label="Filter portfolio classification"
+              className="flex flex-wrap gap-2"
             >
-              Read Full Case Studies
-              <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-            </Link>
+              {(
+                [
+                  { id: 'commercial', label: 'Client Websites' },
+                  { id: 'institutional', label: 'Institutional Project' },
+                  { id: 'concepts', label: 'Concept Demos' },
+                ] as const
+              ).map((tab) => {
+                const active = portfolioTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setPortfolioTab(tab.id)}
+                    className={`min-h-11 rounded-full px-4 text-xs font-bold transition-base ${
+                      active
+                        ? 'bg-forest text-white shadow-xs'
+                        : 'border border-line bg-white text-ink-muted hover:border-forest hover:text-ink'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {leadCommercial && (
-            <div className="mt-10 grid gap-6 lg:grid-cols-12">
-              <article className="en-reveal flex flex-col overflow-hidden rounded-2xl border border-ink/14 bg-white shadow-soft lg:col-span-7">
-                <div className="border-b border-line bg-paper p-3.5">
-                  <div className="mb-2 flex items-center justify-between px-1 text-[11px]">
-                    <span className="font-mono text-ink-muted">{leadCommercial.domainLabel}</span>
-                    <span className="font-semibold text-forest">{leadCommercial.classification}</span>
-                  </div>
+          {portfolioTab === 'commercial' && activeCommercial && (
+            <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="relative pb-6 lg:col-span-7">
+                <div className="w-[90%] sm:w-[88%]">
                   <BrowserFrame
-                    src={leadCommercial.image}
-                    alt={`Screenshot of live commercial client website ${leadCommercial.title}`}
+                    src={activeCommercial.image}
+                    alt={`Desktop screenshot of live commercial client website ${activeCommercial.title}`}
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-accent">{leadCommercial.classification}</span>
-                      <span className="font-mono text-ink-muted">{leadCommercial.domainLabel}</span>
-                    </div>
-                    <h3 className="font-display mt-2 text-2xl font-bold text-ink">{leadCommercial.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      <strong className="text-ink">What the client needed:</strong> {leadCommercial.clientNeed}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                      <strong className="text-ink">What I built:</strong> {leadCommercial.workCompleted}
-                    </p>
+                {activeCommercial.mobileImage && (
+                  <div className="absolute bottom-0 right-0 w-[26%] max-w-[148px]">
+                    <PhoneFrame
+                      src={activeCommercial.mobileImage}
+                      alt={`Mobile view of ${activeCommercial.title}`}
+                    />
                   </div>
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {leadCommercial.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <a
-                      href={leadCommercial.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
-                    >
-                      Visit Live Site
-                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </article>
+                )}
+              </div>
 
-              <div className="flex flex-col gap-5 lg:col-span-5">
-                {otherCommercial.map((proj) => (
-                  <article
-                    key={proj.id}
-                    className="en-reveal flex flex-1 flex-col justify-between rounded-2xl border border-ink/14 bg-white p-5 shadow-soft"
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-bold text-accent">{proj.classification}</span>
-                        <span className="font-mono text-ink-muted">{proj.domainLabel}</span>
-                      </div>
-                      <h3 className="font-display mt-1.5 text-lg font-bold text-ink">{proj.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                        {proj.purpose}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {proj.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full border border-line bg-mist px-2 py-0.5 text-[10px] font-semibold text-forest"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
-                      <span className="text-xs font-semibold text-forest">{proj.sector}</span>
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+                <div>
+                  <p className="font-mono text-xs font-semibold text-accent">
+                    {activeCommercial.classification} · {activeCommercial.domainLabel}
+                  </p>
+                  <h3 className="font-display mt-2 text-2xl font-bold text-ink sm:text-3xl">
+                    {activeCommercial.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                    {activeCommercial.clientNeed} {activeCommercial.workCompleted}
+                  </p>
+                  <p className="mt-3 text-xs font-semibold text-forest">
+                    {activeCommercial.sector} · {activeCommercial.stack.join(' · ')}
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  {commercialProjects.map((proj, idx) => {
+                    const selected = idx === selectedClientIdx;
+                    return (
+                      <button
+                        key={proj.id}
+                        type="button"
+                        onClick={() => setSelectedClientIdx(idx)}
+                        className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-base ${
+                          selected
+                            ? 'border-forest bg-white shadow-soft'
+                            : 'border-line bg-paper/75 hover:border-forest/40 hover:bg-white'
+                        }`}
                       >
-                        Open Live Site
-                        <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                      </a>
-                    </div>
-                  </article>
-                ))}
+                        <div>
+                          <p className="font-display text-sm font-bold text-ink">{proj.title}</p>
+                          <p className="text-xs text-ink-muted">{proj.sector}</p>
+                        </div>
+                        <span className="font-mono text-[11px] font-semibold text-forest">
+                          {proj.domainLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={activeCommercial.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                  >
+                    Visit {activeCommercial.domainLabel}
+                    <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                  </a>
+                  <Link
+                    to="/en/work"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-forest/25 bg-white px-5 text-xs font-bold text-forest transition-base hover:border-forest"
+                  >
+                    Read All Case Studies
+                    <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           )}
 
-          {/* 5. INSTITUTIONAL WORK CLEARLY SEPARATED */}
-          {institutionalProject && (
-            <div className="en-reveal mt-10 rounded-2xl border border-forest/20 bg-white p-6 shadow-soft sm:p-7">
-              <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-4">
-                  <BrowserFrame
-                    src={institutionalProject.image}
-                    alt={`Institutional portal screenshot ${institutionalProject.title}`}
-                  />
-                </div>
-                <div className="lg:col-span-8">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 font-bold text-forest">
-                      <GraduationCap size={14} strokeWidth={2} aria-hidden="true" />
-                      {institutionalProject.classification}
-                    </span>
-                    <span className="font-mono text-ink-muted">{institutionalProject.domainLabel}</span>
+          {portfolioTab === 'institutional' && institutionalProject && (
+            <div className="mt-10 rounded-2xl border border-forest/20 bg-white p-6 shadow-soft sm:p-8">
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div className="relative pb-5 lg:col-span-6">
+                  <div className="w-[88%]">
+                    <BrowserFrame
+                      src={institutionalProject.image}
+                      alt={`Institutional portal screenshot ${institutionalProject.title}`}
+                    />
                   </div>
-                  <h3 className="font-display mt-2 text-xl font-bold text-ink sm:text-2xl">
-                    {institutionalProject.title}: Custom Web Application Reference
+                  {institutionalProject.mobileImage && (
+                    <div className="absolute bottom-0 right-0 w-[25%] max-w-[132px]">
+                      <PhoneFrame
+                        src={institutionalProject.mobileImage}
+                        alt={`Mobile view of ${institutionalProject.title}`}
+                      />
+                    </div>
+                  )}
+                </div>
+                <div className="lg:col-span-6">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
+                    <GraduationCap size={15} weight="bold" aria-hidden="true" />
+                    {institutionalProject.classification}
+                  </span>
+                  <h3 className="font-display mt-3 text-2xl font-bold text-ink sm:text-3xl">
+                    {institutionalProject.title}: Database Web Application Reference
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                     {institutionalProject.purpose} {institutionalProject.technicalConsideration}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {institutionalProject.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {institutionalProject.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-line bg-mist px-3 py-1 text-xs font-semibold text-forest"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-3">
                     <a
                       href={institutionalProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest px-5 text-xs font-bold text-white hover:bg-forest-soft"
                     >
                       Inspect Portal ({institutionalProject.domainLabel})
-                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                     </a>
+                    <Link
+                      to="/en/work"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline hover:text-accent"
+                    >
+                      Full Institutional Details
+                    </Link>
                   </div>
                 </div>
               </div>
             </div>
           )}
+
+          {portfolioTab === 'concepts' && (
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {enConceptDemos.map((concept) => (
+                <article
+                  key={concept.id}
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/14 bg-white shadow-soft"
+                >
+                  <div>
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-paper">
+                      <img
+                        src={concept.image}
+                        alt={`${concept.title} concept demonstration`}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-accent">
+                        Concept Demo · Sample Data
+                      </p>
+                      <h3 className="font-display mt-1.5 text-lg font-bold text-ink">{concept.title}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                        {concept.summary}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5">
+                    <Link
+                      to={concept.demoPath}
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                    >
+                      Launch Interactive Demo
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </Container>
       </section>
 
-      {/* 6. INTERACTIVE CONCEPT DEMONSTRATIONS CLEARLY LABELED */}
-      <section className="border-b border-line bg-paper py-14 sm:py-20">
+      {/* 5. INTERACTIVE CONCEPT DEMONSTRATIONS BAR (ALWAYS ACCESSIBLE DIRECTLY) */}
+      <section className="border-b border-line bg-paper py-12 sm:py-16">
         <Container>
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-              <FlaskConical size={14} strokeWidth={2} aria-hidden="true" />
-              Interactive Concept Demonstrations
-            </p>
-            <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-              Explore live capability prototypes by sector.
+            <h2 className="font-display text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-3xl">
+              Try interactive concept prototypes by sector
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-              Five interactive demos covering F&amp;B hospitality, retail fashion, industrial SKU catalogs, equipment fleet rentals, and contractor sites. All use sample data and are strictly separated from commercial client deliveries.
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              Five interactive demos covering F&amp;B hospitality, retail fashion, industrial SKU catalogs, equipment rentals, and engineering contractors. All use clearly labeled sample data.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {enConceptDemos.map((concept) => (
-              <article
+              <Link
                 key={concept.id}
-                className="en-reveal flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/14 bg-white shadow-soft"
+                to={concept.demoPath}
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white transition-base hover:border-forest/45"
               >
                 <div>
                   <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-mist">
                     <img
                       src={concept.image}
-                      alt={`${concept.title} concept demonstration`}
-                      width={1200}
-                      height={750}
+                      alt={`${concept.title} concept demo preview`}
+                      width={640}
+                      height={400}
+                      loading="eager"
                       decoding="async"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="p-5">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-accent">
-                      {concept.classification}
-                    </p>
-                    <h3 className="font-display mt-1.5 text-lg font-bold text-ink">{concept.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                      {concept.summary}
-                    </p>
+                  <div className="p-4">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-accent">
+                      <Flask size={12} weight="bold" aria-hidden="true" />
+                      Demo Sample
+                    </span>
+                    <h3 className="font-display mt-1 text-sm font-bold text-ink group-hover:text-forest">
+                      {concept.title}
+                    </h3>
                   </div>
                 </div>
-                <div className="px-5 pb-5">
-                  <Link
-                    to={concept.demoPath}
-                    className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
-                  >
-                    Launch Interactive Demo
-                    <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                  </Link>
+                <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs font-bold text-forest">
+                  <span>Open Demo</span>
+                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 7. VISUAL PROCESS TIMELINE PREVIEW */}
+      {/* 6. WORKFLOW & ARCHITECTURE SCHEMATIC (MATCHING REF 04) */}
       <section className="border-b border-white/10 bg-forest py-14 text-white sm:py-20">
-        <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-                Project Workflow
-              </p>
-              <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-4xl">
-                Six clear milestones from WhatsApp inquiry to source handover.
-              </h2>
-            </div>
+        <Container className="space-y-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-4xl">
+              How a project moves from message to launch
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-white/80">
+              Work directly with developer Muhammad Aga Putra from initial WhatsApp brief through full source code handover.
+            </p>
+          </div>
+
+          <WorkflowProcessDiagram lang="en" />
+          <StaticVsCustomDiagram lang="en" />
+
+          <div>
             <Link
               to="/en/process"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white sm:text-sm"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white"
             >
-              View Full Visual Timeline &amp; Warranty
-              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+              Inspect full process timeline, milestones, and 14-day warranty terms
+              <ArrowRight size={15} weight="bold" aria-hidden="true" />
             </Link>
           </div>
-
-          <ol className="relative mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {enProcessWorkflow.map((stage) => (
-              <li
-                key={stage.step}
-                className="en-reveal relative flex gap-4 border-t border-white/18 pt-5"
-              >
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#e7c37e]/50 bg-[#06181e] font-mono text-xs font-bold text-[#e7c37e]">
-                  {stage.step}
-                </span>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-white">{stage.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/80 sm:text-[13px]">{stage.summary}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </Container>
       </section>
 
-      {/* 8. STARTING-PRICE OVERVIEW */}
-      <section className="border-b border-line bg-mist py-14 sm:py-20">
+      {/* 7. ASYMMETRIC PRICING OVERVIEW (MATCHING REF 05) */}
+      <section className="border-b border-line bg-paper py-14 sm:py-20">
         <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Transparent Starting Prices · Clear Scope Before Deposit
-              </p>
-              <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-                Clear USD starting prices — no surprise fees.
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                Each package covers a clear number of pages, products, units, and revisions tailored to your business. Larger or custom builds are quoted upfront in writing before any deposit.
-              </p>
-            </div>
-            <Link
-              to="/en/pricing"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
-            >
-              See Full Scope Breakdown
-              <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-            </Link>
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+              Transparent Investment
+            </p>
+            <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl">
+              Clear USD starting prices, zero hidden fees.
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+              Fixed-scope static websites cover exact page, SKU, unit, and revision limits. Custom web applications are quoted from a written technical specification.
+            </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {enPricingTiers.map((tier) => (
-              <article
-                key={tier.id}
-                className="flex flex-col justify-between rounded-2xl border border-ink/14 bg-white p-5 shadow-soft"
-              >
+          <div className="mt-9 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            <div className="space-y-3.5 lg:col-span-7">
+              {fixedTiers.map((tier) => (
+                <article
+                  key={tier.id}
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-mist/70 p-5 transition-base hover:border-forest/35 sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-bold text-ink">{tier.name}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                      {tier.deliverables[0]} · {tier.deliverables[1]}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
+                    <span className="font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl">
+                      {tier.startingPrice}
+                    </span>
+                    <Link
+                      to={`/en/inquiry?service=${tier.serviceSlug}`}
+                      onClick={() =>
+                        trackEvent('pricing_cta_click', { label: tier.name, service: tier.serviceSlug })
+                      }
+                      className="inline-flex min-h-10 items-center gap-1 rounded-full bg-forest px-4 text-xs font-bold text-white hover:bg-forest-soft"
+                    >
+                      Quote
+                      <ArrowRight size={13} weight="bold" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {customTier && (
+              <aside className="flex flex-col justify-between rounded-2xl border border-[#0a343f] bg-[#0a343f] p-6 text-white shadow-soft sm:p-7 lg:col-span-5">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-forest">{tier.priceStatus}</p>
-                  <p className="font-display mt-2 text-3xl font-bold text-ink">{tier.startingPrice}</p>
-                  <h3 className="font-display mt-1.5 text-base font-bold text-ink">{tier.name}</h3>
-                  <ul className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs text-ink-muted">
-                    {tier.deliverables.slice(0, 3).map((d) => (
-                      <li key={d} className="flex items-start gap-1.5">
-                        <CheckCircle2 size={14} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <span className="inline-block rounded-full border border-[#e7c37e]/45 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#e7c37e]">
+                    {customTier.modelType}
+                  </span>
+                  <h3 className="font-display mt-4 text-2xl font-bold text-white">{customTier.name}</h3>
+                  <p className="font-display mt-2 text-3xl font-bold text-[#e7c37e]">
+                    {customTier.startingPrice}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/80">
+                    {customTier.summary}
+                  </p>
+                  <ul className="mt-5 space-y-2.5 border-t border-white/15 pt-4 text-xs text-white/90 sm:text-[13px]">
+                    {customTier.deliverables.slice(0, 3).map((d) => (
+                      <li key={d} className="flex items-start gap-2">
+                        <CheckCircle size={16} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -546,22 +576,37 @@ export default function EnHomePage() {
                 </div>
 
                 <Link
-                  to={`/en/inquiry?service=${tier.serviceSlug}`}
+                  to={`/en/inquiry?service=${customTier.serviceSlug}`}
                   onClick={() =>
-                    trackEvent('pricing_cta_click', { label: tier.name, service: tier.serviceSlug })
+                    trackEvent('pricing_cta_click', {
+                      label: customTier.name,
+                      service: customTier.serviceSlug,
+                    })
                   }
-                  className="mt-5 inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-forest px-4 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                  className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#e7c37e] px-5 text-sm font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
                 >
-                  Request a Project Quote
+                  Request Written Spec
+                  <ArrowRight size={15} weight="bold" aria-hidden="true" />
                 </Link>
-              </article>
-            ))}
+              </aside>
+            )}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted sm:text-sm">
+            <p>Written scope and 50% / 50% payment milestones confirmed before any work begins.</p>
+            <Link
+              to="/en/pricing"
+              className="inline-flex items-center gap-1 font-bold text-forest underline decoration-forest/35 hover:text-accent"
+            >
+              See full scope &amp; exclusions breakdown
+              <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+            </Link>
           </div>
         </Container>
       </section>
 
-      {/* 9. SHORT FAQ */}
-      <section className="border-b border-line bg-paper py-14 sm:py-18">
+      {/* 8. SHORT FAQ */}
+      <section className="border-b border-line bg-mist py-14 sm:py-16">
         <Container className="max-w-4xl">
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
             Common Questions Before Starting
@@ -572,7 +617,7 @@ export default function EnHomePage() {
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
                   <span>{faq.q}</span>
                   <span className="grid size-8 shrink-0 place-items-center rounded-full text-forest transition-transform duration-200 group-open:rotate-45 group-open:bg-forest group-open:text-[#e7c37e]">
-                    <Plus size={16} strokeWidth={2} aria-hidden="true" />
+                    <Plus size={16} weight="bold" aria-hidden="true" />
                   </span>
                 </summary>
                 <p className="pb-4 pr-8 text-sm leading-relaxed text-ink-muted">{faq.a}</p>
@@ -582,7 +627,7 @@ export default function EnHomePage() {
         </Container>
       </section>
 
-      {/* 10. FINAL INQUIRY CTA */}
+      {/* 9. FINAL INQUIRY CTA */}
       <EnContactBand />
     </div>
   );

@@ -1,4 +1,4 @@
-import { ArrowRight, Boxes, Check, HardHat, Menu, Minus, Plus, Search, ShieldCheck, ShoppingCart, Trash2, Wrench, X, Zap } from 'lucide-react';
+import { ArrowRight, Package, Check, HardHat, List, Minus, Plus, MagnifyingGlass, ShieldCheck, ShoppingCart, Trash, Wrench, X, Lightning } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -17,10 +17,10 @@ interface SampleProduct {
   readonly priceSample: number;
 }
 
-const indCategories: readonly { id: IndCategory; Icon: typeof Boxes }[] = [
-  { id: 'Semua', Icon: Boxes },
+const indCategories: readonly { id: IndCategory; Icon: typeof Package }[] = [
+  { id: 'Semua', Icon: Package },
   { id: 'Industrial Tools', Icon: Wrench },
-  { id: 'Electrical Equipment', Icon: Zap },
+  { id: 'Electrical Equipment', Icon: Lightning },
   { id: 'Safety Equipment', Icon: HardHat },
   { id: 'Mechanical Components', Icon: ShieldCheck },
 ];
@@ -182,7 +182,7 @@ export default function IndustrialCatalog() {
             aria-expanded={menuOpen}
             className="grid size-10 place-items-center rounded-md border border-[#CBD5E1] text-[#0F172A] md:hidden"
           >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {menuOpen ? <X className="size-5" /> : <List className="size-5" />}
           </button>
         </div>
 
@@ -279,7 +279,7 @@ export default function IndustrialCatalog() {
             </div>
 
             <div className="relative w-full lg:w-80">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
+              <MagnifyingGlass className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
               <input
                 type="search"
                 value={query}
@@ -388,7 +388,7 @@ export default function IndustrialCatalog() {
                           <Plus className="size-3" />
                         </button>
                         <button type="button" onClick={() => updateQty(item.sku, -qty)} aria-label="Hapus item" className="grid size-6 place-items-center rounded text-[#B91C1C] hover:bg-red-50">
-                          <Trash2 className="size-3.5" />
+                          <Trash className="size-3.5" />
                         </button>
                       </div>
                     </div>

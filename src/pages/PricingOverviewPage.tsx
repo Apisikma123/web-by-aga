@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Plus } from 'lucide-react';
+import { ArrowUpRight, Check, Plus } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { AddOns } from '../components/sections/AddOns';
 import { Pricing } from '../components/sections/Pricing';
@@ -262,7 +262,7 @@ export default function PricingOverviewPage() {
             <div className="rounded-2xl bg-forest p-6 text-white">
               <h2 className="font-display text-xl font-bold text-white">Bingung Memilih Paket?</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
-                Ceritakan jenis usaha Anda lewat WhatsApp — saya bantu rekomendasikan paket yang paling pas dan menjelaskan batasannya secara tertulis.
+                Ceritakan jenis usaha Anda lewat WhatsApp agar saya bantu rekomendasikan paket yang paling pas dan menjelaskan batasannya secara tertulis.
               </p>
               <WhatsAppLink
                 message={waMessages.pricing}

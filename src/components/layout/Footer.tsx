@@ -1,4 +1,4 @@
-import { Instagram, MapPin } from 'lucide-react';
+import { InstagramLogo, MapPin } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { siteConfig, waMessages } from '../../config/site';
 import { guideArticles } from '../../data/guides';
@@ -106,7 +106,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center gap-2 ${linkClass}`}
               >
-                <Instagram className="size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                <InstagramLogo className="size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
                 <span>Instagram (@website_by_aga)</span>
               </a>
             </li>

@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Construction, MapPin, Menu, ShieldAlert, Wrench, X } from 'lucide-react';
+import { ArrowRight, CheckCircle, TrafficCone, MapPin, List, ShieldWarning, Wrench, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -112,7 +112,7 @@ export default function AlatBerat() {
       <header className="border-b border-white/10 bg-[#121315]">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8">
           <a href="#top" className="font-archivo flex items-center gap-2.5 text-base font-bold uppercase tracking-tight text-white sm:text-lg">
-            <Construction className="size-5 text-[#EAB308]" aria-hidden="true" />
+            <TrafficCone className="size-5 text-[#EAB308]" aria-hidden="true" />
             <span>Garuda Heavy</span>
           </a>
 
@@ -135,7 +135,7 @@ export default function AlatBerat() {
             aria-expanded={menuOpen}
             className="grid size-10 place-items-center border border-white/20 text-white md:hidden"
           >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {menuOpen ? <X className="size-5" /> : <List className="size-5" />}
           </button>
         </div>
 
@@ -308,7 +308,7 @@ export default function AlatBerat() {
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <ShieldAlert className="mt-0.5 size-5 shrink-0 text-[#EAB308]" aria-hidden="true" />
+                <ShieldWarning className="mt-0.5 size-5 shrink-0 text-[#EAB308]" aria-hidden="true" />
                 <div>
                   <h3 className="font-archivo font-bold text-white">Keterangan Operator &amp; K3</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-neutral-300 sm:text-sm">
@@ -331,9 +331,9 @@ export default function AlatBerat() {
                 Bantu calon penyewa memilih tipe alat dan lokasi proyek agar estimasi mobilisasi di WhatsApp berlangsung cepat.
               </p>
               <ul className="mt-6 space-y-3 text-sm text-neutral-200">
-                <li className="flex items-center gap-2.5"><CheckCircle2 className="size-4 text-[#EAB308]" /> Kapasitas tonase dan tipe unit tertulis jelas</li>
-                <li className="flex items-center gap-2.5"><CheckCircle2 className="size-4 text-[#EAB308]" /> Memisahkan kebutuhan harian dan kontrak bulanan</li>
-                <li className="flex items-center gap-2.5"><CheckCircle2 className="size-4 text-[#EAB308]" /> Rekap otomatis siap kirim ke admin pool</li>
+                <li className="flex items-center gap-2.5"><CheckCircle className="size-4 text-[#EAB308]" /> Kapasitas tonase dan tipe unit tertulis jelas</li>
+                <li className="flex items-center gap-2.5"><CheckCircle className="size-4 text-[#EAB308]" /> Memisahkan kebutuhan harian dan kontrak bulanan</li>
+                <li className="flex items-center gap-2.5"><CheckCircle className="size-4 text-[#EAB308]" /> Rekap otomatis siap kirim ke admin pool</li>
               </ul>
             </div>
 

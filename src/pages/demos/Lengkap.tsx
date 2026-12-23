@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, MapPin, Send } from 'lucide-react';
+import { CheckCircle, Clock, MapPin, PaperPlaneRight } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
@@ -307,7 +307,7 @@ export default function LengkapDemo() {
               <ul className="mt-4 space-y-2.5 text-xs text-[#384357] sm:text-sm">
                 {activeSeo.points.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#9A6A1D]" aria-hidden="true" />
+                    <CheckCircle className="mt-0.5 size-4 shrink-0 text-[#9A6A1D]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -367,7 +367,7 @@ export default function LengkapDemo() {
                   type="submit"
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white/12 px-4 text-xs font-bold text-white hover:bg-white/20"
                 >
-                  <Send className="size-3.5" aria-hidden="true" />
+                  <PaperPlaneRight className="size-3.5" aria-hidden="true" />
                   Simpan Rekap
                 </button>
                 <WhatsAppLink

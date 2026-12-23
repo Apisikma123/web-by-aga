@@ -1,4 +1,4 @@
-import { Calendar, CheckCircle2, ChevronDown, Clock, HeartHandshake, Menu, X } from 'lucide-react';
+import { Calendar, CheckCircle, CaretDown, Clock, Handshake, List, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -165,7 +165,7 @@ export default function Wedding() {
               aria-label={menu.open ? 'Tutup menu Sekar' : 'Buka menu Sekar'}
               className="grid size-10 place-items-center rounded-full border border-[#253324]/15 md:hidden"
             >
-              {menu.open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {menu.open ? <X className="size-5" /> : <List className="size-5" />}
             </button>
           </div>
         </div>
@@ -392,7 +392,7 @@ export default function Wedding() {
                   <ul className="mt-6 space-y-2.5 border-t border-[#253324]/10 pt-5 text-sm">
                     {pkg.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2">
-                        <HeartHandshake className="mt-0.5 size-4 shrink-0 text-[#354B34]" aria-hidden="true" />
+                        <Handshake className="mt-0.5 size-4 shrink-0 text-[#354B34]" aria-hidden="true" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -422,7 +422,7 @@ export default function Wedding() {
               {submitted ? (
                 <div className="mt-6 space-y-4 rounded-2xl bg-[#E6EDE4] p-6">
                   <div className="flex items-center gap-2 font-semibold text-[#253324]">
-                    <CheckCircle2 className="size-5 text-[#354B34]" aria-hidden="true" />
+                    <CheckCircle className="size-5 text-[#354B34]" aria-hidden="true" />
                     <span>Jadwal Diskusi Siap Diproses</span>
                   </div>
                   <p className="text-sm leading-relaxed text-[#546452]">
@@ -539,7 +539,7 @@ export default function Wedding() {
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[#253324]">
                     <span>{item.q}</span>
-                    <ChevronDown
+                    <CaretDown
                       className="size-4 shrink-0 text-[#546452] transition-transform group-open:rotate-180"
                       aria-hidden="true"
                     />

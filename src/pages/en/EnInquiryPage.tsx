@@ -1,15 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import {
-  AlertCircle,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  Copy,
-  Info,
-  Instagram,
-  MessageCircle,
-} from 'lucide-react';
+import { WarningCircle, ArrowRight, ArrowUpRight, Check, CheckCircle, Copy, Info, InstagramLogo, ChatCircle } from '@phosphor-icons/react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
@@ -59,7 +49,7 @@ const servicePrompts: Readonly<Record<string, { readonly tip: string; readonly p
   },
   'restaurant-menu': {
     tip: 'Helpful details: approximate menu item count, dine-in vs takeaway info, dietary labels, opening hours, and WhatsApp order flow.',
-    placeholder: '1) Business: Neighborhood bakery & cafe.\n2) Goal: Share our menu clearly before customers message us.\n3) Content: ~25 drinks & pastries, allergen notes, location.\n4) Visitor action: Pick items into a WhatsApp takeaway/table inquiry.\n5) Reference: Instagram @...',
+    placeholder: '1) Business: Neighborhood bakery & cafe.\n2) Goal: Share our menu clearly before customers message us.\n3) Content: ~25 drinks & pastries, allergen notes, location.\n4) Visitor action: Pick items into a WhatsApp takeaway/table inquiry.\n5) Reference: InstagramLogo @...',
   },
   'booking-appointments': {
     tip: 'Helpful details: service/treatment count, whether manual WhatsApp confirmation is enough or live calendar locking is required.',
@@ -299,7 +289,7 @@ export default function EnInquiryPage() {
               className="rounded-2xl border border-ink/14 bg-white p-6 shadow-soft sm:p-8"
             >
               <div className="flex items-start gap-3 rounded-xl border border-forest/20 bg-mist p-4 text-xs leading-relaxed text-ink">
-                <Info size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                 <p>
                   <strong>How This Works:</strong> Your brief is formatted locally inside your browser without storing form data or sending it to any server. Clicking <strong>Continue to WhatsApp</strong> opens WhatsApp so you can review and send it directly.
                 </p>
@@ -312,7 +302,7 @@ export default function EnInquiryPage() {
                   className="mt-4 rounded-xl border border-[#9f1239]/30 bg-[#fff1f2] p-4 text-xs text-[#881337]"
                 >
                   <p className="flex items-center gap-1.5 font-bold">
-                    <AlertCircle size={16} strokeWidth={2} aria-hidden="true" />
+                    <WarningCircle size={16} weight="bold" aria-hidden="true" />
                     Please check {errorEntries.length} required {errorEntries.length === 1 ? 'field' : 'fields'}:
                   </p>
                   <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
@@ -331,7 +321,7 @@ export default function EnInquiryPage() {
                     </label>
                     {isFieldValid('name') && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                        <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" /> OK
+                        <CheckCircle size={13} weight="bold" aria-hidden="true" /> OK
                       </span>
                     )}
                   </div>
@@ -363,7 +353,7 @@ export default function EnInquiryPage() {
                     </label>
                     {isFieldValid('email') && (
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-forest">
-                        <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" /> OK
+                        <CheckCircle size={13} weight="bold" aria-hidden="true" /> OK
                       </span>
                     )}
                   </div>
@@ -394,7 +384,7 @@ export default function EnInquiryPage() {
                     </label>
                     {isFieldValid('country') && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                        <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" /> OK
+                        <CheckCircle size={13} weight="bold" aria-hidden="true" /> OK
                       </span>
                     )}
                   </div>
@@ -468,7 +458,7 @@ export default function EnInquiryPage() {
                   </label>
                   {isFieldValid('description') && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                      <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" /> OK
+                      <CheckCircle size={13} weight="bold" aria-hidden="true" /> OK
                     </span>
                   )}
                 </div>
@@ -558,16 +548,16 @@ export default function EnInquiryPage() {
                   type="submit"
                   className={btn('forest', 'min-h-12 flex-1 text-sm font-bold')}
                 >
-                  <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
+                  <ChatCircle size={18} weight="bold" aria-hidden="true" />
                   Continue to WhatsApp
-                  <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                  <ArrowRight size={16} weight="bold" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={handleCopy}
                   className={btn('outline', 'min-h-12 text-xs font-semibold sm:px-5')}
                 >
-                  {copied ? <Check size={16} strokeWidth={2} aria-hidden="true" /> : <Copy size={16} strokeWidth={2} aria-hidden="true" />}
+                  {copied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}
                   {copied ? 'Project Brief Copied' : 'Copy Project Brief'}
                 </button>
               </div>
@@ -584,7 +574,7 @@ export default function EnInquiryPage() {
                 className="min-w-0 rounded-2xl border border-forest/25 bg-white p-5 shadow-float sm:p-6"
               >
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
-                  <Info size={15} strokeWidth={2} aria-hidden="true" />
+                  <Info size={15} weight="bold" aria-hidden="true" />
                   Message Ready for Review in WhatsApp
                 </p>
                 <h2 className="font-display mt-3 text-xl font-bold text-ink">
@@ -605,9 +595,9 @@ export default function EnInquiryPage() {
                       trackLabel="EN Inquiry Brief Continue to WhatsApp"
                       className={btn('forest', 'min-h-12 w-full text-xs font-bold sm:text-sm')}
                     >
-                      <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
+                      <ChatCircle size={18} weight="bold" aria-hidden="true" />
                       Continue to WhatsApp
-                      <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                     </WhatsAppLink>
                   )}
 
@@ -616,7 +606,7 @@ export default function EnInquiryPage() {
                     onClick={handleCopy}
                     className={btn('outline', 'min-h-11 w-full text-xs font-semibold')}
                   >
-                    {copied ? <Check size={16} strokeWidth={2} aria-hidden="true" /> : <Copy size={16} strokeWidth={2} aria-hidden="true" />}
+                    {copied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}
                     {copied ? 'Project Brief Copied' : 'Copy Project Brief'}
                   </button>
 
@@ -626,9 +616,9 @@ export default function EnInquiryPage() {
                     rel="noopener noreferrer"
                     className={btn('outline', 'min-h-11 w-full text-xs font-semibold')}
                   >
-                    <Instagram size={17} strokeWidth={2} aria-hidden="true" />
+                    <InstagramLogo size={17} weight="bold" aria-hidden="true" />
                     Message on Instagram (@website_by_aga)
-                    <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -659,10 +649,10 @@ export default function EnInquiryPage() {
                         className={btn('forest', 'min-h-11 w-full justify-between px-4 text-xs font-bold')}
                       >
                         <span className="inline-flex items-center gap-2">
-                          <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
+                          <ChatCircle size={16} weight="bold" aria-hidden="true" />
                           Chat on WhatsApp Directly
                         </span>
-                        <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                        <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                       </WhatsAppLink>
                     )}
                     <a
@@ -672,10 +662,10 @@ export default function EnInquiryPage() {
                       className={btn('outline', 'min-h-11 w-full justify-between px-4 text-xs font-semibold')}
                     >
                       <span className="inline-flex items-center gap-2">
-                        <Instagram size={16} strokeWidth={2} aria-hidden="true" />
+                        <InstagramLogo size={16} weight="bold" aria-hidden="true" />
                         Instagram (@website_by_aga)
                       </span>
-                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </a>
                   </div>
                   <p className="mt-4 text-[11px] text-ink-muted">

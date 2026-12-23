@@ -1,150 +1,243 @@
-import type { LucideIcon } from 'lucide-react';
 import {
   Briefcase,
-  Building2,
+  Buildings,
   CalendarCheck,
-  Code2,
+  Code,
   Factory,
+  ForkKnife,
   Images,
   Megaphone,
   ShoppingBag,
-  Store,
+  Storefront,
   Tag,
-} from 'lucide-react';
+  type Icon as PhosphorIcon,
+} from '@phosphor-icons/react';
 import { enSolutionCategories, type EnSolutionCategory } from '../../data/en/site';
 
 interface SolutionFamily {
   readonly id: string;
   readonly familyLabel: string;
   readonly familySummary: string;
-  readonly image: string;
-  readonly imageAlt: string;
+  readonly variant: 'petrol' | 'photo-top' | 'mist' | 'blueprint';
+  readonly image?: string;
+  readonly imageAlt?: string;
   readonly numbers: readonly string[];
 }
 
 const SOLUTION_FAMILIES: readonly SolutionFamily[] = [
   {
     id: 'business',
-    familyLabel: 'Business Websites',
-    familySummary: 'Focused single-page sites and campaign landing pages built around a clear offer.',
-    image: '/images/demos/mini/florist-hero.webp',
-    imageAlt: 'Concept visual of a focused small business landing page',
+    familyLabel: 'Company Profiles & Local Services',
+    familySummary: 'Focused single-page sites and campaigns structured so visitors understand your offer immediately.',
+    variant: 'petrol',
     numbers: ['01', '02'],
   },
   {
-    id: 'catalogs',
-    familyLabel: 'Product & Retail Catalogs',
-    familySummary: 'Searchable B2B SKU sheets, retail lookbooks, and custom ecommerce stores.',
-    image: '/images/demos/catalog/hero.webp',
-    imageAlt: 'Concept visual of a curated retail and product catalog website',
-    numbers: ['05', '08'],
-  },
-  {
     id: 'services',
-    familyLabel: 'Services & Appointments',
-    familySummary: 'Service breakdowns and request flows tailored to clinics, salons, hospitality, and trades.',
-    image: '/images/demos/menu-qr/croissant-matcha.webp',
-    imageAlt: 'Concept visual of a cafe and hospitality digital experience',
+    familyLabel: 'Restaurants, Menus & Hospitality',
+    familySummary: 'Digital menus, dining info, salons, and manual appointment request websites built for mobile visitors.',
+    variant: 'photo-top',
+    image: '/images/generated/fnb-bistro.webp',
+    imageAlt: 'Espresso pour and artisanal pastries arranged cleanly on an oak café counter',
     numbers: ['04', '07'],
   },
   {
+    id: 'catalogs',
+    familyLabel: 'Retail & Product Catalogs',
+    familySummary: 'Structured product lookbooks, SKU sheets, and custom ecommerce storefronts with direct customer inquiry.',
+    variant: 'photo-top',
+    image: '/images/generated/retail-showroom.webp',
+    imageAlt: 'Folded linen apparel, canvas bag, and leather goods styled on a studio stone table',
+    numbers: ['05', '08'],
+  },
+  {
     id: 'portfolio',
-    familyLabel: 'Portfolio & Company Websites',
-    familySummary: 'Multi-page company sites, project archives, and B2B engineering or equipment showcases.',
-    image: '/images/demos/en-pilar/hero-architecture.webp',
-    imageAlt: 'Concept visual of a multi-page engineering and portfolio website',
+    familyLabel: 'Suppliers, Contractors & Rental',
+    familySummary: 'Multi-page company sites, technical engineering portfolios, and heavy fleet availability hubs.',
+    variant: 'mist',
     numbers: ['03', '06', '09'],
   },
   {
     id: 'custom',
-    familyLabel: 'Custom Web Applications',
-    familySummary: 'Authenticated portals, relational databases, live calendar locks, and internal dashboards.',
-    image: '/images/projects/wilmarbuku.webp',
-    imageAlt: 'Verified custom database web application Wilmar Buku',
+    familyLabel: 'Custom Business Web Apps',
+    familySummary: 'Authenticated client portals, SQL databases, live calendar locks, and internal workflow dashboards.',
+    variant: 'blueprint',
     numbers: ['10'],
   },
 ];
 
-const CATEGORY_ICONS: Readonly<Record<string, LucideIcon>> = {
-  '01': Store,
+const CATEGORY_ICONS: Readonly<Record<string, PhosphorIcon>> = {
+  '01': Storefront,
   '02': Megaphone,
-  '03': Building2,
+  '03': Buildings,
   '04': Briefcase,
   '05': Tag,
   '06': Images,
   '07': CalendarCheck,
   '08': ShoppingBag,
   '09': Factory,
-  '10': Code2,
+  '10': Code,
 };
 
 const categoryByNumber = new Map<string, EnSolutionCategory>(
   enSolutionCategories.map((c) => [c.number, c])
 );
 
-/** Groups the 10 solution categories into 5 visual families with consistent 24px Lucide icons. */
+/**
+ * Renders the 5 solution families matching our editorial reference:
+ * asymmetric 2-up wide row + 3-up bottom row with zero empty cells and zero overlaid badges on photography.
+ */
 export function EnSolutionGrid({ cardTone = 'paper' }: { readonly cardTone?: 'paper' | 'mist' }) {
-  const cardBg = cardTone === 'mist' ? 'bg-mist' : 'bg-white';
+  const neutralBg = cardTone === 'mist' ? 'bg-mist' : 'bg-white';
 
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {SOLUTION_FAMILIES.map((family, idx) => {
-        const items = family.numbers
-          .map((n) => categoryByNumber.get(n))
-          .filter((c): c is EnSolutionCategory => Boolean(c));
-        const wideFamily = idx === 3;
+    <div className="space-y-5">
+      {/* Row 1: Two primary hero-weighted solution tiles */}
+      <div className="grid gap-5 md:grid-cols-2">
+        {SOLUTION_FAMILIES.slice(0, 2).map((family) => {
+          const items = family.numbers
+            .map((n) => categoryByNumber.get(n))
+            .filter((c): c is EnSolutionCategory => Boolean(c));
+          const isPetrol = family.variant === 'petrol';
 
-        return (
-          <article
-            key={family.id}
-            className={`flex flex-col overflow-hidden rounded-2xl border border-line ${cardBg} shadow-xs transition-base hover:border-forest/35 ${
-              wideFamily ? 'lg:col-span-2' : ''
-            }`}
-          >
-            <div className="relative h-36 w-full overflow-hidden border-b border-line bg-paper sm:h-40">
-              <img
-                src={family.image}
-                alt={family.imageAlt}
-                width={960}
-                height={540}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06181e]/85 via-[#06181e]/40 to-transparent px-4 py-3 text-white">
-                <h3 className="font-display text-lg font-bold tracking-tight">{family.familyLabel}</h3>
-                <p className="mt-0.5 line-clamp-1 text-xs text-white/85">{family.familySummary}</p>
-              </div>
-            </div>
+          return (
+            <article
+              key={family.id}
+              className={`flex flex-col justify-between overflow-hidden rounded-2xl border transition-base ${
+                isPetrol
+                  ? 'border-[#0a343f] bg-[#0a343f] text-white'
+                  : 'border-ink/14 bg-white text-ink shadow-soft'
+              }`}
+            >
+              {family.image ? (
+                <div className="aspect-[16/9] w-full overflow-hidden border-b border-line bg-mist">
+                  <img
+                    src={family.image}
+                    alt={family.imageAlt ?? family.familyLabel}
+                    width={960}
+                    height={540}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+              ) : (
+                <div className="px-6 pt-6">
+                  <span className="inline-grid size-11 place-items-center rounded-xl border border-[#e7c37e]/35 bg-[#06181e] text-[#e7c37e]">
+                    <Storefront size={24} weight="bold" aria-hidden="true" />
+                  </span>
+                </div>
+              )}
 
-            <div className={`grid flex-1 gap-4 p-4 sm:p-5 ${wideFamily ? 'md:grid-cols-3' : 'grid-cols-1'}`}>
-              {items.map((cat) => {
-                const CategoryIcon = CATEGORY_ICONS[cat.number] ?? Store;
-                return (
-                  <div
-                    key={cat.number}
-                    className="flex flex-col justify-between border-b border-line pb-3 last:border-b-0 last:pb-0 md:border-b-0 md:pb-0"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-forest/15 bg-forest/[0.06] text-forest">
-                          <CategoryIcon size={24} strokeWidth={2} aria-hidden="true" />
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block font-mono text-[11px] font-bold text-accent">{cat.number}</span>
-                          <h4 className="font-display text-sm font-bold leading-snug text-ink">{cat.name}</h4>
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 className="font-display text-xl font-bold tracking-tight">
+                    {family.familyLabel}
+                  </h3>
+                  <p className={`mt-1.5 text-sm leading-relaxed ${isPetrol ? 'text-white/80' : 'text-ink-muted'}`}>
+                    {family.familySummary}
+                  </p>
+                </div>
+
+                <div className={`mt-5 grid gap-3 border-t pt-4 sm:grid-cols-2 ${isPetrol ? 'border-white/15' : 'border-line'}`}>
+                  {items.map((cat) => {
+                    const CategoryIcon = CATEGORY_ICONS[cat.number] ?? ForkKnife;
+                    return (
+                      <div key={cat.number} className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <CategoryIcon
+                            size={18}
+                            weight="bold"
+                            className={isPetrol ? 'text-[#e7c37e]' : 'text-forest'}
+                            aria-hidden="true"
+                          />
+                          <h4 className={`font-display text-xs font-bold ${isPetrol ? 'text-white' : 'text-ink'}`}>
+                            {cat.number}. {cat.name}
+                          </h4>
                         </div>
+                        <p className={`text-[11px] leading-relaxed ${isPetrol ? 'text-white/75' : 'text-ink-muted'}`}>
+                          {cat.scopeTrack}
+                        </p>
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-ink-muted">{cat.fits}</p>
-                    </div>
-                    <p className="mt-2.5 text-[11px] font-semibold text-forest">{cat.scopeTrack}</p>
+                    );
+                  })}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Row 2: Three grounded companion tiles (exact 5-of-5 grid symmetry) */}
+      <div className="grid gap-5 md:grid-cols-3">
+        {SOLUTION_FAMILIES.slice(2).map((family) => {
+          const items = family.numbers
+            .map((n) => categoryByNumber.get(n))
+            .filter((c): c is EnSolutionCategory => Boolean(c));
+
+          return (
+            <article
+              key={family.id}
+              className={`flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/14 ${
+                family.variant === 'blueprint' ? 'bg-white' : neutralBg
+              } p-6 shadow-xs transition-base hover:border-forest/35`}
+            >
+              <div>
+                {family.image ? (
+                  <div className="mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-paper">
+                    <img
+                      src={family.image}
+                      alt={family.imageAlt ?? family.familyLabel}
+                      width={640}
+                      height={400}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center"
+                    />
                   </div>
-                );
-              })}
-            </div>
-          </article>
-        );
-      })}
+                ) : (
+                  <div className="mb-4 flex items-center justify-between rounded-xl border border-line bg-paper px-4 py-3">
+                    <span className="inline-grid size-10 place-items-center rounded-xl bg-forest text-[#e7c37e]">
+                      {family.variant === 'blueprint' ? (
+                        <Code size={22} weight="bold" aria-hidden="true" />
+                      ) : (
+                        <Buildings size={22} weight="bold" aria-hidden="true" />
+                      )}
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-ink-muted">
+                      {family.variant === 'blueprint' ? 'Written SOW' : 'Multi-Page & B2B'}
+                    </span>
+                  </div>
+                )}
+
+                <h3 className="font-display text-lg font-bold tracking-tight text-ink">
+                  {family.familyLabel}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                  {family.familySummary}
+                </p>
+              </div>
+
+              <div className="mt-5 space-y-2.5 border-t border-line pt-4">
+                {items.map((cat) => {
+                  const CategoryIcon = CATEGORY_ICONS[cat.number] ?? Tag;
+                  return (
+                    <div key={cat.number} className="flex items-start gap-2">
+                      <CategoryIcon size={16} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-ink">
+                          {cat.number}. {cat.name}
+                        </p>
+                        <p className="text-[11px] text-ink-muted">{cat.scopeTrack}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

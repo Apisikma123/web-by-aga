@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Trophy, Compass, ShieldCheck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { siteConfig, waMessages } from '../../config/site';
 import { Container } from '../ui/Container';
@@ -16,7 +16,7 @@ const pillars = [
     text: `Ditangani ${siteConfig.owner} dari konsep hingga online.`,
   },
   {
-    icon: Award,
+    icon: Trophy,
     title: 'Milik Anda, Investasi 1x',
     text: 'Domain milik usaha Anda & source code diserahkan penuh.',
   },

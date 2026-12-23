@@ -1,4 +1,4 @@
-import { BedDouble, CalendarClock, Car, CheckCircle2, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { Bed, CalendarDots, Car, CheckCircle, Clock, MapPin, ShieldCheck, Users } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -169,7 +169,7 @@ export default function RentalDemo() {
                     : 'border border-white/30 bg-[#081520]/60 text-white hover:bg-white/15'
                 }`}
               >
-                <BedDouble className="size-4" aria-hidden="true" />
+                <Bed className="size-4" aria-hidden="true" />
                 Lihat Kamar Kost
               </button>
               <button
@@ -217,7 +217,7 @@ export default function RentalDemo() {
 
           <div className="flex items-center gap-3 font-sans text-xs">
             <span className="flex items-center gap-1.5 font-semibold text-[#354E61]">
-              <CalendarClock className="size-4 text-[#0F766E]" aria-hidden="true" />
+              <CalendarDots className="size-4 text-[#0F766E]" aria-hidden="true" />
               Simulasi durasi:
             </span>
             <select
@@ -273,7 +273,7 @@ export default function RentalDemo() {
                           }`}
                         >
                           {unit.available ? (
-                            <CheckCircle2 className="size-3.5" aria-hidden="true" />
+                            <CheckCircle className="size-3.5" aria-hidden="true" />
                           ) : (
                             <Clock className="size-3.5" aria-hidden="true" />
                           )}

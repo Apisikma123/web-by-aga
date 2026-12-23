@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, Clock, MapPin, ShieldCheck, Stethoscope } from 'lucide-react';
+import { CalendarBlank, CheckCircle, Clock, MapPin, ShieldCheck, Stethoscope } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -237,7 +237,7 @@ export default function BookingDemo() {
                   Tanggal Kunjungan
                 </label>
                 <div className="relative mt-1.5">
-                  <CalendarDays
+                  <CalendarBlank
                     className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#64748B]"
                     aria-hidden="true"
                   />
@@ -379,7 +379,7 @@ export default function BookingDemo() {
 
             {confirmed && (
               <p className="flex items-center gap-2 rounded-xl bg-[#ECFDF5] px-3.5 py-2.5 text-xs font-semibold text-[#047857]">
-                <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                <CheckCircle className="size-4 shrink-0" aria-hidden="true" />
                 Data valid! Klik tombol biru untuk melihat format rekap WhatsApp ke resepsionis.
               </p>
             )}

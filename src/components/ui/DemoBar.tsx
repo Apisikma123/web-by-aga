@@ -1,4 +1,4 @@
-import { ArrowLeft, Monitor, Smartphone, X } from 'lucide-react';
+import { ArrowLeft, Monitor, DeviceMobile, X } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { waMessages } from '../../config/site';
@@ -133,7 +133,7 @@ export function DemoBar({ title }: DemoBarProps) {
                   iphoneMode ? 'bg-[#e7c37e] text-[#06181e]' : 'text-white/75 hover:text-white'
                 }`}
               >
-                <Smartphone className="size-3.5" aria-hidden="true" />
+                <DeviceMobile className="size-3.5" aria-hidden="true" />
                 <span>iPhone</span>
               </button>
             </div>

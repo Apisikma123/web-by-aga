@@ -7,7 +7,7 @@ interface FrameProps {
   eager?: boolean;
 }
 
-export function BrowserFrame({ src, alt, className = '', eager = false }: FrameProps) {
+export function BrowserFrame({ src, alt, className = '', eager = true }: FrameProps) {
   const smSrc = src.replace('-desktop.webp', '-desktop-sm.webp');
 
   return (
@@ -30,7 +30,7 @@ export function BrowserFrame({ src, alt, className = '', eager = false }: FrameP
 }
 
 /** Realistic iPhone 16 Pro Titanium miniature frame for portfolio previews. */
-export function PhoneFrame({ src, alt, className = '', eager = false }: FrameProps) {
+export function PhoneFrame({ src, alt, className = '', eager = true }: FrameProps) {
   return (
     <div
       className={`relative rounded-[1.55rem] bg-gradient-to-br from-[#686C73] via-[#1C1E22] to-[#4A4E55] p-[1.5px] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] sm:rounded-[1.9rem] ${className}`}

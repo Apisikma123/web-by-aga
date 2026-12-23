@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Instagram, MapPin, Menu, X } from 'lucide-react';
+import { InstagramLogo, MapPin, List, X } from '@phosphor-icons/react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { hasWhatsAppConfigured } from '../../config/site';
 import { enNavLinks, enSite, enWaMessages } from '../../data/en/site';
@@ -79,7 +79,7 @@ export function EnLayout() {
               aria-label={menu.open ? 'Close menu' : 'Open menu'}
               className="grid size-11 place-items-center rounded-full border border-[#79c2cf]/28 bg-[#0a252e]/80 text-white transition-base hover:bg-white/10 lg:hidden"
             >
-              {menu.open ? <X size={20} strokeWidth={2} aria-hidden="true" /> : <Menu size={20} strokeWidth={2} aria-hidden="true" />}
+              {menu.open ? <X size={20} weight="bold" aria-hidden="true" /> : <List size={20} weight="bold" aria-hidden="true" />}
             </button>
           </div>
         </Container>
@@ -237,7 +237,7 @@ export function EnLayout() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-white/75 transition-base hover:text-[#e7c37e]"
                 >
-                  <Instagram size={16} strokeWidth={2} className="shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                  <InstagramLogo size={16} weight="bold" className="shrink-0 text-[#e7c37e]" aria-hidden="true" />
                   <span>Instagram (@website_by_aga)</span>
                 </a>
               </li>
@@ -248,7 +248,7 @@ export function EnLayout() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-white/75 transition-base hover:text-[#e7c37e]"
                 >
-                  <MapPin size={16} strokeWidth={2} className="shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                  <MapPin size={16} weight="bold" className="shrink-0 text-[#e7c37e]" aria-hidden="true" />
                   <span>Google Business Profile</span>
                 </a>
               </li>

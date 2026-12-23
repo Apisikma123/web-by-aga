@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { CaretRight } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 
 export interface BreadcrumbItem {
@@ -24,7 +24,7 @@ export function Breadcrumbs({
           const isLast = idx === items.length - 1;
           return (
             <li key={item.path} className="inline-flex items-center gap-1.5">
-              {idx > 0 && <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />}
+              {idx > 0 && <CaretRight className="size-3.5 opacity-60" aria-hidden="true" />}
               {isLast ? (
                 <span aria-current="page" className={`font-semibold ${dark ? 'text-[#e7c37e]' : 'text-ink'}`}>
                   {item.name}

@@ -1,31 +1,4 @@
-import {
-  AlertTriangle,
-  ArrowDownLeft,
-  ArrowUpRight,
-  BarChart3,
-  Bell,
-  Box,
-  Check,
-  CreditCard,
-  Download,
-  FileText,
-  Filter,
-  HelpCircle,
-  LayoutGrid,
-  Minus,
-  Package,
-  Plus,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  Settings,
-  ShoppingBag,
-  Trash2,
-  Truck,
-  Users,
-  Wallet,
-  X,
-} from 'lucide-react';
+import { Warning, ArrowDownLeft, ArrowUpRight, ChartBar, Bell, Cube, Check, CreditCard, DownloadSimple, FileText, Funnel, Question, SquaresFour, Minus, Package, Plus, ArrowsClockwise, ArrowCounterClockwise, MagnifyingGlass, Gear, ShoppingBag, Trash, Truck, Users, Wallet, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { DemoBar } from '../../components/ui/DemoBar';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
@@ -432,11 +405,11 @@ export default function CustomAppDemo() {
   ].join('\n');
 
   const railItems = [
-    { tab: 'Ringkasan' as const, icon: LayoutGrid, label: 'Ringkasan' },
+    { tab: 'Ringkasan' as const, icon: SquaresFour, label: 'Ringkasan' },
     { tab: 'Antrean' as const, icon: ShoppingBag, label: 'Antrean Order' },
     { tab: 'Stok' as const, icon: Package, label: 'Mutasi Stok' },
     { tab: 'Cabang' as const, icon: Users, label: 'Outlet & Cabang' },
-    { tab: 'Laporan' as const, icon: BarChart3, label: 'Laporan' },
+    { tab: 'Laporan' as const, icon: ChartBar, label: 'Laporan' },
   ];
 
   const firstName = ownerName.trim().split(' ')[0] || 'Aga';
@@ -461,7 +434,7 @@ export default function CustomAppDemo() {
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search
+            <MagnifyingGlass
               className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#8B919C]"
               aria-hidden="true"
             />
@@ -476,7 +449,7 @@ export default function CustomAppDemo() {
           </div>
 
           <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-[#E6E8EC] bg-[#F8F9FB] p-1 sm:rounded-full">
-            <Filter className="ml-2 size-3 text-[#7A808A]" aria-hidden="true" />
+            <Funnel className="ml-2 size-3 text-[#7A808A]" aria-hidden="true" />
             {(['Semua', 'Menunggu', 'Diproses', 'Selesai'] as const).map((tab) => (
               <button
                 key={tab}
@@ -534,7 +507,7 @@ export default function CustomAppDemo() {
               onClick={bulkDelete}
               className="inline-flex items-center gap-1 rounded-full bg-[#EF4444] px-3 py-1 font-semibold hover:bg-[#DC2626]"
             >
-              <Trash2 className="size-3" aria-hidden="true" />
+              <Trash className="size-3" aria-hidden="true" />
               Hapus
             </button>
             <button
@@ -581,7 +554,7 @@ export default function CustomAppDemo() {
                         : 'border-[#D1D5DB] bg-white'
                     }`}
                   >
-                    {allVisibleSelected && <Check className="size-3" strokeWidth={3} aria-hidden="true" />}
+                    {allVisibleSelected && <Check className="size-3" weight="bold" aria-hidden="true" />}
                   </button>
                 </th>
                 <th className="py-3 pr-3">Kode Order</th>
@@ -611,14 +584,14 @@ export default function CustomAppDemo() {
                             : 'border-[#D1D5DB] bg-white'
                         }`}
                       >
-                        {checked && <Check className="size-3" strokeWidth={3} aria-hidden="true" />}
+                        {checked && <Check className="size-3" weight="bold" aria-hidden="true" />}
                       </button>
                     </td>
                     <td className="py-3.5 pr-3 font-mono font-semibold text-[#16171A]">{o.code}</td>
                     <td className="py-3.5 pr-3">
                       <div className="flex items-center gap-2.5">
                         <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#F3F4F6] text-[#16171A]">
-                          <ShoppingBag className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <ShoppingBag className="size-3.5" weight="bold" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
                           <p className="truncate font-semibold text-[#16171A]">{o.client}</p>
@@ -640,7 +613,7 @@ export default function CustomAppDemo() {
                       >
                         <span className={`size-1.5 rounded-full ${st.dot}`} />
                         {o.status}
-                        <RefreshCw className="size-2.5 opacity-60" aria-hidden="true" />
+                        <ArrowsClockwise className="size-2.5 opacity-60" aria-hidden="true" />
                       </button>
                     </td>
                     <td className="py-3.5 pr-3 text-[#7A808A] tabular-nums">{o.date}</td>
@@ -662,7 +635,7 @@ export default function CustomAppDemo() {
           onClick={exportCsv}
           className="inline-flex items-center gap-1.5 font-semibold text-[#16171A] hover:text-[#EF5A29]"
         >
-          <Download className="size-3.5" aria-hidden="true" />
+          <DownloadSimple className="size-3.5" aria-hidden="true" />
           Unduh CSV
         </button>
       </div>
@@ -705,7 +678,7 @@ export default function CustomAppDemo() {
               className="flex items-center gap-2.5"
             >
               <div className="grid size-9 place-items-center rounded-full bg-[#EF5A29] text-white shadow-sm">
-                <ArrowUpRight className="size-4" strokeWidth={2.5} aria-hidden="true" />
+                <ArrowUpRight className="size-4" weight="bold" aria-hidden="true" />
               </div>
               <span className="font-display text-lg font-bold tracking-tight text-[#16171A]">AgaOps</span>
             </button>
@@ -746,7 +719,7 @@ export default function CustomAppDemo() {
                   aria-label="Cari transaksi"
                   className="grid size-8 place-items-center rounded-full text-[#4B5563] transition-base hover:bg-[#F3F4F6]"
                 >
-                  <Search className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                  <MagnifyingGlass className="size-4" weight="bold" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -754,7 +727,7 @@ export default function CustomAppDemo() {
                   aria-label="Notifikasi operasional"
                   className="relative grid size-8 place-items-center rounded-full text-[#4B5563] transition-base hover:bg-[#F3F4F6]"
                 >
-                  <Bell className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                  <Bell className="size-4" weight="bold" aria-hidden="true" />
                   {(lowStocks.length > 0 || pendingOrders.length > 0) && (
                     <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-[#EF5A29]" />
                   )}
@@ -765,7 +738,7 @@ export default function CustomAppDemo() {
                   aria-label="Pengaturan portal"
                   className="grid size-8 place-items-center rounded-full text-[#4B5563] transition-base hover:bg-[#F3F4F6]"
                 >
-                  <Settings className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                  <Gear className="size-4" weight="bold" aria-hidden="true" />
                 </button>
               </div>
 
@@ -868,7 +841,7 @@ export default function CustomAppDemo() {
                           : 'text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#16171A]'
                       }`}
                     >
-                      <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                      <Icon className="size-[18px]" weight="bold" aria-hidden="true" />
                     </button>
                   );
                 })}
@@ -882,14 +855,14 @@ export default function CustomAppDemo() {
                   onClick={() => setShowSettingsModal(true)}
                   className="grid size-10 place-items-center rounded-full text-[#6B7280] transition-base hover:bg-[#F3F4F6] hover:text-[#16171A]"
                 >
-                  <Settings className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                  <Gear className="size-[18px]" weight="bold" aria-hidden="true" />
                 </button>
                 <WhatsAppLink
                   previewOnEmpty
                   message={waReportMessage}
                   className="grid size-10 place-items-center rounded-full text-[#EF5A29] transition-base hover:bg-[#FFF1EC]"
                 >
-                  <HelpCircle className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                  <Question className="size-[18px]" weight="bold" aria-hidden="true" />
                 </WhatsAppLink>
               </div>
             </aside>
@@ -1056,7 +1029,7 @@ export default function CustomAppDemo() {
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="text-xs font-medium text-white/90">Omzet Selesai</span>
                           <span className="grid size-7 place-items-center rounded-full bg-white/20">
-                            <Wallet className="size-3.5 text-white" strokeWidth={2} aria-hidden="true" />
+                            <Wallet className="size-3.5 text-white" weight="bold" aria-hidden="true" />
                           </span>
                         </div>
                         <div className="mt-5">
@@ -1080,7 +1053,7 @@ export default function CustomAppDemo() {
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="text-xs font-medium text-[#525866]">Menunggu</span>
                           <span className="grid size-7 place-items-center rounded-full bg-white text-[#16171A] shadow-xs">
-                            <ShoppingBag className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                            <ShoppingBag className="size-3.5" weight="bold" aria-hidden="true" />
                           </span>
                         </div>
                         <div className="mt-5">
@@ -1104,7 +1077,7 @@ export default function CustomAppDemo() {
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="text-xs font-medium text-[#525866]">Diproses</span>
                           <span className="grid size-7 place-items-center rounded-full bg-white text-[#16171A] shadow-xs">
-                            <Truck className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                            <Truck className="size-3.5" weight="bold" aria-hidden="true" />
                           </span>
                         </div>
                         <div className="mt-5">
@@ -1128,7 +1101,7 @@ export default function CustomAppDemo() {
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="text-xs font-medium text-[#525866]">Stok Menipis</span>
                           <span className="grid size-7 place-items-center rounded-full bg-white text-[#16171A] shadow-xs">
-                            <Box className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                            <Cube className="size-3.5" weight="bold" aria-hidden="true" />
                           </span>
                         </div>
                         <div className="mt-5">
@@ -1270,7 +1243,7 @@ export default function CustomAppDemo() {
                       <div className="rounded-[22px] border border-[#EAEDF1] bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
                         <div className="flex items-center justify-between gap-2">
                           <h2 className="font-display inline-flex items-center gap-2 text-sm font-bold text-[#16171A]">
-                            <CreditCard className="size-4 text-[#6B7280]" strokeWidth={1.75} aria-hidden="true" />
+                            <CreditCard className="size-4 text-[#6B7280]" weight="bold" aria-hidden="true" />
                             Unit & Mutasi Stok
                           </h2>
                           <button
@@ -1338,7 +1311,7 @@ export default function CustomAppDemo() {
                                       low ? 'font-semibold text-[#D97706]' : 'text-[#7A808A]'
                                     }`}
                                   >
-                                    {low && <AlertTriangle className="size-3 shrink-0" aria-hidden="true" />}
+                                    {low && <Warning className="size-3 shrink-0" aria-hidden="true" />}
                                     {s.qty} {s.unit} (min {s.min})
                                   </p>
                                 </div>
@@ -1410,7 +1383,7 @@ export default function CustomAppDemo() {
                                     low ? 'font-semibold text-[#D97706]' : 'text-[#7A808A]'
                                   }`}
                                 >
-                                  {low && <AlertTriangle className="size-3.5" aria-hidden="true" />}
+                                  {low && <Warning className="size-3.5" aria-hidden="true" />}
                                   Tersedia {s.qty} {s.unit} · Minimum {s.min} {s.unit}
                                 </p>
                               </div>
@@ -1637,7 +1610,7 @@ export default function CustomAppDemo() {
                         onClick={exportCsv}
                         className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#16171A] px-5 text-xs font-bold text-white hover:bg-[#EF5A29]"
                       >
-                        <Download className="size-3.5" aria-hidden="true" />
+                        <DownloadSimple className="size-3.5" aria-hidden="true" />
                         Download CSV Laporan
                       </button>
                       <WhatsAppLink
@@ -1869,7 +1842,7 @@ export default function CustomAppDemo() {
                   onClick={resetDemoData}
                   className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#FECACA] bg-[#FEECEC] px-4 text-xs font-semibold text-[#B91C1C] hover:bg-[#FECACA]"
                 >
-                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                  <ArrowCounterClockwise className="size-3.5" aria-hidden="true" />
                   Reset Data Demo
                 </button>
                 <button

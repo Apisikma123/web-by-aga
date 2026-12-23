@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { trackEvent } from '../../lib/analytics';
-import { onFirstInteraction } from '../../lib/gsap';
+import { onFirstInteraction } from '../../lib/interaction';
 import { Container } from '../ui/Container';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 

@@ -1,15 +1,4 @@
-import type { LucideIcon } from 'lucide-react';
-import {
-  BarChart2,
-  Globe,
-  MapPin,
-  Megaphone,
-  Paintbrush,
-  Search,
-  ShieldCheck,
-  SlidersHorizontal,
-  TrendingUp,
-} from 'lucide-react';
+import { ChartBar, Globe, MapPin, Megaphone, PaintBrush, MagnifyingGlass, ShieldCheck, SlidersHorizontal, TrendUp, type Icon as PhosphorIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { formatRupiah, pricingAddons, type AddonCategory } from '../../data/pricing';
 import { Container } from '../ui/Container';
@@ -18,22 +7,22 @@ import { SnapCarousel } from '../ui/SnapCarousel';
 
 type AddonTab = 'all' | AddonCategory;
 
-const addonIconMap: Record<string, LucideIcon> = {
-  ADD_LOGO_SIMPLE: Paintbrush,
+const addonIconMap: Record<string, PhosphorIcon> = {
+  ADD_LOGO_SIMPLE: PaintBrush,
   ADD_PIN_QR_BUNDLE: MapPin,
   ADD_GMAPS_SETUP: MapPin,
   ADD_REVISI_EKSTRA: SlidersHorizontal,
   ADD_FORM_BOOKING: SlidersHorizontal,
   ADD_BRANCH_PAGE: Globe,
-  ADD_THEME_TOGGLE: Paintbrush,
+  ADD_THEME_TOGGLE: PaintBrush,
   ADD_BILINGUAL_ID_EN: Globe,
-  ADD_SCROLL_SEQUENCE: Paintbrush,
-  ADD_INTERACTIVE_3D: Paintbrush,
-  ADD_SEO_AUTHORITY: Search,
-  ADD_GOOGLE_ADS: TrendingUp,
+  ADD_SCROLL_SEQUENCE: PaintBrush,
+  ADD_INTERACTIVE_3D: PaintBrush,
+  ADD_SEO_AUTHORITY: MagnifyingGlass,
+  ADD_GOOGLE_ADS: TrendUp,
   ADD_META_ADS: Megaphone,
   ADD_SERVER_CARE: ShieldCheck,
-  ADD_ADS_MGMT: BarChart2,
+  ADD_ADS_MGMT: ChartBar,
 };
 
 const addonTabs: readonly { id: AddonTab; label: string }[] = [

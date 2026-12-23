@@ -128,6 +128,7 @@ export interface EnCaseStudy {
   readonly stack: readonly string[];
   readonly deliverables: readonly string[];
   readonly image: string;
+  readonly mobileImage?: string;
   readonly liveUrl: string;
   readonly domainLabel: string;
 }
@@ -160,6 +161,7 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Direct B2B sales contact routing',
     ],
     image: '/images/projects/waja-mulia-indah.webp',
+    mobileImage: '/images/projects/waja-mulia-indah-mobile.webp',
     liveUrl: 'https://www.wajamedan.com/',
     domainLabel: 'wajamedan.com',
   },
@@ -190,6 +192,7 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Direct WhatsApp messaging buttons',
     ],
     image: '/images/projects/fastclean.webp',
+    mobileImage: '/images/projects/fastclean-mobile.webp',
     liveUrl: 'https://fastclean.my.id/',
     domainLabel: 'fastclean.my.id',
   },
@@ -220,6 +223,7 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Direct WhatsApp contact & LocalBusiness schema',
     ],
     image: '/images/projects/pratama-tehnik.webp',
+    mobileImage: '/images/projects/pratama-tehnik-mobile.webp',
     liveUrl: 'https://www.pratama-tehnik.com/',
     domainLabel: 'pratama-tehnik.com',
   },
@@ -250,6 +254,7 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Real-time status tracking & PDF report export',
     ],
     image: '/images/projects/wilmarbuku.webp',
+    mobileImage: '/images/projects/wilmarbuku-mobile.webp',
     liveUrl: 'https://donasi-buku.wbi.ac.id/',
     domainLabel: 'donasi-buku.wbi.ac.id',
   },
@@ -336,7 +341,7 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
       'Empty-by-default inquiry bag + optional sample loader',
       'Manual WhatsApp order/table brief & Copy Brief',
     ],
-    image: '/images/demos/menu-qr/croissant-matcha.webp',
+    image: '/images/generated/fnb-bistro.webp',
     demoPath: '/en/demos/restaurant-bistro',
     servicePath: '/en/inquiry?service=restaurant-menu',
   },
@@ -353,7 +358,7 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
       'Quick-view modal with size/color variants',
       'Empty-by-default inquiry bag + manual WhatsApp brief',
     ],
-    image: '/images/demos/catalog/hero.webp',
+    image: '/images/generated/retail-showroom.webp',
     demoPath: '/en/demos/retail-catalog',
     servicePath: '/en/inquiry?service=industrial-product-catalogs',
   },

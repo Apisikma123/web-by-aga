@@ -1,14 +1,14 @@
-import { CheckCircle2, MessageSquare, Paintbrush, Rocket, type LucideIcon } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { CheckCircle, ChatText, PaintBrush, RocketLaunch, type Icon as PhosphorIcon } from '@phosphor-icons/react';
+import { useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
+import { useCallback, useEffect, useRef } from 'react';
 import { processSteps, terms } from '../../data/content';
-import { loadGsap } from '../../lib/gsap';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
 
-const stepIcons: readonly LucideIcon[] = [
-  MessageSquare,
-  Paintbrush,
-  Rocket,
+const stepIcons: readonly PhosphorIcon[] = [
+  ChatText,
+  PaintBrush,
+  RocketLaunch,
 ];
 
 export function Process() {
@@ -18,60 +18,40 @@ export function Process() {
   const miniBarRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const reducedMotion = useReducedMotion();
+
+  const applyProgress = useCallback((progress: number) => {
+    const fillEl = railFillRef.current;
+    if (!fillEl) return;
+    const total = processSteps.length;
+    const clamped = Math.min(1, Math.max(0, progress));
+    fillEl.style.transform = `scaleY(${clamped})`;
+    if (miniBarRef.current) {
+      miniBarRef.current.style.transform = `scaleX(${Math.max(0.33, clamped)})`;
+    }
+    const reachedCount = Math.min(total, Math.max(1, Math.round(clamped * (total - 1)) + 1));
+    if (counterRef.current) {
+      counterRef.current.textContent = `Tahap ${String(reachedCount).padStart(2, '0')} dari ${String(total).padStart(2, '0')}`;
+    }
+    stepRefs.current.forEach((node, idx) => {
+      if (!node) return;
+      const threshold = total > 1 ? idx / (total - 1) : 0;
+      node.dataset.reached = clamped >= threshold - 0.04 ? 'true' : 'false';
+    });
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start 0.65', 'end 0.58'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (!reducedMotion) applyProgress(latest);
+  });
 
   useEffect(() => {
-    const listEl = listRef.current;
-    const fillEl = railFillRef.current;
-    if (!listEl || !fillEl) return;
-
-    const total = processSteps.length;
-    const applyProgress = (progress: number) => {
-      const clamped = Math.min(1, Math.max(0, progress));
-      fillEl.style.transform = `scaleY(${clamped})`;
-      if (miniBarRef.current) {
-        miniBarRef.current.style.transform = `scaleX(${Math.max(0.33, clamped)})`;
-      }
-      const reachedCount = Math.min(total, Math.max(1, Math.round(clamped * (total - 1)) + 1));
-      if (counterRef.current) {
-        counterRef.current.textContent = `Tahap ${String(reachedCount).padStart(2, '0')} dari ${String(total).padStart(2, '0')}`;
-      }
-      stepRefs.current.forEach((node, idx) => {
-        if (!node) return;
-        const threshold = total > 1 ? idx / (total - 1) : 0;
-        node.dataset.reached = clamped >= threshold - 0.04 ? 'true' : 'false';
-      });
-    };
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
-      applyProgress(1);
-      return;
-    }
-
-    let alive = true;
-    let revert: (() => void) | null = null;
-
-    void loadGsap().then(({ gsap, ScrollTrigger }) => {
-      if (!alive || !listRef.current) return;
-      const ctx = gsap.context(() => {
-        ScrollTrigger.create({
-          trigger: listRef.current,
-          start: 'top 62%',
-          end: 'bottom 58%',
-          scrub: 0.35,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => applyProgress(self.progress),
-          onRefresh: (self) => applyProgress(self.progress),
-        });
-      }, sectionRef);
-      revert = () => ctx.revert();
-    });
-
-    return () => {
-      alive = false;
-      revert?.();
-    };
-  }, []);
+    if (reducedMotion) applyProgress(1);
+  }, [reducedMotion, applyProgress]);
 
   return (
     <section
@@ -107,7 +87,7 @@ export function Process() {
               <ul className="mt-3 space-y-2.5">
                 {terms.map((t) => (
                   <li key={t} className="flex gap-2.5 text-xs leading-relaxed text-white/85">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-lime" strokeWidth={2} aria-hidden="true" />
+                    <CheckCircle className="mt-0.5 size-4 shrink-0 text-lime" weight="bold" aria-hidden="true" />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -130,7 +110,7 @@ export function Process() {
             />
 
             {processSteps.map((s, i) => {
-              const StepIcon = stepIcons[i] ?? Rocket;
+              const StepIcon = stepIcons[i] ?? RocketLaunch;
               return (
                 <li
                   key={s.title}

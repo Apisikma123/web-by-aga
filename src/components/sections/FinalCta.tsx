@@ -14,7 +14,7 @@ export function FinalCta() {
             Siap merapikan informasi usaha Anda ke dalam website resmi?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Ceritakan bidang usaha Anda melalui WhatsApp — Anda berkomunikasi langsung dengan saya untuk menentukan paket yang paling sesuai.
+            Ceritakan bidang usaha Anda melalui WhatsApp. Anda berkomunikasi langsung dengan saya untuk menentukan paket yang paling sesuai.
           </p>
           <WhatsAppLink
             message={waMessages.general}

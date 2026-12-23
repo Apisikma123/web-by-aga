@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Check, ShieldCheck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
@@ -72,7 +72,19 @@ export default function AboutPage() {
             </ul>
           </div>
 
-          <div className="min-w-0 lg:col-span-5">
+          <div className="min-w-0 space-y-5 lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-line bg-mist">
+              <img
+                src="/images/generated/studio-workspace.webp"
+                srcSet="/images/generated/studio-workspace-sm.webp 640w, /images/generated/studio-workspace.webp 1200w"
+                sizes="(max-width: 1023px) 100vw, 40vw"
+                alt="Meja kerja developer Web by Aga dalam pencahayaan alami pagi hari"
+                width={1200}
+                height={900}
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
             <div className="rounded-2xl border border-forest/20 bg-mist p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-accent">Profil Developer</p>
               <h3 className="font-display mt-1.5 text-xl font-bold text-ink">{siteConfig.owner}</h3>

@@ -1,8 +1,9 @@
-import { ArrowRight, Ban, CheckCircle2, FileText, Globe, Plus, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Prohibit, CheckCircle, FileText, Globe, Plus, ShieldCheck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { HandoverOwnershipDiagram, StaticVsCustomDiagram } from '../../components/ui/VisualDiagrams';
 import {
   enAgreementWalkthrough,
   enProcessWorkflow,
@@ -84,9 +85,15 @@ export default function EnProcessPage() {
 
       {/* REMOTE COLLABORATION, REVISIONS & OWNERSHIP */}
       <section className="border-b border-line bg-mist py-14 sm:py-18">
-        <Container className="grid gap-6 lg:grid-cols-3">
+        <Container className="space-y-10">
+          <div className="space-y-6">
+            <HandoverOwnershipDiagram lang="en" />
+            <StaticVsCustomDiagram lang="en" />
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
           <article className="rounded-2xl border border-line bg-white p-6">
-            <Globe size={22} strokeWidth={2} className="text-forest" aria-hidden="true" />
+            <Globe size={22} weight="bold" className="text-forest" aria-hidden="true" />
             <h2 className="font-display mt-4 text-lg font-bold text-ink">
               Remote Collaboration &amp; Feedback
             </h2>
@@ -96,7 +103,7 @@ export default function EnProcessPage() {
           </article>
 
           <article className="rounded-2xl border border-line bg-white p-6">
-            <FileText size={22} strokeWidth={2} className="text-forest" aria-hidden="true" />
+            <FileText size={22} weight="bold" className="text-forest" aria-hidden="true" />
             <h2 className="font-display mt-4 text-lg font-bold text-ink">
               Revisions &amp; Scope Changes
             </h2>
@@ -106,7 +113,7 @@ export default function EnProcessPage() {
           </article>
 
           <article className="rounded-2xl border border-line bg-white p-6">
-            <ShieldCheck size={22} strokeWidth={2} className="text-forest" aria-hidden="true" />
+            <ShieldCheck size={22} weight="bold" className="text-forest" aria-hidden="true" />
             <h2 className="font-display mt-4 text-lg font-bold text-ink">
               Ownership &amp; Handover
             </h2>
@@ -114,6 +121,7 @@ export default function EnProcessPage() {
               Your domain stays registered under your business account. Upon final milestone settlement, the complete source code repository, build files, and handover checklist are transferred to you with zero vendor lock-in.
             </p>
           </article>
+          </div>
         </Container>
       </section>
 
@@ -153,7 +161,7 @@ export default function EnProcessPage() {
                 <ul className="mt-2.5 space-y-2 text-xs text-ink sm:text-sm">
                   {enWarrantyPolicy.covered.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                      <CheckCircle size={16} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -165,7 +173,7 @@ export default function EnProcessPage() {
                 <ul className="mt-2.5 space-y-2 text-xs text-ink-muted sm:text-sm">
                   {enWarrantyPolicy.excluded.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <Ban size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                      <Prohibit size={16} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -224,7 +232,7 @@ export default function EnProcessPage() {
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
                     <span>{faq.q}</span>
                     <span className="grid size-8 shrink-0 place-items-center rounded-full text-forest transition-transform duration-200 group-open:rotate-45 group-open:bg-forest group-open:text-[#e7c37e]">
-                      <Plus size={16} strokeWidth={2} aria-hidden="true" />
+                      <Plus size={16} weight="bold" aria-hidden="true" />
                     </span>
                   </summary>
                   <p className="pb-4 pr-8 text-sm leading-relaxed text-ink-muted">{faq.a}</p>
@@ -245,7 +253,7 @@ export default function EnProcessPage() {
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
                 >
                   Explore Portfolio
-                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                  <ArrowRight size={14} weight="bold" aria-hidden="true" />
                 </Link>
                 <p className="text-center text-[11px] text-white/75">
                   Review{' '}

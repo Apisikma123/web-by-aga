@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, Instagram, MessageCircle, Store, Truck, Video } from 'lucide-react';
+import { ArrowUpRight, Clock, InstagramLogo, ChatCircle, Storefront, Truck, VideoCamera } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
@@ -34,9 +34,9 @@ const services: readonly MainService[] = [
 ];
 
 const channels = [
-  { label: 'Instagram @senandungflorist', sub: 'Foto rangkaian harian & update stok bunga', href: '#layanan', Icon: Instagram },
-  { label: 'TikTok @senandungflorist', sub: 'Cuplikan proses rangkai di studio', href: '#layanan', Icon: Video },
-  { label: 'Tokopedia Official Store', sub: 'Opsi transaksi invoice untuk pemesanan kantor', href: '#layanan', Icon: Store },
+  { label: 'Instagram @senandungflorist', sub: 'Foto rangkaian harian & update stok bunga', href: '#layanan', Icon: InstagramLogo },
+  { label: 'TikTok @senandungflorist', sub: 'Cuplikan proses rangkai di studio', href: '#layanan', Icon: VideoCamera },
+  { label: 'Tokopedia Official Store', sub: 'Opsi transaksi invoice untuk pemesanan kantor', href: '#layanan', Icon: Storefront },
   { label: 'Kurir Same-Day Dalam Kota', sub: 'Dikirim tegak dengan wadah air khusus bunga segar', href: '#lokasi', Icon: Truck },
 ] as const;
 
@@ -87,7 +87,7 @@ export default function MiniDemo() {
             message="Halo Senandung Florist (Demo Website Mini), saya ingin menanyakan stok rangkaian bunga hari ini."
             className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#D1543A] px-3.5 text-xs font-bold text-white transition-base hover:bg-[#B8432B] sm:px-4"
           >
-            <MessageCircle className="size-3.5" aria-hidden="true" />
+            <ChatCircle className="size-3.5" aria-hidden="true" />
             Chat WA
           </WhatsAppLink>
         </header>
@@ -111,7 +111,7 @@ export default function MiniDemo() {
                 message="Halo Senandung Florist (Demo Website Mini), saya ingin pesan rangkaian bunga. Boleh dibantu pilihan yang ready hari ini?"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#D1543A] px-6 text-sm font-bold text-white transition-base hover:bg-[#B8432B] sm:px-7"
               >
-                <MessageCircle className="size-4" aria-hidden="true" />
+                <ChatCircle className="size-4" aria-hidden="true" />
                 Pesan via WhatsApp
               </WhatsAppLink>
               <a
@@ -188,7 +188,7 @@ export default function MiniDemo() {
             <div className="rounded-2xl border border-[#EAE2E4] bg-[#FAF8F6] p-5 sm:p-6">
               <h2 className="font-cormorant text-2xl font-medium text-[#1C161A]">Tautan Resmi &amp; Medsos</h2>
               <p className="mt-1 text-xs leading-relaxed text-[#594B50]">
-                Satu tautan bersih pengganti Linktree untuk bio Instagram, TikTok, dan WhatsApp bisnis.
+                Satu tautan bersih pengganti Linktree untuk bio InstagramLogo, TikTok, dan WhatsApp bisnis.
               </p>
 
               <ul className="mt-4 space-y-2.5">

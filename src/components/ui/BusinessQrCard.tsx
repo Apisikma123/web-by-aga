@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ArrowSquareOut } from '@phosphor-icons/react';
 
 interface BusinessQrCardProps {
   readonly businessName: string;
@@ -105,7 +105,7 @@ export function BusinessQrCard({
           className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-semibold transition-base ${t.btn}`}
         >
           Buka Google Maps
-          <ExternalLink className="size-3.5" aria-hidden="true" />
+          <ArrowSquareOut className="size-3.5" aria-hidden="true" />
         </a>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Boxes, Briefcase, Building2, Construction, HardHat, Layers, ShieldCheck, Store, Truck, Wrench } from 'lucide-react';
+import { ArrowUpRight, Package, Briefcase, Buildings, TrafficCone, HardHat, Stack, ShieldCheck, Storefront, Truck, Wrench } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { Container } from '../ui/Container';
@@ -22,7 +22,7 @@ const targetIndustries = [
     waMsg: waMessages.technical,
   },
   {
-    icon: Boxes,
+    icon: Package,
     title: 'Supplier & Distributor B2B',
     useCase: 'Katalog kategori SKU, spesifikasi material, MOQ, & tombol RFQ.',
     demoPath: '/demo/industrial-catalog',
@@ -46,7 +46,7 @@ const targetIndustries = [
     waMsg: waMessages.logistics,
   },
   {
-    icon: Layers,
+    icon: Stack,
     title: 'Interior & Manufacturing',
     useCase: 'Galeri proyek custom furniture/interior, bahan, & konsultasi WA.',
     demoPath: '/demo/interior',
@@ -62,7 +62,7 @@ const targetIndustries = [
     waMsg: waMessages.general,
   },
   {
-    icon: Store,
+    icon: Storefront,
     title: 'UMKM & Bisnis Layanan Lokal',
     useCase: 'Etalase produk ringkas, menu QR, reservasi, & order langsung ke WA.',
     demoPath: '/demo/percetakan',
@@ -122,7 +122,7 @@ export function BusinessSolutions() {
       <Container>
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-            <Building2 className="size-3.5" aria-hidden="true" />
+            <Buildings className="size-3.5" aria-hidden="true" />
             Fokus Industri
           </p>
           <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
@@ -176,7 +176,7 @@ export function BusinessSolutions() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="font-display flex items-center gap-2 text-lg font-bold text-ink sm:text-xl">
-                <Construction className="size-5 text-forest" aria-hidden="true" />
+                <TrafficCone className="size-5 text-forest" aria-hidden="true" />
                 Jenis Website yang Dapat Dibuat
               </h3>
               <p className="mt-1 text-xs text-ink-muted sm:text-sm">

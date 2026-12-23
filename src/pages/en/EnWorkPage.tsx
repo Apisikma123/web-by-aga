@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Building2, CheckCircle2, FlaskConical, GraduationCap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Buildings, CheckCircle, Flask, GraduationCap } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
-import { BrowserFrame } from '../../components/ui/DeviceFrames';
+import { BrowserFrame, PhoneFrame } from '../../components/ui/DeviceFrames';
 import { Container } from '../../components/ui/Container';
 import { CONCEPT_DEMO_LABEL, enConceptDemos, enDemoRoadmap, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -77,7 +77,7 @@ export default function EnWorkPage() {
         <section className="border-b border-line bg-paper py-14 sm:py-18">
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <Building2 size={16} strokeWidth={2} aria-hidden="true" />
+              <Buildings size={16} weight="bold" aria-hidden="true" />
               Commercial Client Projects (Verified Live Domains)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -99,10 +99,22 @@ export default function EnWorkPage() {
                         <span className="font-mono text-ink-muted">{proj.domainLabel}</span>
                         <span className="font-semibold text-forest">{proj.classification}</span>
                       </div>
-                      <BrowserFrame
-                        src={proj.image}
-                        alt={`Screenshot of live commercial client website ${proj.title}`}
-                      />
+                      <div className="relative pb-4">
+                        <div className="w-[88%]">
+                          <BrowserFrame
+                            src={proj.image}
+                            alt={`Screenshot of live commercial client website ${proj.title}`}
+                          />
+                        </div>
+                        {proj.mobileImage && (
+                          <div className="absolute bottom-0 right-0 w-[26%] max-w-[116px]">
+                            <PhoneFrame
+                              src={proj.mobileImage}
+                              alt={`Mobile view of ${proj.title}`}
+                            />
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -138,7 +150,7 @@ export default function EnWorkPage() {
                             key={tech}
                             className="inline-flex items-center gap-1 rounded-full border border-line bg-mist px-3 py-1 text-xs font-semibold text-forest"
                           >
-                            <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" />
+                            <CheckCircle size={13} weight="bold" aria-hidden="true" />
                             {tech}
                           </span>
                         ))}
@@ -153,14 +165,14 @@ export default function EnWorkPage() {
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                       >
                         See It Live ({proj.domainLabel})
-                        <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                        <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                       </a>
                       <Link
                         to={`/en/inquiry?service=${relatedService}`}
                         className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-ink hover:text-forest"
                       >
                         Request a Quote for Similar Scope
-                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                        <ArrowRight size={14} weight="bold" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -176,7 +188,7 @@ export default function EnWorkPage() {
         <section className="border-b border-line bg-mist py-14 sm:py-18">
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <GraduationCap size={16} strokeWidth={2} aria-hidden="true" />
+              <GraduationCap size={16} weight="bold" aria-hidden="true" />
               Institutional / Academic Project (Non-Commercial Context)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -195,10 +207,22 @@ export default function EnWorkPage() {
                         <span className="font-mono text-ink-muted">{proj.domainLabel}</span>
                         <span className="font-semibold text-forest">{proj.classification}</span>
                       </div>
-                      <BrowserFrame
-                        src={proj.image}
-                        alt={`Screenshot of live institutional web application ${proj.title}`}
-                      />
+                      <div className="relative pb-4">
+                        <div className="w-[88%]">
+                          <BrowserFrame
+                            src={proj.image}
+                            alt={`Screenshot of live institutional web application ${proj.title}`}
+                          />
+                        </div>
+                        {proj.mobileImage && (
+                          <div className="absolute bottom-0 right-0 w-[26%] max-w-[116px]">
+                            <PhoneFrame
+                              src={proj.mobileImage}
+                              alt={`Mobile view of ${proj.title}`}
+                            />
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -234,7 +258,7 @@ export default function EnWorkPage() {
                             key={tech}
                             className="inline-flex items-center gap-1 rounded-full border border-line bg-mist px-3 py-1 text-xs font-semibold text-forest"
                           >
-                            <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" />
+                            <CheckCircle size={13} weight="bold" aria-hidden="true" />
                             {tech}
                           </span>
                         ))}
@@ -249,14 +273,14 @@ export default function EnWorkPage() {
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                       >
                         See It Live ({proj.domainLabel})
-                        <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                        <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                       </a>
                       <Link
                         to="/en/services/custom-business-web-applications"
                         className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-ink hover:text-forest"
                       >
                         Explore Custom Web Applications
-                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                        <ArrowRight size={14} weight="bold" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -307,7 +331,7 @@ export default function EnWorkPage() {
         <section className="border-b border-line bg-paper py-14 sm:py-18">
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <FlaskConical size={16} strokeWidth={2} aria-hidden="true" />
+              <Flask size={16} weight="bold" aria-hidden="true" />
               {CONCEPT_DEMO_LABEL}
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -345,7 +369,7 @@ export default function EnWorkPage() {
                       <ul className="mt-4 space-y-1.5 border-t border-line pt-3 text-xs text-ink">
                         {demo.capabilities.map((cap) => (
                           <li key={cap} className="flex items-center gap-2">
-                            <CheckCircle2 size={13} strokeWidth={2} className="shrink-0 text-forest" aria-hidden="true" />
+                            <CheckCircle size={13} weight="bold" className="shrink-0 text-forest" aria-hidden="true" />
                             <span>{cap}</span>
                           </li>
                         ))}
@@ -358,7 +382,7 @@ export default function EnWorkPage() {
                       className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                     >
                       Launch Interactive Demo
-                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </Link>
                     <Link
                       to={demo.servicePath}

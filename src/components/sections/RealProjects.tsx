@@ -1,8 +1,9 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { realProjects, type ProjectCategory } from '../../data/portfolio';
 import { Container } from '../ui/Container';
+import { PhoneFrame } from '../ui/DeviceFrames';
 
 type FilterTab = 'Semua' | ProjectCategory;
 
@@ -89,15 +90,23 @@ export function RealProjects() {
                       </span>
                       <span className="font-semibold uppercase tracking-wider text-forest">{item.status}</span>
                     </div>
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-mist">
-                      <img
-                        src={item.image}
-                        alt={`Tampilan proyek klien ${item.title}`}
-                        width={1200}
-                        height={750}
-                        decoding="async"
-                        className="h-full w-full object-cover object-top transition-base duration-500 group-hover:scale-[1.02]"
-                      />
+                    <div className="relative overflow-hidden bg-mist pb-3">
+                      <div className="aspect-[16/10] w-[88%] overflow-hidden bg-mist">
+                        <img
+                          src={item.image}
+                          alt={`Tampilan desktop proyek klien ${item.title}`}
+                          width={1200}
+                          height={750}
+                          decoding="async"
+                          className="h-full w-full object-cover object-top transition-base duration-500 group-hover:scale-[1.02]"
+                        />
+                      </div>
+                      <div className="absolute bottom-1.5 right-2 w-[23%] max-w-[116px]">
+                        <PhoneFrame
+                          src={item.image.replace('.webp', '-mobile.webp')}
+                          alt={`Tampilan mobile proyek klien ${item.title}`}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { Menu, X } from 'lucide-react';
+import { List, X } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
 import { navLinks, siteConfig, waMessages } from '../../config/site';
 import { useDisclosure } from '../../hooks/useDisclosure';
@@ -199,7 +199,7 @@ export function Navbar() {
             aria-label={menu.open ? 'Tutup menu' : 'Buka menu'}
             className="grid size-11 place-items-center rounded-full border border-[#79c2cf]/25 bg-[#0a252e]/70 text-white transition-base hover:bg-white/10 lg:hidden"
           >
-            {menu.open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {menu.open ? <X className="size-5" /> : <List className="size-5" />}
           </button>
         </div>
       </Container>

@@ -293,12 +293,12 @@ export default function EnRetailCatalogDemo() {
             <div className="lg:col-span-7">
               <div className="overflow-hidden border border-[#E5E0D6] bg-[#EAE5DC]">
                 <img
-                  src="/images/demos/catalog/hero.webp"
-                  alt="Handcrafted woven crossbody bag, mini basket, and rattan tray arranged in a sunlit minimalist living space"
+                  src="/images/generated/retail-showroom.webp"
+                  alt="Folded organic linen apparel, structured canvas tote, and handcrafted leather goods styled on a travertine table"
                   width={1200}
-                  height={750}
+                  height={900}
                   decoding="sync"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
             </div>

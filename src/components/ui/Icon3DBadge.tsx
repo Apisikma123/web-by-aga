@@ -1,11 +1,11 @@
 import { useRef, type PointerEvent } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 
 type BadgeTone = 'petrol' | 'champagne' | 'ivory' | 'obsidian';
 type BadgeSize = 'sm' | 'md' | 'lg';
 
 interface Icon3DBadgeProps {
-  icon: LucideIcon;
+  icon: PhosphorIcon;
   tone?: BadgeTone;
   size?: BadgeSize;
   className?: string;
@@ -64,7 +64,7 @@ export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', classNam
         }}
         className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-300 group-hover/icon3d:opacity-100"
       />
-      <Icon size={sz.icon} strokeWidth={2} className="relative z-10 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.18)]" />
+      <Icon size={sz.icon} weight="bold" className="relative z-10 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.18)]" />
     </div>
   );
 }

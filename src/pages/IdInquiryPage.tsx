@@ -1,14 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import {
-  AlertCircle,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  Copy,
-  Info,
-  Instagram,
-} from 'lucide-react';
+import { WarningCircle, ArrowRight, ArrowUpRight, Check, CheckCircle, Copy, Info, InstagramLogo } from '@phosphor-icons/react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
@@ -58,7 +49,7 @@ function buildServiceOptions(): readonly ServiceOption[] {
     PKG_MENU_DIGITAL: {
       tip: 'Cocok untuk kafe/resto yang ingin menu rapi (maks. 25 item) dan QR meja siap cetak.',
       placeholder:
-        '1) Jenis usaha: Kedai kopi & bakery.\n2) Tujuan: Menu mudah dibuka lewat HP & QR meja.\n3) Isi: ~20 minuman & makanan beserta harga.\n4) Aksi pengunjung: Pilih menu lalu pesan via WA.\n5) Referensi: Instagram @...',
+        '1) Jenis usaha: Kedai kopi & bakery.\n2) Tujuan: Menu mudah dibuka lewat HP & QR meja.\n3) Isi: ~20 minuman & makanan beserta harga.\n4) Aksi pengunjung: Pilih menu lalu pesan via WA.\n5) Referensi: InstagramLogo @...',
     },
     PKG_BOOKING_LITE: {
       tip: 'Cocok untuk salon, klinik ringan, atau jasa panggilan dengan form WA statis (tanpa kunci jadwal database otomatis).',
@@ -320,7 +311,7 @@ export default function IdInquiryPage() {
                   className="mt-4 rounded-xl border border-[#9f1239]/30 bg-[#fff1f2] p-4 text-xs text-[#881337]"
                 >
                   <p className="flex items-center gap-1.5 font-bold">
-                    <AlertCircle className="size-4" aria-hidden="true" />
+                    <WarningCircle className="size-4" aria-hidden="true" />
                     Periksa {errorEntries.length} kolom wajib berikut:
                   </p>
                   <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
@@ -339,7 +330,7 @@ export default function IdInquiryPage() {
                     </label>
                     {isFieldValid('name') && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                        <CheckCircle2 className="size-3.5" aria-hidden="true" /> OK
+                        <CheckCircle className="size-3.5" aria-hidden="true" /> OK
                       </span>
                     )}
                   </div>
@@ -371,7 +362,7 @@ export default function IdInquiryPage() {
                     </label>
                     {isFieldValid('email') && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                        <CheckCircle2 className="size-3.5" aria-hidden="true" /> OK
+                        <CheckCircle className="size-3.5" aria-hidden="true" /> OK
                       </span>
                     )}
                   </div>
@@ -402,7 +393,7 @@ export default function IdInquiryPage() {
                     </label>
                     {isFieldValid('city') && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                        <CheckCircle2 className="size-3.5" aria-hidden="true" /> OK
+                        <CheckCircle className="size-3.5" aria-hidden="true" /> OK
                       </span>
                     )}
                   </div>
@@ -476,7 +467,7 @@ export default function IdInquiryPage() {
                   </label>
                   {isFieldValid('description') && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                      <CheckCircle2 className="size-3.5" aria-hidden="true" /> OK
+                      <CheckCircle className="size-3.5" aria-hidden="true" /> OK
                     </span>
                   )}
                 </div>
@@ -659,7 +650,7 @@ export default function IdInquiryPage() {
                       className={btn('outline', 'min-h-11 w-full justify-between px-4 text-xs font-semibold')}
                     >
                       <span className="inline-flex items-center gap-2">
-                        <Instagram className="size-4" aria-hidden="true" />
+                        <InstagramLogo className="size-4" aria-hidden="true" />
                         Instagram (@website_by_aga)
                       </span>
                       <ArrowUpRight className="size-4" aria-hidden="true" />

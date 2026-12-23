@@ -1,12 +1,4 @@
-import {
-  AlertCircle,
-  ArrowUpRight,
-  Calculator,
-  Check,
-  Globe,
-  HardDrive,
-  Package,
-} from 'lucide-react';
+import { WarningCircle, ArrowUpRight, Calculator, Check, Globe, HardDrive, Package } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioItems } from '../../data/portfolio';
@@ -261,7 +253,7 @@ function PackageCard({
             >
               <Check
                 className={`mt-0.5 size-3.5 shrink-0 ${featured ? 'text-lime' : 'text-forest'}`}
-                strokeWidth={2.5}
+                weight="bold"
                 aria-hidden="true"
               />
               <span>{item}</span>
@@ -660,7 +652,7 @@ export function Pricing() {
                 Bandingkan paket atau hitung estimasi tahun pertama.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Dari <strong>Website Mini Rp200.000</strong> hingga <strong>Digital Lengkap Rp700.000</strong>—DP 50% dari total investasi tahun pertama.
+                Dari <strong>Website Mini Rp200.000</strong> hingga <strong>Digital Lengkap Rp700.000</strong>, dengan DP 50% dari total investasi tahun pertama.
               </p>
             </div>
 
@@ -832,7 +824,7 @@ export function Pricing() {
                         role="status"
                         className="flex items-start gap-2 rounded-xl border border-forest/25 bg-mist px-3 py-2 text-xs leading-snug text-ink"
                       >
-                        <AlertCircle className="mt-0.5 size-4 shrink-0 text-forest" strokeWidth={2} aria-hidden="true" />
+                        <WarningCircle className="mt-0.5 size-4 shrink-0 text-forest" weight="bold" aria-hidden="true" />
                         <p>{autoSwitchNotice ?? estimate.backendWarning}</p>
                       </div>
                     )}

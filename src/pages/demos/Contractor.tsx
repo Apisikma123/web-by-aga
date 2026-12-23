@@ -1,4 +1,4 @@
-import { Calculator, CheckCircle2, ClipboardCheck, Hammer, HardHat, Menu, Ruler, ShieldCheck, X } from 'lucide-react';
+import { Calculator, CheckCircle, ClipboardText, Hammer, HardHat, List, Ruler, ShieldCheck, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -29,7 +29,7 @@ const capabilities = [
     desc: 'Pemasangan plafon gypsum, partisi ruang kerja, lantai granit, kelistrikan 3 fase, dan pengecatan komersial.',
   },
   {
-    icon: ClipboardCheck,
+    icon: ClipboardText,
     code: '04 / RAB TERBUKA',
     title: 'Pengawasan & Spesifikasi',
     desc: 'Rincian spesifikasi merek material disepakati tertulis sebelum pengerjaan di lapangan dimulai.',
@@ -161,7 +161,7 @@ export default function Contractor() {
               aria-label={menu.open ? 'Tutup menu Pilar Karya' : 'Buka menu Pilar Karya'}
               className="grid size-10 place-items-center rounded-md border-2 border-[#14181D]/20 md:hidden"
             >
-              {menu.open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {menu.open ? <X className="size-5" /> : <List className="size-5" />}
             </button>
           </div>
         </div>
@@ -485,7 +485,7 @@ export default function Contractor() {
             {sent ? (
               <div className="mt-6 space-y-4 rounded-md bg-[#F1F3F5] p-6">
                 <div className="flex items-center gap-2 font-bold text-[#14181D]">
-                  <CheckCircle2 className="size-5 text-[#14181D]" aria-hidden="true" />
+                  <CheckCircle className="size-5 text-[#14181D]" aria-hidden="true" />
                   <span>Permintaan Survei Tercatat</span>
                 </div>
                 <p className="text-sm text-[#4B5563]">

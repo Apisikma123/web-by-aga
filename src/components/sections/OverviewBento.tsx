@@ -1,13 +1,4 @@
-import {
-  ArrowUpRight,
-  Check,
-  Coffee,
-  LayoutGrid,
-  ShieldCheck,
-  ShoppingBag,
-  Smartphone,
-  Store,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Coffee, SquaresFour, ShieldCheck, ShoppingBag, DeviceMobile, Storefront } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../ui/Container';
@@ -18,13 +9,13 @@ type PhoneScene = 'portal' | 'menu' | 'katalog';
 
 const valueRows = [
   {
-    icon: Store,
+    icon: Storefront,
     tone: 'petrol' as const,
     title: 'Layanan & tarif langsung terbaca',
     text: 'Pelanggan melihat daftar jasa, harga, dan cara pemesanan sebelum membuka WhatsApp.',
   },
   {
-    icon: Smartphone,
+    icon: DeviceMobile,
     tone: 'champagne' as const,
     title: 'Nyaman di HP & tombol WhatsApp',
     text: 'Pengunjung klik pesan, data order langsung tersusun rapi ke WA Anda.',
@@ -121,7 +112,7 @@ export function OverviewBento() {
                       <div className="flex items-center justify-between">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold">
                           <span className="grid size-6 place-items-center rounded-full bg-[#EF5A29] text-white">
-                            <LayoutGrid className="size-3" strokeWidth={2} aria-hidden="true" />
+                            <SquaresFour className="size-3" weight="bold" aria-hidden="true" />
                           </span>
                           AgaOps Portal
                         </span>

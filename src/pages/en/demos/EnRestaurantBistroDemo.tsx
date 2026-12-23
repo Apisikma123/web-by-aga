@@ -289,12 +289,12 @@ export default function EnRestaurantBistroDemo() {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-white/12">
                 <img
-                  src="/images/demos/menu-qr/croissant-matcha.webp"
-                  alt="Artisan croissant plate and iced matcha served at a sunlit wooden cafe table"
-                  width={1200}
-                  height={900}
+                  src="/images/generated/fnb-bistro.webp"
+                  alt="Fresh espresso pour and artisanal pastries arranged on a sunlit oak café counter"
+                  width={1280}
+                  height={720}
                   decoding="sync"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover"
                 />
               </div>
             </div>

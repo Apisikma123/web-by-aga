@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle, ShieldWarning } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -48,7 +48,7 @@ export default function EnServicesPage() {
           </div>
 
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-forest/20 bg-white p-4 text-xs leading-relaxed text-ink">
-            <ShieldAlert size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+            <ShieldWarning size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
             <p>
               <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW. Read the public{' '}
               <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
@@ -110,7 +110,7 @@ export default function EnServicesPage() {
                   <ul className="mt-5 grid gap-2.5 border-t border-line pt-4 sm:grid-cols-2">
                     {service.idealSectors.map((sector) => (
                       <li key={sector.name} className="flex items-start gap-2 text-xs font-semibold text-ink">
-                        <CheckCircle2 size={15} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                        <CheckCircle size={15} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                         <span>{sector.name}</span>
                       </li>
                     ))}
@@ -122,14 +122,14 @@ export default function EnServicesPage() {
                       className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-6 text-xs font-bold text-white transition-base hover:bg-forest-soft sm:text-sm"
                     >
                       Explore {service.shortTitle}
-                      <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                      <ArrowRight size={15} weight="bold" aria-hidden="true" />
                     </Link>
                     <Link
                       to={`/en/inquiry?service=${service.slug}`}
                       className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
                     >
                       Request a Project Quote
-                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export default function EnServicesPage() {
                     className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                   >
                     {journey.ctaLabel}
-                    <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+                    <ArrowRight size={13} weight="bold" aria-hidden="true" />
                   </Link>
                   {journey.demoTo && (
                     <Link
@@ -199,7 +199,7 @@ export default function EnServicesPage() {
                       className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-forest underline decoration-forest/35 hover:text-accent"
                     >
                       View Demo
-                      <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+                      <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
                     </Link>
                   )}
                 </div>

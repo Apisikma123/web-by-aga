@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, MapPin, Menu, Package, Ship, Truck, Warehouse, X } from 'lucide-react';
+import { ArrowRight, CheckCircle, MapPin, List, Package, Anchor, Truck, Warehouse, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -135,7 +135,7 @@ export default function Cargo() {
           <header className="relative z-20 border-b border-white/10 bg-[#09131F]/55 backdrop-blur-md">
             <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-8">
               <a href="#top" className="font-archivo flex items-center gap-2.5 text-base font-bold tracking-tight text-white sm:text-lg">
-                <Ship className="size-5 text-[#F97316]" aria-hidden="true" />
+                <Anchor className="size-5 text-[#F97316]" aria-hidden="true" />
                 <span>Nusantara Cargo</span>
               </a>
 
@@ -158,7 +158,7 @@ export default function Cargo() {
                 aria-expanded={menuOpen}
                 className="grid size-10 place-items-center rounded-sm border border-white/20 text-white md:hidden"
               >
-                {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+                {menuOpen ? <X className="size-5" /> : <List className="size-5" />}
               </button>
             </div>
 
@@ -257,7 +257,7 @@ export default function Cargo() {
                 <ul className="mt-5 space-y-3 text-sm text-slate-100">
                   {currentService.features.map((f) => (
                     <li key={f} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#F97316]" aria-hidden="true" />
+                      <CheckCircle className="mt-0.5 size-4 shrink-0 text-[#F97316]" aria-hidden="true" />
                       <span>{f}</span>
                     </li>
                   ))}

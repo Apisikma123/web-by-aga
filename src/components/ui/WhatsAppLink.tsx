@@ -1,4 +1,4 @@
-import { Check, Copy, MessageCircle, X } from 'lucide-react';
+import { Check, Copy, ChatCircle, X } from '@phosphor-icons/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { buildWhatsAppUrl, hasWhatsAppConfigured } from '../../config/site';
 import { trackWhatsAppClick } from '../../lib/analytics';
@@ -84,7 +84,7 @@ export function WhatsAppLink({
               </button>
 
               <p className="flex items-center gap-2 text-xs font-bold text-[#0A343F]">
-                <MessageCircle className="size-4" aria-hidden="true" />
+                <ChatCircle className="size-4" aria-hidden="true" />
                 Simulasi Pesan WhatsApp (Mode Demo)
               </p>
               <h2 className="mt-1.5 text-lg font-bold tracking-tight">Pesan Siap Terkirim ke Admin</h2>

@@ -1,4 +1,4 @@
-import { Aperture, Camera, Check, CheckCircle2, ChevronLeft, ChevronRight, Film, Maximize2, Menu, X } from 'lucide-react';
+import { Aperture, Camera, Check, CheckCircle, CaretLeft, CaretRight, FilmSlate, ArrowsOut, List, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -96,7 +96,7 @@ const packages = [
   },
   {
     id: 'commercial',
-    icon: Film,
+    icon: FilmSlate,
     title: 'Video Profil Bisnis 4K',
     price: 5500000,
     duration: '1 hari produksi',
@@ -210,7 +210,7 @@ export default function Photography() {
               aria-label={menu.open ? 'Tutup menu Kala Frame' : 'Buka menu Kala Frame'}
               className="grid size-10 place-items-center rounded-full border border-[#27272A] md:hidden"
             >
-              {menu.open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {menu.open ? <X className="size-5" /> : <List className="size-5" />}
             </button>
           </div>
         </div>
@@ -362,7 +362,7 @@ export default function Photography() {
                     className="aspect-[4/3] w-full object-cover object-top transition-base group-hover:scale-[1.03]"
                   />
                   <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-[#09090B]/75 text-[#F4F3EF] opacity-85 transition-base group-hover:opacity-100">
-                    <Maximize2 className="size-4" aria-hidden="true" />
+                    <ArrowsOut className="size-4" aria-hidden="true" />
                   </span>
                 </button>
                 <figcaption className="flex items-baseline justify-between gap-4 p-5">
@@ -491,7 +491,7 @@ export default function Photography() {
             {booked ? (
               <div className="flex flex-col justify-center space-y-4 rounded-2xl border border-[#E0A44B]/35 bg-[#09090B] p-6">
                 <div className="flex items-center gap-2 text-[#E0A44B]">
-                  <CheckCircle2 className="size-5" aria-hidden="true" />
+                  <CheckCircle className="size-5" aria-hidden="true" />
                   <h3 className="font-grotesk text-lg font-semibold">Permintaan Jadwal Terkirim</h3>
                 </div>
                 <p className="text-sm leading-relaxed text-[#A1A1AA]">
@@ -606,7 +606,7 @@ export default function Photography() {
                   aria-label="Foto sebelumnya"
                   className="grid size-10 place-items-center rounded-full border border-[#27272A] text-white"
                 >
-                  <ChevronLeft className="size-4" />
+                  <CaretLeft className="size-4" />
                 </button>
                 <button
                   type="button"
@@ -614,7 +614,7 @@ export default function Photography() {
                   aria-label="Foto berikutnya"
                   className="grid size-10 place-items-center rounded-full border border-[#27272A] text-white"
                 >
-                  <ChevronRight className="size-4" />
+                  <CaretRight className="size-4" />
                 </button>
               </div>
             </div>

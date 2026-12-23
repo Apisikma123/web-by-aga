@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CheckCircle2, Globe, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle, Globe, ShieldCheck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -8,7 +8,7 @@ import { enSite, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 const standards = [
-  'Direct communication with Muhammad Aga Putra from scoping through handover — no account managers or handoffs.',
+  'Direct communication with Muhammad Aga Putra from scoping through handover, without account managers or layers of middlemen.',
   'Clear separation between commercial client projects, institutional software, and internal concept demonstrations.',
   'No fabricated testimonials, no invented office branches, and no unsupported search ranking guarantees.',
   'Architecture matched to real needs: lightweight static sites when appropriate, database-backed web apps when workflows require them.',
@@ -46,7 +46,7 @@ export default function EnAboutPage() {
             <ul className="mt-6 space-y-3.5">
               {standards.map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
-                  <ShieldCheck size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <ShieldCheck size={18} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -54,7 +54,7 @@ export default function EnAboutPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/en/process" className={btn('forest', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
                 Workflow &amp; Handover Terms
-                <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                <ArrowRight size={15} weight="bold" aria-hidden="true" />
               </Link>
               <Link to="/en/work" className={btn('outline', 'min-h-11 px-6 text-xs font-semibold sm:text-sm')}>
                 View Case Studies
@@ -62,10 +62,22 @@ export default function EnAboutPage() {
             </div>
           </div>
 
-          <aside className="lg:col-span-5">
+          <aside className="space-y-5 lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-line bg-mist">
+              <img
+                src="/images/generated/studio-workspace.webp"
+                srcSet="/images/generated/studio-workspace-sm.webp 640w, /images/generated/studio-workspace.webp 1200w"
+                sizes="(max-width: 1023px) 100vw, 40vw"
+                alt="Independent web studio desk workspace in natural morning light"
+                width={1200}
+                height={900}
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
             <div className="rounded-2xl border border-forest/18 bg-mist p-6">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-accent">
-                <Globe size={16} strokeWidth={2} aria-hidden="true" />
+                <Globe size={16} weight="bold" aria-hidden="true" />
                 Independent Web Developer
               </div>
               <h3 className="font-display mt-2 text-2xl font-bold text-ink">{enSite.developer}</h3>
@@ -94,7 +106,7 @@ export default function EnAboutPage() {
                   className={btn('forest', 'min-h-11 w-full text-xs font-bold')}
                 >
                   Engineering Portfolio
-                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                  <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                 </a>
                 <a
                   href={enSite.githubUrl}
@@ -103,7 +115,7 @@ export default function EnAboutPage() {
                   className={btn('outline', 'min-h-11 w-full bg-white text-xs font-semibold')}
                 >
                   GitHub Profile
-                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                  <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -127,7 +139,7 @@ export default function EnAboutPage() {
               className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
             >
               Read Full Case Studies
-              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+              <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
             </Link>
           </div>
 
@@ -151,7 +163,7 @@ export default function EnAboutPage() {
                         key={tech}
                         className="inline-flex items-center gap-1 rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest"
                       >
-                        <CheckCircle2 size={12} strokeWidth={2} aria-hidden="true" />
+                        <CheckCircle size={12} weight="bold" aria-hidden="true" />
                         {tech}
                       </li>
                     ))}
@@ -165,7 +177,7 @@ export default function EnAboutPage() {
                     className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
                   >
                     Visit {proj.domainLabel}
-                    <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                   </a>
                 </div>
               </article>

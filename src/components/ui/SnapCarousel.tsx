@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 interface SnapCarouselProps {
@@ -107,7 +107,7 @@ export function SnapCarousel({
               aria-label={`Sebelumnya di ${label}`}
               className={`grid size-9 place-items-center rounded-full border transition-base active:scale-[0.96] disabled:cursor-not-allowed ${btnBase}`}
             >
-              <ChevronLeft className="size-4" aria-hidden="true" />
+              <CaretLeft className="size-4" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -116,7 +116,7 @@ export function SnapCarousel({
               aria-label={`Berikutnya di ${label}`}
               className={`grid size-9 place-items-center rounded-full border transition-base active:scale-[0.96] disabled:cursor-not-allowed ${btnBase}`}
             >
-              <ChevronRight className="size-4" aria-hidden="true" />
+              <CaretRight className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>

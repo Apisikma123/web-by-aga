@@ -1,4 +1,4 @@
-import { Coffee, Minus, Plus, QrCode, ShoppingBag, UtensilsCrossed, X } from 'lucide-react';
+import { Coffee, Minus, Plus, QrCode, ShoppingBag, ForkKnife, X } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
@@ -389,7 +389,7 @@ export default function MenuQrDemo() {
           <div className="rounded-2xl border border-[#E5DACB] bg-white p-5 shadow-soft">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-base font-bold text-[#231A15]">
-                <UtensilsCrossed className="size-4 text-[#9A581B]" aria-hidden="true" />
+                <ForkKnife className="size-4 text-[#9A581B]" aria-hidden="true" />
                 Catatan Pesanan
               </h2>
               <span className="rounded-full bg-[#F7EFE4] px-2.5 py-0.5 text-xs font-bold text-[#9A581B]">{table}</span>

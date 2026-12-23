@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Building2, Check, Code2, Compass, Layers, MessageSquare, Plus, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
+import { ArrowUpRight, Buildings, Check, Code, Compass, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
 import { Hero } from '../components/sections/Hero';
@@ -7,6 +6,8 @@ import { Process } from '../components/sections/Process';
 import { RealProjects } from '../components/sections/RealProjects';
 import { BrowserFrame, PhoneFrame } from '../components/ui/DeviceFrames';
 import { Container } from '../components/ui/Container';
+import { Reveal } from '../components/ui/MotionPrimitives';
+import { StaticVsCustomDiagram } from '../components/ui/VisualDiagrams';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { waMessages } from '../config/site';
@@ -14,11 +15,10 @@ import { faqs } from '../data/content';
 import { portfolioItems } from '../data/portfolio';
 import { formatRupiah, pricingPackages } from '../data/pricing';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
-import { loadGsap, onFirstInteraction } from '../lib/gsap';
 
 const directBenefits = [
   {
-    icon: MessageSquare,
+    icon: ChatText,
     title: 'Komunikasi Langsung dengan Pengembang',
     detail: 'Anda berkomunikasi langsung dengan saya sejak pembahasan awal, pembuatan website, hingga serah terima selesai.',
   },
@@ -28,12 +28,12 @@ const directBenefits = [
     detail: 'Semua daftar halaman, batas produk/unit, revisi, dan harga paket dijelaskan sejak awal sebelum proyek berjalan.',
   },
   {
-    icon: Layers,
+    icon: Stack,
     title: 'Informasi Usaha Tersusun Rapi',
     detail: 'Calon pelanggan dapat memahami layanan, produk, wilayah kerja, dan cara menghubungi usaha Anda dalam satu tautan.',
   },
   {
-    icon: Code2,
+    icon: Code,
     title: 'Domain & Source Code Diserahkan Penuh',
     detail: 'Setelah pelunasan selesai, domain terdaftar untuk usaha Anda dan file website diserahkan beserta garansi bug 14 hari.',
   },
@@ -41,7 +41,7 @@ const directBenefits = [
 
 const coreSolutions = [
   {
-    icon: Building2,
+    icon: Buildings,
     name: 'Website Profil Usaha',
     detail: 'Profil perusahaan, bidang layanan, area pengerjaan, dan tombol kontak WhatsApp.',
     priceHint: 'Profil Usaha Rp490.000 Thn-1',
@@ -69,7 +69,7 @@ const coreSolutions = [
     to: '/jasa-website-umkm',
   },
   {
-    icon: Code2,
+    icon: Code,
     name: 'Aplikasi Web Custom',
     detail: 'Sistem login admin, database, booking anti-bentrok, atau dashboard internal operasional.',
     priceHint: 'Mulai Rp1.940.000 Thn-1 (Server Pro)',
@@ -83,7 +83,7 @@ const featuredEnSectorDemos = [
     category: 'Kuliner & Menu Restoran',
     badge: 'Demo Konsep · Bahasa Inggris',
     summary: 'Contoh menu digital berfoto dengan filter kategori, catatan diet, pilihan Dine-In/Takeaway, dan kirim pesanan ke WhatsApp.',
-    image: '/images/demos/menu-qr/croissant-matcha.webp',
+    image: '/images/generated/fnb-bistro-sm.webp',
     to: '/en/demos/restaurant-bistro',
   },
   {
@@ -91,7 +91,7 @@ const featuredEnSectorDemos = [
     category: 'Retail & Fashion',
     badge: 'Demo Konsep · Bahasa Inggris',
     summary: 'Contoh etalase lookbook produk retail, pencarian SKU, pilih varian ukuran/warna, dan rekap pesan manual via WhatsApp.',
-    image: '/images/demos/catalog/hero.webp',
+    image: '/images/generated/retail-showroom-sm.webp',
     to: '/en/demos/retail-catalog',
   },
 ] as const;
@@ -133,54 +133,11 @@ const paymentSummaryCards = [
 const conciseHomeFaqs = faqs.slice(0, 5);
 
 export function Home() {
-  const homeRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let alive = true;
-    let revert: (() => void) | null = null;
-
-    const cancelInteract = onFirstInteraction(() => {
-      void loadGsap().then(({ gsap }) => {
-        if (!alive || !homeRef.current) return;
-        const mm = gsap.matchMedia();
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          const ctx = gsap.context(() => {
-            gsap.utils.toArray<HTMLElement>('.id-fade-in').forEach((el) => {
-              gsap.fromTo(
-                el,
-                { opacity: 0, y: 16 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.5,
-                  ease: 'power2.out',
-                  scrollTrigger: {
-                    trigger: el,
-                    start: 'top 90%',
-                    once: true,
-                  },
-                }
-              );
-            });
-          }, homeRef);
-          return () => ctx.revert();
-        });
-        revert = () => mm.revert();
-      });
-    });
-
-    return () => {
-      alive = false;
-      cancelInteract();
-      revert?.();
-    };
-  }, []);
-
   return (
-    <div ref={homeRef} className="bg-paper text-ink">
+    <div className="bg-paper text-ink">
       {/* 1. CLEAR INDONESIAN HERO */}
       <Hero
-        eyebrow="Web by Aga · Studio Web Independen — Muhammad Aga Putra"
+        eyebrow="Web by Aga · Studio Web Independen · Muhammad Aga Putra"
         titleLead="Website yang membuat usaha Anda"
         titleAccent="lebih mudah dipahami dan dihubungi."
         subtitle="Saya Muhammad Aga Putra. Saya membantu pemilik usaha menampilkan profil, layanan, produk, dan informasi kontak melalui website yang dirancang sesuai kebutuhan usaha. Anda berkomunikasi langsung dengan saya, dari pembahasan awal hingga serah terima website."
@@ -204,23 +161,23 @@ export function Home() {
             </h2>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {directBenefits.map((item) => {
               const Icon = item.icon;
               return (
                 <article
                   key={item.title}
-                  className="id-fade-in rounded-2xl border border-line bg-white p-5 shadow-soft"
+                  className="rounded-2xl border border-line bg-white p-5 shadow-soft"
                 >
                   <span className="grid size-10 place-items-center rounded-xl bg-mist text-forest">
-                    <Icon className="size-5" aria-hidden="true" />
+                    <Icon size={20} weight="bold" aria-hidden="true" />
                   </span>
                   <h3 className="font-display mt-3.5 text-base font-bold text-ink">{item.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
                 </article>
               );
             })}
-          </div>
+          </Reveal>
         </Container>
       </section>
 
@@ -252,7 +209,7 @@ export function Home() {
                 <Link
                   key={sol.name}
                   to={sol.to}
-                  className="id-fade-in group flex flex-col justify-between rounded-2xl border border-ink/12 bg-white p-5 shadow-soft transition-base hover:border-forest/45"
+                  className="group flex flex-col justify-between rounded-2xl border border-ink/12 bg-white p-5 shadow-soft transition-base hover:border-forest/45"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -352,7 +309,7 @@ export function Home() {
                     alt={`${demo.title} (${demo.badge})`}
                     width={320}
                     height={200}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     className="aspect-[16/10] w-full rounded-xl object-cover sm:w-40 sm:shrink-0"
                   />
@@ -460,7 +417,11 @@ export function Home() {
             })}
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6">
+            <StaticVsCustomDiagram lang="id" />
+          </div>
+
+          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
               <strong className="text-ink">Butuh login, database, atau sistem booking anti-bentrok?</strong> Tersedia{' '}
               <strong className="text-forest">Custom Web Application</strong> mulai Rp1.940.000 tahun pertama (jasa mulai Rp1.500.000 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
