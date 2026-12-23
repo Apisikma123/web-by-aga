@@ -135,13 +135,13 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
     sector: 'Academic Library Portal (.ac.id)',
     location: 'Deli Serdang, Indonesia (.ac.id)',
     purpose:
-      'Provide an authenticated book donation management portal for an educational institution with real-time tracking and automated reporting.',
+      'Academic/internship (PKL) institutional portal built for Politeknik Wilmar Bisnis Indonesia library operations to manage book donations with real-time tracking and automated reporting.',
     challenge:
       'Manual spreadsheet tracking made it difficult to verify donation receipt status immediately or generate standardized donor certificates and reports.',
     workCompleted:
       'Engineered a custom database web application using Laravel 13, Tailwind CSS, Alpine.js, Laravel Reverb (WebSockets), and MySQL featuring Google OAuth 2.0 login and automated PDF report generation.',
     technicalConsideration:
-      'Demonstrates the clear architectural boundary between static business websites and database-driven web applications requiring user accounts and live state.',
+      'Non-commercial academic/PKL institutional project shown as a technical reference without implying official institutional endorsement. Demonstrates the architectural boundary between static business websites and database-driven web applications.',
     outcome:
       'Deployed on the official academic subdomain donasi-buku.wbi.ac.id for library donation operations.',
     stack: ['Laravel 13', 'Tailwind CSS', 'Alpine.js', 'Laravel Reverb', 'MySQL'],

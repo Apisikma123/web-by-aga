@@ -121,10 +121,10 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
     (a) => requestedSet.has(a.id) && !complimentaryIds.includes(a.id)
   );
   const oneTimeAddonTotal = activeAddons
-    .filter((a) => a.billing !== 'per bulan')
+    .filter((a) => !a.priceByRequest && a.billing !== 'per bulan')
     .reduce((sum, a) => sum + a.price * (addonQtyMap[a.id] ?? 1), 0);
   const monthlyAddonTotal = activeAddons
-    .filter((a) => a.billing === 'per bulan')
+    .filter((a) => !a.priceByRequest && a.billing === 'per bulan')
     .reduce((sum, a) => sum + a.price, 0);
 
   // Skema pembayaran 50/50: DP 50% dari total proyek tahun pertama di awal, pelunasan 50% setelah selesai sebelum live.
@@ -228,6 +228,7 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
     lines.push(
       `Add-on / setup awal: ${res.activeAddons
         .map((a) => {
+          if (a.priceByRequest) return `${a.name} (By Request)`;
           const qty = res.addonQuantities[a.id] ?? 1;
           return qty > 1
             ? `${a.name} (${qty}x @ ${formatRupiah(a.price)} = ${formatRupiah(a.price * qty)})`

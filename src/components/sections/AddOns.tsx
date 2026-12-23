@@ -137,13 +137,13 @@ export function AddOns() {
                         featured ? 'text-lime' : 'text-forest'
                       }`}
                     >
-                      {a.price === 0 ? 'Gratis' : formatRupiah(a.price)}
+                      {a.priceByRequest ? 'By Request' : a.price === 0 ? 'Gratis' : formatRupiah(a.price)}
                       <span
                         className={`block font-sans text-[11px] font-normal ${
                           featured ? 'text-white/75' : 'text-ink-muted'
                         }`}
                       >
-                        {a.price === 0 ? 'Bonus semua paket' : a.billing}
+                        {a.priceByRequest ? 'Opsional' : a.price === 0 ? 'Bonus semua paket' : a.billing}
                       </span>
                     </p>
                   </div>

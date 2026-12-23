@@ -31,7 +31,7 @@ export function Faq() {
               Pertanyaan yang sering ditanyakan.
             </h2>
             <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-              Ringkas soal investasi, DP 50% jasa, domain, revisi gratis, dan serah terima source code.
+              Ringkas soal investasi, DP 50% total paket, domain, revisi gratis, dan serah terima source code.
             </p>
           </div>
 

@@ -31,7 +31,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa investasi membuat website?',
-    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha, Portofolio, Katalog & Kost/Rental Rp490.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
+    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha, Portofolio & Kost/Rental Rp490.000, Katalog Produk Rp540.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
   },
   {
     q: 'Bagaimana skema pembayaran DP 50% / pelunasan 50%?',
@@ -79,7 +79,7 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa meminta fitur tambahan?',
-    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp100.000), Halaman Cabang / Anak Usaha (Rp250.000/divisi), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (Rp100.000/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
+    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp100.000), Halaman Cabang / Anak Usaha (Rp250.000/divisi), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), atau Website Care Lite (By Request). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
   },
   {
     q: 'Bagaimana jika saya punya 2 atau 3 anak usaha sekaligus?',
@@ -102,7 +102,7 @@ export const pricingFaqs = [
   },
   {
     q: 'Berapa harga website katalog produk di Web by Aga?',
-    a: 'Paket Katalog Produk total Rp490.000 siap online tahun pertama (jasa Rp450.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, skema 50/50: DP Rp245.000, lunas Rp245.000). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp490.000).',
+    a: 'Paket Katalog Produk total Rp540.000 siap online tahun pertama (jasa Rp500.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, skema 50/50: DP Rp270.000, lunas Rp270.000). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp490.000).',
   },
   {
     q: 'Apakah Web by Aga memiliki layanan custom web application?',
@@ -110,7 +110,7 @@ export const pricingFaqs = [
   },
   {
     q: 'Apakah pembuatan website di Web by Aga ada investasi bulanan wajib atau perpanjangan?',
-    a: `Tidak ada investasi bulanan wajib untuk 8 paket statis karena menggunakan Cloudflare Static Rp0/bln. Investasi rutin tahun ke-2 adalah perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000/tahun (atau .com estimasi Rp280.000/tahun). Semua paket mencakup serah terima source code/file website setelah pelunasan dan garansi bug ${paymentTerms.initialWarrantyDays} hari. Add-on seperti SEO Advanced (Rp150.000) atau Website Care Lite (Rp100.000/bln) bersifat opsional.`,
+    a: `Tidak ada investasi bulanan wajib untuk 8 paket statis karena menggunakan Cloudflare Static Rp0/bln. Investasi rutin tahun ke-2 adalah perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000/tahun (atau .com estimasi Rp280.000/tahun). Semua paket mencakup serah terima source code/file website setelah pelunasan dan garansi bug ${paymentTerms.initialWarrantyDays} hari. Add-on seperti SEO Advanced (Rp150.000) atau Website Care Lite (By Request) bersifat opsional.`,
   },
   {
     q: 'Apa perbedaan Web by Aga dan portfolio Muhammad Aga Putra (porto-aga.vercel.app)?',

@@ -25,6 +25,7 @@ export interface PricingAddon {
   readonly name: string;
   readonly category: AddonCategory;
   readonly price: number;
+  readonly priceByRequest?: boolean;
   readonly billing: 'sekali bayar' | 'per bulan' | 'per putaran';
   readonly badge?: string;
   readonly description: string;
@@ -143,11 +144,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Katalog Produk',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 450000,
+    price: 500000,
     group: 'sell',
     targetNiche: 'Supplier, distributor, packaging, kardus custom, konveksi, dan toko B2B',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
+      'Total siap online Rp540.000 (jasa Rp500.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp270.000, lunas Rp270.000.',
     benefit:
       'Etalase produk lengkap dengan pencarian produk, filter kategori, serta tombol WhatsApp dengan pesan otomatis berisi nama barang.',
     scope: [
@@ -411,7 +412,7 @@ export const costComparisonRows = [
     component: 'Server Pro cPanel (Custom App / Email)',
     payment: 'Rp400.000/tahun terpisah, dibayar penuh sebelum aktivasi server',
   },
-  { component: 'Website Care Lite', payment: 'Opsional Rp100.000/bulan (tidak wajib berlangganan)' },
+  { component: 'Website Care Lite', payment: 'Opsional By Request (tidak wajib berlangganan)' },
 ] as const;
 
 export const logoPolicyDetails = [
@@ -583,52 +584,58 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_VIDEO_STORY_1',
     name: 'Video Animasi Storytelling (1 Video)',
     category: 'marketing',
-    price: 25000,
+    price: 0,
+    priceByRequest: true,
     billing: 'sekali bayar',
     badge: 'Reels / TikTok / FB',
     description:
       '1 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook pembuka, dan CTA.',
-    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook. Estimasi menyesuaikan kebutuhan materi.',
   },
   {
     id: 'ADD_VIDEO_STORY_3',
     name: 'Video Animasi Storytelling (3 Video)',
     category: 'marketing',
-    price: 70000,
+    price: 0,
+    priceByRequest: true,
     billing: 'sekali bayar',
-    badge: 'Hemat Rp5rb',
+    badge: 'By Request',
     description:
       'Paket 3 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook, dan CTA.',
-    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook. Estimasi menyesuaikan kebutuhan materi.',
   },
   {
     id: 'ADD_VIDEO_STORY_5',
     name: 'Video Animasi Storytelling (5 Video)',
     category: 'marketing',
-    price: 120000,
+    price: 0,
+    priceByRequest: true,
     billing: 'sekali bayar',
-    badge: 'Hemat Rp5rb',
+    badge: 'By Request',
     description:
       'Paket 5 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook, dan CTA.',
-    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook. Estimasi menyesuaikan kebutuhan materi.',
   },
   {
     id: 'ADD_VIDEO_STORY_10',
     name: 'Video Animasi Storytelling (10 Video)',
     category: 'marketing',
-    price: 200000,
+    price: 0,
+    priceByRequest: true,
     billing: 'sekali bayar',
-    badge: 'Hemat Rp50rb',
+    badge: 'By Request',
     description:
       'Paket 10 video animasi storytelling promosi bisnis format Reels dengan visual bergerak, alur cerita, narasi suara, hook, dan CTA.',
-    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook.',
+    note: 'Siap pakai untuk promosi di Instagram Reels, TikTok, dan Facebook. Estimasi menyesuaikan kebutuhan materi.',
   },
   {
     id: 'ADD_SERVER_CARE',
     name: 'Website Care Lite',
     category: 'care',
-    price: 100000,
+    price: 0,
+    priceByRequest: true,
     billing: 'per bulan',
+    badge: 'By Request',
     description:
       'Pemeriksaan status website, pengecekan tautan WhatsApp, pengecekan SSL berkala, serta maksimal 2 pembaruan teks/foto ringan per bulan.',
     note: 'Bukan layanan pengembangan fitur tanpa batas atau redesign total; tidak wajib berlangganan.',
@@ -669,5 +676,5 @@ export function downPaymentAmount(pkg: PricingPackage): number {
 }
 
 export function downPaymentLabel(pkg: PricingPackage): string {
-  return pkg.startingFrom ? '50% dari kesepakatan jasa' : formatRupiah(downPaymentAmount(pkg));
+  return pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(downPaymentAmount(pkg));
 }

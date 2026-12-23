@@ -687,6 +687,12 @@ export default function CustomAppDemo() {
 
       {/* Outer Full-Width Desktop Application Shell */}
       <div className="mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-[1600px] flex-col px-3 py-4 sm:px-6 sm:py-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#EF5A29]/30 bg-white px-4 py-2.5 text-xs font-bold text-[#16171A] shadow-xs">
+          <span>Concept Dashboard · Sample Data · Not Actual Client Results</span>
+          <span className="font-normal text-[#465B62]">
+            Angka omzet, cabang, &amp; target di bawah adalah data simulasi lokal.
+          </span>
+        </div>
         <div className="flex-1 rounded-[24px] border border-white/80 bg-[#F5F6F8] p-4 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.18)] sm:p-6">
           {/* Top Navigation Bar */}
           <header className="relative flex flex-wrap items-center justify-between gap-4">

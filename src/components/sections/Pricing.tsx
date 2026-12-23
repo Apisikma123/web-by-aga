@@ -61,7 +61,7 @@ const specialistPackages = specialistPackageIds
 
 const customPackage = pricingPackages.find((p) => p.id === 'PKG_CUSTOM_APP');
 
-/** Panduan faktual tiap paket utama (DP murni 50% jasa pembuatan; selisih Digital Lengkap Rp210rb tanpa double-count). */
+/** Panduan faktual tiap paket utama (DP 50% dari total paket tahun pertama; selisih Digital Lengkap Rp210rb tanpa double-count). */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
     'Bundling siap online Rp200.000 (skema 50/50: DP Rp100.000 awal, pelunasan Rp100.000 sebelum live): Jasa Rp99.000 + Pin Maps & QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000.',
@@ -540,7 +540,7 @@ export function Pricing() {
                   Paket spesialis sesuai jenis usaha (sudah termasuk .my.id Rp40.000 &amp; Cloudflare Rp0)
                 </h3>
               </div>
-              <span className="text-xs text-ink-muted">DP tetap 50% murni dari investasi jasa pembuatan</span>
+              <span className="text-xs text-ink-muted">DP 50% dari total paket tahun pertama</span>
             </div>
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -607,7 +607,7 @@ export function Pricing() {
                     </h4>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                    Jasa {priceLabel(customPackage)} (DP 50% jasa) + Domain .my.id + pengaturan awal (Rp40.000) +
+                    Jasa {priceLabel(customPackage)} (pembayaran milestone sesuai quotation/SOW) + Domain .my.id + pengaturan awal (Rp40.000) +
                     wajib Server Pro cPanel terpisah (Rp400.000/thn) untuk database aktif, API backend &amp; panel
                     admin. Menggunakan sistem quotation tertulis dan tidak disamakan dengan website statis biasa.
                   </p>
@@ -659,7 +659,7 @@ export function Pricing() {
                 Bandingkan paket atau hitung estimasi tahun pertama.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Dari <strong>Website Mini Rp200.000</strong> hingga <strong>Digital Lengkap Rp700.000</strong>—DP 50% murni dari jasa.
+                Dari <strong>Website Mini Rp200.000</strong> hingga <strong>Digital Lengkap Rp700.000</strong>—DP 50% dari total investasi tahun pertama.
               </p>
             </div>
 
@@ -923,7 +923,9 @@ export function Pricing() {
                                     ? addon.price === 0
                                       ? 'Gratis (termasuk)'
                                       : 'Sudah termasuk'
-                                    : formatRupiah(addon.price)}
+                                    : addon.priceByRequest
+                                      ? 'By Request'
+                                      : formatRupiah(addon.price)}
                               </span>
                             </label>
                           );
@@ -1265,7 +1267,7 @@ export function Pricing() {
               <div className="rounded-xl border border-line bg-paper p-3">
                 <p className="font-bold text-ink">1. Jasa Sekali Bayar</p>
                 <p className="mt-1 text-ink-muted">
-                  Website Mini Rp200.000 (jasa Rp99rb + Maps/QR Rp61rb + .my.id Rp40rb). DP 50% murni dari harga jasa.
+                  Website Mini Rp200.000 (jasa Rp99rb + Maps/QR Rp61rb + .my.id Rp40rb). Skema 50/50: DP 50% awal Rp100.000, pelunasan Rp100.000 sebelum live.
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-paper p-3">
@@ -1277,7 +1279,7 @@ export function Pricing() {
               <div className="rounded-xl border border-line bg-paper p-3">
                 <p className="font-bold text-ink">3. Nol Bulanan Wajib</p>
                 <p className="mt-1 text-ink-muted">
-                  Tidak ada langganan bulanan wajib untuk 8 paket statis. Website Care Lite Rp100.000/bln hanya opsional.
+                  Tidak ada langganan bulanan wajib untuk 8 paket statis. Website Care Lite tersedia opsional (By Request).
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-paper p-3">

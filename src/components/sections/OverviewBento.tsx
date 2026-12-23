@@ -31,7 +31,7 @@ const valueRows = [
     icon: PhShieldCheck,
     tone: 'ivory' as const,
     title: 'Jasa 1x bayar, tanpa bulanan wajib',
-    text: 'DP 50% jasa di awal, gratis 2x revisi minor (4x Digital Lengkap), garansi bug 14 hari.',
+    text: 'DP 50% dari total paket di awal, gratis 2x revisi minor (4x Digital Lengkap), garansi bug 14 hari.',
   },
 ] as const;
 
@@ -124,9 +124,13 @@ export function OverviewBento() {
                           AgaOps Portal
                         </span>
                         <span className="rounded-full bg-[#16171A] px-2 py-0.5 text-[10px] font-semibold text-white">
-                          Live
+                          Sample Data
                         </span>
                       </div>
+
+                      <p className="rounded-lg border border-[#EF5A29]/25 bg-white px-2.5 py-1 text-[9.5px] font-bold leading-snug text-[#16171A]">
+                        Concept Dashboard · Sample Data · Not Actual Client Results
+                      </p>
 
                       <div className="rounded-2xl bg-gradient-to-br from-[#F36734] to-[#E54B1A] p-3.5 text-white shadow-sm">
                         <p className="text-[10px] text-white/85">Omzet Bulan Ini</p>
