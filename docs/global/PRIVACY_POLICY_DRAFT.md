@@ -1,5 +1,5 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Aligned to actual technical behavior of `https://web-by-aga.vercel.app` (`WhatsApp-first manual brief builder, zero email server`). Full bilateral privacy documentation lives in `docs/legal/06_PRIVACY_AND_DATA_PROTECTION_DRAFT.md`.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Aligned to actual technical behavior of `https://web-by-aga.vercel.app` (`WhatsApp-first manual brief builder, zero email server`) and covering all three data contexts (Web by Aga inquiries, client materials, and end-user data on client-built websites). Full documentation: `docs/legal/06_PRIVACY_AND_DATA_PROTECTION_DRAFT.md`. Having a Privacy Policy alone does not make a website legally compliant.
 
 # PRIVACY POLICY (GLOBAL) — DRAFT
 
@@ -18,8 +18,7 @@ This notice covers international browsing and brief generation on `https://web-b
 - **Infrastructure Connection Logs (`Vercel`):** Our static host (`Vercel Inc.`) logs standard HTTP request metadata (IP address, user-agent, URL, timestamp) for uptime, HTTPS delivery, and security defense (`vercel.json` enforces CSP & strict browser headers).
 - **Analytics & Demo Storage:** Google Analytics 4 (`analytics.ts`) is **disabled by default** (`active only if VITE_GA_MEASUREMENT_ID is configured at build time, with anonymize_ip: true and zero form PII`). Note that Indonesian concept demo `/demo/custom-app` stores placeholder sample items locally in `localStorage` purely for demo UX.
 
-## 3. Purpose, Retention, Cross-Border Handling & Rights
-- Inquiry details are used solely to review project scope, prepare written quotations, deliver contracted SOW milestones, protect site security, and satisfy legal obligations.
-- Browser state clears on reload/tab close; unconverted WhatsApp inquiry threads are targeted for periodic manual review (`up to 12 months` unless earlier deletion is requested or accounting/legal retention applies). Temporary staging credentials rotate/revoke within `7` days after project handover.
-- Cross-border HTTPS traffic (`Vercel` / `WhatsApp`) is handled under applicable safeguards (`including Indonesian Law No. 27/2022 principles and GDPR applicability review per docs/legal/13_JURISDICTION_REVIEW_MATRIX.md`). We never sell personal data.
-- Visitors may request access, correction, or deletion of personal correspondence via our Privacy Request Channel above. Nothing in this notice waives statutory rights that cannot legally be excluded.
+## 3. Client Materials, Client-Built Websites & Data Rights
+- **Client Project Materials (Context 2):** Business copy, CSVs, imagery, and temporary credentials supplied for SOW delivery are restricted strictly to contracted work; temporary developer credentials rotate/revoke within `7` days after project handover.
+- **Client-Built Websites (Context 3):** For websites, booking flows, ecommerce stores, accounts, healthcare, or financial systems delivered to clients, the Client remains responsible for end-user privacy notices, lawful consent bases, forms, retention, security, DSARs, third-party processors, and incident response (`evaluate a written DPA prior to live end-user data`).
+- **Retention, Cross-Border Handling & Rights:** Browser state clears on reload/tab close; unconverted WhatsApp inquiry threads are targeted for periodic manual review (`up to 12 months` unless earlier deletion is requested or legal recordkeeping applies). Cross-border HTTPS traffic (`Vercel` / `WhatsApp`) is handled under applicable safeguards (`Indonesian Law No. 27/2022 principles and foreign applicability review per docs/legal/13_JURISDICTION_REVIEW_MATRIX.md`). We never sell personal data. Visitors may request access, correction, or deletion via our Privacy Request Channel above.

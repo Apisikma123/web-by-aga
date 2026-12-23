@@ -1,14 +1,14 @@
 # Web by Aga
 
-> Beyond Websites. We Build Business Solutions: penyedia solusi website perusahaan, profil usaha, katalog produk, dan aplikasi web bisnis di Indonesia oleh Muhammad Aga Putra.
+> Beyond Websites. We Build Business Solutions: layanan pengembangan website global untuk berbagai sektor dan skala bisnis (UMKM, retail, kuliner, jasa profesional, startup, e-commerce, B2B/industri, hingga perusahaan besar) oleh Muhammad Aga Putra dari Indonesia.
 
 ## Ringkasan Bisnis & Pemisahan Entitas
 - **Brand:** Web by Aga (`Beyond Websites. We Build Business Solutions.`)
 - **Pengelola:** Muhammad Aga Putra
 - **Website Utama & Harga Resmi:** https://web-by-aga.vercel.app/ (Beranda Internasional EN) · https://web-by-aga.vercel.app/id (Beranda Indonesia) · Rincian harga di https://web-by-aga.vercel.app/harga-pembuatan-website
 - **Portfolio Personal Developer:** https://porto-aga.vercel.app/ (profil karier Software Engineer & proyek engineering khusus oleh Muhammad Aga Putra; BUKAN daftar harga paket standar Web by Aga)
-- **Positioning & Penawaran:** Kami membantu bisnis memahami masalah komunikasi, kredibilitas, katalog produk, dan operasional digital sebelum merancang website atau aplikasi web yang sesuai. Pilihan paket Indonesia lengkap mulai Website Mini (Rp200.000 siap online tahun pertama), Profil Usaha (Rp490.000), Katalog Produk (Rp540.000), Paket Digital Lengkap (Rp700.000), hingga Custom Web Application berdatabase mulai Rp1.940.000.
-- **Wilayah Layanan:** Indonesia & klien internasional (pengerjaan jarak jauh / remote dari Indonesia)
+- **Positioning & Cakupan Pasar Global:** Melayani pemilik usaha perorangan, UMKM, bisnis retail, F&B, kecantikan/gaya hidup, pariwisata/perhotelan, pendidikan, kesehatan (sesuai regulasi), jasa profesional, properti/konstruksi, manufaktur/industri, supplier/distributor, logistik/rental, teknologi, agensi kreatif, agrikultur, event/wedding, layanan lokal, e-commerce, hingga perusahaan besar secara global (Indonesia merupakan salah satu pasar utama kami, bukan batas jangkauan). Solusi B2B/industri adalah segmen spesialis di dalam layanan lintas industri yang lebih luas.
+- **Wilayah Layanan:** Global & Indonesia (pengerjaan jarak jauh / remote dari Indonesia)
 - **Model Biaya (Indonesia):** Jasa pembuatan dibayar sekali dengan skema **50/50 dari total investasi paket tahun pertama** (`DP 50%` di awal setelah lingkup disepakati tertulis, pelunasan `50%` setelah website selesai sebelum live). Tidak ada kewajiban langganan bulanan untuk 8 paket statis (perpanjangan `.my.id` + DNS tahun ke-2+ `Rp60.000/tahun`).
 - **Garansi & Kepemilikan:** Domain didaftarkan atas nama usaha klien; source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender dalam ruang lingkup yang disepakati.
 

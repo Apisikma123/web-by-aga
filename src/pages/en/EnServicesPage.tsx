@@ -1,9 +1,10 @@
-import { ArrowRight, ArrowUpRight, CheckCircle } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, CheckCircle, ShieldWarning } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { enServices } from '../../data/en/services';
+import { enSolutionCategories } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 export default function EnServicesPage() {
@@ -15,19 +16,77 @@ export default function EnServicesPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            International Web Development Services
+            Global Web Development Services
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Four web architectures built for industrial and commercial businesses.
+            Web solutions structured around your business goals, across any industry.
           </h1>
-          <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Each service track matches a specific operational model so you get clean structure, fast field performance, and maintainable code without paying for unnecessary complexity.
+          <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
+            Web by Aga serves solo entrepreneurs, small and medium businesses, retail and hospitality brands, professional services, ecommerce stores, enterprises, and specialized B2B or industrial operators worldwide. Every project is defined in writing with clear deliverables, exclusions, and handover terms.
           </p>
+        </Container>
+      </section>
+
+      {/* 10 GLOBAL SOLUTION CATEGORIES */}
+      <section className="border-b border-line bg-mist py-14 sm:py-18">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+              10 Solution Categories by Business Need
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Potential project types matched to written scope
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              These categories describe project solutions we can scope and engineer. Listing a category does not imply that complex features are automatically included in entry static packages.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {enSolutionCategories.map((cat) => (
+              <article
+                key={cat.number}
+                className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-xs"
+              >
+                <div>
+                  <span className="font-mono text-xs font-bold text-accent">{cat.number}</span>
+                  <h3 className="font-display mt-1.5 text-base font-bold text-ink">{cat.name}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">{cat.fits}</p>
+                </div>
+                <p className="mt-3 border-t border-line pt-2.5 text-[11px] font-semibold text-forest">
+                  {cat.scopeTrack}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-forest/20 bg-white p-4 text-xs leading-relaxed text-ink">
+            <ShieldWarning size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+            <p>
+              <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW. Review our{' '}
+              <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
+                Terms (Draft)
+              </Link>{' '}
+              and{' '}
+              <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
+                Privacy Notice (Draft)
+              </Link>
+              .
+            </p>
+          </div>
         </Container>
       </section>
 
       <section className="border-b border-line bg-paper py-14 sm:py-20">
         <Container className="space-y-10">
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+              Four Core Delivery Tracks &amp; Scope Blueprints
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Detailed deliverables, quantitative caps, and boundaries
+            </h2>
+          </div>
           {enServices.map((service, index) => {
             const reversed = index % 2 === 1;
             return (

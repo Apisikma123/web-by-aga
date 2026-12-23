@@ -342,7 +342,7 @@ export default function ServiceLandingPage() {
             </div>
 
             <div className="mt-5 rounded-2xl border border-line bg-mist p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">Tautan Terkait</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Tautan &amp; Kebijakan Terkait</p>
               <ul className="mt-3 space-y-2 text-xs font-semibold text-forest sm:text-sm">
                 {spec.relatedLinks.map((lnk) => (
                   <li key={lnk.to}>
@@ -352,6 +352,18 @@ export default function ServiceLandingPage() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link to="/id/terms" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Syarat &amp; Ketentuan Website (Draf)
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/id/privacy" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                    Kebijakan Privasi Website (Draf)
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

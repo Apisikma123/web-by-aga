@@ -282,10 +282,10 @@ export default function EnWorkPage() {
               {CONCEPT_DEMO_LABEL}
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Interactive architecture demos built with sample data
+              Specialized capability demos built with sample data
             </h2>
             <p className="mt-2 max-w-[60ch] text-sm text-ink-muted">
-              Every demo below uses synthetic sample records to demonstrate search, category filtering, and RFQ/availability brief workflows, never presented as paid client deliveries.
+              These three B2B, rental, and contractor prototypes illustrate catalog search, filtering, and brief-builder capabilities within our broader cross-industry offering. Every demo uses synthetic sample data and is never presented as a paid client delivery.
             </p>
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">

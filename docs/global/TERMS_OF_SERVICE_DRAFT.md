@@ -1,5 +1,5 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Aligned to public route `/en/terms` and `docs/legal/07_WEBSITE_TERMS_EN_DRAFT.md`. This draft does not confer immunity from lawsuits or replace qualified legal counsel.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Aligned to public route `/en/terms`, global all-industry positioning, and `docs/legal/07_WEBSITE_TERMS_EN_DRAFT.md`. Requires authorized adult review prior to live contracting; does not claim immunity from lawsuits.
 
 # WEBSITE TERMS OF SERVICE (GLOBAL) — DRAFT
 
@@ -9,7 +9,7 @@
 ---
 
 ## 1. Website Use & Contracting Boundary
-These Terms apply strictly to informational browsing and brief preparation on `https://web-by-aga.vercel.app` (`/` and `/en/*`). Preparing an inquiry brief, viewing introductory USD benchmarks (`$350`–`From $2,500`), or opening WhatsApp does **not** create a binding contract, invoice, or project reservation. Binding obligations take effect solely via a written **MSA & Statement of Work** signed by authorized adult representatives after verified deposit settlement.
+These Terms apply strictly to informational browsing and brief preparation on `https://web-by-aga.vercel.app` (`/` and `/en/*`) across all industries and business sizes worldwide. Preparing an inquiry brief, viewing introductory USD benchmarks (`$350`–`From $2,500`), or opening WhatsApp does **not** create a binding contract, invoice, or project reservation. Complex or regulated projects (live booking locks, online payments, accounts, ecommerce, healthcare, financial/sensitive data) require extra technical, security, privacy, and legal assessment. Binding obligations take effect solely via a written **MSA & Statement of Work** signed by authorized adult representatives after verified deposit settlement.
 
 ## 2. Portfolio Accuracy & Concept Demonstrations
 - Commercial case studies (`Fastclean Cleaning Service`, `Pratama Tehnik Service`, `PT. Waja Mulia Indah`) and institutional academic software (`Wilmar Buku`) describe verified build scope only and carry no implied endorsements or revenue/traffic guarantees.

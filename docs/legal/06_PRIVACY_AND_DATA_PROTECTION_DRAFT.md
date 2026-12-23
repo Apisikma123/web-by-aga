@@ -1,5 +1,5 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Privacy & Data Protection Reference aligned to the verified technical architecture of `https://web-by-aga.vercel.app`. Does not claim automated legal compliance or non-existent encryption/deletion mechanisms.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Three-context Privacy & Data Protection Reference aligned to verified `https://web-by-aga.vercel.app` architecture. Covers: (1) Web by Aga inquiry/client data, (2) client-supplied project materials, and (3) end-user data on client-built websites. Publishing a Privacy Policy alone does not establish legal compliance.
 
 # 06 — PRIVACY & DATA PROTECTION DOCUMENTATION (EN & ID) — DRAFT
 
@@ -43,4 +43,13 @@
   - Temporary staging/server access tokens created during client builds are rotated or deleted within **`7` calendar days** after Final Handover.
 - **Security Controls (`Actual`):** Static build architecture (minimal attack surface, zero public database credentials or `.env` secrets in git, zero `dangerouslySetInnerHTML`), strict security HTTP headers in `vercel.json`, and device/account MFA on GitHub/Vercel/WhatsApp operator accounts. We do **not** claim end-to-end backend encryption for plain URL query parameters prior to WhatsApp launch.
 - **Data Subject Requests (`DSAR`) & Privacy Contact Channel:** Visitors may request access, correction, or deletion of past inquiry/project contact records by contacting the studio via **WhatsApp (`https://wa.me/6285169084136`)** or official Instagram (`@website_by_aga`) — `[replace with verified business email once dedicated custom email is provisioned and approved]`.
-- **Incident Response:** Suspected unauthorized access to staging portals, WhatsApp accounts, or client project files follows `12_COMPLAINT_AND_INCIDENT_RESPONSE_DRAFT.md` (contain/revoke tokens immediately, preserve logs, notify affected client/authorized adult promptly, and evaluate statutory notification obligations with qualified counsel).
+## 5. Three-Context Separation & Client-Built Website Responsibilities
+1. **Context 1 — Web by Aga Website & Inquiries:** Governed directly by Sections 1–4 above (`local browser state -> voluntary WhatsApp handoff -> Vercel connection logs -> disabled-by-default GA4`).
+2. **Context 2 — Client-Supplied Project Materials & Credentials:** Spreadsheets, brand assets, business records, and temporary staging/domain/cPanel logins supplied during development are restricted solely to SOW execution and rotated/removed within `7` calendar days post-handover.
+3. **Context 3 — End-User Personal Data on Client-Built Websites:** For websites, booking flows, ecommerce stores, healthcare/wellness portals, financial apps, or user-account systems built for clients, the **Client** operates as the primary party responsible for personal data collected from its visitors/customers, including:
+   - Accurate privacy notices & cookie disclosures tailored to Client's actual stack;
+   - Lawful consent collection where required by applicable jurisdiction;
+   - Form field minimization, retention/deletion schedules, and DSAR response handling;
+   - Ongoing security controls, third-party SaaS/analytics/payment processor verification, and breach/incident reporting;
+   - Executing a written **Data Processing Agreement (`DPA`)** and dedicated privacy assessment **before** Web by Aga touches live end-user personal data.
+4. **Non-Overclaim Rule:** Having a Privacy Policy page alone never makes a website automatically compliant with UU PDP, GDPR, CCPA, or sector-specific health/finance regulations.

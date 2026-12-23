@@ -3,15 +3,95 @@ import { siteConfig } from '../../config/site';
 export const enSite = {
   brand: siteConfig.name,
   founder: siteConfig.owner,
-  positioning: 'Independent Web Development Studio for Industrial, B2B & Service Businesses.',
-  headline: 'Websites and Product Catalogs That Make It Easier for Business Buyers to Understand What You Offer.',
+  positioning: 'Global Web Development Studio for Businesses Worldwide Across Industries & Sizes.',
+  headline: 'Websites & Web Solutions Built Around Your Business.',
   subheadline:
-    'Built directly with the developer in Indonesia for industrial suppliers, equipment rental fleets, contractors, commercial services, and custom operational web applications.',
+    'Serving solo owners, SMBs, startups, retail, hospitality, professional services, ecommerce, specialized B2B/industrial firms, and enterprises worldwide. Built remotely from Indonesia around clear written scope.',
   instagramUrl: siteConfig.instagramUrl,
   portfolioUrl: siteConfig.portfolioUrl,
   githubUrl: 'https://github.com/Apisikma123',
-  baseLocation: 'Indonesia (remote delivery across international time zones)',
+  baseLocation: 'Indonesia (remote delivery for businesses worldwide)',
 } as const;
+
+export interface EnSolutionCategory {
+  readonly number: string;
+  readonly name: string;
+  readonly fits: string;
+  readonly scopeTrack: string;
+  readonly requiresExtraReview?: boolean;
+}
+
+/**
+ * Broad 10-category global solution architecture organized by business need rather than a single industry.
+ * Complex features (live booking, online payments, accounts, ecommerce, healthcare, financial/sensitive data)
+ * require additional technical, security, privacy, and legal assessment before quoting.
+ */
+export const enSolutionCategories: readonly EnSolutionCategory[] = [
+  {
+    number: '01',
+    name: 'Business Presence Websites',
+    fits: 'Solo founders, local businesses, startups, and SMBs establishing clear online credibility.',
+    scopeTrack: 'Business Launch ($350) / Growth ($750)',
+  },
+  {
+    number: '02',
+    name: 'Landing Pages & Campaign Websites',
+    fits: 'Product launches, service promotions, event sign-ups, and focused lead capture pages.',
+    scopeTrack: 'Business Launch ($350)',
+  },
+  {
+    number: '03',
+    name: 'Company & Corporate Websites',
+    fits: 'Established companies, property developers, agencies, and enterprises presenting multi-page capabilities.',
+    scopeTrack: 'Business Growth ($750) / Custom SOW',
+  },
+  {
+    number: '04',
+    name: 'Professional & Service Business Websites',
+    fits: 'Consultants, clinics/wellness (subject to regulations), education/training, and home/field services.',
+    scopeTrack: 'Business Launch / Growth or Custom SOW',
+    requiresExtraReview: true,
+  },
+  {
+    number: '05',
+    name: 'Product & Service Catalogs',
+    fits: 'Retailers, wholesalers, fashion/beauty brands, F&B, agriculture/producers, and B2B distributors.',
+    scopeTrack: 'Industrial Catalog & RFQ ($1,100) / Custom SOW',
+  },
+  {
+    number: '06',
+    name: 'Portfolio & Project Showcase Websites',
+    fits: 'Creative studios, architects, photographers, contractors, media teams, and event/wedding planners.',
+    scopeTrack: 'Business Growth ($750)',
+  },
+  {
+    number: '07',
+    name: 'Booking & Appointment Websites',
+    fits: 'Salons, clinics, rentals, hospitality, tourism, and training centers needing scheduled inquiries or live slot systems.',
+    scopeTrack: 'Manual Inquiry ($1,000) or Live DB Lock via Custom App',
+    requiresExtraReview: true,
+  },
+  {
+    number: '08',
+    name: 'Ecommerce Websites',
+    fits: 'Online-first retail, wholesale storefronts, and multi-product brands selling directly online.',
+    scopeTrack: 'Custom Written SOW Quotation · From $2,500',
+    requiresExtraReview: true,
+  },
+  {
+    number: '09',
+    name: 'Specialized B2B & Industrial Websites',
+    fits: 'Manufacturing, technical suppliers, heavy equipment rentals, logistics fleets, and engineering contractors.',
+    scopeTrack: 'Catalog ($1,100) / Rental ($1,000) / Growth ($750)',
+  },
+  {
+    number: '10',
+    name: 'Custom Business Web Applications',
+    fits: 'Operational portals, dashboards, role-based systems, inventory databases, and tailored workflows.',
+    scopeTrack: 'Custom Functional Spec & SOW · From $2,500',
+    requiresExtraReview: true,
+  },
+];
 
 export const enNavLinks = [
   { label: 'Home', to: '/' },

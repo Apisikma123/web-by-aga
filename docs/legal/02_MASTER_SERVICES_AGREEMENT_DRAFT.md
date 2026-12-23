@@ -1,5 +1,5 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Master Services Agreement (MSA) template for Web by Aga. Subject to applicable mandatory law in Indonesia and any applicable client jurisdiction. Does not replace legal representation or guarantee zero liability.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Master Services Agreement (MSA) template for Web by Aga, adaptable to businesses of all industries and sizes worldwide (solo owners, SMBs, startups, retail, F&B, healthcare/wellness subject to regulations, professional services, ecommerce, B2B/industrial, and enterprises). Requires authorized adult signatory and counsel review before live execution. Subject to applicable mandatory law; does not promise immunity from lawsuits.
 
 # 02 — MASTER SERVICES AGREEMENT (MSA) — DRAFT
 
@@ -24,9 +24,10 @@ Provider and Client are individually a **"Party"** and collectively the **"Parti
 - **"Review Period"** means `[5]` business days (or `[7]` business days for international/custom software milestones) following staging delivery notice.
 - **"Warranty Window"** means `14` calendar days from Final Handover.
 
-## 3. Services & General Engagement Rules
-3.1 Provider agrees to design and engineer web deliverables exclusively as specified in mutually confirmed written SOWs governed by this Agreement.  
-3.2 Exploratory WhatsApp chats, inquiry forms, or website price tables are invitations to scope and do not create a binding engagement or reserve production capacity until a written SOW is approved and initial payment clears.
+## 3. Services, Global Scope & Regulated-Feature Gate
+3.1 Provider agrees to design and engineer web deliverables exclusively as specified in mutually confirmed written SOWs governed by this Agreement, across any permitted business industry or project size.  
+3.2 Exploratory WhatsApp chats, inquiry forms, or website price tables are invitations to scope and do not create a binding engagement or reserve production capacity until a written SOW is approved and initial payment clears.  
+3.3 **Complex & Regulated Functionality:** Projects involving live booking/slot locking, online payment gateways, user accounts, ecommerce checkout, healthcare/wellness information, financial workflows, or sensitive personal data require additional documented technical, security, privacy, and legal assessment before acceptance and pricing confirmation.
 
 ## 4. Statement of Work (SOW) & Order of Precedence
 4.1 Each project requires an individual written SOW referencing this Agreement.  
@@ -86,10 +87,10 @@ Client retains `100%` ownership of all Client Materials and warrants that it own
 ## 18. Confidentiality
 Each Party shall keep confidential all non-public business information, credentials, staging URLs, pre-release code, and commercial terms disclosed under the engagement for `[3]` years after termination, except disclosures required by law or to personnel/subcontractors bound by equivalent confidentiality (`excludes publicly launched site UI`).
 
-## 19. Data Protection & Security Responsibilities
-19.1 Where personal data is processed strictly for project inquiry, billing, and repository delivery, each Party complies with applicable data protection laws (including principles of Indonesian Law No. 27/2022 where applicable).  
-19.2 For Custom Web Applications collecting end-user personal data, Client acts as primary data controller responsible for its own lawful privacy policy, consent basis, and retention rules, unless a separate written Data Processing Addendum is executed prior to processing live end-user data.  
-19.3 Temporary developer staging/server credentials are rotated or revoked within `7` calendar days following Final Handover.
+## 19. Data Protection & Security Responsibilities *(Three Data Contexts)*
+19.1 **Context 1 (Studio Inquiry & Client Contact Data):** Provider processes business contact details strictly to scope, contract, invoice, and deliver the SOW under applicable privacy principles (including Indonesian Law No. 27/2022 where applicable).  
+19.2 **Context 2 (Client Project Materials & Access Credentials):** Non-public business records, spreadsheets, and temporary staging/server logins supplied by Client are restricted strictly to contracted work; temporary developer credentials are rotated or revoked within `7` calendar days following Final Handover.  
+19.3 **Context 3 (End-User Personal Data on Client-Built Websites):** Client operates as the primary controller/responsible party for personal data collected by Client's launched website, forms, accounts, or ecommerce flows (including lawful privacy notices, consent bases, retention, user-rights requests, third-party processors, and breach notifications). Where Provider will process live end-user personal data on Client's behalf (e.g., staging imports, custom database apps, healthcare/financial systems), the Parties must execute a project-specific written Data Processing Agreement (`DPA`) and privacy review **prior** to loading live personal data. Having a Privacy Policy page alone does not establish legal compliance.
 
 ## 20. Hosting, Domain, DNS, Email & Third-Party Dependencies
 Third-party providers (domain registrars, `Cloudflare Pages`, `Vercel`, cPanel hosting hosts, `WhatsApp / Meta`, external APIs) operate independently outside Provider's operational control. Static websites on Cloudflare Static exclude cPanel/business email mailboxes. Domain renewals after Year 1 (`.my.id` `Rp60.000/yr` if managed DNS, or direct registrar renewal on Client accounts) remain Client's responsibility.

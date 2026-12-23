@@ -27,7 +27,7 @@ export default function AboutPage() {
             Studio Pembuatan Website Bisnis &amp; UMKM oleh {siteConfig.owner}.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Web by Aga membantu pelaku UMKM, penyedia jasa teknis, kontraktor, supplier B2B, dan usaha lokal di seluruh Indonesia memiliki website resmi yang jelas, cepat diakses dari HP, dan langsung terhubung ke WhatsApp.
+            Web by Aga membantu pelaku UMKM, penyedia jasa teknis, kontraktor, supplier B2B, dan usaha lokal di seluruh Indonesia memiliki website resmi yang jelas, cepat diakses dari HP, dan langsung terhubung ke WhatsApp. Secara global, studio ini juga melayani bisnis lintas industri dan skala usaha secara jarak jauh dari Indonesia.
           </p>
 
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">

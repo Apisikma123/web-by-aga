@@ -1,5 +1,5 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Reusable Statement of Work (SOW) template paired with the verified scope matrix for all 9 Indonesian packages and 5 Global tiers. Must be completed explicitly per engagement so both parties know exact inclusions and exclusions.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Reusable Statement of Work (SOW) template adaptable to any business sector (retail, F&B, professional services, creative studios, ecommerce, B2B/industrial, or enterprise), paired with all 10 Global Solution Categories and verified package boundaries. Authorized adult signatory required.
 
 # 03 — STATEMENT OF WORK (SOW) TEMPLATE & PACKAGE SCOPE MATRIX — DRAFT
 
@@ -13,9 +13,12 @@
 - **Client:** `[Client Full Legal Name / Business Entity]`, `[Country & Registration Info]`
 - **Authorized Contacts:** Client: `[Name, WhatsApp/Email]` | Provider: `[Name, Official Channel]`
 
-### 1. Project Objective & Selected Service Track
-- **Business Objective:** `[1–2 factual sentences explaining operational purpose — e.g., organize B2B metal specs & WhatsApp RFQ]`
-- **Market / Track:** `[Indonesian Package: e.g. Paket Digital Lengkap | OR Global Track: e.g. Industrial Catalog & RFQ]`
+### 1. Project Objective, Solution Category & Adaptability Profile
+- **Business Sector & Size:** `[e.g., Solo / Small Retail / Restaurant & F&B / Clinic or Wellness (regulated) / Professional Services / Ecommerce / Industrial Supplier / Enterprise]`
+- **Global Solution Category (`1–10`):** `[01 Business Presence | 02 Landing/Campaign | 03 Corporate | 04 Professional/Service | 05 Product/Service Catalog | 06 Portfolio/Showcase | 07 Booking/Appointment | 08 Ecommerce | 09 Specialized B2B/Industrial | 10 Custom Web App]`
+- **Complex / Regulated Assessment Required?** `[Yes / No — Required for live booking locks, online payments, user accounts, ecommerce, healthcare/wellness, financial data, or sensitive personal data]`
+- **Business Objective:** `[1–2 factual sentences explaining operational purpose — tailored to this specific business]`
+- **Market / Track:** `[Indonesian Package: e.g. Paket Digital Lengkap | OR Global Track: e.g. Business Growth / Industrial Catalog & RFQ / Custom SOW]`
 - **Pricing Type:** `[Fixed-Scope Starting Tier / Custom Written SOW Quotation]`
 - **Agreed Contract Price & Currency:** `[Total Year-1 Investment + Currency — NEVER confirm without written scope match]`
 
@@ -82,6 +85,21 @@
 | **Industrial Catalog & RFQ** | **`$1,100`** | Searchable catalog max **`25` SKUs** across max **`5` categories** from Client CSV, spec view, multi-item RFQ brief builder. | `3` minor revisions. NO e-commerce checkout, NO ERP sync, NO unlimited SKU import, NO self-service CMS login. |
 | **Equipment Rental Website** | **`$1,000`** | Fleet showcase max **`20` rental units** across max **`4` categories**, capacity specs, rental terms, WhatsApp availability brief builder. | `3` minor revisions. **Manual dispatch confirmation only**; NO live inventory tracking, NO automatic calendar locking, NO online deposit collection. |
 | **Custom Business Web App** | **`From $2,500`** | **Mandatory written Functional Spec & SOW.** Baseline MVP floor: **`1` workflow, max `2` auth roles, max `4` SQL entities**. | `2` spec sign-offs + `2` UAT defect passes. No unlimited features/integrations; Client pays VPS/DB/API hosting directly. |
+
+### 3. Global 10-Category Project Mapping *(Adaptability Reference)*
+*Categories describe potential project types across industries; they do NOT mean complex features are included inside static entry packages.*
+| # | Solution Category | Example Client Types | Standard Baseline / Required Gate |
+|---|---|---|---|
+| `01` | Business Presence Websites | Solo founders, local SMBs, startups | Launch (`$350`) / Growth (`$750`) / ID `Mini`–`Profil` |
+| `02` | Landing Pages & Campaign Websites | Promos, events, launches, services | Launch (`$350`) / ID `Website Mini` or `Profil` |
+| `03` | Company & Corporate Websites | Established firms, property, agencies, enterprises | Growth (`$750`) / ID `Digital Lengkap` / Custom SOW |
+| `04` | Professional & Service Websites | Consultants, clinics/wellness, training, home services | Launch/Growth/Custom (`extra review if regulated/health data`) |
+| `05` | Product & Service Catalogs | Retail, wholesale, fashion, F&B, agriculture, B2B | Catalog (`$1,100`, `<=25` SKUs) / ID `Katalog` (`<=20`) / Custom |
+| `06` | Portfolio & Project Showcases | Studios, architects, photographers, contractors, events | Growth (`$750`, `<=12` projects) / ID `Portofolio` (`<=12`) |
+| `07` | Booking & Appointment Websites | Salons, clinics, rentals, tourism, hospitality | Manual WA brief (`$1,000` / ID `Rp390k`); live DB lock = Custom App |
+| `08` | Ecommerce Websites | Online-first retail, wholesale storefronts | **Custom Written SOW (`From $2,500`) + payment/security/legal review** |
+| `09` | Specialized B2B & Industrial Websites | Manufacturing, suppliers, fleet rentals, engineering | Catalog (`$1,100`) / Rental (`$1,000`) / Growth (`$750`) |
+| `10` | Custom Business Web Applications | Internal portals, dashboards, role-based SQL systems | **Custom Functional Spec & SOW (`From $2,500` / ID `From Rp1.94M`)** |
 
 ---
 

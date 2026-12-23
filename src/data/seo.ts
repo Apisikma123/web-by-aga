@@ -34,7 +34,7 @@ const DEMO_ROBOTS = 'noindex, follow';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ID_OG_ALT = 'Web by Aga: Jasa Pembuatan Website UMKM & Bisnis Indonesia';
-const EN_OG_ALT = 'Web by Aga: Independent Web Development Studio for Industrial and Service Businesses';
+const EN_OG_ALT = 'Web by Aga: Global Web Development Studio for Businesses Across All Industries';
 
 const homeMeta: SeoRouteMeta = {
   path: '/id',
@@ -184,9 +184,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Web by Aga | Industrial Websites, Product Catalogs & Custom Web Apps',
+    title: 'Web by Aga | Global Web Development Studio for Businesses Worldwide',
     description:
-      'Websites and product catalogs that make it easier for business buyers to understand what you offer. Independent web development studio for industrial suppliers, equipment rentals, contractors, and service businesses.',
+      'Websites, catalogs, booking systems, ecommerce, and custom web applications built around your business goals. Serving solo owners, SMBs, B2B, and enterprises worldwide.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -319,9 +319,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'About Web by Aga | Independent Industrial & Service Web Studio',
+    title: 'About Web by Aga | Global Web Development Studio',
     description:
-      'About Web by Aga by Muhammad Aga Putra: an independent web development studio serving industrial, B2B, and service businesses with direct engineering execution.',
+      'About Web by Aga by Muhammad Aga Putra: a global independent web development studio building business websites, catalogs, ecommerce, and custom web apps remotely from Indonesia.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.8',
     ogType: 'website',
@@ -336,9 +336,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Web Development Services for Industrial & B2B Businesses | Web by Aga',
+    title: 'Global Web Development Services & Solution Categories | Web by Aga',
     description:
-      'Four focused web development tracks: Business Websites, Industrial Product Catalogs, Equipment Rental Websites, and Custom Business Web Applications.',
+      'Ten business web solution categories from landing pages, corporate sites, catalogs, portfolios, booking, and ecommerce to specialized B2B/industrial and custom web applications.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -510,7 +510,7 @@ function makeEnglishOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'Independent Web Development Studio for Industrial & Service Businesses: business websites, industrial product catalogs, equipment rental websites, and custom business web applications.',
+      'Global Web Development Studio serving businesses worldwide across industries and sizes: business websites, catalogs, booking and ecommerce solutions, specialized B2B/industrial sites, and custom web applications.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -550,7 +550,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       name: BRAND_NAME,
       inLanguage: 'en',
       description:
-        'Independent Web Development Studio for Industrial & Service Businesses. Digital experiences built around your business.',
+        'Global Web Development Studio building websites, product catalogs, ecommerce, and custom web applications around business objectives worldwide.',
       publisher: { '@id': `${cleanOrigin}/en#organization` },
     },
     makeEnglishOrganizationEntity(cleanOrigin),

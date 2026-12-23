@@ -278,6 +278,14 @@ export default function EnServiceDetailPage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-3 text-xs font-semibold">
+                <Link to="/en/terms" className="text-forest underline hover:text-accent">
+                  Terms of Service (Draft)
+                </Link>
+                <Link to="/en/privacy" className="text-forest underline hover:text-accent">
+                  Privacy Notice (Draft)
+                </Link>
+              </div>
             </div>
           </aside>
         </Container>

@@ -26,10 +26,10 @@ export default function EnAboutPage() {
             About Web by Aga
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Independent web development built for industrial and service businesses.
+            Global web development built around real business goals.
           </h1>
-          <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Web by Aga is an independent solo studio operated by {enSite.founder}, based in Indonesia and working remotely with businesses that need dependable corporate websites, technical catalogs, rental portals, and custom web applications.
+          <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
+            Web by Aga is an independent studio operated remotely from Indonesia by {enSite.founder}, serving businesses worldwide across industries and sizes, from solo founders, retail, hospitality, professional services, and ecommerce brands to specialized B2B, industrial, and enterprise projects.
           </p>
         </Container>
       </section>
@@ -75,11 +75,11 @@ export default function EnAboutPage() {
               <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-xs">
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-ink-muted">Operating Base</dt>
-                  <dd className="text-right font-semibold text-ink">Indonesia (Remote Solo Studio)</dd>
+                  <dd className="text-right font-semibold text-ink">Indonesia (Remote Global Delivery)</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="font-semibold text-ink-muted">Core Focus</dt>
-                  <dd className="text-right font-semibold text-ink">Industrial &amp; B2B Service Web</dd>
+                  <dt className="font-semibold text-ink-muted">Market Scope</dt>
+                  <dd className="text-right font-semibold text-ink">Businesses Worldwide · All Industries</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-ink-muted">Official Languages</dt>

@@ -1,5 +1,5 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Aligned pointer summary for the active WhatsApp-first architecture (`https://web-by-aga.vercel.app`). Full 29-clause MSA draft lives in `docs/legal/02_MASTER_SERVICES_AGREEMENT_DRAFT.md`.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Aligned pointer summary for the active WhatsApp-first architecture (`https://web-by-aga.vercel.app`), serving businesses of all industries and sizes worldwide. Full 29-clause MSA draft lives in `docs/legal/02_MASTER_SERVICES_AGREEMENT_DRAFT.md`.
 
 # PROJECT AGREEMENT (GLOBAL) — DRAFT
 

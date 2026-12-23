@@ -36,11 +36,14 @@ type FieldKey = keyof InquiryValues;
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 const serviceOptions = [
-  { value: 'business-websites', label: 'Business Websites ($350 Launch / $750 Growth)' },
-  { value: 'industrial-product-catalogs', label: 'Industrial Catalog & RFQ (From $1,100)' },
-  { value: 'equipment-rental-websites', label: 'Equipment Rental Website (From $1,000)' },
-  { value: 'custom-business-web-applications', label: 'Custom Business Web Application (From $2,500)' },
-  { value: 'unsure', label: 'Not sure yet (Recommend architecture)' },
+  { value: 'business-websites', label: 'Business Presence / Corporate / Service Website ($350 Launch / $750 Growth)' },
+  { value: 'landing-campaign', label: 'Landing Page or Campaign Website ($350 Launch)' },
+  { value: 'portfolio-showcase', label: 'Portfolio & Project Showcase Website ($750 Growth)' },
+  { value: 'industrial-product-catalogs', label: 'Product / Service Catalog & RFQ (From $1,100 · Max 25 SKUs)' },
+  { value: 'equipment-rental-websites', label: 'Booking / Rental Directory Website (From $1,000 · Manual Confirmation)' },
+  { value: 'ecommerce-store', label: 'Ecommerce / Online Store (Custom SOW Quotation · From $2,500)' },
+  { value: 'custom-business-web-applications', label: 'Custom Business Web Application (Custom Functional Spec · From $2,500)' },
+  { value: 'unsure', label: 'Other Industry / Not Sure Yet (Recommend Architecture)' },
 ] as const;
 
 const timelineOptions = [
@@ -435,7 +438,7 @@ export default function EnInquiryPage() {
                   onBlur={() => handleBlur('description')}
                   aria-invalid={Boolean(errors.description)}
                   aria-describedby={errors.description ? 'desc-helper err-desc' : 'desc-helper'}
-                  placeholder="e.g., We supply industrial valves and fittings and want a searchable ~25 SKU catalog with RFQ requests..."
+                  placeholder="e.g., Retail store, restaurant, clinic, agency, B2B supplier, or ecommerce project: list pages, products, or workflows needed..."
                   className={`mt-1.5 w-full rounded-xl border bg-paper p-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
                     errors.description ? 'border-[#9f1239]' : 'border-line'
                   }`}

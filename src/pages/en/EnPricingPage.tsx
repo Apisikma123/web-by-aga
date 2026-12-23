@@ -192,7 +192,7 @@ export default function EnPricingPage() {
             <div className="rounded-2xl border border-line bg-white p-6">
               <h2 className="font-display text-xl font-bold text-ink">How Agreements &amp; Delivery Work</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Review our 4-stage workflow, revision limits, handover checklist, and 14-day scope-defect warranty boundaries before requesting a quote.
+                Review our 6-step ordering &amp; delivery workflow, revision limits, handover checklist, and 14-day scope-defect warranty boundaries before requesting a quote.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link

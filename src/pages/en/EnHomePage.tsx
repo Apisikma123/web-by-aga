@@ -17,7 +17,7 @@ import { Container } from '../../components/ui/Container';
 import { enPricingTiers } from '../../data/en/pricing';
 import { enProcessWorkflow } from '../../data/en/process';
 import { enServices } from '../../data/en/services';
-import { enConceptDemos, enVerifiedProjects } from '../../data/en/site';
+import { enConceptDemos, enSolutionCategories, enVerifiedProjects } from '../../data/en/site';
 import { trackEvent } from '../../lib/analytics';
 import { loadGsap, onFirstInteraction } from '../../lib/gsap';
 
@@ -28,7 +28,7 @@ const trustFacts = [
   },
   {
     icon: Compass,
-    text: 'Remote B2B delivery from Indonesia across time zones',
+    text: 'Serving businesses worldwide across industries & sizes from Indonesia',
   },
   {
     icon: ShieldCheck,
@@ -109,10 +109,10 @@ export default function EnHomePage() {
     <div ref={pageRef} className="bg-paper text-ink">
       {/* 1. HERO & DIRECT VALUE PROPOSITION */}
       <Hero
-        eyebrow="Web by Aga · Industrial & Service Web Development Studio"
-        titleLead="Websites and Product Catalogs"
-        titleAccent="That Make Buyers Understand What You Offer."
-        subtitle="For industrial suppliers, machinery rentals, contractors, service firms, and custom operational apps. Direct engineering from Indonesia."
+        eyebrow="Web by Aga · Global Web Development Studio"
+        titleLead="Websites & Web Solutions"
+        titleAccent="Built Around Your Business."
+        subtitle="For solo founders, retail, hospitality, professional services, ecommerce, specialized B2B/industrial firms, and enterprises worldwide. Clear written scope from Indonesia."
         primaryCta={{ label: 'Request a Project Quote', to: '/en/inquiry' }}
         secondaryCta={
           <Link
@@ -150,22 +150,33 @@ export default function EnHomePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Core Service Tracks
+                Global Service Solutions
               </p>
               <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-                Four focused web architectures for operational businesses.
+                Built for businesses across industries, sizes, and project goals.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-                Each service track matches how business buyers evaluate services, technical specifications, and fleet availability before contacting your sales team.
+                Whether you run a retail brand, restaurant, clinic, studio, ecommerce store, enterprise division, or specialized B2B operation, we structure every build around written scope and deliverables.
               </p>
             </div>
             <Link
               to="/en/services"
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
             >
-              Compare Service Scopes
+              Explore All 10 Solution Categories
               <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
             </Link>
+          </div>
+
+          <div className="mt-7 flex flex-wrap gap-2">
+            {enSolutionCategories.map((cat) => (
+              <span
+                key={cat.number}
+                className="rounded-full border border-line bg-mist px-3 py-1 text-xs font-semibold text-forest"
+              >
+                {cat.name}
+              </span>
+            ))}
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -391,10 +402,10 @@ export default function EnHomePage() {
               Interactive Studio Prototypes
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-              Test our industrial and fleet interfaces interactively.
+              Explore specialized interactive capability demos.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-              Each demo below uses sample data built internally to demonstrate layout, search, filtering, and quote brief flows, not paid commercial client projects.
+              These three specialized B2B, rental, and contractor prototypes show examples of catalog search, filtering, and quote-brief capabilities within our broader cross-industry service offering. All use illustrative sample data and are not commercial client projects.
             </p>
           </div>
 

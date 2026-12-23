@@ -1,38 +1,53 @@
-> **DRAFT — NOT APPROVED LEGAL ADVICE — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Cross-border & domestic legal review matrix identifying jurisdiction-specific questions, unresolved decisions, and explicit boundaries between technical implementation and legal/adult authorization.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Cross-border & domestic legal review matrix covering all **4 customer archetypes** across industries worldwide. Web by Aga does not assume a single boilerplate agreement satisfies every country, buyer type, or regulated sector.
 
-# 13 — JURISDICTION REVIEW MATRIX & UNRESOLVED LEGAL DECISIONS
+# 13 — JURISDICTION REVIEW MATRIX & UNRESOLVED DECISIONS
 
-Web by Aga operates from **Indonesia** and serves Indonesian businesses (`/id*`) alongside prospective international clients (`/` and `/en/*`). **No single boilerplate contract automatically satisfies every jurisdiction or buyer classification.**
-
----
-
-## PART A: JURISDICTION & LEGAL TOPIC REVIEW MATRIX (FOR COUNSEL)
-
-| Legal Area | Indonesian Baseline Issues to Review | Client Cross-Border / Foreign Jurisdiction Issues | Action Required by Qualified Counsel |
-|---|---|---|---|
-| **1. Contracting Capacity & Adult Authorization** | Under Indonesian Civil Code (`KUHPerdata Art. 1320 & 1330`), valid agreements require full legal capacity (`cakap bertindak`). Agreements entered by minors/non-authorized persons risk voidability/challenge (`dapat dibatalkan`). Business bank/wallet KYC also requires legal adult age or registered entity. | Foreign jurisdictions (`US, SG, AU, EU, UK`) similarly restrict minor contracting capacity and corporate ultra-vires signatures. | Confirm identity of legally capable **Authorized Adult Signatory** or registered entity (`CV/PT/Sole Prop`) to execute live MSAs/SOWs and own receiving bank/payment accounts. |
-| **2. B2B vs. B2C Transaction Split** | Pure business-to-business (`PT/CV/commercial entity`) contracts have broader commercial freedom than individual consumer (`pelaku usaha -> konsumen akhir`) transactions governed by Indonesian Consumer Protection Law (`UU No. 8/1999`). | Selling to natural persons in EU (`Consumer Rights Directive`), UK (`Consumer Rights Act 2015`), AU (`ACL`), or Singapore triggers non-waivable statutory warranties and statutory cooling-off/refund rules. | Advise whether Web by Aga international SOWs should strictly require **B2B commercial counterparty representation** (`verified business entity`) or maintain explicit consumer carve-outs. |
-| **3. Privacy & Cross-Border Data Transfers** | **UU PDP No. 27/2022** establishes controller/processor principles, data-subject rights (`access, correction, deletion`), breach notification duties, and cross-border transfer rules. | Visitors/clients from EU/UK (`GDPR` / `UK GDPR`), California (`CCPA/CPRA`), or Singapore (`PDPA`) may trigger territorial/transfer rules depending on targeting (`no tracking ads run currently; WhatsApp involves Meta transfer`). | Confirm lawful basis disclosures in `/en/privacy` & `/id/privacy`, cross-border WhatsApp notice adequacy, and trigger thresholds for a standalone DPA (`Custom Apps processing EU/ID user data`). |
-| **4. Electronic Agreements & Signatures** | **UU ITE (`UU No. 11/2008` as amended)** validates electronic information/documents if authenticated reliably (`certified e-signature vs uncertified PDF/email`). Certain notarized/security deeds require wet ink/akta. | US (`ESIGN`/`UETA`), EU (`eIDAS`), Singapore (`ETA`) accept typed/PDF/electronic contract execution in commercial services with varying evidentiary weight. | Approve acceptable international execution mechanics (`countersigned PDF / e-signature workflow`) and verify whether Indonesian stamp duty (`Bea Meterai`) applies above statutory value thresholds for domestic agreements. |
-| **5. Consumer Protection & Refund / Cancellation** | Arbitrary "keep 100% of deposit regardless of fault" or "zero refund under any condition" standard clauses (`klausula baku`) risk invalidation under `UU Perlindungan Konsumen Art. 18`. | Mandatory foreign consumer/unfair-contract-terms statutes invalidate oppressive cancellation forfeitures (`e.g., AU Unfair Contract Terms regime`). | Review proportionate completed-work accounting + unearned deposit refund formula in `02_MSA Clause 11` and `05_PAYMENT_REFUND`. |
-| **6. Intellectual Property & Moral Rights** | Under Indonesian Copyright Law (`UU Hak Cipta No. 28/2014`), software source code (`program komputer`) holds distinct economic vs moral rights; assignment of economic rights requires clear written agreement upon full payment. | Work-made-for-hire doctrines vary sharply (`US automatic work-for-hire rules differ from EU/ID/Commonwealth written IP assignment requirements`). | Confirm `02_MSA Clauses 14–16` IP assignment language (`effective strictly upon 100% cleared payment`) plus Background IP license validity across target countries. |
-| **7. Liability Caps & Indemnity Enforceability** | Complete exclusion of gross negligence, willful misconduct, or fraud (`kesengajaan / kelalaian berat`) is generally unenforceable under public policy / good faith (`KUHPerdata Art. 1338`). | Most common-law & civil-law courts strike down `"zero liability"` clauses (`e.g., UK UCTA 1977, German AGB rules`); `1x fees paid` cap generally requires clear fraud/gross-negligence carve-outs. | Confirm `1x SOW fee paid` cap & mutual/client-materials indemnity in `02_MSA Clauses 23–24` match enforceable proportionality standards. |
-| **8. Governing Law, Venue & Currency / FX Compliance** | Bank Indonesia (`PBI No. 17/3/PBI/2015` on Mandatory Use of Rupiah) mandates IDR for domestic Indonesian transactions unless statutory exemptions apply; displaying USD on sites reachable from Indonesia warrants caution. | Choice-of-law clauses designating Indonesian courts are often impractical to enforce in small `< $2,500` cross-border disputes without arbitration or local enforcement treaties (`Indonesia is a New York Convention signatory for arbitral awards, though small-claim arbitration cost exceeds contract value`). | Counsel + tax advisor must confirm: (a) public USD display compliance when site is accessible from Indonesia, (b) invoice/export-service currency rules before accepting USD wires, and (c) realistic cross-border dispute forum. |
+Web by Aga operates remotely from **Indonesia** and welcomes clients worldwide across industries and sizes (`Indonesia is one core market, not the limit of service`).
 
 ---
 
-## PART B: EXPLICIT UNRESOLVED DECISIONS & OWNERSHIP SPLIT
+## PART A: FOUR CUSTOMER ARCHETYPES & LEGAL RELATIONSHIP MATRIX
 
-### Decisions Requiring an Authorized Adult / Business Owner
-1. **Contracting Party Identity:** Decide exact legal name/entity (`Authorized Adult individual vs registered CV/PT`) appearing on all live MSAs, SOWs, and invoices.
-2. **International Settlement Rail:** Authorized adult must establish and verify a compliant receiving account (`bank wire / Wise / authorized payout provider`) eligible under KYC/age rules — never expose credentials in site code.
-3. **Public Official Email Address:** Provision a verified dedicated studio email (`e.g., contact@yourdomain`) if Web by Aga transitions beyond WhatsApp-only support for DSAR/privacy notices.
-4. **USD Public Publication Hold vs Sign-Off:** Confirm whether `$350–$2,500` starting benchmarks remain publicly visible as introductory quotes or stay restricted until BI/tax/counsel sign-off completes.
-5. **Portfolio Consent Archives:** Retain written display confirmations (`WhatsApp/email screenshots`) for `Fastclean`, `Pratama Tehnik`, `PT. Waja Mulia Indah`, and `Wilmar Buku` (`or remove immediately if any stakeholder requests`).
+| Customer Archetype | Likely Legal Classification | Primary Legal & Contracting Checks Required |
+|---|---|---|
+| **1. Indonesian Individual Customers** *(solo freelancers, personal brands, micro-merchants without PT/CV)* | Consumer / individual commercial buyer (`KUHPerdata` + potential `UU Perlindungan Konsumen No. 8/1999`) | Standard clauses (`klausula baku`) must not impose unfair non-refundable forfeitures (`Art. 18`). Check adult legal capacity of both signatories, `Bea Meterai` threshold if applicable, and UU PDP `No. 27/2022` transparency. |
+| **2. Indonesian Business Customers** *(CV, PT, Yayasan, registered UMKM entities)* | Domestic B2B commercial engagement (`KUHPerdata`, `UU ITE`, `UU Hak Cipta 28/2014`) | Verify signatory holds corporate authority (`Director/power of attorney`). IDR pricing & domestic Rupiah obligation (`PBI 17/3/PBI/2015`). Confirm invoice issuer entity & written IP assignment scope. |
+| **3. International Individual Business Owners** *(sole proprietors, solo founders, creators abroad)* | Cross-border individual / potential consumer-protection hybrid (`foreign local statutes may override boilerplate choice-of-law`) | Mandatory consumer/cooling-off/unfair-term statutes in buyer's country (`EU CRD, UK CRA 2015, AU ACL, SG CPFTA`) may apply despite Indonesian governing-law clause. Verify buyer acts for business trade + counsel review before accepting payment. |
+| **4. International Registered Companies** *(LLCs, Ltds, Pte Ltds, Corps, Enterprises abroad)* | Cross-border B2B commercial contract | Verify company registration & authorized adult officer. Confirm USD export-service currency rules (`BI PBI 17/3/PBI/2015`), bank wire `OUR` fee rule, DPA triggers (`EU/UK GDPR, CCPA, SG PDPA`), and practical small-value dispute forum (`negotiation / arbitration vs Indonesian court`). |
 
-### Decisions Requiring Qualified Legal Counsel (`& Tax Advisor where noted`)
-1. Finalize enforceable wording for `02_MSA`, `/en/terms`, `/en/privacy`, `/id/terms`, `/id/privacy` under Indonesian law (`KUHPerdata`, `UU PDP 27/2022`, `UU ITE`, `UU Hak Cipta 28/2014`, `UU No. 8/1999`) + key target markets.
-2. Confirm exact Bank Indonesia Rupiah obligation / cross-border USD service exemption boundaries (`PBI 17/3/PBI/2015`) before invoicing international clients in foreign currency.
-3. Confirm B2B-only limitation vs mixed B2B/B2C consumer notice requirements and governing law / low-value dispute venue.
-4. Confirm conditional deemed-acceptance period (`[7+5]` business days) enforceability and international refund timing (`14` business days).
+---
+
+## PART B: LEGAL TOPIC REVIEW MATRIX (FOR QUALIFIED COUNSEL)
+
+| Legal Area | Key Questions for Qualified Indonesian & Foreign Counsel |
+|---|---|
+| **1. Contracting Capacity & Authorized Adult** | Who is the legally capable adult or registered business entity (`CV/PT/Sole Prop`) executing live MSAs/SOWs, issuing invoices, and holding compliant bank/payout accounts (`KUHPerdata Art. 1320/1330` & foreign equivalents)? |
+| **2. Consumer Protection & Refunds / Cancellation** | Does our proportionate completed-work accounting + `14`-business-day refund rule (`02_MSA Clause 11`, `05_PAYMENT_REFUND`) satisfy Indonesian `UU No. 8/1999` and mandatory foreign cooling-off / unfair-contract-terms laws? |
+| **3. Privacy & Cross-Border Data Transfers** | Assess `UU PDP No. 27/2022` compliance for `WhatsApp/Meta` + `Vercel` cross-border HTTPS flows, GDPR/UK GDPR/CCPA/PDPA triggers when serving foreign individuals or building client websites that collect end-user data, and exact DPA template triggers (`Context 3`). |
+| **4. Regulated Industry Builds** | Confirm additional compliance disclaimers & client-controller covenants for healthcare/wellness, financial services, education/minors, ecommerce/online payments, and user-account builds (`do NOT treat standard static terms as sufficient`). |
+| **5. Electronic Agreements & Signatures** | Approve valid electronic execution methods (`UU ITE Law No. 11/2008` as amended, `ESIGN/UETA`, `eIDAS`, `SG ETA`) and whether domestic contracts require wet-ink or stamp duty (`Bea Meterai`). |
+| **6. Intellectual Property & Moral Rights** | Validate written assignment of economic rights upon `100%` cleared payment (`UU Hak Cipta No. 28/2014` vs foreign work-for-hire rules) and perpetual license wording for Background IP. |
+| **7. Liability Caps & Indemnity Enforceability** | Verify proportionality of `1x SOW fee paid` cap, fraud/willful misconduct/gross negligence carve-outs (`KUHPerdata Art. 1338`, `UCTA 1977`, `AGB`), and direct third-party IP indemnity for Client Materials. |
+| **8. Governing Law, Venue & Currency Compliance** | Advise on Bank Indonesia Rupiah rules (`PBI 17/3/PBI/2015`) regarding public USD pricing accessible from Indonesia, export-service USD invoicing, and realistic cross-border dispute resolution venues. |
+
+---
+
+## PART C: EXPLICIT UNRESOLVED DECISIONS REGISTER
+
+### 1. Business Decisions Still Required
+- Exact legal/brand entity structure for contracts (`individual authorized adult vs CV/PT`).
+- Whether international sales intake is strictly B2B-only or accepts individual sole-proprietor consumers with added refund carve-outs.
+- Final approval to keep USD introductory starting prices (`$350`–`From $2,500`) public after currency/legal review.
+- Dedicated studio privacy/legal email address (`if expanding beyond WhatsApp/Instagram`).
+- Archive status of written portfolio-display permissions (`Fastclean`, `Pratama Tehnik`, `Waja Mulia Indah`, `Wilmar Buku`).
+
+### 2. Authorized Adult Decisions / Actions Required
+- Confirm legally capable adult signatory identity (`never fabricate entity/registration/address/licenses`).
+- Open and verify compliant domestic/international receiving payout accounts under adult/entity KYC (`zero credentials stored in code`).
+- Authorize live MSAs, SOWs, Change Requests, payment confirmations, and refund disbursements.
+
+### 3. Qualified Legal Counsel Review Required
+- Finalize binding Indonesian + cross-border versions of `02_MSA`, `/en/terms`, `/en/privacy`, `/id/terms`, `/id/privacy`, and `DPA` template for `Context 3` client apps.
+- Resolve `PBI 17/3/PBI/2015` public USD display & foreign-currency invoicing compliance.
+- Confirm governing law, dispute venue, electronic signature standard, and statutory consumer notice wording across target countries.
