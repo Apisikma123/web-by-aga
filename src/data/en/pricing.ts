@@ -23,7 +23,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     startingPrice: '$350',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
-    idealFor: 'Contractors, field technicians, and local B2B operators needing one clear corporate landing page.',
+    idealFor: 'Solo owners, cafes, clinics, local shops, or consultants needing a clean single-page site.',
     summary:
       'Focused single-page responsive website structured around your core service lines, operating area, and direct contact CTA.',
     deliverables: [
@@ -46,7 +46,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     startingPrice: '$750',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
-    idealFor: 'Established contractors, engineering firms, and commercial operators needing multi-page credibility.',
+    idealFor: 'Growing businesses, retail brands, studios, contractors, and teams needing a multi-page site.',
     summary:
       'Structured multi-page corporate website with project documentation, Schema.org metadata, and clean source handover.',
     deliverables: [
@@ -136,7 +136,7 @@ export const enPricingCostSeparation = [
   {
     title: 'Included Work',
     detail:
-      'UI engineering, responsive desktop/tablet/mobile QA, core technical SEO tags, staging preview, specified revision rounds, and source code handover within the written SOW caps.',
+      'UI engineering, desktop/tablet/mobile QA, core SEO meta tags, staging preview, included revision rounds, and full source code handover within agreed limits.',
   },
   {
     title: 'Optional Work & Add-Ons',
@@ -161,14 +161,14 @@ export const enPricingCostSeparation = [
   {
     title: 'Out-of-Scope Requests',
     detail:
-      'Features outside signed caps (e.g., ERP sync, live calendar locking added after launch, new workflows) are estimated via a separate written Change Request before work begins.',
+      'Requests outside the agreed package (e.g., ERP sync, live calendar locking, or extra sections added later) are quoted separately in writing before work starts.',
   },
 ] as const;
 
 export const enPricingComparison = [
   {
     dimension: 'Starting Pricing Model',
-    fixed: 'Scope-bounded introductory prices ($350-$1,100) confirmed in writing after brief review.',
+    fixed: 'Clear starting prices ($350-$1,100) confirmed in writing after brief review.',
     custom: 'Custom SOW quotation starting from $2,500 after written Functional Specification.',
   },
   {
@@ -191,7 +191,7 @@ export const enPricingComparison = [
 export const enPricingFaqs = [
   {
     q: 'Are the USD amounts listed on this page unlimited flat-rate guarantees?',
-    a: 'No. Every listed USD figure is an introductory, scope-bounded starting price tied to strict page, SKU, unit, and revision caps. Once you share your project brief on WhatsApp, we review your exact materials and issue a written quotation before any deposit.',
+    a: 'No. Listed USD amounts are starting prices for standard package limits (pages, products, units, and revisions). After reviewing your WhatsApp brief, we send a clear final quote before any deposit.',
   },
   {
     q: 'What happens if my catalog has more than 25 SKUs or my fleet exceeds 20 units?',

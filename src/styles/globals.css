@@ -88,11 +88,6 @@
     padding-right: env(safe-area-inset-right);
   }
 
-  ::selection {
-    background-color: var(--color-lime);
-    color: var(--color-forest);
-  }
-
   a {
     text-underline-offset: 4px;
   }

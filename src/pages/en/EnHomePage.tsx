@@ -43,7 +43,7 @@ const homeFaqs = [
   },
   {
     q: 'Are the listed USD figures final fixed-price quotes for unlimited pages?',
-    a: 'No. The USD amounts shown here ($350 to From $2,500) are introductory starting prices bounded by exact route, SKU, rental unit, and revision caps. Every project receives a written scope quotation and SOW after brief review.',
+    a: 'No. The USD amounts shown here ($350 to From $2,500) are starting prices with clear page, product, unit, and revision limits. Every project gets a clear written scope before you pay any deposit.',
   },
   {
     q: 'Which industries and countries do you work with?',
@@ -520,13 +520,13 @@ export default function EnHomePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Introductory Starting Prices · Written SOW Before Deposit
+                Transparent Starting Prices · Clear Scope Before Deposit
               </p>
               <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-                Scope-bounded USD starting pricing with clear caps.
+                Clear USD starting prices — no surprise fees.
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                Every tier has explicit page, product, unit, and revision limits scoped around your business needs. Custom quotes are confirmed in writing prior to any deposit.
+                Each package covers a clear number of pages, products, units, and revisions tailored to your business. Larger or custom builds are quoted upfront in writing before any deposit.
               </p>
             </div>
             <Link

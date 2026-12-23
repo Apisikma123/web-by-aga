@@ -233,9 +233,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Introductory USD Pricing & Scope Boundaries | Web by Aga',
+    title: 'USD Pricing & Included Scope | Web by Aga',
     description:
-      'Transparent scope-bounded starting prices from $350 (Launch) to $1,100 (Industrial Catalog & RFQ) and Custom Web Apps from $2,500 via written SOW quotation.',
+      'Clear USD starting prices from $350 (Launch) to $1,100 (Product Catalog & RFQ) and Custom Web Apps from $2,500 — scope confirmed in writing before starting.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',

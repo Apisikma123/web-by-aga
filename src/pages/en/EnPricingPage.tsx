@@ -21,19 +21,19 @@ export default function EnPricingPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            Introductory International Starting Prices
+            Transparent USD Starting Prices
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Starting prices built around explicit page, SKU, and fleet caps.
+            Straightforward starting rates with everything clearly spelled out.
           </h1>
           <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Every listed USD figure is an introductory, scope-bounded starting price for clearly defined deliverables, distinct from a final written quotation. Final scope, timeline, and pricing are confirmed in a written Statement of Work after reviewing your materials.
+            Listed USD figures show realistic starting prices for defined website packages. Before you commit, we review your content and confirm the exact scope, timeline, and final price in writing.
           </p>
 
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Written Quotation Process:</strong> Website builds are commissioned by agreement, not instant online booking or card checkout. Fixed-scope website packages cover explicit caps ($350 to $1,100), while custom web applications (from $2,500) are quoted strictly from a written Functional Specification &amp; SOW.
+              <strong>Simple Written Agreement:</strong> Projects start after we review your brief and agree on scope — no instant online card checkout or surprise retainers. Standard packages cover clear limits ($350 to $1,100), while custom web apps (from $2,500) are quoted around your workflow.
             </p>
           </div>
         </Container>
@@ -78,7 +78,7 @@ export default function EnPricingPage() {
                   </div>
 
                   <div className="mt-4 border-t border-line pt-3">
-                    <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Exclusions &amp; Caps</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Exclusions &amp; Limits</p>
                     <ul className="mt-2 space-y-1.5 text-xs text-ink-muted">
                       {tier.boundaries.map((b) => (
                         <li key={b} className="flex items-start gap-2">

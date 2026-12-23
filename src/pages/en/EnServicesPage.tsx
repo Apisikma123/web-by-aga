@@ -84,7 +84,7 @@ export default function EnServicesPage() {
               Four Core Delivery Tracks &amp; Scope Blueprints
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Detailed deliverables, quantitative caps, and boundaries
+              Detailed deliverables, included limits, and what stays separate
             </h2>
           </div>
           {enServices.map((service, index) => {
