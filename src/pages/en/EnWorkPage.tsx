@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
-import { CONCEPT_DEMO_LABEL, enConceptDemos, enVerifiedProjects } from '../../data/en/site';
+import { CONCEPT_DEMO_LABEL, enConceptDemos, enDemoRoadmap, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 type WorkTab = 'all' | 'commercial' | 'institutional' | 'concepts';
@@ -270,6 +270,42 @@ export default function EnWorkPage() {
                 </article>
               ))}
             </div>
+
+            <div className="mt-12 rounded-2xl border border-line bg-mist p-6 sm:p-8">
+              <div className="max-w-3xl">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                  Portfolio Demo Roadmap
+                </p>
+                <h3 className="font-display mt-1.5 text-xl font-bold text-ink sm:text-2xl">
+                  Upcoming concept demonstrations by market demand
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  These demos are planned next to help non-industrial business owners preview realistic flows before requesting a quote. None are built or sold yet as live client templates.
+                </p>
+              </div>
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                {enDemoRoadmap.map((item) => (
+                  <div
+                    key={item.phase}
+                    className="flex flex-col justify-between rounded-xl border border-line bg-white p-5"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-bold text-accent">{item.phase}</span>
+                        <span className="rounded-full bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest">
+                          {item.status}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs font-semibold text-forest">{item.sector}</p>
+                      <h4 className="font-display mt-1 text-base font-bold text-ink">{item.title}</h4>
+                      <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                        {item.plannedCapabilities}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </Container>
         </section>
       )}
@@ -282,13 +318,13 @@ export default function EnWorkPage() {
               {CONCEPT_DEMO_LABEL}
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Specialized capability demos built with sample data
+              Multi-sector capability demos built with sample data
             </h2>
-            <p className="mt-2 max-w-[60ch] text-sm text-ink-muted">
-              These three B2B, rental, and contractor prototypes illustrate catalog search, filtering, and brief-builder capabilities within our broader cross-industry offering. Every demo uses synthetic sample data and is never presented as a paid client delivery.
+            <p className="mt-2 max-w-[64ch] text-sm text-ink-muted">
+              Five interactive prototypes spanning F&amp;B hospitality, fashion/lifestyle retail, B2B industrial supply, equipment rental, and engineering contracting. Every demo uses synthetic sample data, starts with an empty inquiry list, and is never presented as a paid client delivery.
             </p>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {enConceptDemos.map((demo) => (
                 <article
                   key={demo.id}
@@ -340,6 +376,42 @@ export default function EnWorkPage() {
                   </div>
                 </article>
               ))}
+            </div>
+
+            <div className="mt-12 rounded-2xl border border-line bg-mist p-6 sm:p-8">
+              <div className="max-w-3xl">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                  Portfolio Demo Roadmap
+                </p>
+                <h3 className="font-display mt-1.5 text-xl font-bold text-ink sm:text-2xl">
+                  Upcoming concept demonstrations by market demand
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  These demos are planned next to help non-industrial business owners preview realistic flows before requesting a quote. None are built or sold yet as live client templates.
+                </p>
+              </div>
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                {enDemoRoadmap.map((item) => (
+                  <div
+                    key={item.phase}
+                    className="flex flex-col justify-between rounded-xl border border-line bg-white p-5"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-bold text-accent">{item.phase}</span>
+                        <span className="rounded-full bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest">
+                          {item.status}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs font-semibold text-forest">{item.sector}</p>
+                      <h4 className="font-display mt-1 text-base font-bold text-ink">{item.title}</h4>
+                      <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                        {item.plannedCapabilities}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </Container>
         </section>

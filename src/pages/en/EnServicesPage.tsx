@@ -4,7 +4,7 @@ import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { enServices } from '../../data/en/services';
-import { enSolutionCategories } from '../../data/en/site';
+import { enCustomerJourneys, enSolutionCategories } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 export default function EnServicesPage() {
@@ -149,6 +149,76 @@ export default function EnServicesPage() {
               </article>
             );
           })}
+        </Container>
+      </section>
+
+      <section className="border-b border-line bg-mist py-14 sm:py-18">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+              Service-to-Customer Fit Guide (10 Business Scenarios)
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Which service fits your business right now?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              Ordinary retail, F&amp;B, and service owners are never forced into an industrial RFQ package. Find your scenario below to compare realistic starting prices, static scope limits, and features that require a custom written quotation.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {enCustomerJourneys.map((journey) => (
+              <article
+                key={journey.number}
+                className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-xs"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold text-accent">Scenario {journey.number}</span>
+                    <span className="rounded-full bg-mist px-3 py-1 text-[11px] font-bold text-forest">
+                      {journey.startingPrice}
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-2 text-lg font-bold text-ink">{journey.customer}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">{journey.need}</p>
+
+                  <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs leading-relaxed">
+                    <div>
+                      <dt className="inline font-bold text-ink">Recommended service: </dt>
+                      <dd className="inline text-forest font-semibold">{journey.bestService}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-bold text-ink">Scope limit: </dt>
+                      <dd className="inline text-ink-muted">{journey.scopeBoundary}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-bold text-ink">Requires custom quote: </dt>
+                      <dd className="inline text-ink-muted">{journey.customQuoteNote}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3">
+                  <Link
+                    to={journey.ctaTo}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                  >
+                    {journey.ctaLabel}
+                    <ArrowRight size={13} weight="bold" aria-hidden="true" />
+                  </Link>
+                  {journey.demoTo && (
+                    <Link
+                      to={journey.demoTo}
+                      className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-forest underline decoration-forest/35 hover:text-accent"
+                    >
+                      View Demo
+                      <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
         </Container>
       </section>
 

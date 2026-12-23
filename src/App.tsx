@@ -31,7 +31,11 @@ const enDemos = {
   'industrial-catalog': lazy(() => import('./pages/en/demos/EnIndustrialCatalogDemo')),
   'equipment-rental': lazy(() => import('./pages/en/demos/EnEquipmentRentalDemo')),
   contractor: lazy(() => import('./pages/en/demos/EnContractorDemo')),
+  'restaurant-bistro': lazy(() => import('./pages/en/demos/EnRestaurantBistroDemo')),
+  'retail-catalog': lazy(() => import('./pages/en/demos/EnRetailCatalogDemo')),
 };
+
+const IdInquiryPage = lazy(() => import('./pages/IdInquiryPage'));
 
 const demos = {
   servis: lazy(() => import('./pages/demos/Servis')),
@@ -171,6 +175,7 @@ export function AppRoutes() {
           ))}
           <Route element={<RootLayout />}>
             <Route path="id" element={<Home />} />
+            <Route path="id/inquiry" element={<IdInquiryPage />} />
             <Route path="id/terms" element={<LegalDocumentPage docKey="id-terms" />} />
             <Route path="id/privacy" element={<LegalDocumentPage docKey="id-privacy" />} />
             <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />

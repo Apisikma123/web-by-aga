@@ -314,4 +314,208 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
     demoPath: '/en/demos/contractor',
     servicePath: '/en/services/business-websites',
   },
+  {
+    id: 'concept-restaurant-bistro',
+    slug: 'restaurant-bistro',
+    title: 'Saffron & Hearth Bistro',
+    classification: CONCEPT_DEMO_LABEL,
+    track: 'Product & Service Catalogs / F&B',
+    summary:
+      'Editorial restaurant menu demo with category tabs, dietary filters, Dine-In vs Takeaway mode, empty-by-default inquiry bag, and WhatsApp brief builder.',
+    capabilities: [
+      'Menu categories & dietary filter',
+      'Empty-by-default inquiry bag + optional sample loader',
+      'Manual WhatsApp order/table brief & Copy Brief',
+    ],
+    image: '/images/demos/menu-qr/croissant-matcha.webp',
+    demoPath: '/en/demos/restaurant-bistro',
+    servicePath: '/en/inquiry?service=restaurant-menu',
+  },
+  {
+    id: 'concept-retail-catalog',
+    slug: 'retail-catalog',
+    title: 'Soraia Artisan Goods',
+    classification: CONCEPT_DEMO_LABEL,
+    track: 'Product & Service Catalogs / Retail',
+    summary:
+      'Clean lookbook catalog demo for fashion and lifestyle retail featuring collection filters, SKU search, variant quick-view modal, and manual WhatsApp order brief.',
+    capabilities: [
+      'Collection filter & keyword/SKU search',
+      'Quick-view modal with size/color variants',
+      'Empty-by-default inquiry bag + manual WhatsApp brief',
+    ],
+    image: '/images/demos/catalog/hero.webp',
+    demoPath: '/en/demos/retail-catalog',
+    servicePath: '/en/inquiry?service=industrial-product-catalogs',
+  },
+];
+
+export interface EnCustomerJourney {
+  readonly number: string;
+  readonly customer: string;
+  readonly need: string;
+  readonly bestService: string;
+  readonly startingPrice: string;
+  readonly scopeBoundary: string;
+  readonly customQuoteNote: string;
+  readonly ctaLabel: string;
+  readonly ctaTo: string;
+  readonly demoTo?: string;
+}
+
+/**
+ * 10 real-world buyer scenarios mapped honestly to existing Web by Aga services,
+ * verified starting prices, and exact static vs. custom-SOW scope boundaries.
+ */
+export const enCustomerJourneys: readonly EnCustomerJourney[] = [
+  {
+    number: '01',
+    customer: 'Restaurant or Cafe Owner',
+    need: 'Digital menu, dietary notes, table/takeaway info, and direct WhatsApp inquiries.',
+    bestService: 'Business Launch Website (menu showcase) or Growth Website',
+    startingPrice: 'From $350 (Launch) or Custom Quote for larger menus',
+    scopeBoundary: 'Static menu & WhatsApp inquiry handoff; no forced industrial RFQ.',
+    customQuoteNote: 'Online payment checkout, POS sync, or live table reservation locking.',
+    ctaLabel: 'Plan a Menu Website',
+    ctaTo: '/en/inquiry?service=restaurant-menu',
+    demoTo: '/en/demos/restaurant-bistro',
+  },
+  {
+    number: '02',
+    customer: 'Fashion or Lifestyle Retailer',
+    need: 'Clean lookbook catalog, product variants, and easy WhatsApp order requests.',
+    bestService: 'Product Catalog & Inquiry Website (Business Growth or Catalog tier)',
+    startingPrice: 'From $750 (static showcase) / $1,100 (up to 25 SKUs, 5 categories)',
+    scopeBoundary: 'Static browse + manual WhatsApp inquiry list; no built-in shopping cart checkout.',
+    customQuoteNote: 'Cart checkout, payment gateway, live stock inventory, or 26+ SKUs.',
+    ctaLabel: 'Plan a Retail Catalog',
+    ctaTo: '/en/inquiry?service=industrial-product-catalogs',
+    demoTo: '/en/demos/retail-catalog',
+  },
+  {
+    number: '03',
+    customer: 'Salon or Beauty Business',
+    need: 'Treatment list, pricing overview, gallery, and appointment request flow.',
+    bestService: 'Business Growth Website (service showcase + WA request)',
+    startingPrice: 'From $750 (or $350 single-page Launch for compact lists)',
+    scopeBoundary: 'Requests are confirmed manually via WhatsApp; no automated double-booking lock.',
+    customQuoteNote: 'Live calendar slot locking, staff rosters, deposits, or client accounts.',
+    ctaLabel: 'Plan a Booking Website',
+    ctaTo: '/en/inquiry?service=booking-appointments',
+  },
+  {
+    number: '04',
+    customer: 'Professional Consultant / Firm',
+    need: 'Credible company website explaining expertise, services, and clear inquiry steps.',
+    bestService: 'Business Websites (Launch or Growth)',
+    startingPrice: 'From $350 (1-page) / $750 (up to 5 routes)',
+    scopeBoundary: 'Structured pages, bio/capability overview, and inquiry brief builder.',
+    customQuoteNote: 'Client portals, gated document vaults, or multi-language CMS publishing.',
+    ctaLabel: 'Plan a Service Site',
+    ctaTo: '/en/inquiry?service=business-websites',
+  },
+  {
+    number: '05',
+    customer: 'Contractor or Engineering Firm',
+    need: 'Project portfolio, technical disciplines, coverage area, and site survey inquiries.',
+    bestService: 'Business Growth Website (Portfolio & Showcase)',
+    startingPrice: 'From $750 (max 5 routes, up to 12 projects)',
+    scopeBoundary: 'Factual capability pages & curated portfolio layout; 3 minor revision rounds.',
+    customQuoteNote: 'Tender/vendor document portals or 13+ dynamic filtered project archives.',
+    ctaLabel: 'Plan a Portfolio Site',
+    ctaTo: '/en/inquiry?service=portfolio-showcase',
+    demoTo: '/en/demos/contractor',
+  },
+  {
+    number: '06',
+    customer: 'Industrial Supplier / Distributor',
+    need: 'Technical SKU catalog, specs, datasheet links, and multi-item RFQ inquiries.',
+    bestService: 'Industrial Product Catalog & RFQ',
+    startingPrice: 'From $1,100 (max 25 SKUs, 5 categories from CSV)',
+    scopeBoundary: 'Static spec view + WhatsApp multi-item RFQ brief; no live ERP sync.',
+    customQuoteNote: 'ERP/inventory API sync, wholesale login pricing, or 26+ SKU databases.',
+    ctaLabel: 'Plan a B2B Catalog',
+    ctaTo: '/en/inquiry?service=industrial-product-catalogs',
+    demoTo: '/en/demos/industrial-catalog',
+  },
+  {
+    number: '07',
+    customer: 'Equipment or Fleet Rental Business',
+    need: 'Machine specifications, rental terms, and structured availability inquiries.',
+    bestService: 'Equipment Rental Website',
+    startingPrice: 'From $1,000 (max 20 units, 4 categories)',
+    scopeBoundary: 'Manual availability confirmation via WhatsApp; no live fleet calendar lock.',
+    customQuoteNote: 'Real-time dispatch scheduling, GPS status, or automated contract billing.',
+    ctaLabel: 'Plan a Rental Website',
+    ctaTo: '/en/inquiry?service=equipment-rental-websites',
+    demoTo: '/en/demos/equipment-rental',
+  },
+  {
+    number: '08',
+    customer: 'Ecommerce / Online-First Store',
+    need: 'Full online storefront with cart, checkout, payment gateway, and order management.',
+    bestService: 'Custom Ecommerce Solution (Written SOW)',
+    startingPrice: 'Custom quote (From $2,500 baseline)',
+    scopeBoundary: 'Never promised inside $350-$1,100 static website packages.',
+    customQuoteNote: 'Cart, shipping rates, payment gateway review, tax rules, and order dashboard.',
+    ctaLabel: 'Request Ecommerce Quote',
+    ctaTo: '/en/inquiry?service=ecommerce-store',
+  },
+  {
+    number: '09',
+    customer: 'Startup / Multi-Page Brand',
+    need: 'Cohesive product story, multiple feature/service pages, and lead capture CTA.',
+    bestService: 'Business Growth Website (or Launch for single-page MVP)',
+    startingPrice: 'From $750 (max 5 routes) / $350 (1-page Launch)',
+    scopeBoundary: 'Performance-tuned static architecture; source code handed over upon final payment.',
+    customQuoteNote: 'User authentication, SaaS billing, dashboards, or live backend APIs.',
+    ctaLabel: 'Plan a Startup Website',
+    ctaTo: '/en/inquiry?service=business-websites',
+  },
+  {
+    number: '10',
+    customer: 'Enterprise / Custom Operations',
+    need: 'Tailored internal workflow portal, database app, or multi-role business tool.',
+    bestService: 'Custom Business Web Application (Functional Spec & SOW)',
+    startingPrice: 'From $2,500 (baseline MVP: 1 workflow, 2 roles, 4 SQL entities)',
+    scopeBoundary: 'Quoted strictly after written Functional Specification and security/privacy scoping.',
+    customQuoteNote: 'Complex RBAC, third-party integrations, regulated data, and audit logging.',
+    ctaLabel: 'Request Custom App Quote',
+    ctaTo: '/en/inquiry?service=custom-business-web-applications',
+  },
+];
+
+export interface EnDemoRoadmapItem {
+  readonly phase: string;
+  readonly sector: string;
+  readonly title: string;
+  readonly plannedCapabilities: string;
+  readonly status: 'Planned Next' | 'Market-Demand Backlog';
+}
+
+export const enDemoRoadmap: readonly EnDemoRoadmapItem[] = [
+  {
+    phase: 'Priority 01',
+    sector: 'Beauty & Appointments',
+    title: 'Salon / Wellness Studio Concept',
+    plannedCapabilities:
+      'Treatment menu with transparent duration, stylist showcase, before/after note guidelines, and manual WhatsApp appointment request brief.',
+    status: 'Planned Next',
+  },
+  {
+    phase: 'Priority 02',
+    sector: 'Professional Services',
+    title: 'Consulting / Advisory Firm Concept',
+    plannedCapabilities:
+      'Clear practice areas, team credentials layout, structured FAQ, and scoping brief builder without fabricated awards or metrics.',
+    status: 'Planned Next',
+  },
+  {
+    phase: 'Priority 03',
+    sector: 'Additional Sectors',
+    title: 'Education, Travel, Clinics & Multi-Vendor Marketplaces',
+    plannedCapabilities:
+      'Prioritized strictly according to verified client inquiry volume and applicable compliance/privacy review requirements.',
+    status: 'Market-Demand Backlog',
+  },
 ];

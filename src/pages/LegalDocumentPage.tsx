@@ -24,7 +24,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
             {doc.title}
           </h1>
-          <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">{doc.lead}</p>
+          <p className="mt-4 max-w-[64ch] break-words [overflow-wrap:anywhere] text-sm leading-relaxed text-white/85 sm:text-base">{doc.lead}</p>
 
           <div
             role="note"
@@ -43,7 +43,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
       <section className="py-12 sm:py-16">
         <Container className="grid gap-10 lg:grid-cols-12">
           <article className="min-w-0 space-y-6 lg:col-span-8">
-            <div className="rounded-2xl border border-line bg-mist p-5 text-xs leading-relaxed text-ink">
+            <div className="min-w-0 rounded-2xl border border-line bg-mist p-5 text-xs leading-relaxed text-ink [overflow-wrap:anywhere]">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <span className="block font-bold text-forest">
@@ -77,13 +77,13 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
                 <h2 className="font-display text-xl font-bold tracking-[-0.015em] text-ink sm:text-2xl">
                   {section.heading}
                 </h2>
-                <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink-muted">
+                <div className="mt-3 min-w-0 space-y-3 text-sm leading-relaxed text-ink-muted [overflow-wrap:anywhere]">
                   {section.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
                 {section.bullets && section.bullets.length > 0 && (
-                  <ul className="mt-4 space-y-2 border-t border-line pt-4 text-xs leading-relaxed text-ink sm:text-sm">
+                  <ul className="mt-4 min-w-0 space-y-2 border-t border-line pt-4 text-xs leading-relaxed text-ink [overflow-wrap:anywhere] sm:text-sm">
                     {section.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-2.5">
                         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />

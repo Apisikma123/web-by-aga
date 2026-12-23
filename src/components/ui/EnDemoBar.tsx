@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 
-type DemoBarTone = 'prima' | 'apex' | 'pilar';
+type DemoBarTone = 'prima' | 'apex' | 'pilar' | 'bistro' | 'soraia';
 
 interface EnDemoBarProps {
   readonly title: string;
@@ -36,6 +36,18 @@ const toneStyles: Record<
     muted: 'text-[#555049]',
     link: 'text-[#181817] hover:text-[#78654C]',
     cta: 'bg-[#181817] text-[#F7F5F0] hover:bg-[#33312E]',
+  },
+  bistro: {
+    bar: 'border-b border-[#3F2A22] bg-[#1E130F] text-[#FAF5EE]',
+    muted: 'text-[#D6C5B4]',
+    link: 'text-[#FAF5EE] hover:text-[#E28A6D]',
+    cta: 'bg-[#A14228] text-[#FAF5EE] hover:bg-[#8A3720]',
+  },
+  soraia: {
+    bar: 'border-b border-[#DDD6C9] bg-[#F2EEE7] text-[#161614]',
+    muted: 'text-[#57544D]',
+    link: 'text-[#161614] hover:text-[#4B594B]',
+    cta: 'bg-[#161614] text-[#FBFBF9] hover:bg-[#353A35]',
   },
 };
 

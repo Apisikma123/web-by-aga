@@ -20,6 +20,7 @@ export const RECIPROCAL_ROUTE_PAIRS: readonly RouteLocalePair[] = [
   { idPath: '/tentang', enPath: '/en/about' },
   { idPath: '/jasa-website-company-profile', enPath: '/en/services/business-websites' },
   { idPath: '/jasa-website-katalog-produk', enPath: '/en/services/industrial-product-catalogs' },
+  { idPath: '/id/inquiry', enPath: '/en/inquiry' },
   { idPath: '/id/terms', enPath: '/en/terms' },
   { idPath: '/id/privacy', enPath: '/en/privacy' },
 ];
@@ -40,7 +41,6 @@ const EN_TO_ID_SWITCH_FALLBACK: Readonly<Record<string, string>> = {
   '/en/services/custom-business-web-applications': '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
   '/en/work': '/tentang',
   '/en/process': '/id#proses',
-  '/en/inquiry': '/id',
 };
 
 export function normalizePathname(pathname: string): string {

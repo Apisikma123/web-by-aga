@@ -124,6 +124,23 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ],
   },
   {
+    path: '/id/inquiry',
+    outFile: 'id/inquiry/index.html',
+    lang: 'id',
+    ogLocale: 'id_ID',
+    ogImageAlt: ID_OG_ALT,
+    title: 'Konsultasi & Ringkasan Kebutuhan Website | Web by Aga',
+    description:
+      'Susun ringkasan kebutuhan website usaha Anda secara singkat dan lanjutkan manual ke WhatsApp Web by Aga. Tanpa kirim otomatis dan tanpa penyimpanan server.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.8',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Beranda', path: '/id' },
+      { name: 'Konsultasi & Brief Proyek', path: '/id/inquiry' },
+    ],
+  },
+  {
     path: '/id/terms',
     outFile: 'id/terms/index.html',
     lang: 'id',

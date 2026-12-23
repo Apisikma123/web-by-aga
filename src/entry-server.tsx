@@ -24,6 +24,9 @@ import LegalDocumentPage from './pages/LegalDocumentPage';
 import EnContractorDemo from './pages/en/demos/EnContractorDemo';
 import EnEquipmentRentalDemo from './pages/en/demos/EnEquipmentRentalDemo';
 import EnIndustrialCatalogDemo from './pages/en/demos/EnIndustrialCatalogDemo';
+import EnRestaurantBistroDemo from './pages/en/demos/EnRestaurantBistroDemo';
+import EnRetailCatalogDemo from './pages/en/demos/EnRetailCatalogDemo';
+import IdInquiryPage from './pages/IdInquiryPage';
 import AlatBerat from './pages/demos/AlatBerat';
 import Bengkel from './pages/demos/Bengkel';
 import Booking from './pages/demos/Booking';
@@ -73,8 +76,11 @@ export function render(url: string): string {
             <Route path="en/demos/industrial-catalog" element={<EnIndustrialCatalogDemo />} />
             <Route path="en/demos/equipment-rental" element={<EnEquipmentRentalDemo />} />
             <Route path="en/demos/contractor" element={<EnContractorDemo />} />
+            <Route path="en/demos/restaurant-bistro" element={<EnRestaurantBistroDemo />} />
+            <Route path="en/demos/retail-catalog" element={<EnRetailCatalogDemo />} />
             <Route element={<RootLayout />}>
               <Route path="id" element={<Home />} />
+              <Route path="id/inquiry" element={<IdInquiryPage />} />
               <Route path="id/terms" element={<LegalDocumentPage docKey="id-terms" />} />
               <Route path="id/privacy" element={<LegalDocumentPage docKey="id-privacy" />} />
               <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />

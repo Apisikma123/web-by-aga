@@ -38,13 +38,58 @@ type FieldErrors = Partial<Record<FieldKey, string>>;
 const serviceOptions = [
   { value: 'business-websites', label: 'Business Presence / Corporate / Service Website ($350 Launch / $750 Growth)' },
   { value: 'landing-campaign', label: 'Landing Page or Campaign Website ($350 Launch)' },
+  { value: 'restaurant-menu', label: 'Restaurant, Cafe or F&B Menu Website ($350 Launch / $750 Growth)' },
+  { value: 'booking-appointments', label: 'Salon, Clinic or Service Booking Inquiries ($750 Growth / Custom DB)' },
   { value: 'portfolio-showcase', label: 'Portfolio & Project Showcase Website ($750 Growth)' },
-  { value: 'industrial-product-catalogs', label: 'Product / Service Catalog & RFQ (From $1,100 · Max 25 SKUs)' },
-  { value: 'equipment-rental-websites', label: 'Booking / Rental Directory Website (From $1,000 · Manual Confirmation)' },
+  { value: 'industrial-product-catalogs', label: 'Retail, Fashion or Industrial Product Catalog ($750-$1,100 · Max 25 SKUs)' },
+  { value: 'equipment-rental-websites', label: 'Equipment / Fleet Rental Directory ($1,000 · Manual Confirmation)' },
   { value: 'ecommerce-store', label: 'Ecommerce / Online Store (Custom SOW Quotation · From $2,500)' },
   { value: 'custom-business-web-applications', label: 'Custom Business Web Application (Custom Functional Spec · From $2,500)' },
   { value: 'unsure', label: 'Other Industry / Not Sure Yet (Recommend Architecture)' },
 ] as const;
+
+const servicePrompts: Readonly<Record<string, { readonly tip: string; readonly placeholder: string }>> = {
+  'business-websites': {
+    tip: 'Helpful details: what you offer, main cities/countries served, key pages needed, and any current website or Instagram link.',
+    placeholder: '1) Business: Accounting firm for small teams.\n2) Goal: Help prospects understand our services and reach out.\n3) Content: 4 core services, team intro, and FAQ.\n4) Visitor action: Message us on WhatsApp or copy our brief.\n5) Reference: No site yet / https://...',
+  },
+  'landing-campaign': {
+    tip: 'Helpful details: the specific offer or event being promoted, key sections needed, and the action visitors should take.',
+    placeholder: '1) Business: Training workshop provider.\n2) Goal: Explain one upcoming course clearly.\n3) Content: Syllabus, dates, fees, and speaker bio.\n4) Visitor action: Request registration details via WhatsApp.\n5) Reference: https://...',
+  },
+  'restaurant-menu': {
+    tip: 'Helpful details: approximate menu item count, dine-in vs takeaway info, dietary labels, opening hours, and WhatsApp order flow.',
+    placeholder: '1) Business: Neighborhood bakery & cafe.\n2) Goal: Share our menu clearly before customers message us.\n3) Content: ~25 drinks & pastries, allergen notes, location.\n4) Visitor action: Pick items into a WhatsApp takeaway/table inquiry.\n5) Reference: Instagram @...',
+  },
+  'booking-appointments': {
+    tip: 'Helpful details: service/treatment count, whether manual WhatsApp confirmation is enough or live calendar locking is required.',
+    placeholder: '1) Business: Hair salon / wellness studio.\n2) Goal: Show treatments and prices clearly.\n3) Content: 12 treatments, hours, and photos.\n4) Visitor action: Request preferred time via WhatsApp (or ask about live booking).\n5) Reference: https://...',
+  },
+  'portfolio-showcase': {
+    tip: 'Helpful details: how many completed projects you want shown, project categories, and whether photos are ready.',
+    placeholder: '1) Business: Interior contractor / architecture studio.\n2) Goal: Present past work neatly for prospective clients.\n3) Content: 8 completed projects across residential & office.\n4) Visitor action: Request a site consultation.\n5) Reference: https://...',
+  },
+  'industrial-product-catalogs': {
+    tip: 'Helpful details: product type (fashion, retail, or industrial B2B), estimated SKU count (max 25 SKUs in standard tier), and whether specs/photos exist in CSV.',
+    placeholder: '1) Business: Fashion brand / industrial valve supplier.\n2) Goal: Let buyers browse items and send organized inquiries.\n3) Content: ~20 products across 4 categories with sizes/specs.\n4) Visitor action: Add items to an inquiry list and continue to WhatsApp.\n5) Reference: PDF catalog / https://...',
+  },
+  'equipment-rental-websites': {
+    tip: 'Helpful details: equipment count (max 20 units in standard tier), categories, and whether manual availability checks via WhatsApp fit your dispatch process.',
+    placeholder: '1) Business: Forklift & excavator rental.\n2) Goal: Show fleet specs and coverage areas clearly.\n3) Content: 14 units across 3 categories with load specs.\n4) Visitor action: Send dates, site location, and unit inquiry via WhatsApp.\n5) Reference: https://...',
+  },
+  'ecommerce-store': {
+    tip: 'Note: shopping carts, online payments, shipping calculation, and order dashboards are quoted via Custom SOW (never inside static packages).',
+    placeholder: '1) Business: Online-first skincare / apparel store.\n2) Goal: Accept online orders directly.\n3) Content: ~40 products, variants, shipping zones.\n4) Visitor action: Add to cart, pay online, receive order status.\n5) Reference: https://...',
+  },
+  'custom-business-web-applications': {
+    tip: 'Helpful details: internal workflow bottleneck, number of staff/user roles, and any required database records or external tools.',
+    placeholder: '1) Business: Multi-branch logistics / clinic operation.\n2) Goal: Replace spreadsheet tracking with one web portal.\n3) Content: Customer records, job status, printable summaries.\n4) Visitor action: Staff log in by role to update statuses.\n5) Reference: Existing sheet / workflow notes.',
+  },
+  unsure: {
+    tip: 'No technical terms needed. Share what your business sells and what frustrates you about your current online setup.',
+    placeholder: '1) Business: ...\n2) Goal: ...\n3) Content: ...\n4) Visitor action: ...\n5) Reference: ...',
+  },
+};
 
 const timelineOptions = [
   '',
@@ -226,6 +271,7 @@ export default function EnInquiryPage() {
 
   const errorEntries = Object.entries(errors);
   const waReady = hasWhatsAppConfigured();
+  const activePrompt = servicePrompts[values.service] ?? servicePrompts.unsure!;
 
   return (
     <div className="bg-paper text-ink">
@@ -418,7 +464,7 @@ export default function EnInquiryPage() {
               <div className="mt-5">
                 <div className="flex items-center justify-between gap-2">
                   <label htmlFor="inq-desc" className="block text-xs font-bold text-ink">
-                    Short Project Description <span className="text-accent">*</span>
+                    Tell Us About Your Project <span className="text-accent">*</span>
                   </label>
                   {isFieldValid('description') && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
@@ -426,20 +472,28 @@ export default function EnInquiryPage() {
                     </span>
                   )}
                 </div>
-                <p id="desc-helper" className="mt-0.5 text-[11px] text-ink-muted">
-                  Mention what you offer, estimated page/SKU/unit count, and any current website link (min. 20 characters).
-                </p>
+                <div id="desc-helper" className="mt-1.5 rounded-xl border border-line bg-mist px-3.5 py-2.5 text-[11px] leading-relaxed text-ink-muted">
+                  <p className="font-semibold text-ink">Simple prompts to answer (no technical jargon needed):</p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                    <li>What kind of business do you operate?</li>
+                    <li>What do you want your website to help you achieve?</li>
+                    <li>What information, services, or products need to appear?</li>
+                    <li>What should visitors be able to do?</li>
+                    <li>Do you have a website or example reference already?</li>
+                  </ul>
+                  <p className="mt-1.5 border-t border-line pt-1.5 text-forest">{activePrompt.tip}</p>
+                </div>
                 <textarea
                   id="inq-desc"
                   required
-                  rows={5}
+                  rows={6}
                   value={values.description}
                   onChange={(e) => setField('description', e.target.value)}
                   onBlur={() => handleBlur('description')}
                   aria-invalid={Boolean(errors.description)}
                   aria-describedby={errors.description ? 'desc-helper err-desc' : 'desc-helper'}
-                  placeholder="e.g., Retail store, restaurant, clinic, agency, B2B supplier, or ecommerce project: list pages, products, or workflows needed..."
-                  className={`mt-1.5 w-full rounded-xl border bg-paper p-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
+                  placeholder={activePrompt.placeholder}
+                  className={`mt-2 w-full rounded-xl border bg-paper p-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
                     errors.description ? 'border-[#9f1239]' : 'border-line'
                   }`}
                 />

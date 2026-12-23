@@ -242,10 +242,15 @@ export default function EnIndustrialCatalogDemo() {
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [quickViewSku, setQuickViewSku] = useState<string | null>(null);
 
-  const [rfqQty, setRfqQty] = useState<Record<string, number>>({
-    'PRM-MC-504': 4,
-    'PRM-EL-301': 2,
-  });
+  const [rfqQty, setRfqQty] = useState<Record<string, number>>({});
+
+  const loadSampleRfq = () => {
+    setRfqQty({
+      'PRM-MC-504': 4,
+      'PRM-EL-301': 2,
+    });
+    setFormError('');
+  };
 
   const [buyerName, setBuyerName] = useState('');
   const [companyName, setCompanyName] = useState('');
@@ -1086,12 +1091,22 @@ export default function EnIndustrialCatalogDemo() {
                       <p className="mt-1 text-xs text-[#4B5563]">
                         Add one or more components from the catalog above to build a quotation brief.
                       </p>
-                      <a
-                        href="#catalog-workspace"
-                        className="mt-4 inline-flex min-h-11 items-center rounded-md bg-[#1D4ED8] px-4 text-xs font-bold text-white"
-                      >
-                        Explore Products
-                      </a>
+                      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                        <a
+                          href="#catalog-workspace"
+                          className="inline-flex min-h-11 items-center rounded-md bg-[#1D4ED8] px-4 text-xs font-bold text-white hover:bg-[#1E40AF]"
+                        >
+                          Explore Products
+                        </a>
+                        <button
+                          type="button"
+                          onClick={loadSampleRfq}
+                          data-testid="prima-load-sample"
+                          className="inline-flex min-h-11 items-center rounded-md border border-[#CBD5E1] bg-white px-4 text-xs font-bold text-[#111827] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+                        >
+                          Load Sample RFQ (2 SKUs)
+                        </button>
+                      </div>
                     </div>
                   ) : (
                     <ul className="divide-y divide-[#DCE2EA] bg-white">

@@ -151,6 +151,41 @@ export default function EnProcessPage() {
         </Container>
       </section>
 
+      {/* 11-QUESTION BUYER QUICK FACTS */}
+      <section className="border-b border-line bg-paper py-14 sm:py-18">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+              Buyer Quick Reference
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Direct answers to the 11 decisions buyers check first
+            </h2>
+          </div>
+
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { q: 'Who provides the service?', a: 'Web by Aga, an independent studio led directly by Muhammad Aga Putra in Indonesia (UTC+7). No anonymous outsourcing.' },
+              { q: 'Which businesses can be served?', a: 'Solo owners, startups, SMEs, F&B, retail, beauty, consultants, contractors, suppliers, rentals, ecommerce, and enterprises worldwide.' },
+              { q: 'What website can I get?', a: 'Static business sites, menus, retail/B2B catalogs, rental directories, portfolios, or custom database web apps scoped in writing.' },
+              { q: 'What does it cost?', a: 'Introductory USD starting tiers: $350 Launch, $750 Growth, $1,000 Rental, $1,100 Catalog & RFQ, or Custom Apps from $2,500.' },
+              { q: 'What is included and excluded?', a: 'Each SOW lists exact page, SKU, unit, and revision caps. Excluded items (live DB lock, payment gateways, ERP sync) require a separate quote.' },
+              { q: 'What happens after inquiry?', a: 'We review your WhatsApp brief, check scope fit and materials, and return a written quotation and SOW proposal.' },
+              { q: 'When does development begin?', a: 'Strictly after written scope approval, receipt of required content/assets, and verified initial milestone payment.' },
+              { q: 'How do revisions work?', a: 'Minor copy/layout edits are bundled into included rounds (2 for Launch, 3 for Growth/Catalog/Rental). Extra scope uses a written Change Request.' },
+              { q: 'When do I pay?', a: 'Standard builds use 50% deposit upon kickoff and 50% final balance upon staging approval before launch. Custom apps follow SOW milestones.' },
+              { q: 'What happens if something goes wrong?', a: 'A 14-calendar-day post-launch bug-fix window covers defects inside the agreed scope. Out-of-scope edits and third-party outages are excluded.' },
+              { q: 'What will I receive at handover?', a: 'Client-owned domain connection, complete source code repository/build assets, and a written Handover Checklist upon full payment.' },
+            ].map((item) => (
+              <div key={item.q} className="rounded-xl border border-line bg-mist p-4">
+                <dt className="text-xs font-bold text-ink sm:text-sm">{item.q}</dt>
+                <dd className="mt-1.5 text-xs leading-relaxed text-ink-muted">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
       {/* PROCESS FAQ */}
       <section className="bg-mist py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
