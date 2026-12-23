@@ -1,5 +1,6 @@
 import { faqs, pricingFaqs } from './content';
 import { enServices, getEnServiceByPath } from './en/services';
+import { enConceptDemos } from './en/site';
 import { guideArticles, getGuideBySlug } from './guides';
 import { getHreflangLinks, isEnglishPath, normalizePathname, type SiteLocale } from './i18n';
 import { portfolioItems } from './portfolio';
@@ -157,6 +158,93 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogType: 'website',
     breadcrumbs: [{ name: 'Home', path: '/' }],
   },
+  {
+    path: '/en/work',
+    outFile: 'en/work/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Portfolio, Case Studies & Concept Demos | Web by Aga',
+    description:
+      'Verified commercial client websites, institutional portal delivery, and interactive industrial concept demonstrations by Web by Aga.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.9',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Work & Portfolio', path: '/en/work' },
+    ],
+  },
+  {
+    path: '/en/pricing',
+    outFile: 'en/pricing/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Service Scope & Inquiry-Based Pricing | Web by Aga',
+    description:
+      'Five structured web development tracks with transparent deliverables, scope boundaries, fixed-scope vs custom comparison, and inquiry-based quoting.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.9',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Pricing', path: '/en/pricing' },
+    ],
+  },
+  {
+    path: '/en/process',
+    outFile: 'en/process/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Project Process, Handover & Warranty Terms | Web by Aga',
+    description:
+      'How Web by Aga collaborates remotely: four-stage workflow, client agreement steps, source code handover, and bounded 14-day bug-fix window.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.8',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Process & Trust', path: '/en/process' },
+    ],
+  },
+  {
+    path: '/en/inquiry',
+    outFile: 'en/inquiry/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Request a Project Quote | Project Brief Builder | Web by Aga',
+    description:
+      'Prepare a structured project inquiry brief for business websites, industrial product catalogs, equipment rental sites, or custom web applications.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.8',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Project Inquiry', path: '/en/inquiry' },
+    ],
+  },
+  ...enConceptDemos.map(
+    (demo): SeoRouteMeta => ({
+      path: demo.demoPath,
+      outFile: `${demo.demoPath.slice(1)}/index.html`,
+      lang: 'en',
+      ogLocale: 'en_US',
+      ogImageAlt: EN_OG_ALT,
+      title: `${demo.title} | Concept Demonstration | Web by Aga`,
+      description: `Interactive concept demonstration with sample data: ${demo.summary}`,
+      robots: DEMO_ROBOTS,
+      sitemapPriority: null,
+      ogType: 'website',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Work', path: '/en/work' },
+        { name: demo.title, path: demo.demoPath },
+      ],
+    })
+  ),
   {
     path: '/en/about',
     outFile: 'en/about/index.html',
@@ -369,7 +457,7 @@ function makeEnglishOrganizationEntity(origin: string) {
 function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRouteMeta): string {
   const pageUrl = `${cleanOrigin}${cleanPath}`;
 
-  if (meta.path === '/en/404') {
+  if (meta.path === '/en/404' || cleanPath.startsWith('/en/demos/')) {
     return JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
@@ -430,9 +518,15 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   }
 
-  if (cleanPath === '/en/services') {
+  if (
+    cleanPath === '/en/services' ||
+    cleanPath === '/en/work' ||
+    cleanPath === '/en/pricing' ||
+    cleanPath === '/en/process' ||
+    cleanPath === '/en/inquiry'
+  ) {
     graph.push({
-      '@type': 'CollectionPage',
+      '@type': cleanPath === '/en/inquiry' ? 'ContactPage' : cleanPath === '/en/services' || cleanPath === '/en/work' ? 'CollectionPage' : 'WebPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       name: meta.title,

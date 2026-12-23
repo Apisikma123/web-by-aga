@@ -13,9 +13,16 @@ import PricingOverviewPage from './pages/PricingOverviewPage';
 import ServiceLandingPage from './pages/ServiceLandingPage';
 import EnAboutPage from './pages/en/EnAboutPage';
 import EnHomePage from './pages/en/EnHomePage';
+import EnInquiryPage from './pages/en/EnInquiryPage';
 import EnNotFound from './pages/en/EnNotFound';
+import EnPricingPage from './pages/en/EnPricingPage';
+import EnProcessPage from './pages/en/EnProcessPage';
 import EnServiceDetailPage from './pages/en/EnServiceDetailPage';
 import EnServicesPage from './pages/en/EnServicesPage';
+import EnWorkPage from './pages/en/EnWorkPage';
+import EnContractorDemo from './pages/en/demos/EnContractorDemo';
+import EnEquipmentRentalDemo from './pages/en/demos/EnEquipmentRentalDemo';
+import EnIndustrialCatalogDemo from './pages/en/demos/EnIndustrialCatalogDemo';
 import AlatBerat from './pages/demos/AlatBerat';
 import Bengkel from './pages/demos/Bengkel';
 import Booking from './pages/demos/Booking';
@@ -50,12 +57,19 @@ export function render(url: string): string {
             </Route>
             <Route path="en" element={<EnLayout />}>
               <Route index element={<Navigate to="/" replace />} />
+              <Route path="work" element={<EnWorkPage />} />
               <Route path="about" element={<EnAboutPage />} />
               <Route path="services" element={<EnServicesPage />} />
               <Route path="services/:slug" element={<EnServiceDetailPage />} />
+              <Route path="pricing" element={<EnPricingPage />} />
+              <Route path="process" element={<EnProcessPage />} />
+              <Route path="inquiry" element={<EnInquiryPage />} />
               <Route path="404" element={<EnNotFound />} />
               <Route path="*" element={<EnNotFound />} />
             </Route>
+            <Route path="en/demos/industrial-catalog" element={<EnIndustrialCatalogDemo />} />
+            <Route path="en/demos/equipment-rental" element={<EnEquipmentRentalDemo />} />
+            <Route path="en/demos/contractor" element={<EnContractorDemo />} />
             <Route element={<RootLayout />}>
               <Route path="id" element={<Home />} />
               <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />

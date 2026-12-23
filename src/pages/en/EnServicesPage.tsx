@@ -79,10 +79,10 @@ export default function EnServicesPage() {
                       <ArrowRight size={15} weight="bold" aria-hidden="true" />
                     </Link>
                     <Link
-                      to={`${service.path}#contact`}
+                      to={`/en/inquiry?service=${service.slug}`}
                       className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
                     >
-                      Contact Studio
+                      Request a Project Quote
                       <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </Link>
                   </div>

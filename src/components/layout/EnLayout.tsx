@@ -12,13 +12,6 @@ export function EnLayout() {
   const menu = useDisclosure();
   const { pathname } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
-  const contactHref =
-    cleanPath === '/' ||
-    cleanPath === '/en/about' ||
-    cleanPath === '/en/services' ||
-    cleanPath.startsWith('/en/services/')
-      ? `${cleanPath === '/' ? '' : cleanPath}#contact`
-      : '/#contact';
 
   useEffect(() => {
     menu.close();
@@ -35,13 +28,13 @@ export function EnLayout() {
       </a>
 
       <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/92 pt-[env(safe-area-inset-top)] text-white backdrop-blur-md">
-        <Container className="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+        <Container className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
           <Link to="/" aria-label="Web by Aga international home">
             <Logo light />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden lg:block">
-            <ul className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-white/85">
+            <ul className="flex items-center gap-1 text-xs font-semibold tracking-wide text-white/85 xl:gap-1.5">
               {enNavLinks.map((item) => {
                 const isActive =
                   item.to === '/'
@@ -52,7 +45,7 @@ export function EnLayout() {
                     <Link
                       to={item.to}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-4 transition-base ${
+                      className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 transition-base xl:px-3.5 ${
                         isActive
                           ? 'bg-white/12 text-[#e7c37e]'
                           : 'hover:bg-white/8 hover:text-[#e7c37e]'
@@ -70,10 +63,10 @@ export function EnLayout() {
             <LanguageSwitcher dark compact />
 
             <Link
-              to={contactHref}
+              to="/en/inquiry"
               className="hidden min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195] active:scale-[0.98] sm:inline-flex"
             >
-              Contact Studio
+              Request a Quote
             </Link>
 
             <button
@@ -122,11 +115,11 @@ export function EnLayout() {
 
             <div className="mt-4 flex flex-col gap-3">
               <Link
-                to={contactHref}
+                to="/en/inquiry"
                 onClick={menu.close}
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#e7c37e] px-6 text-sm font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
               >
-                Contact Studio
+                Request a Quote
               </Link>
             </div>
           </Container>
@@ -139,7 +132,7 @@ export function EnLayout() {
 
       <footer className="bg-[#06181e] pb-[env(safe-area-inset-bottom)] text-white">
         <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
+          <div className="space-y-4 lg:col-span-4">
             <Logo light />
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
               {enSite.positioning} Built directly by {enSite.founder}, serving regional and international clients remotely from Indonesia.
@@ -149,7 +142,7 @@ export function EnLayout() {
             </div>
           </div>
 
-          <nav aria-label="Services" className="lg:col-span-4">
+          <nav aria-label="Services" className="lg:col-span-3">
             <p className="text-sm font-semibold text-white">Services</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
@@ -167,14 +160,40 @@ export function EnLayout() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
-            <p className="text-sm font-semibold text-white">Studio &amp; Channels</p>
+          <nav aria-label="Trust and Conversion" className="lg:col-span-2">
+            <p className="text-sm font-semibold text-white">Studio</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link to="/en/about" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  About Web by Aga
+                <Link to="/en/work" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  Portfolio &amp; Demos
                 </Link>
               </li>
+              <li>
+                <Link to="/en/pricing" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  Scope &amp; Pricing
+                </Link>
+              </li>
+              <li>
+                <Link to="/en/process" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  Process &amp; Warranty
+                </Link>
+              </li>
+              <li>
+                <Link to="/en/about" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  About Studio
+                </Link>
+              </li>
+              <li>
+                <Link to="/en/inquiry" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  Request a Quote
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-3">
+            <p className="text-sm font-semibold text-white">Verified Channels</p>
+            <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a
                   href={enSite.instagramUrl}
@@ -209,7 +228,7 @@ export function EnLayout() {
             <p>
               &copy; {new Date().getFullYear()} {enSite.brand}. Independent studio by {enSite.founder}.
             </p>
-            <p>Verified client deliveries are labeled separately from concept demonstrations.</p>
+            <p>Commercial client deliveries, institutional projects, and concept demos are labeled separately.</p>
           </Container>
         </div>
       </footer>

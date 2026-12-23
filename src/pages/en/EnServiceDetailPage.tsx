@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CheckCircle, Plus } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, CheckCircle, Plus, Prohibit } from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -40,17 +40,17 @@ export default function EnServiceDetailPage() {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                to={`${service.path}#contact`}
+                to={`/en/inquiry?service=${service.slug}`}
                 className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}
               >
-                Contact Studio
+                Request a Project Quote
                 <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </Link>
               <Link
-                to="/en/services"
+                to="/en/pricing"
                 className={btn('outlineLight', 'min-h-12 px-6 text-sm font-semibold')}
               >
-                All Services
+                Pricing Overview
               </Link>
             </div>
           </div>
@@ -76,11 +76,11 @@ export default function EnServiceDetailPage() {
         </Container>
       </section>
 
-      {/* IDEAL SECTORS */}
+      {/* IDEAL SECTORS & PROBLEMS ADDRESSED */}
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container>
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Industries &amp; Use Cases
+            Suitable Business Types &amp; Core Problems Addressed
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {service.idealSectors.map((sector) => (
@@ -95,47 +95,103 @@ export default function EnServiceDetailPage() {
               </article>
             ))}
           </div>
+
+          <div className="mt-8 rounded-2xl border border-line bg-mist p-6">
+            <h3 className="font-display text-lg font-bold text-ink">Operational Problems Addressed</h3>
+            <ul className="mt-4 grid gap-3 md:grid-cols-3">
+              {service.problemsAddressed.map((prob) => (
+                <li key={prob} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
+                  <CheckCircle size={17} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <span>{prob}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
-      {/* ARCHITECTURE & TECHNICAL BASELINE */}
+      {/* DELIVERABLES VS SCOPE BOUNDARIES (EXCLUSIONS) */}
       <section className="border-b border-line bg-mist py-14 sm:py-18">
+        <Container className="grid gap-8 lg:grid-cols-12">
+          <div className="rounded-2xl border border-forest/15 bg-white p-6 lg:col-span-6">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Included Deliverables
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {service.deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+                  <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-white p-6 lg:col-span-6">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Scope Boundaries &amp; Exclusions
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {service.exclusions.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted">
+                  <Prohibit size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {/* DELIVERY PROCESS, CLIENT INPUTS & OPTIONAL ADD-ONS */}
+      <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Architectural Focus
+              Estimated Delivery Process
             </h2>
             <div className="mt-6 space-y-4">
-              {service.architectureHighlights.map((item) => (
-                <article key={item.heading} className="rounded-2xl border border-line bg-white p-5">
-                  <h3 className="font-display text-lg font-bold text-ink">{item.heading}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+              {service.deliveryProcess.map((step) => (
+                <article key={step.phase} className="rounded-2xl border border-line bg-white p-5">
+                  <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-accent">
+                    {step.phase}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink">{step.detail}</p>
                 </article>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Technical Baseline
-            </h2>
-            <ul className="mt-6 space-y-3 rounded-2xl border border-forest/15 bg-white p-6">
-              {service.technicalBaseline.map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
-                  <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs leading-relaxed text-ink-muted">
-              Full deliverable schedules, exclusions, and international package tiers will be published following review in our next release.
-            </p>
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-2xl border border-line bg-mist p-6">
+              <h2 className="font-display text-xl font-bold text-ink">Information Needed From You</h2>
+              <ul className="mt-4 space-y-2.5">
+                {service.clientInputsNeeded.map((input) => (
+                  <li key={input} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
+                    <CheckCircle size={16} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                    <span>{input}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-white p-6">
+              <h2 className="font-display text-xl font-bold text-ink">Optional Add-Ons</h2>
+              <ul className="mt-4 space-y-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                {service.optionalAddOns.map((addon) => (
+                  <li key={addon} className="flex items-start gap-2">
+                    <Plus size={14} weight="bold" className="mt-1 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{addon}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Container>
       </section>
 
       {/* PRACTICAL FAQS & RELATED SERVICES */}
-      <section className="bg-paper py-14 sm:py-18">
+      <section className="bg-mist py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -157,7 +213,7 @@ export default function EnServiceDetailPage() {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-line bg-mist p-6">
+            <div className="rounded-2xl border border-line bg-white p-6">
               <h2 className="font-display text-lg font-bold text-ink">Related Services</h2>
               <ul className="mt-4 divide-y divide-line">
                 {relatedServices.map((rel) => (
@@ -178,8 +234,9 @@ export default function EnServiceDetailPage() {
       </section>
 
       <EnContactBand
-        heading={`Discuss ${service.title} for your business.`}
-        summary="Share an overview of your operations and requirements via Instagram DM or optional WhatsApp to explore technical fit."
+        heading={`Request a quote for ${service.title}.`}
+        summary="Prepare a structured project brief with your scope and timeline, or reach out via Instagram DM or optional WhatsApp."
+        serviceSlug={service.slug}
         waMessage={enWaMessages.service(service.title)}
       />
     </div>

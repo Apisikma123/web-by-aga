@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle, Globe, ShieldCheck } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, CheckCircle, Globe, ShieldCheck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -29,7 +29,7 @@ export default function EnAboutPage() {
             Independent web development built for industrial and service businesses.
           </h1>
           <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Web by Aga is led by {enSite.founder}, based in Indonesia and working remotely with businesses that need dependable corporate websites, technical catalogs, rental portals, and custom web applications.
+            Web by Aga is an independent solo studio operated by {enSite.founder}, based in Indonesia and working remotely with businesses that need dependable corporate websites, technical catalogs, rental portals, and custom web applications.
           </p>
         </Container>
       </section>
@@ -38,10 +38,10 @@ export default function EnAboutPage() {
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              How the studio operates
+              Why work with an independent studio
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-              Many operational businesses struggle with slow, abandoned agency websites or bloated templates that fail to explain what the company actually builds, supplies, or services. Web by Aga focuses on clear information architecture, fast mobile performance, and transparent engineering delivery.
+              Many operational businesses struggle with slow, abandoned agency websites or bloated templates that fail to explain what the company actually builds, supplies, or services. Web by Aga focuses on clear information architecture, fast mobile performance, and transparent engineering delivery directly with the developer.
             </p>
             <ul className="mt-6 space-y-3.5">
               {standards.map((point) => (
@@ -51,6 +51,15 @@ export default function EnAboutPage() {
                 </li>
               ))}
             </ul>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/en/process" className={btn('forest', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
+                Workflow &amp; Handover Terms
+                <ArrowRight size={15} weight="bold" aria-hidden="true" />
+              </Link>
+              <Link to="/en/work" className={btn('outline', 'min-h-11 px-6 text-xs font-semibold sm:text-sm')}>
+                View Case Studies
+              </Link>
+            </div>
           </div>
 
           <aside className="lg:col-span-5">
@@ -66,7 +75,7 @@ export default function EnAboutPage() {
               <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-xs">
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-ink-muted">Operating Base</dt>
-                  <dd className="text-right font-semibold text-ink">Indonesia (Remote Global)</dd>
+                  <dd className="text-right font-semibold text-ink">Indonesia (Remote Solo Studio)</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-ink-muted">Core Focus</dt>
@@ -74,7 +83,7 @@ export default function EnAboutPage() {
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-ink-muted">Official Languages</dt>
-                  <dd className="text-right font-semibold text-ink">Indonesian &amp; English</dd>
+                  <dd className="text-right font-semibold text-ink">English &amp; Indonesian</dd>
                 </div>
               </dl>
               <div className="mt-6 flex flex-col gap-2.5">
@@ -110,14 +119,14 @@ export default function EnAboutPage() {
                 Verified Live Projects
               </h2>
               <p className="mt-2 text-sm text-ink-muted">
-                Active public domains delivered by {enSite.founder}. Detailed international case studies will be published in our next milestone.
+                Active public domains delivered by {enSite.founder}, separated from internal concept demonstrations.
               </p>
             </div>
             <Link
-              to="/en/services"
+              to="/en/work"
               className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
             >
-              Explore Services
+              Read Full Case Studies
               <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
             </Link>
           </div>
@@ -135,7 +144,7 @@ export default function EnAboutPage() {
                   </div>
                   <h3 className="font-display mt-2 text-xl font-bold text-ink">{proj.title}</h3>
                   <p className="mt-1 text-xs font-semibold text-forest">{proj.sector}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{proj.summary}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{proj.purpose}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {proj.stack.map((tech) => (
                       <li
@@ -167,7 +176,7 @@ export default function EnAboutPage() {
 
       <EnContactBand
         heading="Want to see if Web by Aga fits your project?"
-        summary="Share your business type, current website URL (if any), and primary operational goal. We respond honestly on whether a lightweight static build or custom application makes more sense."
+        summary="Prepare a structured project brief or share your existing site URL so we can advise honestly on technical scope."
       />
     </div>
   );

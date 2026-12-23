@@ -18,9 +18,19 @@ import PricingOverviewPage from './pages/PricingOverviewPage';
 import ServiceLandingPage from './pages/ServiceLandingPage';
 import EnAboutPage from './pages/en/EnAboutPage';
 import EnHomePage from './pages/en/EnHomePage';
+import EnInquiryPage from './pages/en/EnInquiryPage';
 import EnNotFound from './pages/en/EnNotFound';
+import EnPricingPage from './pages/en/EnPricingPage';
+import EnProcessPage from './pages/en/EnProcessPage';
 import EnServiceDetailPage from './pages/en/EnServiceDetailPage';
 import EnServicesPage from './pages/en/EnServicesPage';
+import EnWorkPage from './pages/en/EnWorkPage';
+
+const enDemos = {
+  'industrial-catalog': lazy(() => import('./pages/en/demos/EnIndustrialCatalogDemo')),
+  'equipment-rental': lazy(() => import('./pages/en/demos/EnEquipmentRentalDemo')),
+  contractor: lazy(() => import('./pages/en/demos/EnContractorDemo')),
+};
 
 const demos = {
   servis: lazy(() => import('./pages/demos/Servis')),
@@ -143,12 +153,19 @@ export function AppRoutes() {
           </Route>
           <Route path="en" element={<EnLayout />}>
             <Route index element={<Navigate to="/" replace />} />
+            <Route path="work" element={<EnWorkPage />} />
             <Route path="about" element={<EnAboutPage />} />
             <Route path="services" element={<EnServicesPage />} />
             <Route path="services/:slug" element={<EnServiceDetailPage />} />
+            <Route path="pricing" element={<EnPricingPage />} />
+            <Route path="process" element={<EnProcessPage />} />
+            <Route path="inquiry" element={<EnInquiryPage />} />
             <Route path="404" element={<EnNotFound />} />
             <Route path="*" element={<EnNotFound />} />
           </Route>
+          {Object.entries(enDemos).map(([slug, EnDemo]) => (
+            <Route key={`en-${slug}`} path={`en/demos/${slug}`} element={<EnDemo />} />
+          ))}
           <Route element={<RootLayout />}>
             <Route path="id" element={<Home />} />
             <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />
