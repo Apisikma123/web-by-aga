@@ -1,139 +1,76 @@
-# GLOBAL PRICING DECISION — WEB BY AGA (PHASE 3)
+# GLOBAL PRICING DECISION — WEB BY AGA
 
-**Status:** `PROPOSAL — NOT APPROVED PUBLIC PRICES`  
-**Rule:** Do NOT publish any USD figure from this document on `/en/pricing` or any public route until:
-1. `CROSS_BORDER_CURRENCY_TAX_REVIEW.md` has been reviewed by a qualified Indonesian legal & tax professional, and
-2. Studio owner & authorized adult contracting signatory explicitly approve final USD figures.
-
----
-
-## 1. Cost & Commercial Basis (Superseding Phase 2 Working Draft)
-
-`PHASE2_PRICING_RESEARCH.md` evaluated baseline figures (`$450 / $850 / $1,100 / $1,100 / $2,400+`) at ~$35–$44/hr. Under Phase 3 international standards—incorporating full written scoping, formal MSA/SOW administration, cross-border FX/transfer fees (~3–6%), structured acceptance QA, handover checklists, tax compliance buffer, and 14-day scope-defect warranty—the working international proposal evaluates a higher blended commercial rate (**~$50–$65 USD/hr effective**) plus explicit scope caps and contingency.
-
-**Commercial Rules:**
-- **Never convert Indonesian UMKM IDR rates at FX spot rates:** Domestic IDR packages serve local micro/small businesses with stripped-down scope; international packages bundle full English B2B UX structuring, cross-border administrative overhead, formal SOW governance, and international support windows.
-- **Starting Prices Apply Only to Explicitly Bounded Scope:** Once client inputs exceed the stated cap, written Change Request pricing applies.
-- **Custom Applications:** Strictly quoted per written Functional Specification & SOW (zero fixed-price commitments prior to technical discovery).
-- **Payment Structure:** `50%` kickoff deposit upon signed MSA + SOW; `50%` final payment upon staging acceptance prior to production launch & source handover (Custom Web Applications may split into `40% / 30% / 30%` milestones in the SOW).
-- **Hosting & Domain:** Client registers and owns their domain (`~$12–$20/yr`) and hosting accounts directly (Cloudflare Pages static free tier `$0/mo` within provider limits, or client-paid VPS/managed DB for Custom Web Apps). Third-party accounts are never bundled silently into fixed build fees.
+**Status:** `PROPOSED — NOT APPROVED PUBLIC PRICES`  
+**Brand Positioning:** Independent professional web engineering studio with competitive international entry pricing — focused on structured B2B websites, industrial catalogs, equipment rental platforms, and custom operational software (`never competing as a low-cost template mill`).  
+**Compliance & Release Hold:** Keep ALL proposed USD amounts **unpublished** on `/en/pricing` and public pages until:
+1. Studio owner approves final USD figures, and
+2. Cross-border currency display (`Bank Indonesia PBI No. 17/3/PBI/2015` & `SE BI No. 17/11/DKSP`) and Indonesian tax compliance (`Non-PKP` vs `PMK 32/PMK.010/2019` `0%` PPN export, `PPh`, `KMK` FX conversion ledger) are reviewed with qualified legal/tax advisors.  
+**Indonesian Scope Lock:** Domestic Indonesian IDR packages (`Rp200.000 – Rp1.940.000+`), DP rules, calculator, and `/id` routes remain **100% unchanged**.
 
 ---
 
-## 2. Service-by-Service Breakdown & Margin Audit
+## 1. Proposed International Launch Rate Card (Draft)
 
-### Track 1 — Business Launch Website (`Proposed: from $650 USD`)
-- **Status:** Proposed fixed-scope starting price (unapproved).
-- **Included Scope & Deliverables:** Single-page or 3-section responsive B2B corporate site (Hero/Positioning, Core Services, Coverage/About, Contact Routing), static Vite/React/HTML build, technical SEO baseline (`title`, `meta description`, Open Graph, canonical, `robots.txt`, `sitemap.xml`), favicon, Cloudflare Pages static deployment, full Git/ZIP source handover.
-- **Maximum Caps:** Max `1` route (or up to `4` core sections), max `6` service items, max `1` language (English).
-- **Estimated Hours (Total ~11 hrs):**
-  - Discovery, scoping & wireframe: `1.5 hrs`
-  - UI design & responsive layout: `2.5 hrs`
-  - Frontend engineering & SEO setup: `4.5 hrs`
-  - Cross-browser/mobile testing & QA: `1.5 hrs`
-  - Deployment, handover docs & post-launch buffer: `1.0 hr`
-- **Revision Rounds:** `2` consolidated minor staging rounds (text/image swaps within approved layout).
-- **Client-Supplied Materials:** Company bio, exact service list, verified business contact details, authentic photos/logo (supplied prior to engineering kickoff).
-- **Third-Party Fees & Licensing:** Open-source libraries (MIT/ISC/OFL); client pays own domain (`~$12–$20/yr`) and static host (`$0/mo` Cloudflare Pages free tier). Any paid stock fonts/photos billed directly to client.
-- **Exclusions:** Multi-page architecture, searchable catalogs, database/auth, custom copywriting from scratch, ongoing content edits, SEO ranking promises.
-- **Margin & Contingency Math:** At `$650` gross: deduct ~5% FX/transfer fee (`~$32.50`) + `~15%` time/revision contingency reserve (`~$97.50` -> ~`1.7 hrs` buffer) = net commercial realization `~$520` (~`$47.27/hr` across 11 hrs; `~80%` gross contribution before Indonesian income tax & overhead).
+| Service Track | Proposed Launch Fee | Engagement Model | Estimated Hours | Effective Gross Rate |
+|---|---|---|---|---|
+| **1. Business Launch Website** | **`$450`** | Fixed-Scope Starting Price | `~10 hrs` | **`$45.00/hr`** (`~$42.30–$42.75/hr` net after ~5–6% FX/transfer fee) |
+| **2. Business Growth Website** | **`$990`** | Fixed-Scope Starting Price | `~20 hrs` | **`$49.50/hr`** (`~$46.50–$47.00/hr` net) |
+| **3. Industrial Catalog & RFQ** | **`$1,450`** | Fixed-Scope Starting Price | `~28 hrs` | **`$51.79/hr`** (`~$48.70–$49.20/hr` net) |
+| **4. Equipment Rental Website** | **`$1,350`** | Fixed-Scope Starting Price | `~26 hrs` | **`$51.92/hr`** (`~$48.80–$49.30/hr` net) |
+| **5. Custom Business Web Application** | **`From $3,500`** | Written Functional Spec & SOW | `~65–75+ hrs` (baseline) | **`$46.67–$53.85/hr`** (`~$44–$50/hr` net; complex builds quoted higher) |
 
 ---
 
-### Track 2 — Business Growth Website (`Proposed: from $1,450 USD`)
-- **Status:** Proposed fixed-scope starting price (unapproved).
-- **Included Scope & Deliverables:** Multi-page corporate website (Home, About, Services Overview, up to 2–3 core service landing sections/pages, Project Showcase gallery, Structured Inquiry routing), Schema.org JSON-LD (`Organization` / `LocalBusiness`), WebP media optimization, custom SVG UI icons, Open Graph/social cards, prerendering/SSG setup, full source handover, 14-day scope-defect warranty.
-- **Maximum Caps:** Max `5` public routes, max `15` portfolio/project entries, max `10` FAQ entries, max `1` language (English).
-- **Estimated Hours (Total ~24 hrs):**
-  - Discovery, IA & content structuring: `3.0 hrs`
-  - UI/visual design system adaptation: `5.5 hrs`
-  - Multi-route frontend engineering & Schema/SEO: `10.5 hrs`
-  - Desktop/tablet/mobile/a11y QA & Lighthouse pass: `3.0 hrs`
-  - Staging review cycles & handover checklist: `2.0 hrs`
-- **Revision Rounds:** `3` consolidated minor staging rounds.
-- **Client-Supplied Materials:** Verified company profile, high-res project photos, factual project notes (client confirms publication rights), domain registrar access at launch.
-- **Third-Party Fees & Licensing:** Open-source MIT/ISC/OFL stack; client owns domain & Cloudflare Pages account. Email inquiry form SaaS (if client selects Formspree/Resend) billed to client's own API key/plan.
-- **Exclusions:** User login, database CRUD, real-time booking locks, e-commerce checkout, translation, custom 3D WebGL assets, brand identity/logo design from scratch.
-- **Margin & Contingency Math:** At `$1,450` gross: deduct ~5% FX/transfer fee (`~$72.50`) + `~15%` scope/QA contingency (`~$217.50`) = net commercial realization `~$1,160` (~`$48.33/hr` across 24 hrs).
+## 2. Exact Deliverables, Maximum Scope, Effort & Exclusions per Package
+
+### 1) Business Launch Website (`$450` Proposed)
+- **Exact Deliverables & Max Scope:** `1` focused responsive landing page (max `4` core sections: Hero Positioning, Core Services `<= 6` items, Service Coverage/About, Direct Contact CTA / Brief Routing); fast static Vite/React/HTML build; technical SEO baseline (`title`, `meta description`, canonical, Open Graph, `robots.txt`, `sitemap.xml`, favicon); deployment to Client's Cloudflare Pages static host; source ZIP/repo handover. Language: `1` language (English).
+- **Working Hours Breakdown (`10 hrs`):** Discovery & scoping `1h`, Responsive UI layout `2h`, Engineering & SEO tags `4.5h`, Cross-device QA `1.5h`, Deploy & handover `1h`.
+- **Revisions & Exclusions:** Includes **`2` consolidated minor revision rounds** during staging review (text edits, photo swaps, spacing refinements). Excludes multi-page architecture, catalog search/filters, databases/login, copywriting from scratch, ongoing content edits, or ranking guarantees.
+
+### 2) Business Growth Website (`$990` Proposed)
+- **Exact Deliverables & Max Scope:** Up to **`5` static routes** (e.g., Home, About, Services Overview + sub-sections/pages, Project Showcase up to **`12` projects**, Structured Inquiry Page); responsive UI adapted to Client branding; Schema.org JSON-LD (`Organization` / `LocalBusiness`), WebP image optimization, SSG prerendering, favicon/Open Graph share cards, full source handover + `14`-day scope-defect warranty. Language: `1` language (English).
+- **Working Hours Breakdown (`20 hrs`):** Discovery & IA `2.5h`, Visual design & layout system `4.5h`, Multi-route React build & Schema/SEO `8.5h`, Desktop/tablet/mobile & a11y QA `2.5h`, Staging revisions & handover `2h`.
+- **Revisions & Exclusions:** Includes **`3` consolidated minor revision rounds**. Excludes searchable SKU databases, calendar slot locks, user logins, e-commerce checkout, custom brand logo design from scratch, or multi-language translation.
+
+### 3) Industrial Catalog & RFQ (`$1,450` Proposed)
+- **Exact Deliverables & Max Scope:** Corporate foundation (`<= 5` routes) + searchable static/JSON catalog seeded up to **`25` initial SKUs** across max **`5` categories** (`<= 5` technical spec attributes per SKU imported from structured Client CSV/spreadsheet); instant keyword/SKU search + category filter tabs + product spec view + multi-item RFQ Inquiry Brief builder (no checkout cart); WebP asset optimization, technical SEO baseline, source handover + `14`-day scope-defect warranty.
+- **Working Hours Breakdown (`28 hrs`):** Taxonomy & CSV data normalization `4h`, Catalog & spec UI components `6h`, Search/filter logic + RFQ list state `12h`, Edge-case filter & mobile QA `3.5h`, Data schema guide & handover `2.5h`.
+- **Revisions & Exclusions:** Includes **`3` consolidated minor revision rounds** (no structural taxonomy overhaul after layout approval). Excludes live ERP/inventory API sync, self-service CMS admin portal login (`requires Custom Business Web Application`), online card checkout, or manual extraction of unorganized multi-hundred-page PDFs.
+
+### 4) Equipment Rental Website (`$1,350` Proposed)
+- **Exact Deliverables & Max Scope:** Corporate foundation (`<= 5` routes) + filterable fleet directory seeded up to **`20` equipment units** across max **`4` machinery categories** from Client spreadsheet; unit capacity/tonnage spec sheets, minimum shift/operator/mobilization terms block, and structured Availability Inquiry Brief generator; mobile-first field performance + source handover + `14`-day scope-defect warranty.
+- **Working Hours Breakdown (`26 hrs`):** Fleet taxonomy & rental terms structuring `3.5h`, Unit cards & spec layout `5.5h`, Category/capacity filter & availability brief logic `11.5h`, Mobile/browser QA `3.5h`, Deploy & handover `2h`.
+- **Revisions & Exclusions:** Includes **`3` consolidated minor revision rounds**. Excludes database-locked booking calendars (double-booking prevention requires `Custom Business Web Application`), GPS telematics integration, online deposit collection, or custom photography.
+
+### 5) Custom Business Web Application (`From $3,500` Proposed)
+- **Exact Deliverables & Max Scope:** Quoted strictly from a **written Functional Specification & SOW**. `$3,500` entry baseline covers `1` focused core workflow (e.g., collision-safe booking/dispatch OR B2B portal/inventory CRUD + CSV export), backend API, relational SQL database (`<= 4` core entities), role-based auth (`<= 2` roles: Admin + Staff/Customer), staging + deployment runbook, source handover, and `14`-day defect warranty strictly within the signed spec.
+- **Working Hours Breakdown (`~65–75 hrs` baseline):** Architecture, ERD & SOW spec `7h`, UI/dashboard flows `10h`, Backend API, DB & auth `30h`, Frontend integration `13h`, UAT & security baseline checks `7h`, Deploy & handover walkthrough `3h`. Multi-role enterprise portals, payment gateways, or ERP bridges quote higher.
+- **Revisions & Exclusions:** Includes **`2` wireframe/flow sign-offs + `2` pre-launch UAT defect passes** within agreed Functional Spec. Excludes unscheduled scope additions mid-build, recurring cloud/VPS/DB bills, external SaaS API plans, `24/7` on-call SLA, or formal compliance certifications.
 
 ---
 
-### Track 3 — Industrial Catalog & RFQ (`Proposed: from $1,950 USD`)
-- **Status:** Proposed fixed-scope starting price (unapproved).
-- **Included Scope & Deliverables:** Multi-page B2B industrial storefront featuring typed JSON/static product catalog, category filters, keyword/SKU search, technical spec tables (material grades, dimensions, MOQ/lead-time notes), multi-item RFQ inquiry brief builder (no fake checkout), WebP spec media pipeline, technical SEO & Schema metadata, full source handover.
-- **Maximum Caps:** Max `30` SKUs seeded initially from client CSV/spreadsheet, max `6` product categories, max `5` spec attributes per SKU, max `6` supporting corporate routes.
-- **Estimated Hours (Total ~32 hrs):**
-  - Catalog taxonomy & CSV data normalization: `4.5 hrs`
-  - Design system, catalog table/card UI & spec layouts: `7.0 hrs`
-  - Search/filter state, RFQ list builder & static routes: `14.0 hrs`
-  - Multi-device QA, filter edge-case testing & build verification: `4.0 hrs`
-  - Data schema docs & source handover: `2.5 hrs`
-- **Revision Rounds:** `3` consolidated minor staging rounds (excluding full taxonomy restructuring after approval).
-- **Client-Supplied Materials:** Clean CSV/Excel SKU sheet (SKU code, name, category, specs, MOQ), product photos, company RFQ recipient rules.
-- **Third-Party Fees & Licensing:** Static architecture keeps recurring hosting at `$0/mo` within provider free limits; client owns domain & any paid email relay plan.
-- **Exclusions:** Live ERP/SAP inventory sync, automated online card checkout, self-service CMS admin login (requires Track 5 Custom App), manual extraction of unorganized 500-page PDFs (available as separate Data Prep add-on).
-- **Margin & Contingency Math:** At `$1,950` gross: deduct ~5% FX/transfer fee (`~$97.50`) + `~15%` data-cleanup & QA contingency (`~$292.50`) = net commercial realization `~$1,560` (~`$48.75/hr` across 32 hrs).
+## 3. Separated Third-Party, Hosting, Domain & Licensing Costs
+Client pays all external infrastructure and commercial licenses directly under Client's own legal billing account (zero silent bundling or domain hostage risk):
+- **Domain Registration:** Client-owned registrar (`~$12–$20/yr` typical `.com` renewal).
+- **Static Hosting (`Packages 1–4`):** Cloudflare Pages / Vercel static tier (`$0/mo` within provider free-tier limits; Client upgrades directly if traffic exceeds free plan).
+- **Application Hosting & DB (`Package 5`):** Managed VPS / PostgreSQL / MySQL + transactional email (`e.g. $15–$80+/mo` paid directly by Client).
+- **Open Source & Fonts (`React, Tailwind, Phosphor/Lucide Icons, GSAP Standard No-Charge, SIL OFL Fonts`):** Permitted for custom client websites without recurring software royalties (`client must separately purchase any optional paid commercial stock photos or typefaces requested`).
 
 ---
 
-### Track 4 — Equipment Rental Website (`Proposed: from $1,750 USD`)
-- **Status:** Proposed fixed-scope starting price (unapproved).
-- **Included Scope & Deliverables:** B2B fleet & machinery hire site with category/tonnage/capacity filtering, unit spec sheets (capacity, dimensions, shift minimums, operator/fuel inclusion flags, mobilization notes), structured fleet availability inquiry brief builder (unit + duration + site location), mobile field optimization, full source handover.
-- **Maximum Caps:** Max `25` equipment/fleet units seeded initially, max `5` equipment categories, max `6` supporting routes.
-- **Estimated Hours (Total ~29 hrs):**
-  - Fleet taxonomy & rental-term structuring: `3.5 hrs`
-  - Fleet card/spec sheet UI & mobile ergonomics: `6.5 hrs`
-  - Filter logic, availability brief builder & routing: `13.0 hrs`
-  - Cross-viewport QA & form validation testing: `3.5 hrs`
-  - Deployment & handover docs: `2.5 hrs`
-- **Revision Rounds:** `3` consolidated minor staging rounds.
-- **Client-Supplied Materials:** Fleet spreadsheet (model, capacity, shift/daily minimum policy, coverage radius), authentic yard/equipment photos, safety/operator policy text.
-- **Third-Party Fees & Licensing:** Client owns domain and static hosting/email relay accounts.
-- **Exclusions:** Real-time database calendar locking (double-booking prevention), GPS telematics integration, online security-deposit card processing (requires Track 5 Custom App).
-- **Margin & Contingency Math:** At `$1,750` gross: deduct ~5% FX/transfer fee (`~$87.50`) + `~15%` QA/data contingency (`~$262.50`) = net commercial realization `~$1,400` (~`$48.28/hr` across 29 hrs).
+## 4. Additional Work Quotation Rules
+1. **No Verbal Scope Creep:** Any request exceeding route/SKU/unit/revision caps requires a written Change Request specifying fee and timeline adjustment before implementation.
+2. **Modular Add-On Baseline (Draft Guides):**
+   - Extra static content route/page: `+$150–$220 / page`
+   - Extra Catalog SKU / Rental Fleet batch (per `25` items from clean CSV): `+$120–$150`
+   - Bilingual UI setup (client-supplied reviewed copy): `+$250–$350`
+   - Extra consolidated minor revision round (max `5` items): `+$60`
+   - Transactional email inquiry wiring (`Client-owned Resend / Formspree key`): `+$120`
+   - Optional Light Monthly Care (`<= 2` light updates/mo, zero mandatory lock-in): `+$85–$100/mo`
+3. **Payment Terms:** `50%` Kickoff Deposit (cleared funds before work starts) + `50%` Final Balance upon staging acceptance prior to production DNS cutover and repository handover (`Custom Apps` may split `40% / 30% / 30%` per SOW).
 
 ---
 
-### Track 5 — Custom Business Web Application (`Proposed: from $4,500 USD`)
-- **Status:** Proposed floor only — strictly quoted per written Functional Specification & SOW (unapproved).
-- **Included Scope & Deliverables:** Custom backend API, relational SQL database schema (PostgreSQL/MySQL), role-based authentication & admin panel, up to `1` core operational workflow (e.g., collision-safe booking/dispatch calendar OR B2B portal/inventory CRUD + CSV/PDF export), automated validation/tests, staging environment setup, technical architecture README & repo handover.
-- **Maximum Caps:** Bounded strictly per individual SOW (typical baseline covers `1` admin role + `1` staff/client role, up to `4` core database tables/entities, up to `55–75` engineering hrs). Multi-tenant SaaS, mobile native apps, ERP sync, or payment gateway orchestration quote higher.
-- **Estimated Hours (Baseline ~70–85 hrs):**
-  - Architecture spec, ERD & SOW breakdown: `8.0 hrs`
-  - UI/dashboard design & state flows: `12.0 hrs`
-  - Backend API, auth, DB migrations & core business logic: `34.0 hrs`
-  - Admin frontend integration & error handling: `14.0 hrs`
-  - End-to-end testing, security hardening check & staging QA: `10.0 hrs`
-  - Production deployment, runbook & handover training: `4.0 hrs`
-- **Revision Rounds:** `2` milestone design sign-offs + `2` pre-launch UAT defect/polish passes within agreed functional spec.
-- **Client-Supplied Materials:** Written workflow rules, user role definitions, sample exports/forms, client-owned VPS/managed DB/cloud accounts & transactional email API keys (e.g., Resend/Postmark).
-- **Third-Party Fees & Licensing:** Client pays all recurring cloud/DB/server costs (`$15–$80+/mo` depending on host), transactional email fees, and any commercial APIs directly.
-- **Exclusions:** Unscoped modules requested mid-build, 24/7 on-call SRE/DevOps, third-party payment merchant underwriting, penetration testing audit certifications.
-- **Margin & Contingency Math:** At `$4,500` baseline: deduct ~5% FX/transfer fee (`~$225`) + `~18%` complex-logic/UAT contingency (`~$810`) = net target `~$3,465` across ~70–80 hrs (~`$43–$49/hr` blended).
-
----
-
-## 3. Proposed Add-On Schedule (Draft — Unapproved)
-
-| Proposed Add-On | Proposed USD | Unit / Cap | Notes |
-|---|---|---|---|
-| **Extra Content Page / Division Section** | `+$220` | Per route/section | Uses existing approved design system. |
-| **Additional Catalog SKUs / Fleet Units** | `+$150` | Per batch of 25 items | Requires structured CSV from client. |
-| **Second Language UI Setup (e.g. EN + ID)** | `+$350` | Per language mirror | Client supplies reviewed translated copy. |
-| **Extra Consolidated Revision Round** | `+$90` | Per round (max 5 items) | Layout/copy tweaks only, no new features. |
-| **Interactive Email Delivery Setup** | `+$180` | Client-owned Resend/Formspree key | Serverless route + spam protection + QA. |
-| **Monthly Care & Light Content Updates** | `+$120/mo` | Up to 2 light updates/mo, uptime check | Strictly optional via separate Support SLA. |
-
----
-
-## 4. Comparison & Approval Summary
-
-| Track | Phase 2 Draft | Phase 3 Proposed Floor | Included Hours | Max Item/Route Cap | Approval Status |
-|---|---|---|---|---|---|
-| Business Launch Website | `$450` | **`$650`** | `11 hrs` | `1` route / `6` services | Pending Owner + Legal/Tax Review |
-| Business Growth Website | `$850` | **`$1,450`** | `24 hrs` | `5` routes / `15` projects | Pending Owner + Legal/Tax Review |
-| Industrial Catalog & RFQ | `$1,100` | **`$1,950`** | `32 hrs` | `30` SKUs / `6` routes | Pending Owner + Legal/Tax Review |
-| Equipment Rental Website | `$1,100` | **`$1,750`** | `29 hrs` | `25` units / `6` routes | Pending Owner + Legal/Tax Review |
-| Custom Business Web App | `$2,400+` | **`From $4,500`** | `70–85+ hrs` | Per written Functional SOW | Pending Owner + Legal/Tax Review |
-
-**Action Gate:** Do NOT push these USD numbers to `src/data/en/pricing.ts` or `/en/pricing` until `CROSS_BORDER_CURRENCY_TAX_REVIEW.md` checklist items are signed off.
+## 5. Commercial Sustainability Verification
+- **Gross Blended Rate (`$45.00 – $53.85/hr`):** After accounting for cross-border bank/Payoneer transfer & FX conversion overhead (`~5%–6%`) and unbilled discovery/admin overhead (`~15%`), realized net studio rate stays **`~$38–$44/hr`**, which is sustainably profitable for a remote solo Indonesian full-stack specialist studio, covers KMK currency variance and 14-day warranty buffer cleanly, and positions Web by Aga credibly above bargain marketplaces without pretending to be a $10,000+ Western enterprise agency.
