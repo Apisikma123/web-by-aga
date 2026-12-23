@@ -59,7 +59,9 @@ export const waMessages = {
 export function buildWhatsAppUrl(message: string): string | null {
   const digits = resolveWhatsAppDigits();
   if (!digits) return null;
-  const safeMessage = String(message || '').slice(0, 2000);
+  const raw = String(message || '').trim();
+  const safeMessage =
+    raw.length > 1950 ? `${raw.slice(0, 1900)}\n\n[Truncated for URL limit — use Copy Project Brief for full text]` : raw;
   return `https://wa.me/${digits}?text=${encodeURIComponent(safeMessage)}`;
 }
 

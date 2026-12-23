@@ -277,6 +277,7 @@ export function Hero({
   return (
     <section
       ref={sectionRef}
+      data-hero-root
       className={`relative bg-[#041217] ${
         reducedMotion ? 'min-h-[100svh]' : 'h-[145svh] sm:h-[138vh]'
       }`}

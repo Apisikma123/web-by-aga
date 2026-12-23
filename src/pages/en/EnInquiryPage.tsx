@@ -5,7 +5,6 @@ import {
   Check,
   CheckCircle,
   Copy,
-  DownloadSimple,
   Info,
   InstagramLogo,
   WarningCircle,
@@ -16,7 +15,7 @@ import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { btn } from '../../components/ui/button';
-import { hasWhatsAppConfigured } from '../../config/site';
+import { buildWhatsAppUrl, hasWhatsAppConfigured } from '../../config/site';
 import { enSite } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 import { trackEvent } from '../../lib/analytics';
@@ -35,14 +34,6 @@ interface InquiryValues {
 
 type FieldKey = keyof InquiryValues;
 type FieldErrors = Partial<Record<FieldKey, string>>;
-
-interface ApiInquiryResult {
-  readonly ok?: boolean;
-  readonly delivered?: boolean;
-  readonly configured?: boolean;
-  readonly error?: string;
-  readonly message?: string;
-}
 
 const serviceOptions = [
   { value: 'business-websites', label: 'Business Websites ($350 Launch / $750 Growth)' },
@@ -112,9 +103,7 @@ export default function EnInquiryPage() {
   });
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [submittedBrief, setSubmittedBrief] = useState<string | null>(null);
-  const [deliveryState, setDeliveryState] = useState<'idle' | 'submitting' | 'delivered' | 'local-only'>('idle');
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [preparedBrief, setPreparedBrief] = useState<string | null>(null);
   const [spamBlocked, setSpamBlocked] = useState(false);
   const [copied, setCopied] = useState(false);
   const briefRef = useRef<HTMLDivElement>(null);
@@ -137,7 +126,6 @@ export default function EnInquiryPage() {
     markFormStart();
     const nextValues = { ...values, [key]: val };
     setValues(nextValues);
-    // Clear or update error immediately once field was touched or already had an error (Baymard inline pattern)
     if (errors[key] || touched[key]) {
       const msg = validateField(key, nextValues);
       setErrors((prev) => {
@@ -163,14 +151,39 @@ export default function EnInquiryPage() {
   const isFieldValid = (key: FieldKey): boolean =>
     Boolean(touched[key] && !errors[key] && values[key].trim().length > 0 && !validateField(key, values));
 
-  const handleSubmit = async (e: FormEvent) => {
+  const buildBriefText = (v: InquiryValues): string => {
+    const serviceLabel =
+      serviceOptions.find((o) => o.value === v.service)?.label ?? v.service;
+    return [
+      'PROJECT INQUIRY BRIEF: WEB BY AGA',
+      '----------------------------------------',
+      `Name: ${v.name.trim()}`,
+      `Business: ${v.businessName.trim() || 'Not specified'}`,
+      `Reply Email: ${v.email.trim()}`,
+      `Country: ${v.country.trim()}`,
+      `Selected Service: ${serviceLabel}`,
+      `Budget: ${v.budget.trim() || 'Not specified (requesting quote)'}`,
+      `Expected Timeline: ${v.timeline || 'Not specified'}`,
+      '',
+      'Project Description:',
+      v.description.trim(),
+    ].join('\n');
+  };
+
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setCopied(false);
-    setServerError(null);
 
     if (values.honeypot.trim().length > 0) {
       setSpamBlocked(true);
-      setSubmittedBrief(null);
+      setPreparedBrief(null);
+      return;
+    }
+
+    // Light anti-bot timing check (< 800ms since page mount)
+    if (Date.now() - mountTimeRef.current < 800) {
+      setSpamBlocked(true);
+      setPreparedBrief(null);
       return;
     }
 
@@ -179,78 +192,21 @@ export default function EnInquiryPage() {
     setTouched({ name: true, email: true, country: true, service: true, description: true });
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      setSubmittedBrief(null);
-      setDeliveryState('idle');
+      setPreparedBrief(null);
       return;
     }
 
-    const serviceLabel =
-      serviceOptions.find((o) => o.value === values.service)?.label ?? values.service;
-
-    const formattedBrief = [
-      'PROJECT INQUIRY BRIEF: WEB BY AGA',
-      '----------------------------------------',
-      `Name: ${values.name.trim()}`,
-      `Email: ${values.email.trim()}`,
-      `Country: ${values.country.trim()}`,
-      `Business Name: ${values.businessName.trim() || 'Not specified (optional)'}`,
-      `Service Track: ${serviceLabel}`,
-      `Budget Notes: ${values.budget.trim() || 'Not specified (requesting quote)'}`,
-      `Expected Timeline: ${values.timeline || 'Not specified'}`,
-      '',
-      'Project Description:',
-      values.description.trim(),
-    ].join('\n');
-
+    const formattedBrief = buildBriefText(values);
     setErrors({});
-    setSubmittedBrief(formattedBrief);
+    setPreparedBrief(formattedBrief);
 
-    // Local static preview (localhost/127.0.0.1) has no Vercel serverless runtime unless explicitly forced.
-    const isLocalStaticHost =
-      typeof window !== 'undefined' &&
-      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
-      import.meta.env.VITE_FORCE_INQUIRY_API !== '1';
-
-    if (isLocalStaticHost) {
-      setDeliveryState('local-only');
-      window.requestAnimationFrame(() => {
-        briefRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-      return;
-    }
-
-    setDeliveryState('submitting');
-    try {
-      const resp = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          businessName: values.businessName.trim(),
-          email: values.email.trim(),
-          country: values.country.trim(),
-          service: values.service,
-          description: values.description.trim(),
-          budget: values.budget.trim(),
-          timeline: values.timeline,
-          website_url: values.honeypot,
-          submittedAtMs: Date.now() - mountTimeRef.current,
-        }),
-      });
-
-      const data = (await resp.json()) as ApiInquiryResult;
-      if (resp.ok && data.delivered === true) {
-        setDeliveryState('delivered');
-        trackEvent('inquiry_submission_success', { service: values.service });
-      } else if (data.configured === false) {
-        setDeliveryState('local-only');
-      } else {
-        setDeliveryState('local-only');
-        setServerError(data.error ?? 'Direct email delivery did not confirm receipt. Your brief stays preserved below.');
+    const waHref = buildWhatsAppUrl(formattedBrief);
+    if (waHref && typeof window !== 'undefined') {
+      // Open WhatsApp directly on this user-initiated click; visitor still reviews and presses Send inside WhatsApp.
+      const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
+      if (opened) {
+        trackEvent('whatsapp_click', { label: 'EN Inquiry Submit Continue to WhatsApp', location: '/en/inquiry' });
       }
-    } catch {
-      setDeliveryState('local-only');
-      setServerError('Network connection unavailable for automated dispatch. Your brief stays preserved below.');
     }
 
     window.requestAnimationFrame(() => {
@@ -259,29 +215,15 @@ export default function EnInquiryPage() {
   };
 
   const handleCopy = async () => {
-    if (!submittedBrief) return;
+    if (!preparedBrief) return;
     try {
-      await navigator.clipboard.writeText(submittedBrief);
+      await navigator.clipboard.writeText(preparedBrief);
       setCopied(true);
       trackEvent('brief_copied_or_downloaded', { service: values.service, action: 'copy' });
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
-  };
-
-  const handleDownload = () => {
-    if (!submittedBrief) return;
-    const blob = new Blob([submittedBrief], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `web-by-aga-project-brief-${values.service}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    trackEvent('brief_copied_or_downloaded', { service: values.service, action: 'download' });
   };
 
   const errorEntries = Object.entries(errors);
@@ -293,20 +235,20 @@ export default function EnInquiryPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            Project Inquiry &amp; Scope Brief
+            WhatsApp Project Brief Builder
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Request a project quote with a clear scope brief.
+            Prepare your scope brief and continue on WhatsApp.
           </h1>
           <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Complete the required fields below to validate your project requirements. When email keys are active on the server your brief transmits directly; otherwise, a copyable and downloadable brief is generated locally without storing personal data on unverified third parties.
+            Complete the project details below to validate your requirements and prepare a clean structured brief prefilled into Web by Aga&apos;s official WhatsApp chat—so you never start from a blank message.
           </p>
         </Container>
       </section>
 
       <section className="py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -315,7 +257,7 @@ export default function EnInquiryPage() {
               <div className="flex items-start gap-3 rounded-xl border border-forest/20 bg-mist p-4 text-xs leading-relaxed text-ink">
                 <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                 <p>
-                  <strong>Delivery Transparency:</strong> Submitted briefs go exclusively to our configured mail endpoint when enabled by the owner. If automatic email dispatch is not connected in this preview environment, no false &ldquo;Sent&rdquo; message is shown—you receive a ready Copy/Download brief instead.
+                  <strong>How This Works:</strong> Your structured brief is prepared locally inside your browser. Nothing is transmitted automatically—when you click <strong>Continue to WhatsApp</strong>, WhatsApp opens with your prefilled summary so you can review it and press <strong>Send</strong> yourself.
                 </p>
               </div>
 
@@ -396,7 +338,7 @@ export default function EnInquiryPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <label htmlFor="inq-email" className="block text-xs font-bold text-ink">
-                      Work Email <span className="text-accent">*</span>
+                      Contact Email <span className="text-accent">*</span>
                     </label>
                     {isFieldValid('email') && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
@@ -571,92 +513,66 @@ export default function EnInquiryPage() {
                 </div>
               </div>
 
-              <p className="mt-5 text-[11px] leading-relaxed text-ink-muted">
-                <strong>Privacy Notice:</strong> Your inputs are used solely to prepare and evaluate your project inquiry. When automated email dispatch is unconfigured, nothing leaves your browser until you copy, download, or send the brief yourself.
+              <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
+                <strong>Next Step Notice:</strong> Clicking <strong>Continue to WhatsApp</strong> below formats your brief and opens WhatsApp in a new window. Nothing is sent automatically—you must review the message and press <strong>Send</strong> inside WhatsApp. Your brief text also stays visible for copying.
               </p>
 
               <button
                 type="submit"
-                disabled={deliveryState === 'submitting'}
-                className={btn('forest', 'mt-6 min-h-12 w-full text-sm font-bold disabled:opacity-60')}
+                className={btn('forest', 'mt-5 min-h-12 w-full text-sm font-bold')}
               >
-                {deliveryState === 'submitting' ? 'Submitting Inquiry...' : 'Submit / Prepare Project Brief'}
+                <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
+                Continue to WhatsApp
                 <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </button>
             </form>
           </div>
 
-          {/* RIGHT COLUMN: DELIVERY STATUS / BRIEF OUTPUT */}
-          <aside className="lg:col-span-5">
-            {submittedBrief ? (
+          {/* RIGHT COLUMN: PREPARED BRIEF & MANUAL HANDOFF ACTIONS */}
+          <aside className="min-w-0 lg:col-span-5">
+            {preparedBrief ? (
               <div
                 ref={briefRef}
                 role="region"
-                aria-label="Prepared Project Brief"
-                className="rounded-2xl border border-forest/25 bg-white p-6 shadow-float"
+                aria-label="Prepared WhatsApp Project Brief"
+                className="min-w-0 rounded-2xl border border-forest/25 bg-white p-5 shadow-float sm:p-6"
               >
-                {deliveryState === 'delivered' ? (
-                  <>
-                    <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
-                      <CheckCircle size={15} weight="fill" aria-hidden="true" />
-                      Inquiry Received by Server
-                    </p>
-                    <h2 className="font-display mt-3 text-xl font-bold text-ink">
-                      Your inquiry has been delivered
-                    </h2>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                      Our configured mail server confirmed delivery of your project brief. You can still save or copy a copy below for your records.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-accent">
-                      <Info size={15} weight="fill" aria-hidden="true" />
-                      Prepared Locally — Automatic Email Not Connected
-                    </p>
-                    <h2 className="font-display mt-3 text-xl font-bold text-ink">
-                      Your Structured Project Brief is Ready
-                    </h2>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                      {serverError ||
-                        'Automatic email delivery is not connected on this environment, so no email has been sent yet. Copy or download this brief below and send it through an available contact channel.'}
-                    </p>
-                  </>
-                )}
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
+                  <Info size={15} weight="fill" aria-hidden="true" />
+                  Brief Ready — Press Send Inside WhatsApp
+                </p>
+                <h2 className="font-display mt-3 text-xl font-bold text-ink">
+                  Your Structured Project Brief is Ready
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                  Your brief has <strong>not</strong> been auto-sent. Review the formatted text below—if WhatsApp did not open automatically, click <strong>Continue to WhatsApp</strong> or copy the text manually.
+                </p>
 
-                <pre className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-line bg-paper p-4 font-sans text-xs leading-relaxed text-ink">
-                  {submittedBrief}
+                <pre className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-paper p-4 font-sans text-xs leading-relaxed text-ink">
+                  {preparedBrief}
                 </pre>
 
                 <div className="mt-4 flex flex-col gap-2.5">
+                  {waReady && (
+                    <WhatsAppLink
+                      message={preparedBrief}
+                      trackLabel="EN Inquiry Brief Continue to WhatsApp"
+                      className={btn('forest', 'min-h-12 w-full text-xs font-bold sm:text-sm')}
+                    >
+                      <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
+                      Continue to WhatsApp
+                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                    </WhatsAppLink>
+                  )}
+
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className={btn('forest', 'min-h-11 w-full text-xs font-bold')}
+                    className={btn('outline', 'min-h-11 w-full text-xs font-semibold')}
                   >
                     {copied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}
                     {copied ? 'Project Brief Copied' : 'Copy Project Brief'}
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={handleDownload}
-                    className={btn('outline', 'min-h-11 w-full text-xs font-semibold')}
-                  >
-                    <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-                    Download Brief (.txt)
-                  </button>
-
-                  {waReady && (
-                    <WhatsAppLink
-                      message={submittedBrief}
-                      trackLabel="EN Inquiry Brief WA Handoff"
-                      className={btn('lime', 'min-h-11 w-full text-xs font-bold')}
-                    >
-                      <WhatsappLogo size={17} weight="bold" aria-hidden="true" />
-                      Send Brief via WhatsApp (Optional)
-                    </WhatsAppLink>
-                  )}
 
                   <a
                     href={enSite.instagramUrl}
@@ -676,20 +592,33 @@ export default function EnInquiryPage() {
                   <h2 className="font-display text-xl font-bold text-ink">What Happens Next</h2>
                   <ol className="mt-4 space-y-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
                     <li>
-                      <strong className="text-ink">1. Prepare or send your brief:</strong> Required fields validate cleanly before creating a structured scope summary.
+                      <strong className="text-ink">1. Prepare your brief:</strong> Fill in required fields so your scope summary includes everything needed for a written quote.
                     </li>
                     <li>
-                      <strong className="text-ink">2. Scope review:</strong> {enSite.founder} reviews feasibility, asset readiness, and exact route/SKU caps.
+                      <strong className="text-ink">2. Send on WhatsApp:</strong> Click Continue to WhatsApp (or Copy Project Brief) and press Send inside WhatsApp.
                     </li>
                     <li>
-                      <strong className="text-ink">3. Written quotation:</strong> You receive a clear written proposal and Statement of Work prior to any commitment.
+                      <strong className="text-ink">3. Written scope quotation:</strong> {enSite.founder} reviews feasibility and replies with clear deliverables and milestones.
                     </li>
                   </ol>
                 </div>
 
                 <div className="rounded-2xl border border-line bg-white p-6">
-                  <h3 className="font-display text-base font-bold text-ink">Other Verified Contact Channels</h3>
+                  <h3 className="font-display text-base font-bold text-ink">Direct Contact Channels</h3>
                   <div className="mt-4 flex flex-col gap-2.5">
+                    {waReady && (
+                      <WhatsAppLink
+                        message="Hello Aga, I would like to request a project quote for my business."
+                        trackLabel="EN Inquiry Sidebar Direct WA"
+                        className={btn('forest', 'min-h-11 w-full justify-between px-4 text-xs font-bold')}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <WhatsappLogo size={16} weight="bold" aria-hidden="true" />
+                          Chat on WhatsApp Directly
+                        </span>
+                        <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                      </WhatsAppLink>
+                    )}
                     <a
                       href={enSite.instagramUrl}
                       target="_blank"
@@ -702,19 +631,6 @@ export default function EnInquiryPage() {
                       </span>
                       <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </a>
-                    {waReady && (
-                      <WhatsAppLink
-                        message="Hello Aga, I would like to request a project quote for my business."
-                        trackLabel="EN Inquiry Sidebar WA"
-                        className={btn('outline', 'min-h-11 w-full justify-between px-4 text-xs font-semibold')}
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <WhatsappLogo size={16} weight="bold" aria-hidden="true" />
-                          WhatsApp Business (Optional)
-                        </span>
-                        <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
-                      </WhatsAppLink>
-                    )}
                   </div>
                   <p className="mt-4 text-[11px] text-ink-muted">
                     Review{' '}

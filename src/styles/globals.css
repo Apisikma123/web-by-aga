@@ -123,6 +123,13 @@
       scroll-behavior: smooth;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-hero-root] {
+      height: auto !important;
+      min-height: 100svh;
+    }
+  }
 }
 
 @utility transition-base {

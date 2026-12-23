@@ -69,38 +69,31 @@ Staged on `/en/pricing` and `/` strictly with explicit boundaries (owner approva
 
 ---
 
-## 4. Inquiry Form & Serverless Delivery Status (`/en/inquiry` + `api/inquiry.ts`)
+## 4. Inquiry Form & WhatsApp-First Delivery (`/en/inquiry`)
 
-- **Required Fields:** Name, Work Email, Country, Service Required, Short Project Description (`>= 20` chars). **Optional:** Business Name, Budget, Expected Timeline.
-- **Server Endpoint (`api/inquiry.ts`):** Reads `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, and `INQUIRY_FROM_EMAIL` strictly from environment variables (zero hardcoded secrets), enforces field validation, honeypot (`website_url`), timing check, and IP rate limits.
-- **Delivery Status:** Resend API environment variables (`RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`) are **not yet configured on Vercel**. Until provided and verified by the owner, the endpoint returns `configured: false` cleanly and `/en/inquiry` presents **"Prepared Locally — Automatic Email Not Connected"** alongside working **Copy Brief**, **Download Brief (.txt)**, optional WhatsApp, and Instagram DM without ever showing a false `"Sent"` claim.
+- **WhatsApp-First Contact Decision:** Removed `/api/inquiry.ts` and all `RESEND_API_KEY` server dependencies so there is zero dead mail code or active-email claim. Email remains solely a future option if later desired.
+- **Required Fields:** Name, Contact Email, Country, Service Required, Short Project Description (`>= 20` chars). **Optional:** Business Name, Budget, Expected Timeline.
+- **UX & Validation:** Preserved Baymard `onBlur` inline validation, honeypot (`website_url`), timing check, zero premature red errors, clean **"Continue to WhatsApp"** primary CTA, pre-CTA explanation stating WhatsApp opens with prefilled text and the visitor presses **Send** inside WhatsApp, and a **Copy Project Brief** button alongside optional Instagram DM. Never shows false `"sent"` or `"submitted"` badges before visitor sends.
+- **URL Safety (`buildWhatsAppUrl`):** All inputs reuse the existing `siteConfig` / obfuscated WhatsApp number (`628...`), properly encode special characters/spaces/newlines via `encodeURIComponent`, and cap raw URL messages safely (`<= 1,950` chars with clear truncation pointer to **Copy Project Brief** for oversized 3,000-char descriptions).
 
 ---
 
 ## 5. QA, Browser E2E, Screenshots & Performance Results
 
-All automated checks ran cleanly after the final edit on branch `feat/phase3-global-launch`:
+All automated checks ran cleanly after the final edit on branch `main`:
 - **ESLint:** Passed (`LINT_OK`, `0` errors)
 - **TypeScript (`tsc --noEmit`):** Passed (`TSC_OK`, `0` errors)
-- **Vite Production Build (`vite build`):** Passed (`VITE_OK`, main bundle `549.34 kB`)
-- **Prerender (`scripts/prerender.mjs`):** `56` routes prerendered (`31` URLs in `sitemap.xml`, concept demos strictly `noindex, follow` & excluded)
-- **API Unit Test (`test_api.mts`):** Invalid payload (`400`), honeypot (`400`), and unconfigured env fallback (`200 { ok: false, delivered: false, configured: false }`) verified.
-- **Headless Chrome E2E & Persona Tests (`verify_phase3_redesign.mjs` — `40/40 PASS`):**
-  - Viewports `1440x900` (`/` & `/id`), `1024x768` (`/en/pricing`), `768x1024` (`/en/inquiry`), and `390x844` (`/`, `/id`, `/harga-pembuatan-website`): **`overflow=false`**, **`broken=0`**, **`navWraps=false`**, **`ctaInFirstScreen=true`**.
-  - `prefers-reduced-motion: reduce`: Hero collapses cleanly to static `900px` single-viewport section.
-  - **Persona A (ID Owner):** Verified ID value prop (`Rp200.000`), calculator switch to `Katalog Produk` (`Rp540.000` / `DP Rp270.000` prefilled into `wa.me`), and demo disclosure.
-  - **Persona B (EN Industrial Supplier):** Verified `$1,100` / `25 SKUs` scope, `PT. Waja Mulia Indah` & `Wilmar Buku` separation, live `Valve` catalog demo filter (`1` item), and exact `"Concept Demonstration · Sample Data · Not a Commercial Client Project"` label.
-  - **Persona C (Equipment Rental):** Verified manual dispatch confirmation vs. live slot locking on service & demo pages, Baymard validation on `/en/inquiry` (`noPrematureErrors=true`, `liveClearedErrors=true`, `hasBrief=true`).
-  - Language switcher (`ID <-> EN`) reciprocal checks & zero runtime console/network failures (`console=0 page=0 failed=0`).
-- **Chrome Paint / A11y Audit (`verify_perf_a11y.mjs`):**
-  - `/` (`FCP 308ms`, `load 293ms`), `/id` (`FCP 152ms`, `load 95ms`), `/en/pricing` (`FCP 128ms`, `load 108ms`), `/en/inquiry` (`FCP 64ms`, `load 52ms`), `/harga-pembuatan-website` (`FCP 112ms`, `load 87ms`); `h1Count=1`, `landmarksOk=true`, `missingAlts=0`, `imgsMissingDims=0`.
-- **Visual Screenshots Captured & Inspected:** `en-home-1440.png`, `id-home-1440.png`, `en-pricing-1024.png`, `en-inquiry-768.png`, `en-home-390.png`, `id-home-390.png`, `id-harga-390.png`, `persona-a-id-home.png`, `persona-a-calculator.png`, `persona-c-rental-demo.png`, `persona-c-inquiry-ready.png` (under session artifacts `screenshots_redesign/`).
+- **Vite Production Build (`vite build`):** Passed (`VITE_OK`, `56` routes prerendered via `scripts/prerender.mjs`, `31` URLs in `sitemap.xml`)
+- **Headless Chrome E2E & WhatsApp-First QA (`verify_phase3_redesign.mjs`):**
+  - Viewports `1440x900` (`/` & `/id`), `1024x768` (`/en/pricing`), `768x1024` (`/en/inquiry`), and `390x844` (`/`, `/id`, `/harga-pembuatan-website`, `/en/inquiry`): **`overflow=false`**, **`broken=0`**, **`navWraps=false`**, **`ctaInFirstScreen=true`**.
+  - Verified `/en/inquiry` WhatsApp handoff on desktop (`1440px`) and mobile (`390px`) including exact destination number (`wa.me/628...`), structured brief fields (`Name`, `Business`, `Reply Email`, `Country`, `Selected Service`, `Budget`, `Expected Timeline`, `Project Description`), special characters (`& ? # + /`), spaces, long message truncation safety, `Copy Project Brief`, and zero false `"sent"` / `"submitted"` text.
+  - Verified Indonesian & Global CTAs (`Persona A`, `Persona B`, `Persona C`), language switcher reciprocal pairs, `prefers-reduced-motion`, and zero console/network errors (`console=0 page=0 failed=0`).
+- **Chrome Paint / A11y Audit (`verify_perf_a11y.mjs`):** Verified fast FCP (`64ms–308ms`), single `<h1>` per route, landmarks, and image dimensions.
 
 ---
 
-## 6. Remaining Owner Inputs Before Production Release (`main`)
+## 6. Remaining Owner Inputs & Future Options
 
-1. **USD Launch Pricing Approval:** Explicit owner confirmation to keep `$350 / $750 / $1,100 / $1,000 / From $2,500` live on `/en/pricing` and `/` (plus pre-launch cross-border legal review of `docs/global/*`).
-2. **Real Email Delivery Env Vars:** Provide & set `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, and verified `INQUIRY_FROM_EMAIL` in Vercel Project Settings so `/api/inquiry` switches cleanly from local brief mode to live email delivery.
-3. **Authorized Adult & Payment Account Setup:** Confirm authorized adult contracting signatory and eligible payout channel (`Direct SWIFT` / `Payoneer`) prior to formalizing any paid overseas SOW.
-4. **Portfolio Display Sign-Off:** Confirm written display permission for named client websites where archival record warrants formal confirmation.
+1. **USD Launch Pricing Approval:** Owner review & cross-border legal review of `docs/global/` (`PROJECT_AGREEMENT_DRAFT.md`, `PRIVACY_POLICY_DRAFT.md`, `TERMS_OF_SERVICE_DRAFT.md`) and client portfolio publication permissions.
+2. **Authorized Adult & Payout Setup:** Authorized adult signatory & cross-border payout channel onboarding (`Direct SWIFT` / `Payoneer`) prior to formalizing paid international agreements.
+3. **Optional Future Email Path:** If direct automated email delivery is ever desired later, configure a verified transactional mail endpoint and domain credentials separately (not required under current WhatsApp-first routing).

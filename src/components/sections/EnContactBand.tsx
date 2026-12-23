@@ -16,8 +16,8 @@ interface EnContactBandProps {
 
 export function EnContactBand({
   id = 'contact',
-  heading = 'Start a project inquiry with the developer.',
-  summary = 'Prepare a structured brief via our Project Brief Builder, or reach out through Instagram DM or optional WhatsApp to discuss technical scope.',
+  heading = 'Start a project inquiry on WhatsApp.',
+  summary = 'Prepare a structured scope brief tailored for WhatsApp handoff, or open a direct WhatsApp or Instagram chat with the developer.',
   serviceSlug,
   waMessage = enWaMessages.general,
 }: EnContactBandProps) {
@@ -36,7 +36,7 @@ export function EnContactBand({
               {summary}
             </p>
             <p className="mt-4 text-xs leading-relaxed text-white/75">
-              Direct work with {enSite.founder}. Based in {enSite.baseLocation}. WhatsApp is optional alongside the local Project Brief Builder and Instagram DM.
+              Direct communication with {enSite.founder} · Based in {enSite.baseLocation}.
             </p>
           </div>
 
@@ -45,9 +45,23 @@ export function EnContactBand({
               to={inquiryTo}
               className={btn('lime', 'min-h-12 w-full justify-between px-6 text-sm font-bold')}
             >
-              <span>Request a Project Quote</span>
+              <span>Prepare WhatsApp Brief</span>
               <ArrowRight size={16} weight="bold" aria-hidden="true" />
             </Link>
+
+            {waReady && (
+              <WhatsAppLink
+                message={waMessage}
+                trackLabel="EN Contact Band Direct WhatsApp"
+                className={btn('outlineLight', 'min-h-12 w-full justify-between px-6 text-sm font-semibold')}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
+                  Continue to WhatsApp
+                </span>
+                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+              </WhatsAppLink>
+            )}
 
             <a
               href={enSite.instagramUrl}
@@ -61,20 +75,6 @@ export function EnContactBand({
               </span>
               <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
             </a>
-
-            {waReady && (
-              <WhatsAppLink
-                message={waMessage}
-                trackLabel="EN Optional WhatsApp"
-                className={btn('outlineLight', 'min-h-12 w-full justify-between px-6 text-sm font-semibold')}
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
-                  Message on WhatsApp (Optional)
-                </span>
-                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-              </WhatsAppLink>
-            )}
           </div>
         </div>
       </Container>
