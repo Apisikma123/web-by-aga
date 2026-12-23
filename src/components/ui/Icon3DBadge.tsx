@@ -28,7 +28,7 @@ const sizeClasses: Record<BadgeSize, { box: string; icon: number }> = {
   lg: { box: 'size-14 rounded-[18px]', icon: 26 },
 };
 
-/** Tactile icon badge powered by Lucide (24px optical canvas, 2px stroke). */
+/** Tactile icon badge powered by @phosphor-icons/react. */
 export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', className = '' }: Icon3DBadgeProps) {
   const ref = useRef<HTMLDivElement>(null);
 

@@ -197,7 +197,7 @@ export function EnLayout() {
               </li>
               <li>
                 <Link to="/en/terms" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  Terms of Service (Draft)
+                  Website Terms of Use (Draft)
                 </Link>
               </li>
               <li>
@@ -278,7 +278,7 @@ export function EnLayout() {
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link to="/en/terms" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
-                Terms of Service (Draft)
+                Website Terms of Use (Draft)
               </Link>
               <Link to="/en/privacy" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
                 Privacy Notice (Draft)

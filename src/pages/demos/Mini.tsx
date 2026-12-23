@@ -188,7 +188,7 @@ export default function MiniDemo() {
             <div className="rounded-2xl border border-[#EAE2E4] bg-[#FAF8F6] p-5 sm:p-6">
               <h2 className="font-cormorant text-2xl font-medium text-[#1C161A]">Tautan Resmi &amp; Medsos</h2>
               <p className="mt-1 text-xs leading-relaxed text-[#594B50]">
-                Satu tautan bersih pengganti Linktree untuk bio InstagramLogo, TikTok, dan WhatsApp bisnis.
+                Satu tautan bersih pengganti Linktree untuk bio Instagram, TikTok, dan WhatsApp bisnis.
               </p>
 
               <ul className="mt-4 space-y-2.5">

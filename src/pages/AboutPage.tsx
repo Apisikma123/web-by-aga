@@ -21,10 +21,10 @@ export default function AboutPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-            Tentang Web by Aga Indonesia
+            Tentang Web by Aga
           </p>
           <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
-            Studio Pembuatan Website Bisnis &amp; UMKM oleh {siteConfig.owner}.
+            Studio Web Independen untuk Berbagai Jenis Usaha oleh {siteConfig.owner}.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Studio pengembangan website independen yang dikelola langsung oleh {siteConfig.owner} di Indonesia. Anda berkomunikasi langsung dengan developer dari pembahasan kebutuhan hingga serah terima file website.
@@ -89,7 +89,7 @@ export default function AboutPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-accent">Profil Developer</p>
               <h3 className="font-display mt-1.5 text-xl font-bold text-ink">{siteConfig.owner}</h3>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Software engineer dan pengembang web yang menangani arsitektur frontend, sistem informasi kampus/perusahaan, serta website bisnis untuk klien UMKM dan B2B Indonesia.
+                Software engineer dan pengembang web yang menangani website profil usaha, katalog produk, sistem reservasi, hingga aplikasi web untuk berbagai jenis bisnis di Indonesia.
               </p>
               <div className="mt-5 flex flex-col gap-2.5">
                 <a

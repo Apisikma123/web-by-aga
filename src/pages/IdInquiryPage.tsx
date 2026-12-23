@@ -49,7 +49,7 @@ function buildServiceOptions(): readonly ServiceOption[] {
     PKG_MENU_DIGITAL: {
       tip: 'Cocok untuk kafe/resto yang ingin menu rapi (maks. 25 item) dan QR meja siap cetak.',
       placeholder:
-        '1) Jenis usaha: Kedai kopi & bakery.\n2) Tujuan: Menu mudah dibuka lewat HP & QR meja.\n3) Isi: ~20 minuman & makanan beserta harga.\n4) Aksi pengunjung: Pilih menu lalu pesan via WA.\n5) Referensi: InstagramLogo @...',
+        '1) Jenis usaha: Kedai kopi & bakery.\n2) Tujuan: Menu mudah dibuka lewat HP & QR meja.\n3) Isi: ~20 minuman & makanan beserta harga.\n4) Aksi pengunjung: Pilih menu lalu pesan via WA.\n5) Referensi: Instagram @...',
     },
     PKG_BOOKING_LITE: {
       tip: 'Cocok untuk salon, klinik ringan, atau jasa panggilan dengan form WA statis (tanpa kunci jadwal database otomatis).',

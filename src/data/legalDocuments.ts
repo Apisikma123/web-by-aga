@@ -77,7 +77,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         heading: '4. Intellectual Property of Published Site Content',
         paragraphs: [
           'Website copy, brand marks, visual layout, and studio code published on this domain belong to Web by Aga unless otherwise attributed.',
-          'Third-party open-source packages used in the website (such as React, Vite, Tailwind CSS, Lucide, Phosphor Icons) and embedded web fonts remain governed by their respective upstream licenses. Displayed client domain names and marks remain the property of their respective owners.',
+          'Third-party open-source software libraries, icon sets, and web fonts used to build and operate this website remain subject to their respective upstream licenses. Client domain names and trademarks shown as portfolio references remain the property of their respective owners.',
         ],
       },
       {
@@ -144,7 +144,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         paragraphs: [
           'There is no /api/inquiry email server endpoint, no contact database on this static website, and no automated background transmission of form inputs. Text stays in ephemeral React browser state and clears on refresh.',
           'Clicking "Continue to WhatsApp" encodes your brief (up to 1,950 URL-safe characters) into https://wa.me/6285169084136?text=... and opens WhatsApp so you review and manually press Send. Once sent, correspondence is processed by WhatsApp (Meta Platforms) under Meta Terms and Privacy Policy.',
-          'Static host Vercel Inc. logs standard HTTP connection metadata (IP address, user-agent, URL, timestamp) for uptime, HTTPS delivery, and security defense. Optional Google Analytics 4 (src/lib/analytics.ts) is off by default unless VITE_GA_MEASUREMENT_ID is set at build time (anonymize_ip: true, zero inquiry PII). No ad-retargeting pixels operate. Only demo /demo/custom-app writes sample tasks locally in localStorage.',
+          'Static host Vercel Inc. processes standard HTTP connection metadata (such as IP address, user-agent, URL, and timestamp) as part of hosting delivery and platform security. Optional Google Analytics 4 support (src/lib/analytics.ts) initializes only if VITE_GA_MEASUREMENT_ID is configured at build time (with anonymize_ip enabled and no inquiry form PII); otherwise no analytics tracking script loads. No ad-retargeting pixels are installed. Within this site, only the interactive demo /demo/custom-app stores temporary sample records locally in browser localStorage.',
         ],
       },
       {
@@ -152,7 +152,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         heading: '3. Context 2: Project Materials & Credentials Supplied by Clients',
         paragraphs: [
           'Client copy, product spreadsheets, imagery, brand assets, and temporary registrar or hosting access shared during a project are kept confidential and used strictly to deliver the agreed work.',
-          'Temporary developer staging or server credentials are rotated or removed within 7 calendar days after project handover.',
+          'Temporary developer staging or hosting access is requested only when needed to configure or deploy a project, and clients are advised to revoke or rotate temporary credentials after project handover.',
         ],
       },
       {
@@ -167,9 +167,9 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         id: 'retention-rights',
         heading: '5. Retention, Security, Cross-Border Handling & Requests',
         paragraphs: [
-          'Because Web by Aga operates remotely from Indonesia using global infrastructure (Vercel and WhatsApp/Meta), HTTPS traffic may cross international borders under those providers safeguards and Indonesian Law No. 27/2022 (UU PDP) principles.',
-          'Unconverted WhatsApp inquiry messages are targeted for periodic manual review (up to 12 months unless earlier deletion is requested). Accepted agreements and invoices are kept per recordkeeping rules. Security controls include static zero-database hosting, HTTP security headers in vercel.json, zero secrets in git, and operator MFA.',
-          'Request access, correction, or deletion of inquiry correspondence via official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga).',
+          'Because Web by Aga operates remotely from Indonesia using third-party infrastructure (such as Vercel and WhatsApp/Meta), HTTPS traffic and messages may cross international borders under those providers’ respective terms and Indonesian Law No. 27/2022 (UU PDP) principles.',
+          'This static website does not run an automated CRM database or fixed-day cleanup pipeline. Inquiry correspondence stays within WhatsApp unless deleted manually or upon request, while accepted project agreements and billing records are retained as needed for active support and lawful recordkeeping. Verifiable repository safeguards include static zero-database hosting, HTTP security headers configured in vercel.json, and keeping secrets out of public client source code.',
+          'To request access, correction, or deletion of inquiry correspondence sent directly to Web by Aga, reach out via official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga). Note that copies processed inside external platforms such as WhatsApp/Meta remain subject to those platforms’ own account controls.',
         ],
       },
     ],
@@ -233,7 +233,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         id: 'haki-situs-id',
         heading: '4. Hak Kekayaan Intelektual Konten Situs',
         paragraphs: [
-          'Teks asli, rancangan tata letak, dan identitas merek Web by Aga di situs ini merupakan hak Web by Aga. Pustaka sumber terbuka (React, Tailwind CSS, Vite, Lucide, Phosphor Icons) dan font web tetap tunduk pada lisensi upstream masing-masing, sedangkan nama domain klien adalah milik pemiliknya.',
+          'Teks asli, rancangan tata letak, dan identitas merek Web by Aga di situs ini merupakan hak Web by Aga. Komponen perangkat lunak sumber terbuka, ikon, dan font web pihak ketiga tetap tunduk pada lisensi upstream masing-masing, sedangkan nama domain dan merek klien tetap menjadi milik pemiliknya masing-masing.',
         ],
       },
       {
@@ -291,7 +291,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
           'Kalkulator Paket & Add-On (/id, /harga-pembuatan-website): Pilihan dihitung lokal di browser Anda untuk estimasi biaya.',
           'Tautan Konsultasi WhatsApp: Menekan Lanjutkan ke WhatsApp membuka https://wa.me/6285169084136?text=... agar Anda memeriksa lalu menekan Kirim secara manual. Percakapan terkirim diproses di WhatsApp / Meta Platforms.',
           'Demo Custom App (/demo/custom-app): Menyimpan data contoh sementara hanya di penyimpanan lokal browser (localStorage).',
-          'Log Infrastruktur & Analitik: Vercel mencatat log koneksi HTTP standar (IP, browser, URL, waktu). GA4 (src/lib/analytics.ts) nonaktif bawaan kecuali VITE_GA_MEASUREMENT_ID disetel saat build (anonymize_ip: true, tanpa PII formulir).',
+          'Log Infrastruktur & Analitik: Penyedia hosting Vercel memproses metadata koneksi HTTP standar (seperti alamat IP, browser, URL, dan waktu) untuk pengiriman situs dan keamanan infrastruktur. Dukungan opsional Google Analytics 4 (src/lib/analytics.ts) hanya aktif bila VITE_GA_MEASUREMENT_ID disetel saat build (dengan anonymize_ip aktif dan tanpa PII formulir); tanpa konfigurasi tersebut, skrip pelacakan GA4 tidak dimuat.',
         ],
       },
       {
@@ -299,7 +299,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         heading: '2. Konteks 2: Data & Materi Proyek dari Klien Selama Pengerjaan',
         paragraphs: [
           'Materi profil usaha, daftar produk, foto, logo, serta akses sementara domain/hosting yang dikirimkan klien digunakan terbatas untuk menyelesaikan proyek sesuai kesepakatan tertulis.',
-          'Kredensial staging atau akses teknis sementara milik klien diputar atau dicabut dalam 7 hari kalender setelah serah terima selesai.',
+          'Akses teknis sementara hanya diminta bila diperlukan selama penyiapan situs, dan klien disarankan mencabut atau mengganti kredensial sementara tersebut setelah serah terima selesai.',
         ],
       },
       {
@@ -314,8 +314,8 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         id: 'retensi-dan-hak-id',
         heading: '4. Penyimpanan, Keamanan & Permintaan Data',
         paragraphs: [
-          'Saya tidak menjual atau menyewakan kontak calon klien. Riwayat chat konsultasi disimpan seperlunya untuk penawaran harga, proyek tertulis, atau arsip transaksi sah (peninjauan manual berkala hingga 12 bulan untuk chat yang tidak berlanjut).',
-          'Pengiriman HTTPS melalui infrastruktur global (Vercel dan WhatsApp/Meta) tunduk pada pengamanan penyedia terkait dan prinsip UU PDP No. 27/2022. Untuk permintaan akses, koreksi, atau penghapusan data korespondensi, hubungi WhatsApp resmi (wa.me/6285169084136) atau Instagram @website_by_aga.',
+          'Saya tidak menjual atau menyewakan kontak calon klien. Situs statis ini tidak menjalankan database CRM atau jadwal penghapusan otomatis; riwayat chat konsultasi tetap berada di platform WhatsApp kecuali dihapus atas permintaan, sementara arsip proyek yang disepakati disimpan selama diperlukan untuk dukungan dan pencatatan sah.',
+          'Pengiriman HTTPS melalui infrastruktur pihak ketiga (seperti Vercel dan WhatsApp/Meta) dapat melibatkan pemrosesan lintas batas sesuai kebijakan penyedia tersebut dan prinsip UU PDP No. 27/2022. Untuk permintaan akses, koreksi, atau penghapusan data korespondensi, hubungi WhatsApp resmi (wa.me/6285169084136) atau Instagram @website_by_aga.',
         ],
       },
     ],

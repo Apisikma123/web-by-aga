@@ -95,9 +95,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     lang: 'id',
     ogLocale: 'id_ID',
     ogImageAlt: ID_OG_ALT,
-    title: 'Tentang Web by Aga & Portfolio Klien | Muhammad Aga Putra',
+    title: 'Tentang Web by Aga | Studio Web Independen Muhammad Aga Putra',
     description:
-      'Profil Web by Aga oleh Muhammad Aga Putra: studio pengembangan website UMKM & B2B Indonesia dengan proyek klien aktif terverifikasi dan harga transparan.',
+      'Web by Aga adalah studio pengembangan website independen yang dikelola oleh Muhammad Aga Putra di Indonesia untuk melayani berbagai jenis usaha.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.8',
     ogType: 'website',
@@ -146,9 +146,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     lang: 'id',
     ogLocale: 'id_ID',
     ogImageAlt: ID_OG_ALT,
-    title: 'Syarat & Ketentuan Website (Draf) | Web by Aga',
+    title: 'Syarat & Ketentuan Penggunaan Situs (Draf) | Web by Aga',
     description:
-      'Ketentuan layanan website Web by Aga: batasan penawaran awal, rincian paket Rp200.000-Rp700.000, skema 50/50, revisi, pembatalan, dan garansi bug 14 hari.',
+      'Draf ketentuan penggunaan situs web-by-aga.vercel.app: status demo konsep, hak cipta konten publikasi, tautan eksternal, dan konsultasi non-mengikat.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
@@ -165,7 +165,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: ID_OG_ALT,
     title: 'Kebijakan Privasi Website (Draf) | Web by Aga',
     description:
-      'Kebijakan privasi Web by Aga Indonesia: cara kerja kalkulator lokal, pengalihan manual ke WhatsApp, log hosting statis Vercel, serta hak permintaan data.',
+      'Draf kebijakan privasi yang menjelaskan praktik data aktual di Web by Aga: penyusunan brief di browser, pengalihan manual ke WhatsApp, log hosting, analitik opsional, dan permintaan data.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
@@ -284,15 +284,15 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Website Terms of Service (Draft) | Web by Aga',
+    title: 'Website Terms of Use (Draft) | Web by Aga',
     description:
-      'Draft website terms for Web by Aga: non-binding inquiry scope boundaries, introductory USD tier caps, 14-day bug-fix warranty, and IP/license rules pending legal review.',
+      'Draft terms governing public use of web-by-aga.vercel.app: interactive concept demos, published website intellectual property, external links, and non-binding inquiries.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Terms of Service (Draft)', path: '/en/terms' },
+      { name: 'Website Terms of Use (Draft)', path: '/en/terms' },
     ],
   },
   {
@@ -303,13 +303,13 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: EN_OG_ALT,
     title: 'Website Privacy Notice (Draft) | Web by Aga',
     description:
-      'Factual privacy disclosure for Web by Aga: browser-only brief preparation, manual WhatsApp handoff, Vercel hosting logs, disabled-by-default GA4, and data rights.',
+      'Draft privacy notice explaining actual data handling on Web by Aga: browser-only brief preparation, manual WhatsApp handoff, hosting logs, optional analytics, and data requests.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Privacy Notice (Draft)', path: '/en/privacy' },
+      { name: 'Website Privacy Notice (Draft)', path: '/en/privacy' },
     ],
   },
   ...enConceptDemos.map(

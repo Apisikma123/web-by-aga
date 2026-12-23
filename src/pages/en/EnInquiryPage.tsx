@@ -49,7 +49,7 @@ const servicePrompts: Readonly<Record<string, { readonly tip: string; readonly p
   },
   'restaurant-menu': {
     tip: 'Helpful details: approximate menu item count, dine-in vs takeaway info, dietary labels, opening hours, and WhatsApp order flow.',
-    placeholder: '1) Business: Neighborhood bakery & cafe.\n2) Goal: Share our menu clearly before customers message us.\n3) Content: ~25 drinks & pastries, allergen notes, location.\n4) Visitor action: Pick items into a WhatsApp takeaway/table inquiry.\n5) Reference: InstagramLogo @...',
+    placeholder: '1) Business: Neighborhood bakery & cafe.\n2) Goal: Share our menu clearly before customers message us.\n3) Content: ~25 drinks & pastries, allergen notes, location.\n4) Visitor action: Pick items into a WhatsApp takeaway/table inquiry.\n5) Reference: Instagram @...',
   },
   'booking-appointments': {
     tip: 'Helpful details: service/treatment count, whether manual WhatsApp confirmation is enough or live calendar locking is required.',
