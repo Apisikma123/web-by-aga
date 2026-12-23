@@ -60,6 +60,7 @@ export function Hero({
     let rafId = 0;
     let targetP = 0;
     let smoothP = 0;
+    let lastRafTs = 0;
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const syncCanvasSize = () => {
@@ -80,27 +81,8 @@ export function Hero({
       canvasH = rh;
     };
 
-    const drawBestFrame = (targetIdx: number) => {
-      if (!ctx2d || !alive) return;
-      if (canvasW === 0 || canvasH === 0) syncCanvasSize();
-      if (canvasW === 0 || canvasH === 0) return;
-
-      const clamped = Math.max(0, Math.min(frameCount - 1, targetIdx));
-      let img = frames[clamped];
-      if (!img) {
-        for (let offset = 1; offset < frameCount; offset++) {
-          if (clamped - offset >= 0 && frames[clamped - offset]) {
-            img = frames[clamped - offset];
-            break;
-          }
-          if (clamped + offset < frameCount && frames[clamped + offset]) {
-            img = frames[clamped + offset];
-            break;
-          }
-        }
-      }
-      if (!img || !img.complete || img.naturalWidth === 0) return;
-
+    const drawCover = (img: HTMLImageElement, alpha = 1) => {
+      if (!ctx2d || !img.complete || img.naturalWidth === 0) return;
       const viewRatio = canvasW / canvasH;
       const imgRatio = img.naturalWidth / img.naturalHeight;
       let drawW = canvasW;
@@ -111,31 +93,65 @@ export function Hero({
       }
       const dx = (canvasW - drawW) * 0.5;
       const dy = (canvasH - drawH) * (viewRatio >= 1 ? 0.52 : 0.5);
+      ctx2d.globalAlpha = alpha;
       ctx2d.drawImage(img, dx, dy, drawW, drawH);
+      ctx2d.globalAlpha = 1;
     };
 
-    const currentFrameIndex = () => Math.round(Math.min(1, smoothP / 0.88) * (frameCount - 1));
+    const getNearestFrame = (idx: number): HTMLImageElement | null => {
+      const clamped = Math.max(0, Math.min(frameCount - 1, idx));
+      if (frames[clamped]) return frames[clamped] ?? null;
+      for (let offset = 1; offset < frameCount; offset++) {
+        const left = clamped - offset >= 0 ? frames[clamped - offset] : null;
+        if (left) return left;
+        const right = clamped + offset < frameCount ? frames[clamped + offset] : null;
+        if (right) return right;
+      }
+      return null;
+    };
+
+    /** Renders exact or linearly blended adjacent keyframes for 120Hz silky scrub fluidity. */
+    const drawInterpolatedFrame = (exactIdx: number) => {
+      if (!ctx2d || !alive) return;
+      if (canvasW === 0 || canvasH === 0) syncCanvasSize();
+      if (canvasW === 0 || canvasH === 0) return;
+
+      const clampedExact = Math.max(0, Math.min(frameCount - 1, exactIdx));
+      const baseIdx = Math.floor(clampedExact);
+      const nextIdx = Math.min(frameCount - 1, baseIdx + 1);
+      const frac = clampedExact - baseIdx;
+
+      const baseImg = getNearestFrame(baseIdx);
+      if (!baseImg) return;
+
+      drawCover(baseImg, 1);
+      if (frac > 0.02 && nextIdx !== baseIdx && frames[nextIdx]) {
+        drawCover(frames[nextIdx]!, frac);
+      }
+    };
+
+    const currentExactFrame = () => Math.min(1, smoothP / 0.92) * (frameCount - 1);
 
     const applyProgress = (p: number) => {
-      const idx = Math.round(Math.min(1, p / 0.88) * (frameCount - 1));
-      if (idx !== lastDrawn) {
-        lastDrawn = idx;
-        drawBestFrame(idx);
+      const exactIdx = Math.min(1, p / 0.92) * (frameCount - 1);
+      if (Math.abs(exactIdx - lastDrawn) > 0.008 || lastDrawn === -1) {
+        lastDrawn = exactIdx;
+        drawInterpolatedFrame(exactIdx);
       }
       if (isReduced) return;
       if (scrollMediaRef.current) {
-        scrollMediaRef.current.style.transform = `translate3d(0, ${(-10 * p).toFixed(2)}px, 0) scale(${(1 + 0.02 * p).toFixed(4)})`;
+        scrollMediaRef.current.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}px, 0) scale(${(1 + 0.03 * p).toFixed(4)})`;
       }
       if (scrollRayRef.current) {
         scrollRayRef.current.style.transform = `translate3d(${(3 * p).toFixed(2)}%, ${(2.5 * p).toFixed(2)}%, 0) scale(${(1 + 0.08 * p).toFixed(4)})`;
       }
       if (scrollCopyRef.current) {
-        const cp = Math.min(1, Math.max(0, (p - 0.12) / 0.72));
-        scrollCopyRef.current.style.transform = `translate3d(0, ${(-28 * cp).toFixed(2)}px, 0)`;
-        scrollCopyRef.current.style.opacity = (1 - 0.65 * cp).toFixed(3);
+        const cp = Math.min(1, Math.max(0, (p - 0.16) / 0.72));
+        scrollCopyRef.current.style.transform = `translate3d(0, ${(-32 * cp).toFixed(2)}px, 0)`;
+        scrollCopyRef.current.style.opacity = (1 - 0.72 * cp).toFixed(3);
       }
       if (scrollExitRef.current) {
-        const ep = Math.min(1, Math.max(0, (p - 0.76) / 0.24));
+        const ep = Math.min(1, Math.max(0, (p - 0.82) / 0.18));
         scrollExitRef.current.style.opacity = ep.toFixed(3);
       }
     };
@@ -149,23 +165,33 @@ export function Hero({
       return Math.min(1, Math.max(0, -rect.top / maxScroll));
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
       rafId = 0;
       if (!alive) return;
+      const dt = lastRafTs > 0 ? Math.min(0.05, Math.max(0.001, (now - lastRafTs) / 1000)) : 1 / 120;
+      lastRafTs = now;
+
       const diff = targetP - smoothP;
-      if (Math.abs(diff) < 0.0005 || isReduced) {
+      if (Math.abs(diff) < 0.00025 || isReduced) {
         smoothP = targetP;
+        lastRafTs = 0;
         applyProgress(smoothP);
         return;
       }
-      smoothP += diff * (isMobile ? 0.34 : 0.2);
+
+      // Frame-rate independent exponential smoothing (silky across 60Hz, 120Hz, 144Hz+)
+      const speed = isMobile ? 13.5 : 10.5;
+      smoothP += diff * (1 - Math.exp(-speed * dt));
       applyProgress(smoothP);
       rafId = window.requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
       targetP = readTargetProgress();
-      if (!rafId) rafId = window.requestAnimationFrame(tick);
+      if (!rafId) {
+        lastRafTs = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     const loadSingle = (idx: number) => {
@@ -175,11 +201,19 @@ export function Hero({
       im.src = frameSrc(seqDir, idx);
       im.onload = () => {
         if (!alive) return;
-        frames[idx] = im;
-        const cur = currentFrameIndex();
-        if (lastDrawn === -1 || Math.abs(idx - cur) <= 6) {
-          lastDrawn = cur;
-          drawBestFrame(cur);
+        const commitFrame = () => {
+          if (!alive) return;
+          frames[idx] = im;
+          const cur = currentExactFrame();
+          if (lastDrawn === -1 || Math.abs(idx - cur) <= 4) {
+            lastDrawn = cur;
+            drawInterpolatedFrame(cur);
+          }
+        };
+        if (typeof im.decode === 'function') {
+          im.decode().then(commitFrame, commitFrame);
+        } else {
+          commitFrame();
         }
       };
     };
@@ -199,7 +233,7 @@ export function Hero({
       syncCanvasSize();
       targetP = readTargetProgress();
       smoothP = targetP;
-      drawBestFrame(currentFrameIndex());
+      drawInterpolatedFrame(currentExactFrame());
       applyProgress(smoothP);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -229,12 +263,12 @@ export function Hero({
           pumpTimer = window.setTimeout(pumpQueue, 350);
           return;
         }
-        const batch = Math.min(cursor + 3, loadOrder.length);
+        const batch = Math.min(cursor + 6, loadOrder.length);
         for (; cursor < batch; cursor++) {
           loadSingle(loadOrder[cursor]!);
         }
         if (cursor < loadOrder.length) {
-          pumpTimer = window.setTimeout(pumpQueue, 40);
+          pumpTimer = window.setTimeout(pumpQueue, 16);
         }
       };
       pumpQueue();
@@ -247,8 +281,11 @@ export function Hero({
     const scheduleWarm = () => {
       if (lowBandwidth) return;
       warmTimer = window.setTimeout(() => {
-        if (!sequenceStarted) startSequenceLoad(false);
-      }, 600);
+        if (!sequenceStarted) {
+          sequenceStarted = true;
+          startSequenceLoad(true);
+        }
+      }, 250);
     };
     if (document.readyState === 'complete') {
       scheduleWarm();
@@ -279,7 +316,7 @@ export function Hero({
       ref={sectionRef}
       data-hero-root
       className={`relative bg-[#041217] ${
-        reducedMotion ? 'min-h-[92dvh]' : 'min-h-[600px] h-[104svh] sm:h-[106dvh]'
+        reducedMotion ? 'min-h-[92dvh]' : 'min-h-[900px] h-[175svh] sm:h-[185dvh]'
       }`}
       aria-labelledby="hero-title"
     >

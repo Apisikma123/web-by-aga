@@ -23,7 +23,7 @@ Do not start development or buy third-party infrastructure until all 5 checks pa
 6. **Staging Review & Revisions:** Client tests staging within `[5–7]` business days; consolidate edits inside included quota (`2 / 3 / 4` minor rounds). Any out-of-scope expansion goes through `Doc 06` (`Change Request`) before coding.
 7. **Final Acceptance (`Doc 07 Part A`):** Client confirms staging acceptance in writing prior to final billing.
 8. **Final Balance (`Doc 04` -> `Doc 05`):** Issue `50%` balance invoice; verify cleared funds before DNS production cutover or repo transfer; issue final `Doc 05` Receipt.
-9. **Production Cutover & Handover (`Doc 07 Part B`):** Launch on Client-owned domain/host, hand over repository/archive, rotate/revoke temporary developer credentials within **`7` calendar days**, and **never** put plaintext passwords/private keys inside any PDF.
+9. **Production Cutover & Handover (`Doc 07 Part B`):** Launch on Client-owned domain/host, hand over repository/archive, advise prompt revocation/rotation of temporary developer credentials upon handover, and **never** put plaintext passwords/private keys inside any PDF.
 10. **14-Day Bug Warranty:** Track `handover + 14 calendar days`. Fix reproducible SOW defects at zero charge; route new features, post-launch copy swaps, or third-party outages cleanly per `03_COMPLAINT_AND_DISPUTE_PROCEDURE.md`.
 
 ---

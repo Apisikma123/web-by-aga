@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web by Aga — Local Studio Document &amp; Invoice Generator (EN / ID)</title>
+<style>
+  :root {
+    --abyss: #06181e;
+    --petrol: #0a343f;
+    --paper: #faf9f6;
+    --mist: #eef3f4;
+    --line: #d6e0e2;
+    --ink: #0b1e24;
+    --muted: #465b62;
+    --gold: #e7c37e;
+    --amber: #8d5818;
+    --sans: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --display: "Bricolage Grotesque", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e8eef0; color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+
+  /* Studio Shell Layout (Screen only) */
+  .app { display: grid; grid-template-columns: 390px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--paper); border-right: 1px solid var(--line); padding: 20px 18px 40px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+  .preview-wrap { padding: 28px 24px 64px; display: flex; flex-direction: column; align-items: center; gap: 16px; overflow-y: auto; }
+
+  /* Sidebar UI */
+  .brand-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .brand-id { display: flex; align-items: center; gap: 9px; font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--petrol); }
+  .pill-row { display: flex; gap: 6px; }
+  .pill { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .pill.active { background: var(--petrol); border-color: var(--petrol); color: var(--gold); }
+
+  .sec-head { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin: 18px 0 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .sec-head:first-of-type { margin-top: 0; border-top: none; padding-top: 0; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid #c5d2d5; border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 12.5px; background: #fff; color: var(--ink); }
+  .field textarea { resize: vertical; min-height: 58px; line-height: 1.45; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check-inline { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; margin: 8px 0; cursor: pointer; }
+
+  .btn-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .btn { border: none; border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center; }
+  .btn-primary { background: var(--petrol); color: #fff; grid-column: 1 / -1; padding: 11px; }
+  .btn-primary:hover { background: var(--abyss); }
+  .btn-outline { background: #fff; color: var(--ink); border: 1px solid #b9c8cc; }
+  .btn-outline:hover { border-color: var(--petrol); }
+  .btn-sm { padding: 4px 10px; font-size: 11.5px; border-radius: 6px; border: 1px solid #c5d2d5; background: #fff; cursor: pointer; font-weight: 700; }
+
+  .item-editor { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+  .item-editor-top { display: grid; grid-template-columns: 1fr 64px 100px 26px; gap: 5px; align-items: center; }
+
+  /* A4 Printable Sheet */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    padding: 18mm 18mm 16mm;
+    box-shadow: 0 12px 36px -10px rgba(6, 24, 30, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--ink);
+  }
+  .sheet-main { flex: 1; }
+
+  /* Header */
+  .doc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--petrol); }
+  .doc-brand { display: flex; align-items: flex-start; gap: 11px; }
+  .doc-brand-text h1 { margin: 0; font-family: var(--display); font-size: 20px; line-height: 1.1; color: var(--ink); letter-spacing: -0.02em; }
+  .doc-brand-sub { margin: 3px 0 0; font-size: 10.5pt; color: var(--muted); font-weight: 600; }
+  .doc-brand-links { margin: 4px 0 0; font-size: 9pt; color: var(--muted); }
+  .doc-meta-box { text-align: right; min-width: 195px; }
+  .doc-kicker { display: inline-block; font-size: 9pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 3px; }
+  .doc-title { margin: 0; font-family: var(--display); font-size: 17pt; line-height: 1.12; color: var(--petrol); letter-spacing: -0.02em; }
+  .doc-meta-table { margin-top: 6px; margin-left: auto; border-collapse: collapse; font-size: 9pt; }
+  .doc-meta-table td { padding: 1.5px 0; text-align: right; }
+  .doc-meta-table td:first-child { color: var(--muted); padding-right: 10px; }
+  .doc-meta-table td:last-child { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+
+  .draft-strip { margin: 12px 0 0; padding: 6px 10px; border-left: 3px solid var(--amber); background: #fff9ee; font-size: 9pt; font-weight: 700; color: #6a400f; }
+
+  /* Parties Block */
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 16px 0 14px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+  .party h3 { margin: 0 0 4px; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--petrol); }
+  .party p { margin: 2px 0; font-size: 9.5pt; color: var(--ink); }
+  .party .muted { color: var(--muted); font-size: 9pt; }
+
+  /* Document Body */
+  .doc-lead { margin: 12px 0 10px; font-size: 10pt; color: var(--ink); }
+  .h-section { margin: 16px 0 6px; font-family: var(--display); font-size: 12pt; font-weight: 700; color: var(--petrol); border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  .p-copy { margin: 5px 0; font-size: 9.8pt; line-height: 1.52; color: var(--ink); }
+  .bullets { margin: 6px 0 8px 18px; padding: 0; font-size: 9.6pt; line-height: 1.5; }
+  .bullets li { margin-bottom: 4px; }
+
+  /* Tabular Pricing / Line Items */
+  table.line-items { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 9.5pt; }
+  table.line-items th { background: var(--petrol); color: #fff; text-align: left; padding: 7px 9px; font-size: 9pt; font-weight: 700; }
+  table.line-items th.num, table.line-items td.num { text-align: right; font-family: var(--mono); }
+  table.line-items td { padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.line-items tr:nth-child(even) td { background: #fbfcfc; }
+  .item-sub { display: block; font-size: 8.8pt; color: var(--muted); margin-top: 2px; font-family: var(--sans); }
+
+  .totals-wrap { display: flex; justify-content: flex-end; margin-top: 6px; }
+  table.totals { width: 290px; border-collapse: collapse; font-size: 9.5pt; }
+  table.totals td { padding: 4px 8px; }
+  table.totals td:first-child { color: var(--muted); }
+  table.totals td:last-child { text-align: right; font-family: var(--mono); font-weight: 700; }
+  table.totals tr.grand td { border-top: 1.5px solid var(--petrol); border-bottom: 1.5px solid var(--petrol); padding: 7px 8px; font-size: 10.5pt; color: var(--petrol); background: var(--mist); }
+
+  .payment-box { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 9.2pt; }
+  .payment-box strong { color: var(--petrol); }
+
+  /* Signatures */
+  .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 22px; page-break-inside: avoid; }
+  .sig-box { border-top: 1px solid var(--ink); padding-top: 6px; font-size: 9pt; }
+  .sig-space { height: 42px; }
+  .sig-name { font-weight: 700; color: var(--ink); }
+  .sig-role { color: var(--muted); font-size: 8.5pt; }
+
+  /* Footer */
+  .doc-footer { margin-top: 18px; padding-top: 9px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 8.5pt; color: var(--muted); }
+  .doc-footer a { color: var(--petrol); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 1120px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
+    .sheet { width: 100%; min-height: auto; padding: 20px; }
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 13mm 14mm; }
+    body, .app, .preview-wrap { background: #fff !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+    .sidebar { display: none !important; }
+    .sheet { width: 100% !important; min-height: 268mm !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- LEFT STUDIO CONTROLS -->
+  <aside class="sidebar">
+    <div class="brand-bar">
+      <div class="brand-id">
+        <svg viewBox="4 3 56 38" width="26" height="18" fill="none" aria-hidden="true">
+          <path d="M20.5 10.5L8.5 22L20.5 33.5" stroke="#0a343f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M43.5 10.5L55.5 22L43.5 33.5" stroke="#0a343f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 6.5L28 37.5" stroke="#8d5818" stroke-width="4.8" stroke-linecap="round"/>
+        </svg>
+        <span>Web by Aga Docs</span>
+      </div>
+      <div class="pill-row" role="group" aria-label="Language">
+        <button type="button" class="pill active" id="btn-lang-en" onclick="setLang('en')">EN</button>
+        <button type="button" class="pill" id="btn-lang-id" onclick="setLang('id')">ID</button>
+      </div>
+    </div>
+
+    <div class="sec-head">1. Document &amp; Preset</div>
+    <div class="field">
+      <label for="docType">Document Type</label>
+      <select id="docType" onchange="render()">
+        <option value="sow">01 · Quotation &amp; Scope of Work (SOW)</option>
+        <option value="agreement">02 · Project Service Agreement</option>
+        <option value="inv_dp">03 · Initial Payment Invoice (50% Deposit)</option>
+        <option value="inv_final">04 · Final Payment Invoice (50% Balance)</option>
+        <option value="receipt">05 · Payment Receipt</option>
+        <option value="cr">06 · Change Request Approval</option>
+        <option value="handover">07 · Project Handover &amp; Acceptance</option>
+        <option value="msa">08 · MSA (Complex Projects Only)</option>
+        <option value="dsow">09 · Detailed SOW (Complex Projects Only)</option>
+        <option value="dpa">10 · Conditional DPA &amp; IP Schedule (Complex Only)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="pkgPreset">Load Web by Aga Official Package Preset</label>
+      <select id="pkgPreset" onchange="applyPreset(this.value)">
+        <option value="">-- Select preset (optional) --</option>
+        <optgroup label="Indonesia (IDR - Year 1 Total .my.id + Cloudflare Rp0)">
+          <option value="id_mini">Website Mini (Rp200.000 · DP Rp100.000)</option>
+          <option value="id_profil">Profil Usaha (Rp490.000 · DP Rp245.000)</option>
+          <option value="id_katalog">Katalog Produk (Rp540.000 · DP Rp270.000)</option>
+          <option value="id_lengkap">Paket Digital Lengkap (Rp700.000 · DP Rp350.000)</option>
+          <option value="id_custom">Custom Web App (Rp1.940.000 · Server Pro)</option>
+        </optgroup>
+        <optgroup label="International (USD - Starting Tiers)">
+          <option value="en_launch">Business Launch Website ($350)</option>
+          <option value="en_growth">Business Growth Website ($750)</option>
+          <option value="en_rental">Equipment Rental Website ($1,000)</option>
+          <option value="en_catalog">Industrial Catalog &amp; RFQ ($1,100)</option>
+          <option value="en_custom">Custom Business Web App ($2,500+)</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="docNumber">Document No.</label>
+        <input id="docNumber" value="WBA-2026-001" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency" onchange="render()">
+          <option value="USD">USD ($)</option>
+          <option value="IDR">IDR (Rp)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="issueDate">Issue Date</label>
+        <input id="issueDate" type="date" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="dueDate">Due / Valid Until</label>
+        <input id="dueDate" type="date" oninput="render()">
+      </div>
+    </div>
+
+    <label class="check-inline">
+      <input type="checkbox" id="showDraftBanner" checked onchange="render()">
+      <span>Show "DRAFT — Requires Review" notice</span>
+    </label>
+
+    <div class="sec-head">2. Provider (Web by Aga) Header &amp; Footer</div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="studioName">Freelance Brand</label>
+        <input id="studioName" value="Web by Aga" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="ownerName">Developer / Operator</label>
+        <input id="ownerName" value="Muhammad Aga Putra" oninput="render()">
+      </div>
+    </div>
+    <div class="field">
+      <label for="adultSignatory">Authorized Adult / Parent or Guardian Signatory &amp; Payout Holder</label>
+      <input id="adultSignatory" value="[Authorized Adult / Parent or Guardian Name - Required for Binding Contract &amp; Payment]" oninput="render()">
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="studioWa">WhatsApp</label>
+        <input id="studioWa" value="+62 851-6908-4136" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="studioIg">Instagram</label>
+        <input id="studioIg" value="@website_by_aga" oninput="render()">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="studioWeb">Website</label>
+        <input id="studioWeb" value="https://web-by-aga.vercel.app" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="studioPorto">Portfolio</label>
+        <input id="studioPorto" value="porto-aga.vercel.app" oninput="render()">
+      </div>
+    </div>
+    <div class="field">
+      <label for="studioGbp">Google Business / Location</label>
+      <input id="studioGbp" value="Indonesia · https://share.google/isQGyGIH6n2D5ixnO" oninput="render()">
+    </div>
+    <div class="field">
+      <label for="paymentRail">Authorized Payment Details (Private at Issue)</label>
+      <textarea id="paymentRail" oninput="render()">[Insert Bank / Wise Account Name, Number &amp; Routing Details Before Issuing]</textarea>
+    </div>
+
+    <div class="sec-head">3. Client Business Details</div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="clientBiz">Client Business Name</label>
+        <input id="clientBiz" value="[Client Business Name]" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="clientPerson">Authorized Contact</label>
+        <input id="clientPerson" value="[Contact Name]" oninput="render()">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="clientRole">Role / Title</label>
+        <input id="clientRole" value="[Owner / Director]" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="clientContact">Client WA / Email</label>
+        <input id="clientContact" value="[+62 / client@domain.com]" oninput="render()">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="clientWeb">Client Domain / URL</label>
+        <input id="clientWeb" value="[yourdomain.com]" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="clientCity">City / Country</label>
+        <input id="clientCity" value="[City, Country]" oninput="render()">
+      </div>
+    </div>
+
+    <div class="sec-head">4. Project Scope, Line Items &amp; Schedule</div>
+    <div class="field">
+      <label for="projectTitle">Project Title</label>
+      <input id="projectTitle" value="Business Website Design &amp; Static Deployment" oninput="render()">
+    </div>
+    <div class="field">
+      <label for="scopeCaps">Included Scope Caps &amp; Revision Limit (1 per line)</label>
+      <textarea id="scopeCaps" oninput="render()">Responsive layout across desktop, tablet, and mobile
+Up to 5 core pages / routes as listed in deliverables
+2 consolidated minor revision rounds during staging review
+Deployment on client-owned domain &amp; full source handover</textarea>
+    </div>
+    <div class="field">
+      <label for="exclusions">Out-of-Scope Exclusions (1 per line)</label>
+      <textarea id="exclusions" oninput="render()">User logins, SQL databases, or live booking calendar locks
+Online payment gateway checkout or ERP inventory sync
+Client domain registration, ongoing copywriting, or paid third-party media</textarea>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="timelineText">Estimated Schedule</label>
+        <input id="timelineText" value="7-14 working days post-materials &amp; 50% deposit" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="warrantyDays">Defect Warranty (Days)</label>
+        <input id="warrantyDays" type="number" value="14" oninput="render()">
+      </div>
+    </div>
+
+    <div class="field">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <label style="margin:0">Fee &amp; Line Items</label>
+        <button type="button" class="btn-sm" onclick="addLineItem()">+ Add Item</button>
+      </div>
+      <div id="itemsContainer"></div>
+    </div>
+
+    <div class="field">
+      <label for="crOrHandoverNote">Change Request / Handover / Receipt Notes</label>
+      <textarea id="crOrHandoverNote" oninput="render()">Staging URL reviewed &amp; approved; repository ZIP / Git access transferred upon final balance clearance. No plaintext credentials stored in this record.</textarea>
+    </div>
+
+    <div class="btn-bar">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save Clean A4 PDF</button>
+      <button type="button" class="btn btn-outline" onclick="exportJson()">Export Data (.json)</button>
+      <button type="button" class="btn btn-outline" onclick="resetDefaults()">Reset Defaults</button>
+    </div>
+  </aside>
+
+  <!-- RIGHT A4 DOCUMENT PREVIEW -->
+  <main class="preview-wrap">
+    <article class="sheet" id="sheetOutput"></article>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = 'wba_local_doc_gen_v1';
+let lang = 'en';
+let lineItems = [
+  { desc: 'Business Growth Website Build', detail: 'Max 5 static pages, responsive QA, SEO meta, 3 minor revisions', qty: 1, price: 750 },
+  { desc: 'Client Domain (.com / .my.id)', detail: 'Registered under Client registrar billing (estimate or client-owned)', qty: 1, price: 0 }
+];
+
+const PRESETS = {
+  id_mini: { lang: 'id', currency: 'IDR', title: 'Pembuatan Website Mini + Pin Maps & QR', caps: '1 halaman ringkas (maks. 5 layanan teks)\nPin Google Maps + QR siap cetak\nGratis Logo Simple · 2 putaran revisi minor\nDomain .my.id tahun ke-1 + Cloudflare Static Rp0', excl: 'Tanpa galeri proyek, form booking, katalog produk, login/DB, atau SEO Advanced', items: [{ desc: 'Jasa Website Mini', detail: '1 halaman ringkas + 2 revisi minor gratis', qty: 1, price: 99000 }, { desc: 'Pin Maps + QR Code', detail: 'Integrasi peta lokasi & QR cetak', qty: 1, price: 61000 }, { desc: 'Domain .my.id Tahun ke-1', detail: 'Cloudflare Static Rp0/bln (renewal thn-2 est. Rp60rb/thn)', qty: 1, price: 40000 }] },
+  id_profil: { lang: 'id', currency: 'IDR', title: 'Pembuatan Website Profil Usaha', caps: '1 halaman profil usaha esensial (maks. 6 layanan)\nDesain responsif HP & desktop + tombol WA\nGratis Logo Simple · 2 putaran revisi minor\nDomain .my.id tahun ke-1 + Cloudflare Static Rp0', excl: 'Tanpa login/database, sistem booking slot otomatis, atau SEO Advanced', items: [{ desc: 'Jasa Website Profil Usaha', detail: 'Halaman profil usaha + maks. 6 layanan + 2 revisi minor', qty: 1, price: 450000 }, { desc: 'Domain .my.id Tahun ke-1', detail: 'Cloudflare Static Rp0/bln (renewal thn-2 est. Rp60rb/thn)', qty: 1, price: 40000 }] },
+  id_katalog: { lang: 'id', currency: 'IDR', title: 'Pembuatan Website Katalog Produk', caps: 'Etalase katalog responsif hingga 20 item produk\nFilter kategori & tombol tanya/order via WhatsApp\nGratis Logo Simple · 2 putaran revisi minor\nDomain .my.id tahun ke-1 + Cloudflare Static Rp0', excl: 'Tanpa keranjang pembayaran otomatis (checkout gateway), stok ERP, atau login admin', items: [{ desc: 'Jasa Website Katalog Produk', detail: 'Maks. 20 produk + kategori + tombol WA + 2 revisi minor', qty: 1, price: 500000 }, { desc: 'Domain .my.id Tahun ke-1', detail: 'Cloudflare Static Rp0/bln (renewal thn-2 est. Rp60rb/thn)', qty: 1, price: 40000 }] },
+  id_lengkap: { lang: 'id', currency: 'IDR', title: 'Pembuatan Paket Digital Lengkap', caps: 'Multi-bagian lengkap + portofolio hingga 15 proyek\nSudah termasuk Pin Maps & QR, Favicon/OG Share, Logo Pro\nGratis 4 putaran revisi minor\nDomain .my.id tahun ke-1 + Cloudflare Static Rp0', excl: 'Belum termasuk SEO Advanced (Rp150rb) dan Form Booking WA (Rp200rb) kecuali ditambah tertulis', items: [{ desc: 'Jasa Paket Digital Lengkap', detail: 'Multi-bagian, maks. 15 proyek, Pin Maps/QR, Logo Pro, 4 revisi minor', qty: 1, price: 660000 }, { desc: 'Domain .my.id Tahun ke-1', detail: 'Cloudflare Static Rp0/bln (renewal thn-2 est. Rp60rb/thn)', qty: 1, price: 40000 }] },
+  id_custom: { lang: 'id', currency: 'IDR', title: 'Pengembangan Aplikasi Web Custom (Spesifikasi Tertulis)', caps: 'Arsitektur backend, autentikasi role & database SQL sesuai SOW tertulis\nWajib menggunakan Server Pro cPanel (Rp400.000/thn) atau VPS klien\n2 tahap tinjauan modul + uji coba praproduksi', excl: 'Fitur tambahan di luar SOW tertulis memerlukan Persetujuan Perubahan Lingkup (CR)', items: [{ desc: 'Jasa Pengembangan Aplikasi Custom (Mulai)', detail: 'Sesuai spesifikasi fungsional & SOW tertulis', qty: 1, price: 1500000 }, { desc: 'Hosting Server Pro cPanel (Tahun ke-1)', detail: 'Wajib untuk runtime database/backend aktif', qty: 1, price: 400000 }, { desc: 'Domain .my.id Tahun ke-1', detail: 'Cloudflare DNS + SSL standar', qty: 1, price: 40000 }] },
+  en_launch: { lang: 'en', currency: 'USD', title: 'Business Launch Website', caps: '1 responsive landing page (maximum 6 sections)\nCore business & service hierarchy + direct WhatsApp CTA\nBasic technical SEO baseline · 2 consolidated minor revision rounds', excl: 'No multi-page navigation, searchable catalog, user accounts, or database workflow\nDomain registration & hosting billed separately in Client account', items: [{ desc: 'Business Launch Website Build', detail: 'Max 6 sections, responsive QA, 2 minor revision rounds', qty: 1, price: 350 }] },
+  en_growth: { lang: 'en', currency: 'USD', title: 'Business Growth Website', caps: 'Maximum 5 static pages / routes\nCompany profile & showcase (up to 12 projects)\nSchema.org metadata, OG tags, 3 minor revisions & source handover', excl: 'No user login, live calendar locking, ecommerce checkout, or ongoing paid third-party services', items: [{ desc: 'Business Growth Website Build', detail: 'Max 5 pages, up to 12 showcase projects, 3 minor revisions', qty: 1, price: 750 }] },
+  en_rental: { lang: 'en', currency: 'USD', title: 'Equipment Rental Website', caps: 'Fleet directory up to 20 rental units across max 4 categories\nEquipment specs, rental terms & availability brief builder\n3 consolidated minor revision rounds + full source handover', excl: 'No automated live calendar slot locking, GPS telematics, or deposit card checkout', items: [{ desc: 'Equipment Rental Website Build', detail: 'Max 20 units, 4 categories, WhatsApp availability brief, 3 revisions', qty: 1, price: 1000 }] },
+  en_catalog: { lang: 'en', currency: 'USD', title: 'Industrial Product Catalog & RFQ', caps: 'Searchable B2B catalog up to 25 SKUs across max 5 categories\nTechnical specification tables & multi-item RFQ brief builder\n3 consolidated minor revision rounds + clean data & code handover', excl: 'No ERP stock sync, self-service admin CMS login, or online card checkout', items: [{ desc: 'Industrial Catalog & RFQ Build', detail: 'Max 25 SKUs from structured data, filters, spec views, 3 revisions', qty: 1, price: 1100 }] },
+  en_custom: { lang: 'en', currency: 'USD', title: 'Custom Business Web Application (Written SOW)', caps: 'Minimum MVP baseline: 1 core workflow, role auth (max 2 roles), relational SQL (max 4 entities)\nBuilt strictly from signed Functional Specification & SOW\nFull Git repository handover & deployment runbook', excl: 'Client pays direct VPS/managed SQL hosting; extra modules scoped via written Change Request', items: [{ desc: 'Custom Web Application MVP (From)', detail: 'Scoped strictly via written Functional Spec & SOW', qty: 1, price: 2500 }] }
+};
+
+function todayIso(offsetDays = 0) {
+  const d = new Date(Date.now() + offsetDays * 86400000);
+  return d.toISOString().slice(0, 10);
+}
+
+function fmtMoney(val, curr) {
+  const n = Math.round(Number(val) || 0);
+  if (curr === 'IDR') return 'Rp' + n.toLocaleString('id-ID');
+  return '$' + n.toLocaleString('en-US');
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function listHtml(text) {
+  const lines = String(text || '').split('\n').map(l => l.trim()).filter(Boolean);
+  return '<ul class="bullets">' + lines.map(l => `<li>${esc(l)}</li>`).join('') + '</ul>';
+}
+
+function setLang(next) {
+  lang = next;
+  document.getElementById('btn-lang-en').classList.toggle('active', next === 'en');
+  document.getElementById('btn-lang-id').classList.toggle('active', next === 'id');
+  render();
+}
+
+function applyPreset(key) {
+  if (!key || !PRESETS[key]) return;
+  const p = PRESETS[key];
+  lang = p.lang;
+  document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-lang-id').classList.toggle('active', lang === 'id');
+  document.getElementById('currency').value = p.currency;
+  document.getElementById('projectTitle').value = p.title;
+  document.getElementById('scopeCaps').value = p.caps;
+  document.getElementById('exclusions').value = p.excl;
+  lineItems = p.items.map(i => ({ ...i }));
+  renderItemsEditor();
+  render();
+}
+
+function renderItemsEditor() {
+  const c = document.getElementById('itemsContainer');
+  c.innerHTML = lineItems.map((it, idx) => `
+    <div class="item-editor">
+      <div class="item-editor-top">
+        <input placeholder="Item / Service" value="${esc(it.desc)}" oninput="lineItems[${idx}].desc=this.value;render()">
+        <input type="number" min="1" value="${it.qty}" oninput="lineItems[${idx}].qty=Number(this.value)||1;render()" title="Qty">
+        <input type="number" min="0" value="${it.price}" oninput="lineItems[${idx}].price=Number(this.value)||0;render()" title="Unit Price">
+        <button type="button" class="btn-sm" onclick="lineItems.splice(${idx},1);renderItemsEditor();render()" title="Remove">x</button>
+      </div>
+      <input style="margin-top:5px" placeholder="Details / Scope spec" value="${esc(it.detail)}" oninput="lineItems[${idx}].detail=this.value;render()">
+    </div>
+  `).join('');
+}
+
+function addLineItem() {
+  lineItems.push({ desc: lang === 'id' ? 'Tambahan Layanan / Add-On' : 'Additional Service / Add-On', detail: '', qty: 1, price: 0 });
+  renderItemsEditor();
+  render();
+}
+
+function readState() {
+  return {
+    docType: document.getElementById('docType').value,
+    docNumber: document.getElementById('docNumber').value,
+    currency: document.getElementById('currency').value,
+    issueDate: document.getElementById('issueDate').value,
+    dueDate: document.getElementById('dueDate').value,
+    showDraft: document.getElementById('showDraftBanner').checked,
+    studioName: document.getElementById('studioName').value,
+    ownerName: document.getElementById('ownerName').value,
+    adultSignatory: document.getElementById('adultSignatory').value,
+    studioWa: document.getElementById('studioWa').value,
+    studioIg: document.getElementById('studioIg').value,
+    studioWeb: document.getElementById('studioWeb').value,
+    studioPorto: document.getElementById('studioPorto').value,
+    studioGbp: document.getElementById('studioGbp').value,
+    paymentRail: document.getElementById('paymentRail').value,
+    clientBiz: document.getElementById('clientBiz').value,
+    clientPerson: document.getElementById('clientPerson').value,
+    clientRole: document.getElementById('clientRole').value,
+    clientContact: document.getElementById('clientContact').value,
+    clientWeb: document.getElementById('clientWeb').value,
+    clientCity: document.getElementById('clientCity').value,
+    projectTitle: document.getElementById('projectTitle').value,
+    scopeCaps: document.getElementById('scopeCaps').value,
+    exclusions: document.getElementById('exclusions').value,
+    timelineText: document.getElementById('timelineText').value,
+    warrantyDays: Number(document.getElementById('warrantyDays').value) || 14,
+    notes: document.getElementById('crOrHandoverNote').value
+  };
+}
+
+function saveLocal(s) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ lang, s, lineItems })); } catch {}
+}
+
+function buildBody(s, subtotal, dp50, final50) {
+  const isId = lang === 'id';
+  const c = s.currency;
+  const rowsHtml = lineItems.map((it, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td><strong>${esc(it.desc)}</strong>${it.detail ? `<span class="item-sub">${esc(it.detail)}</span>` : ''}</td>
+      <td class="num">${it.qty}</td>
+      <td class="num">${fmtMoney(it.price, c)}</td>
+      <td class="num">${fmtMoney((it.qty || 1) * (it.price || 0), c)}</td>
+    </tr>
+  `).join('');
+
+  if (s.docType === 'sow') {
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Judul Proyek:' : 'Project:'}</strong> ${esc(s.projectTitle)} · <strong>${isId ? 'Estimasi Jadwal:' : 'Estimated Timeline:'}</strong> ${esc(s.timelineText)}</p>
+      <div class="h-section">${isId ? '1. Rincian Investasi & Biaya Tahun Pertama' : '1. Investment & Line-Item Quotation'}</div>
+      <table class="line-items">
+        <thead><tr><th style="width:32px">#</th><th>${isId ? 'Komponen Pekerjaan' : 'Deliverable / Component'}</th><th class="num" style="width:48px">${isId ? 'Jml' : 'Qty'}</th><th class="num" style="width:105px">${isId ? 'Harga' : 'Rate'}</th><th class="num" style="width:110px">Total</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="totals-wrap"><table class="totals">
+        <tr><td>${isId ? 'Total Investasi Tahun Pertama' : 'Total Agreed Project Fee'}</td><td>${fmtMoney(subtotal, c)}</td></tr>
+        <tr><td>${isId ? 'Tahap 1 — DP 50% Awal (Sebelum Mulai)' : 'Milestone 1 — 50% Initial Deposit'}</td><td>${fmtMoney(dp50, c)}</td></tr>
+        <tr class="grand"><td>${isId ? 'Tahap 2 — Pelunasan 50% (Sebelum Tayang)' : 'Milestone 2 — 50% Final Balance'}</td><td>${fmtMoney(final50, c)}</td></tr>
+      </table></div>
+      <div class="h-section">${isId ? '2. Ruang Lingkup & Batas Revisi Termasuk' : '2. Included Scope & Revision Limits'}</div>
+      ${listHtml(s.scopeCaps)}
+      <div class="h-section">${isId ? '3. Di Luar Lingkup (Memerlukan Penawaran Terpisah)' : '3. Exclusions (Quoted Separately if Requested)'}</div>
+      ${listHtml(s.exclusions)}
+      <div class="payment-box"><strong>${isId ? 'Syarat Persetujuan:' : 'Quotation Terms:'}</strong> ${isId ? `Pengerjaan dimulai setelah SOW/penawaran ini disetujui tertulis, materi dasar klien lengkap, dan DP 50% (${fmtMoney(dp50, c)}) terverifikasi masuk. Termasuk garansi perbaikan bug teknis sesuai lingkup selama ${s.warrantyDays} hari kalender pasca-serah terima.` : `Work starts only after written approval of this scope, delivery of client-supplied assets, and verified 50% initial deposit (${fmtMoney(dp50, c)}). Includes a bounded ${s.warrantyDays}-day post-launch defect warranty for agreed scope.`}</div>
+    `;
+  }
+
+  if (s.docType === 'agreement') {
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Ruang Lingkup Proyek:' : 'Project Covered:'}</strong> ${esc(s.projectTitle)} (${isId ? 'Nilai Total:' : 'Total Agreed Fee:'} <strong>${fmtMoney(subtotal, c)}</strong>)</p>
+      <div class="h-section">${isId ? '1. Lingkup Kerja & Ketergantungan Klien' : '1. Scope of Work & Client Responsibilities'}</div>
+      <p class="p-copy">${isId ? `Pengembang (${esc(s.ownerName)} / ${esc(s.studioName)}) setuju merancang dan membangun website/sistem untuk ${esc(s.clientBiz)} sesuai batasan tertulis berikut:` : `Developer (${esc(s.ownerName)} trading as ${esc(s.studioName)}) agrees to engineer and deliver the agreed web deliverables for ${esc(s.clientBiz)} strictly within the boundaries below:`}</p>
+      ${listHtml(s.scopeCaps)}
+      <p class="p-copy"><strong>${isId ? 'Pengecualian:' : 'Exclusions:'}</strong> ${esc(s.exclusions.replace(/\n/g, '; '))}.</p>
+      <div class="h-section">${isId ? '2. Pembayaran 50/50, Pembatalan & Perubahan Lingkup' : '2. Payment Schedule, Cancellation & Change Requests'}</div>
+      <ul class="bullets">
+        <li>${isId ? `DP 50% (${fmtMoney(dp50, c)}) dibayar di muka sebelum pengerjaan; pelunasan 50% (${fmtMoney(final50, c)}) wajib lunas setelah peninjauan staging sebelum tayang ke domain produksi & serah terima kode.` : `50% initial deposit (${fmtMoney(dp50, c)}) is due prior to kickoff; final 50% balance (${fmtMoney(final50, c)}) is due after staging approval and before production DNS launch & code handover.`}</li>
+        <li>${isId ? 'Fitur atau halaman tambahan di luar lingkup awal dikerjakan hanya setelah Persetujuan Perubahan Lingkup (Change Request) ditandatangani beserta penyesuaian biaya/jadwal.' : 'Requests beyond the agreed SOW proceed only upon a signed written Change Request specifying additional fees and timeline adjustments.'}</li>
+        <li>${isId ? 'Bila klien membatalkan sepihak di tengah proyek, biaya pekerjaan yang sudah dikerjakan proporsional tidak dapat dikembalikan; kelebihan dana yang belum terpakai dikembalikan sesuai hukum yang berlaku.' : 'If cancelled mid-project, earned fees for completed milestone work and non-refundable third-party purchases are retained proportionally; any unearned excess is refunded subject to mandatory law.'}</li>
+      </ul>
+      <div class="h-section">${isId ? '3. Hak Kekayaan Intelektual, Privasi, Garansi & Batas Tanggung Jawab' : '3. IP Ownership, Privacy, Warranty & Liability'}</div>
+      <ul class="bullets">
+        <li>${isId ? `Hak milik atas source code kustom hasil proyek beralih penuh ke ${esc(s.clientBiz)} setelah pelunasan 100%. Pustaka open-source pihak ketiga & font tunduk pada lisensinya masing-masing.` : `Full ownership of bespoke deliverables transfers to ${esc(s.clientBiz)} upon 100% final settlement. Open-source components, icons, and web fonts remain under their upstream licenses.`}</li>
+        <li>${isId ? 'Klien bertanggung jawab penuh atas legalitas materi yang dikirimkan serta kepatuhan kebijakan privasi/persetujuan pengguna akhir pada situs klien yang tayang.' : 'Client warrants rights to all supplied materials and acts as primary data controller for end-user personal data collected through the launched website.'}</li>
+        <li>${isId ? `Garansi perbaikan bug sesuai lingkup berlaku ${s.warrantyDays} hari kalender sejak serah terima (tidak mencakup fitur baru, perubahan konten pasca-tayang, atau gangguan pihak ketiga). Batas tanggung jawab maksimal tidak melampaui jumlah biaya jasa yang telah dibayarkan klien, tunduk pada hukum wajib Indonesia.` : `A ${s.warrantyDays}-calendar-day warranty covers reproducible defects within agreed SOW scope (excluding new features, post-launch content edits, and third-party outages). Maximum aggregate liability is capped at total fees paid under this engagement, subject to mandatory law.`}</li>
+      </ul>
+    `;
+  }
+
+  if (s.docType === 'inv_dp' || s.docType === 'inv_final') {
+    const isDp = s.docType === 'inv_dp';
+    const amountDue = isDp ? dp50 : final50;
+    const label = isDp
+      ? (isId ? 'Tagihan Tahap 1 — Pembayaran Awal (DP 50% dari Total Proyek)' : 'Milestone 1 — Initial Deposit (50% of Agreed Total)')
+      : (isId ? 'Tagihan Tahap 2 — Pelunasan Akhir (50% Sebelum Tayang & Serah Terima)' : 'Milestone 2 — Final Balance (50% Prior to Launch & Handover)');
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Referensi Proyek:' : 'Project Reference:'}</strong> ${esc(s.projectTitle)} (${esc(s.clientWeb)})</p>
+      <table class="line-items">
+        <thead><tr><th style="width:32px">#</th><th>${isId ? 'Keterangan Tagihan' : 'Billing Description'}</th><th class="num" style="width:120px">${isId ? 'Total Kontrak' : 'Contract Total'}</th><th class="num" style="width:130px">${isId ? 'Nominal Jatuh Tempo' : 'Amount Due Now'}</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>${label}</strong><span class="item-sub">${isId ? `Rincian komponen awal: ${lineItems.map(i => i.desc).join(', ')}` : `Covers 50% tranche for: ${lineItems.map(i => i.desc).join(', ')}`}</span></td>
+            <td class="num">${fmtMoney(subtotal, c)}</td>
+            <td class="num">${fmtMoney(amountDue, c)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="totals-wrap"><table class="totals">
+        <tr><td>${isId ? 'Total Investasi Proyek' : 'Total Agreed Investment'}</td><td>${fmtMoney(subtotal, c)}</td></tr>
+        <tr><td>${isDp ? (isId ? 'Sisa Setelah Pelunasan (Tahap 2)' : 'Remaining Final Balance (Milestone 2)') : (isId ? 'DP 50% Telah Dibayarkan' : 'Less 50% Initial Deposit')}</td><td>${fmtMoney(isDp ? final50 : dp50, c)}</td></tr>
+        <tr class="grand"><td>${isId ? 'JUMLAH HARUS DIBAYAR' : 'AMOUNT DUE NOW'}</td><td>${fmtMoney(amountDue, c)}</td></tr>
+      </table></div>
+      <div class="payment-box">
+        <strong>${isId ? 'Instruksi Pembayaran Resmi:' : 'Authorized Payment Instructions:'}</strong><br>
+        ${esc(s.paymentRail)}<br><br>
+        <em>${isId ? 'Catatan: Ini adalah dokumen penagihan (jumlah belum lunas). Kuitansi pembayaran resmi diterbitkan terpisah setelah dana terverifikasi masuk. Masing-masing pihak bertanggung jawab atas kewajiban pajak sesuai hukum yang berlaku.' : 'Note: This invoice records an amount due only. A separate Payment Receipt is issued after funds clear. Each party remains responsible for its own legally imposed taxes.'}</em>
+      </div>
+    `;
+  }
+
+  if (s.docType === 'receipt') {
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Diterima Dari:' : 'Received From:'}</strong> ${esc(s.clientBiz)} (${esc(s.clientPerson)}) · <strong>${isId ? 'Proyek:' : 'Project:'}</strong> ${esc(s.projectTitle)}</p>
+      <table class="line-items">
+        <thead><tr><th>${isId ? 'Rincian Pembayaran Terverifikasi' : 'Verified Payment Details'}</th><th class="num" style="width:140px">${isId ? 'Nominal Diterima' : 'Amount Received'}</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>${isId ? 'Pembayaran Proyek Disetujui & Terverifikasi' : 'Verified Project Settlement Received'}</strong><span class="item-sub">${esc(s.notes)}</span></td>
+            <td class="num">${fmtMoney(dp50, c)} / ${fmtMoney(subtotal, c)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="payment-box">
+        <strong>${isId ? 'Status Verifikasi:' : 'Verification Status:'}</strong> ${isId ? 'Dana terverifikasi masuk ke rekening pengelola berwenang pada ' + esc(s.issueDate) + '. Total nilai proyek: ' + fmtMoney(subtotal, c) + '.' : 'Funds verified cleared in authorized account on ' + esc(s.issueDate) + '. Total contract value: ' + fmtMoney(subtotal, c) + '.'}
+      </div>
+    `;
+  }
+
+  if (s.docType === 'cr') {
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Proyek Induk:' : 'Master Project:'}</strong> ${esc(s.projectTitle)} · <strong>${isId ? 'Dampak Jadwal:' : 'Schedule Impact:'}</strong> ${esc(s.timelineText)}</p>
+      <div class="h-section">${isId ? '1. Deskripsi Perubahan yang Diminta' : '1. Requested Scope Change'}</div>
+      <p class="p-copy">${esc(s.notes)}</p>
+      <div class="h-section">${isId ? '2. Rincian Biaya Tambahan Perubahan' : '2. Change Request Fee Breakdown'}</div>
+      <table class="line-items">
+        <thead><tr><th style="width:32px">#</th><th>${isId ? 'Tambahan Pekerjaan' : 'Additional Deliverable'}</th><th class="num" style="width:48px">Qty</th><th class="num" style="width:105px">${isId ? 'Harga' : 'Rate'}</th><th class="num" style="width:110px">Total</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="totals-wrap"><table class="totals">
+        <tr class="grand"><td>${isId ? 'TOTAL BIAYA PERUBAHAN' : 'CHANGE REQUEST TOTAL'}</td><td>${fmtMoney(subtotal, c)}</td></tr>
+      </table></div>
+    `;
+  }
+
+  if (s.docType === 'msa') {
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Khusus Proyek Kompleks:' : 'Complex Project Framework:'}</strong> ${esc(s.projectTitle)} · <strong>${isId ? 'Otoritas Kontrak:' : 'Contracting Authority:'}</strong> ${esc(s.adultSignatory)}</p>
+      <div class="h-section">${isId ? '1. Struktur Kontrak, Otoritas Dewasa & Urutan SOW' : '1. Contracting Authority, Scope Precedence & Governance'}</div>
+      <p class="p-copy">${isId ? `Dokumen MSA ini hanya digunakan untuk aplikasi web kompleks (akun login, database SQL, booking anti-nabrak, e-commerce, atau data sensitif) dan dilaksanakan oleh pihak dewasa/wali berwenang (${esc(s.adultSignatory)}) bersama pengembang (${esc(s.ownerName)} — ${esc(s.studioName)}). Apabila terdapat perbedaan rincian teknis atau biaya, Statement of Work Rinci (Doc 09) berlaku lebih utama.` : `Used strictly for complex web applications (user logins, SQL databases, live booking locks, ecommerce, or regulated/sensitive live personal data). Executed by the Authorized Adult / Guardian (${esc(s.adultSignatory)}) alongside developer ${esc(s.ownerName)} (${esc(s.studioName)}). Specific Project SOW terms prevail on project scope and pricing.`}</p>
+      <div class="h-section">${isId ? '2. Pembayaran Bertahap, Penangguhan, Pembatalan & HaKI' : '2. Milestones, Suspension, Cancellation & IP Allocation'}</div>
+      <ul class="bullets">
+        <li>${isId ? `Total estimasi SOW: ${fmtMoney(subtotal, c)}. Jadwal tagihan, pembatalan proporsional, dan biaya infrastruktur VPS/database pihak ketiga tunduk pada Doc 09.` : `Estimated SOW fee: ${fmtMoney(subtotal, c)}. Milestone billing, proportionate work-completed cancellation accounting, and Client-paid runtime hosting follow Doc 09.`}</li>
+        <li>${isId ? 'Pengembang berhak menunda pekerjaan sementara bila tagihan melewati tenggat tertulis. HaKI source code kustom beralih ke Klien setelah pelunasan 100%, di luar pustaka/font open-source berlisensi upstream.' : 'Work may pause if written milestone invoices become overdue. Bespoke deliverable IP assigns upon 100% settlement, excluding third-party open-source packages and licensed fonts.'}</li>
+        <li>${isId ? `Garansi bug lingkup SOW: ${s.warrantyDays} hari kalender pasca-penerimaan tertulis; tidak mencakup perubahan sistem pihak ketiga atau fitur baru.` : `Bounded ${s.warrantyDays}-day UAT/SOW defect warranty excludes third-party service outages and out-of-scope enhancements. Liability capped at fees paid under the relevant SOW, subject to mandatory law.`}</li>
+      </ul>
+    `;
+  }
+
+  if (s.docType === 'dsow') {
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Spesifikasi Teknis (Doc 09):' : 'Technical SOW (Doc 09):'}</strong> ${esc(s.projectTitle)} · <strong>${isId ? 'Jadwal:' : 'Schedule:'}</strong> ${esc(s.timelineText)}</p>
+      <div class="h-section">${isId ? '1. Batas Fungsional, Modul & Biaya Disepakati' : '1. Functional Architecture, MVP Caps & Milestone Pricing'}</div>
+      <table class="line-items">
+        <thead><tr><th style="width:32px">#</th><th>${isId ? 'Modul / Lingkup SOW' : 'SOW Module / Specification'}</th><th class="num" style="width:48px">Qty</th><th class="num" style="width:105px">${isId ? 'Biaya' : 'Rate'}</th><th class="num" style="width:110px">Total</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="totals-wrap"><table class="totals">
+        <tr><td>${isId ? 'Total Nilai SOW' : 'Total SOW Investment'}</td><td>${fmtMoney(subtotal, c)}</td></tr>
+        <tr class="grand"><td>${isId ? 'Tahap 1 (DP 50% / Per SOW)' : 'Initial Milestone (50% / Per SOW)'}</td><td>${fmtMoney(dp50, c)}</td></tr>
+      </table></div>
+      <div class="h-section">${isId ? '2. Kriteria Penerimaan UAT & Pengecualian Keras' : '2. UAT Acceptance Criteria & Explicit Boundaries'}</div>
+      ${listHtml(s.scopeCaps)}
+      <p class="p-copy"><strong>${isId ? 'Di Luar Lingkup SOW:' : 'Excluded Outside SOW:'}</strong> ${esc(s.exclusions.replace(/\n/g, '; '))}.</p>
+    `;
+  }
+
+  if (s.docType === 'dpa') {
+    return `
+      <p class="doc-lead"><strong>${isId ? 'Proyek Kompleks Terkait Data Pengguna:' : 'Complex Data / IP Schedule:'}</strong> ${esc(s.projectTitle)} (${esc(s.clientWeb)})</p>
+      <div class="h-section">${isId ? '1. Peran Pengendali vs Pemroses Data & Kewajiban Klien' : '1. Controller vs Processor Allocation (Context 3 End-User Data)'}</div>
+      <ul class="bullets">
+        <li>${isId ? `Klien (${esc(s.clientBiz)}) bertindak sebagai Pengendali Data Utama atas seluruh data pengguna akhir yang dikumpulkan di situs/aplikasi miliknya (pemberitahuan privasi, dasar persetujuan, permintaan hapus/akses data, dan kepatuhan sektor kesehatan/keuangan bila berlaku).` : `Client (${esc(s.clientBiz)}) acts as sole Data Controller for all end-user personal data processed through its launched site/app, including lawful notices, user consents, DSARs, and sector-specific regulatory duties.`}</li>
+        <li>${isId ? 'Pengembang tidak mengaktifkan analitik atau skrip pelacakan pihak ketiga pada sistem klien tanpa persetujuan tertulis Klien, serta menyarankan pencabutan akses teknis sementara pasca-peluncuran.' : 'Developer implements only written Client-authorized subprocessors/integrations and advises Clients to revoke temporary developer credentials immediately post-handover.'}</li>
+      </ul>
+      <div class="h-section">${isId ? '2. Jadwal HaKI & Aset Pihak Ketiga' : '2. Intellectual Property & Third-Party Asset Schedule'}</div>
+      <p class="p-copy">${isId ? 'Karya kustom beralih penuh setelah pelunasan 100%; pustaka sumber terbuka, paket ikon web, dan font berlisensi tetap tunduk pada ketentuan lisensi upstream masing-masing, sementara aset konten/merek klien dijamin legalitasnya oleh Klien.' : 'Bespoke application code assigns upon 100% settlement; open-source packages, UI icon libraries, and web fonts remain under upstream open-source/provider licenses, while Client warrants full rights to all supplied brand content and images.'}</p>
+    `;
+  }
+
+  return `
+    <p class="doc-lead"><strong>${isId ? 'Proyek Diserahterimakan:' : 'Delivered Project:'}</strong> ${esc(s.projectTitle)} · <strong>Domain:</strong> ${esc(s.clientWeb)}</p>
+    <div class="h-section">${isId ? '1. Daftar Periksa Serah Terima & Penerimaan' : '1. Final Acceptance & Handover Checklist'}</div>
+    ${listHtml(s.scopeCaps)}
+    <div class="h-section">${isId ? '2. Pengalihan Aset & Catatan Teknis' : '2. Asset Transfer & Security Notice'}</div>
+    <p class="p-copy">${esc(s.notes)}</p>
+    <div class="payment-box">
+      <strong>${isId ? 'Garansi Bug Teknis Pasca-Tayang:' : 'Post-Launch Scope-Defect Warranty:'}</strong> ${isId ? `Dengan ditandatanganinya berita acara ini dan selesainya pelunasan 100%, domain dan source code berada di bawah kepemilikan ${esc(s.clientBiz)}. Masa garansi perbaikan bug teknis sesuai lingkup berlaku selama ${s.warrantyDays} hari kalender sejak tanggal ${esc(s.issueDate)}. Pengembang dan klien wajib mengganti/mencabut akses staging sementara.` : `Upon signature and 100% settlement, domain control and deliverable source code are transferred to ${esc(s.clientBiz)}. The bounded ${s.warrantyDays}-calendar-day scope-defect warranty begins ${esc(s.issueDate)}. Client is advised to revoke or rotate any temporary setup credentials.`}
+    </div>
+  `;
+}
+
+function docTitleText(type, isId) {
+  const map = {
+    sow: isId ? ['Penawaran & Ruang Lingkup', 'QUOTATION & SCOPE OF WORK'] : ['Quotation & Scope of Work', 'PROPOSAL & SOW'],
+    agreement: isId ? ['Perjanjian Layanan Proyek', 'PROJECT SERVICE AGREEMENT'] : ['Project Service Agreement', 'CLIENT SERVICE AGREEMENT'],
+    inv_dp: isId ? ['Tagihan Pembayaran Awal (DP 50%)', 'INITIAL DEPOSIT INVOICE'] : ['Initial Payment Invoice (50%)', 'DEPOSIT INVOICE'],
+    inv_final: isId ? ['Tagihan Pelunasan Akhir (50%)', 'FINAL BALANCE INVOICE'] : ['Final Payment Invoice (50%)', 'FINAL BALANCE INVOICE'],
+    receipt: isId ? ['Kuitansi Pembayaran Resmi', 'PAYMENT RECEIPT'] : ['Payment Receipt', 'CONFIRMED RECEIPT'],
+    cr: isId ? ['Persetujuan Perubahan Lingkup', 'CHANGE REQUEST'] : ['Change Request Approval', 'SCOPE AMENDMENT'],
+    handover: isId ? ['Berita Acara Serah Terima Proyek', 'HANDOVER & ACCEPTANCE'] : ['Project Handover & Acceptance', 'COMPLETION CERTIFICATE'],
+    msa: isId ? ['Master Services Agreement (Kompleks)', 'COMPLEX MSA (OPTIONAL)'] : ['Master Services Agreement', 'COMPLEX MSA (OPTIONAL)'],
+    dsow: isId ? ['Statement of Work Rinci (Kompleks)', 'DETAILED SOW (COMPLEX)'] : ['Detailed Statement of Work', 'DETAILED SOW (COMPLEX)'],
+    dpa: isId ? ['Lampiran DPA & Jadwal HaKI', 'CONDITIONAL DPA / IP'] : ['Conditional DPA & IP Schedule', 'CONDITIONAL DPA / IP']
+  };
+  return map[type] || map.sow;
+}
+
+function render() {
+  const s = readState();
+  saveLocal(s);
+  const isId = lang === 'id';
+  const [title, kicker] = docTitleText(s.docType, isId);
+  const subtotal = lineItems.reduce((sum, i) => sum + (Number(i.qty) || 1) * (Number(i.price) || 0), 0);
+  const dp50 = Math.round(subtotal * 0.5);
+  const final50 = subtotal - dp50;
+
+  const html = `
+    <div class="sheet-main">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <svg viewBox="4 3 56 38" width="38" height="26" fill="none" style="margin-top:2px;flex-shrink:0" aria-hidden="true">
+            <path d="M20.5 10.5L8.5 22L20.5 33.5" stroke="#0a343f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M43.5 10.5L55.5 22L43.5 33.5" stroke="#0a343f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M36 6.5L28 37.5" stroke="#8d5818" stroke-width="4.8" stroke-linecap="round"/>
+          </svg>
+          <div class="doc-brand-text">
+            <h1>${esc(s.studioName)}</h1>
+            <p class="doc-brand-sub">${isId ? 'Studio Web Independen' : 'Independent Web Studio'} · ${esc(s.ownerName)}</p>
+            <p class="doc-brand-links">${esc(s.studioWeb)} · IG: ${esc(s.studioIg)} · WA: ${esc(s.studioWa)}</p>
+          </div>
+        </div>
+        <div class="doc-meta-box">
+          <span class="doc-kicker">${kicker}</span>
+          <h2 class="doc-title">${title}</h2>
+          <table class="doc-meta-table">
+            <tr><td>${isId ? 'No. Dokumen' : 'Doc Ref'}</td><td>${esc(s.docNumber)}</td></tr>
+            <tr><td>${isId ? 'Tanggal Terbit' : 'Issue Date'}</td><td>${esc(s.issueDate)}</td></tr>
+            <tr><td>${isId ? 'Batas / Berlaku' : 'Valid / Due'}</td><td>${esc(s.dueDate)}</td></tr>
+          </table>
+        </div>
+      </header>
+
+      ${s.showDraft ? `<div class="draft-strip">${isId ? 'DRAF KERJA — MEMERLUKAN TINJAUAN PIHAK BERWENANG SEBELUM EKSEKUSI RESMI.' : 'DRAFT TEMPLATE — REQUIRES AUTHORIZED ADULT & LEGAL REVIEW PRIOR TO EXECUTION.'}</div>` : ''}
+
+      <section class="parties">
+        <div class="party">
+          <h3>${isId ? 'Penyedia Layanan Freelance' : 'Independent Freelance Provider'}</h3>
+          <p><strong>${esc(s.studioName)}</strong> · ${isId ? 'Pengembang:' : 'Developer:'} ${esc(s.ownerName)}</p>
+          <p class="muted">${isId ? 'Pihak Berwenang / Orang Tua / Wali:' : 'Authorized Adult / Guardian:'} ${esc(s.adultSignatory)}</p>
+          <p class="muted">WA: ${esc(s.studioWa)} · IG: ${esc(s.studioIg)}</p>
+        </div>
+        <div class="party">
+          <h3>${isId ? 'Klien / Penerima' : 'Client / Recipient'}</h3>
+          <p><strong>${esc(s.clientBiz)}</strong> (${esc(s.clientPerson)} · ${esc(s.clientRole)})</p>
+          <p class="muted">${esc(s.clientContact)} · ${esc(s.clientCity)}</p>
+          <p class="muted">${isId ? 'Website/Domain:' : 'Website/Domain:'} ${esc(s.clientWeb)}</p>
+        </div>
+      </section>
+
+      ${buildBody(s, subtotal, dp50, final50)}
+
+      <section class="sigs" style="grid-template-columns: 1fr 1fr 1fr; gap: 18px;">
+        <div class="sig-box">
+          <div class="sig-space"></div>
+          <div class="sig-name">${esc(s.ownerName)}</div>
+          <div class="sig-role">${isId ? 'Pengembang Web (' + esc(s.studioName) + ')' : 'Developer (' + esc(s.studioName) + ')'}</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-space"></div>
+          <div class="sig-name">${esc(s.adultSignatory)}</div>
+          <div class="sig-role">${isId ? 'Orang Tua / Wali / Dewasa Berwenang' : 'Authorized Adult / Parent-Guardian'}</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-space"></div>
+          <div class="sig-name">${esc(s.clientPerson)} — ${esc(s.clientBiz)}</div>
+          <div class="sig-role">${esc(s.clientRole)} (${isId ? 'Persetujuan Klien' : 'Client Signatory'})</div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="doc-footer">
+      <div><strong>${esc(s.studioName)}</strong> · Web: ${esc(s.studioWeb)} · IG: ${esc(s.studioIg)} · Portfolio: ${esc(s.studioPorto)}</div>
+      <div>${esc(s.clientBiz)} · Ref: ${esc(s.docNumber)}</div>
+    </footer>
+  `;
+
+  document.getElementById('sheetOutput').innerHTML = html;
+}
+
+function exportJson() {
+  const payload = { lang, ...readState(), lineItems };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${(payload.docNumber || 'web-by-aga-doc').replace(/[^a-z0-9_-]/gi, '_')}.json`;
+  a.click();
+}
+
+function resetDefaults() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+(function init() {
+  document.getElementById('issueDate').value = todayIso(0);
+  document.getElementById('dueDate').value = todayIso(14);
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && saved.s) {
+      lang = saved.lang === 'id' ? 'id' : 'en';
+      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-lang-id').classList.toggle('active', lang === 'id');
+      for (const [k, v] of Object.entries(saved.s)) {
+        const el = document.getElementById(k === 'showDraft' ? 'showDraftBanner' : k === 'notes' ? 'crOrHandoverNote' : k);
+        if (!el) continue;
+        if (el.type === 'checkbox') el.checked = Boolean(v);
+        else el.value = v;
+      }
+      if (Array.isArray(saved.lineItems)) lineItems = saved.lineItems;
+    }
+  } catch {}
+  renderItemsEditor();
+  render();
+})();
+</script>
+</body>
+</html>
