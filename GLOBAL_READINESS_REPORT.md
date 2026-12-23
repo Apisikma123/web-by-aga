@@ -1,8 +1,8 @@
-# GLOBAL BUSINESS & INQUIRY SYSTEM RESET REPORT — WEB BY AGA
+# GLOBAL BUSINESS, INQUIRY & DEMO REDESIGN REPORT — WEB BY AGA
 
-**Branch:** `fix/global-inquiry-whatsapp-first` (branched from latest `origin/main` `5f6584e`, which succeeded `914a8ab`)  
-**Production `main`:** Untouched (`no merge or production deployment executed`)  
-**Release Status:** `VERCEL PREVIEW FOR REVIEW — DO NOT MERGE OR DEPLOY PRODUCTION WITHOUT OWNER APPROVAL`
+**Branch:** `main` (direct release building on baseline `c02edc5`)  
+**Production URL:** `https://web-by-aga.vercel.app/`  
+**Release Scope:** English Concept Demo Redesign (`/en/demos/industrial-catalog`, `/en/demos/equipment-rental`, `/en/demos/contractor`) + prior WhatsApp-First Global Inquiry Reset (`c02edc5`)
 
 ---
 
@@ -50,7 +50,27 @@
 
 ---
 
-## 4. Remaining Blockers Before Production Merge
+## 4. English Concept Demo Redesign (Research-Led Art Direction)
+
+Three independent English concept demonstrations were redesigned on `main` (building cleanly from baseline `c02edc5`) with zero shared template chrome, keeping `noindex, follow`, sitemap exclusion, single discreet top disclosure (`Concept Website · Illustrative Sample Data`), and concise footer disclosure:
+
+### A. Reference Research Principles Applied
+- **Industrial B2B Catalog (Jindal Industrial & Hardware via Harivar, Fairfax Plant Hire via Castlegate IT, Q Industrial via Code Web Barcelona):** Quote-first procurement without retail payment checkout, prominent SKU/specification search, structured category tree navigation, technical specification sheets, and multi-item RFQ shortlisting dispatched to WhatsApp.
+- **Heavy Equipment Rental (DLM Plant Hire via Flow Cre8tive, Fairfax Plant Hire, Rental Depot via Skillful Antics):** High-contrast machinery photography upfront, category + duty/capacity filtering, explicit hire duration tiers, mobilization transparency, and manual dispatch availability confirmation without fake live inventory calendars.
+- **Architectural & Engineering Contractor (AWW via Ten4 Design, Windmill Strategy engineering benchmarks):** Editorial whitespace and monograph pacing, dual-audience balance (executive clarity paired with technical discipline scope), staggered asymmetric photography galleries without SaaS card repetition, and structured site-assessment capture.
+
+### B. Three Independent Demo Systems & Assets
+| Demo Route | Brand & Visual Direction | Distinct Layout & Interactive Capabilities | WhatsApp & Service Context |
+|---|---|---|---|
+| `/en/demos/industrial-catalog` | **Prima Industrial Supply** — Technical Precision (`#F3F5F8` / `#FFFFFF` / `#111827` / `#1D4ED8`) | Independent top nav + live RFQ count, instant SKU lookup dropdown, desktop sidebar category tree, Grid/List view toggle, `Escape`-closable Spec Quick-View modal, working CSV/spec `.txt` export, multi-SKU RFQ quantity builder, dedicated `/images/demos/en-prima/*.webp` assets. | `wa.me/6285169084136` (Buyer Name, optional Company, SKUs + Qtys, Inquiry Message) + `/en/inquiry?service=industrial-product-catalogs`. |
+| `/en/demos/equipment-rental` | **Apex Heavy Fleet Rental** — Heavy Industrial (`#121417` / `#1C2026` / `#F5F5F3` / `#F5B81D` safety yellow) | Cinematic dark machinery hero, safety-yellow operational capability bar (zero fake logos), Category + Capacity Class finder, full spec sheet modal, shift/weekly/monthly quotation table, mobilization coverage, manual-confirmation availability form (`<input type="date">`, operator, mobilization), dedicated `/images/demos/en-apex/*.webp` assets. | `wa.me/6285169084136` (Contact, Unit, Location, Duration, Start Date, Operator, Mobilization) + `/en/inquiry?service=equipment-rental-websites`. |
+| `/en/demos/contractor` | **Pilar Civil & MEP Engineering** — Architectural Editorial (`#EFECE4` / `#F7F5F0` / `#181817` / `#78654C` bronze) | Minimalist architectural header, oversized editorial typography, hairline discipline rows (`I / II / III`), staggered asymmetric photography gallery, discipline filter, detailed Case Study modal with `Assess Similar Scope` handoff, methodology & documentation sections, Site Assessment form, oversized monograph footer, dedicated `/images/demos/en-pilar/*.webp` assets. | `wa.me/6285169084136` (Contact, Project Type, Location, Timeline, Required Scope) + `/en/inquiry?service=business-websites`. |
+
+### C. Demo Redesign Verification Summary
+- **Lint & Build (`npm run lint`, `npm run build`):** Passed (`0` ESLint errors/warnings, `tsc --noEmit` clean, `56` prerendered HTML routes, `31` indexable URLs in `sitemap.xml` with all 3 demos excluded and `noindex, follow` intact).
+- **6-Viewport & Interactive QA (`360px`, `390px`, `768px`, `1024px`, `1440px`, `1920px`):** `0` failures across all 3 demos (`overflow <= 0`, `brokenImages = 0`, `h1Count = 1`, `console = 0`, `pageErrors = 0`, all filters/modals/CSV downloads/Copy Brief/WhatsApp URL handoffs verified against `wa.me/6285169084136` without sending messages).
+
+### D. Remaining Owner & Operational Items
 
 1. **Owner & Legal Sign-Off:** Final owner confirmation on USD introductory pricing publication and legal review of `docs/global/` drafts plus client portfolio display permissions.
 2. **Cross-Border Payment Settlement Setup:** Authorized adult verification and payout channel setup (invoice issuer & international wire/transfer details) for manual milestone settlement before formal international SOW execution.

@@ -1,51 +1,85 @@
-import { ArrowLeft, ArrowRight, Flask } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import { CONCEPT_DEMO_LABEL } from '../../data/en/site';
-import { Container } from './Container';
+
+type DemoBarTone = 'prima' | 'apex' | 'pilar';
 
 interface EnDemoBarProps {
   readonly title: string;
   readonly servicePath: string;
   readonly serviceSlug: string;
+  readonly tone?: DemoBarTone;
 }
 
-export function EnDemoBar({ title, servicePath, serviceSlug }: EnDemoBarProps) {
+const toneStyles: Record<
+  DemoBarTone,
+  {
+    bar: string;
+    muted: string;
+    link: string;
+    cta: string;
+  }
+> = {
+  prima: {
+    bar: 'border-b border-[#DCE2EA] bg-[#F3F5F8] text-[#111827]',
+    muted: 'text-[#4B5563]',
+    link: 'text-[#111827] hover:text-[#1D4ED8]',
+    cta: 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF]',
+  },
+  apex: {
+    bar: 'border-b border-white/10 bg-[#0B0D10] text-white',
+    muted: 'text-white/70',
+    link: 'text-white/90 hover:text-[#F5B81D]',
+    cta: 'bg-[#F5B81D] text-[#121417] hover:bg-[#E0A30B]',
+  },
+  pilar: {
+    bar: 'border-b border-[#D5CFC3] bg-[#E5E0D5] text-[#181817]',
+    muted: 'text-[#555049]',
+    link: 'text-[#181817] hover:text-[#78654C]',
+    cta: 'bg-[#181817] text-[#F7F5F0] hover:bg-[#33312E]',
+  },
+};
+
+export function EnDemoBar({ title, servicePath, serviceSlug, tone = 'prima' }: EnDemoBarProps) {
+  const s = toneStyles[tone];
+
   return (
-    <div className="sticky top-0 z-40 border-b border-[#79c2cf]/25 bg-[#06181e] text-white">
-      <Container className="flex flex-wrap items-center justify-between gap-3 py-2.5">
-        <div className="flex min-w-0 items-center gap-3">
+    <div
+      role="region"
+      aria-label={`Concept demonstration bar for ${title}`}
+      className={s.bar}
+    >
+      <div className="mx-auto flex max-w-[82rem] items-center justify-between gap-2 px-4 py-1 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-x-2.5 text-[11px] sm:text-xs">
           <Link
             to="/en/work"
-            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 px-3.5 text-xs font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
+            className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap font-semibold transition-base ${s.link}`}
           >
-            <ArrowLeft size={14} weight="bold" aria-hidden="true" />
-            Portfolio
+            <ArrowLeft size={13} weight="bold" aria-hidden="true" />
+            <span>Web by Aga</span>
           </Link>
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 truncate text-[11px] font-bold uppercase tracking-wider text-[#e7c37e]">
-              <Flask size={13} weight="fill" aria-hidden="true" />
-              {CONCEPT_DEMO_LABEL}
-            </p>
-            <p className="truncate text-xs font-semibold text-white/85">{title}</p>
-          </div>
+          <span aria-hidden="true" className={s.muted}>/</span>
+          <p className={`truncate font-medium ${s.muted}`}>
+            Concept Website · Illustrative Sample Data
+          </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             to={servicePath}
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-full border border-white/20 px-3.5 text-xs font-semibold text-white/85 transition-base hover:border-[#e7c37e] hover:text-white sm:inline-flex"
+            className={`hidden min-h-11 items-center whitespace-nowrap px-2.5 text-xs font-semibold transition-base md:inline-flex ${s.link}`}
           >
             Service Scope
           </Link>
           <Link
             to={`/en/inquiry?service=${serviceSlug}`}
-            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#e7c37e] px-4 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
+            className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-bold transition-base ${s.cta}`}
           >
-            Request a Project Quote
-            <ArrowRight size={14} weight="bold" aria-hidden="true" />
+            <span className="sm:hidden">Quote</span>
+            <span className="hidden sm:inline">Request This Architecture</span>
+            <ArrowRight size={13} weight="bold" aria-hidden="true" />
           </Link>
         </div>
-      </Container>
+      </div>
     </div>
   );
 }
