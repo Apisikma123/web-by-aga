@@ -1,4 +1,4 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
 > Summary SOW template aligned with canonical `docs/legal/03_STATEMENT_OF_WORK_TEMPLATE_DRAFT.md` (use `docs/legal/` for complete clause & package matrix coverage).
 
 # STATEMENT OF WORK (SOW) — DRAFT

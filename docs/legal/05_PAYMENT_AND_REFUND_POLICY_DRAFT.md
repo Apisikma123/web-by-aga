@@ -1,4 +1,4 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
 > Financial, payment, invoice, cancellation, and refund procedure aligned strictly to approved `web-by-aga` pricing (`src/data/pricing.ts` & `src/data/en/pricing.ts`). Does not establish a live payment gateway or provide legal/tax advice.
 
 # 05 — PAYMENT, PRICING & REFUND POLICY — DRAFT

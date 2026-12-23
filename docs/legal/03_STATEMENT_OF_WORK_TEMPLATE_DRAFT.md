@@ -7,11 +7,14 @@
 
 ## PART A: PROJECT-SPECIFIC STATEMENT OF WORK FORM
 
-- **SOW Reference:** `[SOW-YYYY-XXX]` | **Under MSA Reference:** `[MSA-YYYY-XXX]`
-- **Date:** `[YYYY-MM-DD]`
+- **Document Title:** Project-Specific Statement of Work (SOW)
+- **Unique Reference No.:** `[SOW-YYYY-XXX]` | **Parent MSA Reference:** `[MSA-YYYY-XXX]` | **Project Reference:** `[PRJ-YYYY-XXX]`
+- **Document Version:** `Draft v1.2` | **Document Date:** `[YYYY-MM-DD]`
+- **Customer Type:** `[Indonesian Individual | Indonesian Business | International Individual Business Owner | International Registered Company / Organization]`
 - **Provider:** `[Authorized Adult Legal Name / Entity]`, operating **Web by Aga** (`Lead Engineer: Muhammad Aga Putra`)
-- **Client:** `[Client Full Legal Name / Business Entity]`, `[Country & Registration Info]`
-- **Authorized Contacts:** Client: `[Name, WhatsApp/Email]` | Provider: `[Name, Official Channel]`
+- **Client:** `[Client Full Legal Name / Business Entity]`, `[Country, Address & Registration Info]`
+- **Authorized Contacts:** Client: `[Name, Title, WhatsApp/Email]` | Provider: `[Name, Official Channel]`
+- **Attached Schedules:** `[Project Brief PRB-YYYY-XXX | Quotation QT-YYYY-XXX | IP Asset Schedule IPS-YYYY-XXX | Optional DPA-YYYY-XXX]`
 
 ### 1. Project Objective, Solution Category & Adaptability Profile
 - **Business Sector & Size:** `[e.g., Solo / Small Retail / Restaurant & F&B / Clinic or Wellness (regulated) / Professional Services / Ecommerce / Industrial Supplier / Enterprise]`
@@ -40,8 +43,9 @@
 - `[ ] Paid third-party fonts, stock imagery, SaaS subscriptions, domain renewal fees, or VPS/cloud bills`
 - `[ ] Post-launch content updates or unlimited maintenance after handover`
 
-### 4. Client Materials Checklist & Target Timeline
+### 4. Client Materials Checklist, Client Delays & Target Timeline
 - **Materials Due Prior to Build Start (`K1`):** `[Written company profile, verified product/fleet CSV, licensed photos, brand logo]`
+- **Client Delay Rule:** Target milestone dates extend day-for-day for delays in supplying Client Materials, staging approvals beyond `[5–7]` business days, or overdue undisputed milestone payments. Delays exceeding `30` calendar days without written reschedule confirmation entitle Provider to propose orderly closeout under MSA Clause 10/11.
 - **Dependencies & Integrations:** `[e.g., Cloudflare Pages free static host / cPanel Server Pro / WhatsApp handoff / Optional GA4 ID]`
 - **Estimated Schedule:**
   - **M1 Kickoff:** Signed MSA + SOW + complete Client Materials + cleared `50%` Deposit -> `[YYYY-MM-DD]`

@@ -1,13 +1,15 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
 > Written Change Request form for any request outside an executed Statement of Work (SOW). Do not start out-of-scope engineering or silently bill additional fees without prior signed authorization.
 
 # 04 — WRITTEN CHANGE REQUEST (CR) TEMPLATE — DRAFT
 
-- **Change Request ID:** `[CR-YYYY-XXX]`
+- **Document Title:** Written Change Request (CR)
+- **Unique Reference No.:** `[CR-YYYY-XXX]` | **Project Reference:** `[PRJ-YYYY-XXX]`
 - **Parent MSA / SOW:** `[MSA-YYYY-XXX]` / `[SOW-YYYY-XXX]`
-- **Request Date:** `[YYYY-MM-DD]`
-- **Requested By:** `[Client Authorized Representative Name]`
-- **Evaluated By:** `[Authorized Provider Representative / Muhammad Aga Putra]`
+- **Document Version:** `Draft v1.2` | **Request Date:** `[YYYY-MM-DD]`
+- **Requested By:** `[Client Authorized Representative Name & Title]`
+- **Evaluated By:** `[Provider Authorized Representative / Muhammad Aga Putra]`
+- **Attached Schedules / Evidence:** `[Annotated Staging Screenshot / Updated CSV / Written Request Thread]`
 
 ---
 

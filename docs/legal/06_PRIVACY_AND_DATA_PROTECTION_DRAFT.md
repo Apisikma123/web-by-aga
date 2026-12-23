@@ -3,8 +3,8 @@
 
 # 06 — PRIVACY & DATA PROTECTION DOCUMENTATION (EN & ID) — DRAFT
 
-**Last Technical Audit Date:** `2026-12-23` (`Commit baseline: cc3c9b6`)  
-**Website Covered:** `https://web-by-aga.vercel.app` (`/` English homepage, `/en/*`, `/id`, `/harga-pembuatan-website`, `/jasa-*`, `/tentang`, `/panduan/*`, `/demo/*`, `/en/demos/*`)
+**Last Technical Audit Date:** `2026-12-23` (`Commit baseline: b5a2f73`)  
+**Website Covered:** `https://web-by-aga.vercel.app` (`/` English homepage, `/en/*`, `/id`, `/id/inquiry`, `/harga-pembuatan-website`, `/jasa-*`, `/tentang`, `/panduan/*`, `/demo/*`, `/en/demos/*`)
 
 ---
 
@@ -12,7 +12,7 @@
 
 | Touchpoint / Route | Fields / Data Collected | Required vs Optional | Purpose | Movement & Storage Behavior (`Verified Code Audit`) |
 |---|---|---|---|---|
-| **English Inquiry Brief Builder (`/en/inquiry`)** | Name, Country, Service Track, Project Description, Business Name, Work Email, Budget, Expected Timeline | **Required:** Name, Country, Service, Description. **Optional:** Business Name, Work Email, Budget, Timeline. | Format a structured project scope summary so Web by Aga can evaluate project fit and reply with a quotation. | Stored **only** in ephemeral React component state (`useState`) inside visitor's browser memory. Zero cookies, zero `localStorage`, zero backend `/api/inquiry` POST. When visitor clicks **`Continue to WhatsApp`**, data is URL-encoded into `https://wa.me/6285169084136?text=...` (max `1950` chars) and opened in WhatsApp (`Meta`) for manual user review and manual pressing of Send. `Copy Project Brief` writes plain text to OS clipboard locally. |
+| **English & Indonesian Inquiry Brief Builders (`/en/inquiry`, `/id/inquiry`)** | **EN:** Name, Country, Service Track, Project Description, optional Business Name, Email, Budget, Timeline. **ID:** Nama, Kota/Wilayah, Paket/Kebutuhan, Cerita Usaha, optional Nama Usaha, Email, Anggaran, Target Waktu. | **Required:** Name/Nama, Country/Kota, Service/Paket, Description. **Optional:** Business Name, Email, Budget, Timeline. | Format a structured project scope summary so Web by Aga can evaluate project fit and reply with a quotation. | Stored **only** in ephemeral React component state (`useState`) inside visitor's browser memory. Zero cookies, zero `localStorage`, zero backend `/api/inquiry` POST. When visitor clicks **`Continue to WhatsApp`** / **`Lanjutkan ke WhatsApp`**, data is URL-encoded into `https://wa.me/6285169084136?text=...` (max `1950` chars) and opened in WhatsApp (`Meta`) for manual user review and manual pressing of Send. `Copy Project Brief` / `Salin Ringkasan` writes plain text to OS clipboard locally. |
 | **English Interactive Concept Demos (`/en/demos/*`)** | Sample Buyer/Company/Contact name, site location, selected sample SKUs/units, optional notes | Illustrative brief builder inputs (`Name`, `Location` / `Scope` when submitting sample WhatsApp brief) | Demonstrate how interactive RFQ, availability, and site-survey briefs work cleanly with WhatsApp. | Local React state only; never posted to any database. Opening WhatsApp handoff formats a sample inquiry URL (`wa.me/6285169084136`) requiring manual Send click. |
 | **Indonesian Package Calculator & WhatsApp CTAs (`/id`, `/harga-pembuatan-website`, `/jasa-*`)** | Package selection, domain/hosting option, add-on checkboxes (no personal PII inputs on calculator itself) | Optional interactive selection | Calculate Year-1 estimate and prefill Indonesian consultation message to WhatsApp. | Calculated locally in React state (`calculator.ts`). Clicking WhatsApp CTA opens `wa.me/6285169084136` over HTTPS for user-initiated chat. |
 | **Indonesian Demo Custom App (`/demo/custom-app`)** | Interactive sample tasks/records inside demo | Sample placeholder rows only | Demonstrate CRUD/persistence UX in browser. | Saves sample placeholder data strictly inside visitor's local browser `localStorage` (`can be cleared anytime via Reset button`). |

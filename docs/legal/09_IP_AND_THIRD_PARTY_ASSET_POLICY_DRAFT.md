@@ -1,4 +1,4 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
 > Intellectual Property, Third-Party Licensing, and Portfolio Permission Policy for Web by Aga. Never grant or promise exclusive copyright ownership over third-party or open-source software components.
 
 # 09 — INTELLECTUAL PROPERTY & THIRD-PARTY ASSET POLICY — DRAFT

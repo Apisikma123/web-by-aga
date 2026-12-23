@@ -1,5 +1,5 @@
-> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
-> Concise template aligned with canonical `docs/legal/02_MASTER_SERVICES_AGREEMENT_DRAFT.md` & `docs/legal/05_PAYMENT_AND_REFUND_POLICY_DRAFT.md`.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> **DEPRECATED CONCISE COPY — USE CANONICAL `docs/legal/02_MASTER_SERVICES_AGREEMENT_DRAFT.md` & `docs/legal/05_PAYMENT_AND_REFUND_POLICY_DRAFT.md`.**
 
 # PROJECT AGREEMENT (MASTER SERVICE AGREEMENT DRAFT)
 
@@ -17,7 +17,7 @@ Developer agrees to perform web development services described in one or more mu
 
 ## 3. Cancellation & Refund Terms (For Legal Review)
 - Either party may terminate for material breach with `[14]` days written notice if uncured.
-- If Client cancels after kickoff, the `50%` kickoff deposit covers discovery and completed engineering time; any work completed beyond the deposit is billed pro-rata based on documented hours/milestones, and uncompleted future milestones are canceled.
+- If Client cancels after kickoff, Provider halts work promptly and compiles an itemized accounting of verified completed work plus non-recoverable third-party expenses already spent for Client. Where the `50%` deposit exceeds verified completed work and committed expenses, the unearned balance is refunded within `14` business days (`subject to mandatory law; never forfeited punitively where prohibited`). See canonical Clause 11 in `docs/legal/02_MASTER_SERVICES_AGREEMENT_DRAFT.md`.
 - If Developer cannot complete the SOW due to Developer’s fault, Developer refunds any unearned portion of prepaid fees corresponding to undelivered milestones.
 
 ## 4. Intellectual Property & Third-Party Licenses
@@ -36,7 +36,7 @@ Developer agrees to perform web development services described in one or more mu
 
 ## 7. Limitation of Liability & Disclaimers (For Legal Review)
 - Developer makes no guarantee of specific search engine rankings, traffic volume, conversion rates, or revenue outcomes.
-- To the fullest extent permitted by applicable law, neither party is liable for indirect, incidental, or consequential damages, and Developer’s aggregate liability under an SOW shall not exceed `[the total fees actually paid by Client under that SOW]`.
+- **Mandatory Carve-Out & Liability Limit:** Nothing excludes liability for fraud, willful misconduct, gross negligence, or non-waivable statutory rights. Subject thereto, neither party is liable for indirect, incidental, or consequential damages, and Provider's aggregate liability under an SOW shall not exceed `[the total fees actually paid by Client under that SOW]`.
 
 ## 8. Governing Law & Dispute Resolution (Placeholder for Legal Review)
 - Both parties agree to attempt good-faith written negotiation for `[14]` days before initiating formal proceedings.

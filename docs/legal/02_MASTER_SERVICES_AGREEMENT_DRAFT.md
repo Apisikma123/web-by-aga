@@ -3,10 +3,15 @@
 
 # 02 — MASTER SERVICES AGREEMENT (MSA) — DRAFT
 
-- **Agreement Reference:** `[MSA-YYYY-XXX]`
-- **Effective Date:** `[YYYY-MM-DD]`
-- **Service Provider ("Provider"):** `[Authorized Adult Full Legal Name / Registered Business Entity]`, operating **Web by Aga**, based in Indonesia (`Contact: [Verified Business Channel]`)
-- **Client ("Client"):** `[Client Full Legal Name / Company Name]`, `[Registration / ID Number if applicable]`, `[Country & Address]`, represented by `[Authorized Adult Signatory Name & Title]`
+- **Document Title:** Master Services Agreement (MSA)
+- **Unique Reference No.:** `[MSA-YYYY-XXX]`
+- **Project Reference:** `[PRJ-YYYY-XXX]`
+- **Document Version:** `Draft v1.2` (`Pre-Approval Operational Standard`)
+- **Document / Effective Date:** `[YYYY-MM-DD]`
+- **Customer Type:** `[Indonesian Individual | Indonesian Business (CV/PT/Yayasan) | International Sole Proprietor / Individual Business Owner | International Registered Company / Organization]`
+- **Service Provider ("Provider"):** `[Authorized Adult Full Legal Name / Registered Business Entity]`, operating **Web by Aga**, based in Indonesia (`[Provider Verified Business Address Placeholder]`, `Contact: [Verified Business Channel]`)
+- **Client ("Client"):** `[Client Full Legal Name / Company Name]`, `[Registration / ID Number if applicable]`, `[Country & Physical Address]`, represented by `[Authorized Adult Signatory Name & Title]`
+- **Attached Schedules:** `[Schedule A: SOW-YYYY-XXX | Schedule B: IP & Third-Party Asset Schedule | Schedule C: DPA (if Context 3 Personal Data Applies)]`
 
 Provider and Client are individually a **"Party"** and collectively the **"Parties."**
 
@@ -127,5 +132,6 @@ Where permitted by applicable electronic-transaction law (`e.g., Indonesian Law 
 ---
 
 **Execution Placeholder (`DO NOT SIGN WITHOUT COUNSEL & AUTHORIZED ADULT REVIEW`):**
-- **Provider Authorized Signatory:** `____________________________` Name/Title: `________________` Date: `__________`
-- **Client Authorized Signatory:** `______________________________` Name/Title: `________________` Date: `__________`
+- **MSA Reference:** `[MSA-YYYY-XXX]` | **Project Reference:** `[PRJ-YYYY-XXX]` | **Version:** `Draft v1.2`
+- **Provider Authorized Signatory:** `____________________________` Legal Name/Title: `________________` Date: `__________`
+- **Client Authorized Signatory:** `______________________________` Legal Name/Title: `________________` Date: `__________`

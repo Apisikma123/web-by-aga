@@ -1,4 +1,4 @@
-> **DRAFT — NOT APPROVED LEGAL ADVICE — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
 > Step-by-step response workflow for client complaints, billing/refund disputes, IP takedowns, privacy requests (`DSAR`), and security incidents.
 
 # 12 — COMPLAINT, DISPUTE & INCIDENT RESPONSE PROCEDURE — DRAFT

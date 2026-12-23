@@ -1,5 +1,5 @@
-> **INTERNAL DRAFT — NOT LEGALLY REVIEWED**  
-> Operational invoice template draft. Verify tax, currency, and verified payment receiving account details prior to issuing any live invoice.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Legacy invoice draft pointer. Canonical split **Initial Payment Invoice (`D1`)**, **Final Payment Invoice (`D2`)**, and **Payment Receipt (`D3`)** live in `docs/legal/15_SUPPORTING_OPERATIONAL_RECORDS_DRAFT.md`. Never combine an unpaid invoice with a payment receipt.
 
 # INVOICE (DRAFT)
 
@@ -9,9 +9,9 @@
 - **Reference SOW:** `[SOW-YYYY-XXX]`
 
 **From:**  
-Muhammad Aga Putra (Web by Aga)  
-Indonesia  
-Contact: `[Verified Business Email / Channel]`
+`[Authorized Adult Legal Name / Registered Business Entity]` (`operating Web by Aga, Lead Engineer: Muhammad Aga Putra`)  
+`[Verified Physical Address Placeholder, Indonesia]`  
+Contact: `[Verified Business Email / WhatsApp Channel]`
 
 **Bill To:**  
 `[Client Legal Entity Name]`  

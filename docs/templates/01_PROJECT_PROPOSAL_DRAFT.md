@@ -1,12 +1,12 @@
-> **INTERNAL DRAFT — NOT LEGALLY REVIEWED**  
-> This template is an internal operational draft prepared for Web by Aga. It is not approved legal advice and does not eliminate legal risk. Have qualified legal counsel review before formal cross-border adoption.
+> **DRAFT — REQUIRES QUALIFIED LEGAL REVIEW — NOT APPROVED FOR EXECUTION.**  
+> Legacy proposal pointer. Canonical **Formal Quotation (`Record A`)** lives in `docs/legal/15_SUPPORTING_OPERATIONAL_RECORDS_DRAFT.md`. Do not hardcode contracting party without authorized adult verification.
 
 # PROJECT PROPOSAL (DRAFT)
 
 - **Proposal ID:** `[PROP-YYYY-XXX]`
 - **Date:** `[YYYY-MM-DD]`
 - **Valid Until:** `[YYYY-MM-DD — e.g., 14 calendar days]`
-- **Prepared By:** Muhammad Aga Putra (Web by Aga, Indonesia)
+- **Prepared By:** `[Authorized Adult Legal Name / Entity]` (operating **Web by Aga**, Lead Engineer: Muhammad Aga Putra, Indonesia)
 - **Prepared For:** `[Client Name]`, `[Client Business Legal Name]`, `[Country]`
 
 ---
