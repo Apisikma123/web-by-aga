@@ -152,7 +152,7 @@ export function EnLayout() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link to="/en/services" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  All Services
+                  All 10 Solution Categories
                 </Link>
               </li>
               {enServices.map((service) => (
@@ -239,11 +239,19 @@ export function EnLayout() {
         </Container>
 
         <div className="border-t border-white/10">
-          <Container className="flex flex-col gap-2 py-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+          <Container className="flex flex-col gap-3 py-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
             <p>
               &copy; {new Date().getFullYear()} {enSite.brand}. Independent studio by {enSite.founder}.
             </p>
-            <p>Commercial client deliveries, institutional projects, and concept demos are labeled separately.</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Link to="/en/terms" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
+                Terms of Service (Draft)
+              </Link>
+              <Link to="/en/privacy" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
+                Privacy Notice (Draft)
+              </Link>
+              <span>Commercial clients, institutional work &amp; concept demos separated.</span>
+            </div>
           </Container>
         </div>
       </footer>

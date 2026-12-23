@@ -184,9 +184,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Web by Aga | Global Web Development Studio for Businesses Worldwide',
+    title: 'Web by Aga | Global Web Development for Businesses Worldwide',
     description:
-      'Websites, catalogs, booking systems, ecommerce, and custom web applications built around your business goals. Serving solo owners, SMBs, B2B, and enterprises worldwide.',
+      'Web by Aga builds professional websites and web solutions for businesses worldwide across all industries and sizes: solo owners, startups, SMEs, retail, hospitality, ecommerce, specialized B2B, and enterprises.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',

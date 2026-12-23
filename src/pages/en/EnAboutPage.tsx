@@ -41,7 +41,7 @@ export default function EnAboutPage() {
               Why work with an independent studio
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-              Many operational businesses struggle with slow, abandoned agency websites or bloated templates that fail to explain what the company actually builds, supplies, or services. Web by Aga focuses on clear information architecture, fast mobile performance, and transparent engineering delivery directly with the developer.
+              Businesses across industries often struggle with slow, abandoned agency websites or bloated templates that fail to explain what the company actually offers. Web by Aga focuses on clear information architecture, fast mobile performance, and transparent engineering delivery directly with the developer.
             </p>
             <ul className="mt-6 space-y-3.5">
               {standards.map((point) => (

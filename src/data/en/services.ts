@@ -59,13 +59,13 @@ export const enServices: readonly EnServiceSpec[] = [
       label: 'Launch Interactive Contractor Demo',
       to: '/en/demos/contractor',
     },
-    seoTitle: 'Business Websites for Industrial & Service Companies | Web by Aga',
+    seoTitle: 'Business Websites for Companies & Service Brands Worldwide | Web by Aga',
     seoDescription:
-      'Structured corporate websites for contractors, engineering firms, and commercial service providers. Clear deliverables, starting scope benchmarks ($350 / $750), and defined exclusions.',
+      'Structured corporate and business websites for companies across industries worldwide. Clear deliverables, starting scope benchmarks ($350 / $750), and defined exclusions.',
     schemaName: 'Business Website Development',
     summary:
-      'Company profiles and capability sites that present your services, field experience, and direct contact pathways with zero template clutter.',
-    headline: 'Structured websites for contractors, engineering firms, and B2B service providers.',
+      'Company profiles, brand websites, and service pages structured clearly around what your business offers, for clients across all industries.',
+    headline: 'Structured business websites for solo brands, growing companies, and service providers.',
     lead: 'Procurement teams and business buyers check your website before requesting a quote. We build fast, readable company websites that explain what you do, where you operate, and how to reach your team.',
     image: '/images/demos/contractor/hero.webp',
     imageAlt: 'Concept demonstration visual for an industrial contractor business website',

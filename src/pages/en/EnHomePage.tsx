@@ -46,8 +46,12 @@ const homeFaqs = [
     a: 'No. The USD amounts shown here ($350 to From $2,500) are introductory starting prices bounded by exact route, SKU, rental unit, and revision caps. Every project receives a written scope quotation and SOW after brief review.',
   },
   {
+    q: 'Which industries and countries do you work with?',
+    a: 'Web by Aga builds websites and web solutions remotely from Indonesia for businesses worldwide across all industries and sizes: solo owners, startups, SMEs, retail, food and beverage, hospitality, fashion, education, healthcare (subject to regulations), professional services, property, ecommerce, manufacturing, construction, logistics, and enterprises.',
+  },
+  {
     q: 'Do you handle both static business sites and database web applications?',
-    a: 'Yes. Standard company profiles, industrial catalogs (<=25 SKUs), and rental showcases run on lightweight static edge hosting without mandatory monthly retainers. Login portals, live booking locks, and dashboards are scoped separately as Custom Business Web Applications.',
+    a: 'Yes. Business profiles, landing pages, portfolios, product catalogs (<=25 SKUs), and booking or rental showcases run on lightweight static edge hosting without mandatory monthly retainers. Authenticated portals, ecommerce checkouts, live booking locks, and dashboards are scoped separately as Custom Business Web Applications.',
   },
   {
     q: 'Who owns the domain name and source code once launched?',
@@ -112,7 +116,7 @@ export default function EnHomePage() {
         eyebrow="Web by Aga · Global Web Development Studio"
         titleLead="Websites & Web Solutions"
         titleAccent="Built Around Your Business."
-        subtitle="For solo founders, retail, hospitality, professional services, ecommerce, specialized B2B/industrial firms, and enterprises worldwide. Clear written scope from Indonesia."
+        subtitle="Professional websites and web solutions for businesses worldwide across all industries and sizes: solo owners, startups, SMEs, retail, food & beverage, hospitality, fashion, education, healthcare (subject to regulations), professional services, property, ecommerce, manufacturing, construction, logistics, and enterprises."
         primaryCta={{ label: 'Request a Project Quote', to: '/en/inquiry' }}
         secondaryCta={
           <Link
@@ -144,19 +148,19 @@ export default function EnHomePage() {
         </Container>
       </section>
 
-      {/* 3. FOUR SERVICE TRACKS */}
+      {/* 3. GLOBAL 10 SOLUTION CATEGORIES & FEATURED SCOPE BLUEPRINTS */}
       <section className="border-b border-line bg-paper py-14 sm:py-20">
         <Container>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Global Service Solutions
+                10 Solution Categories by Business Need
               </p>
               <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-                Built for businesses across industries, sizes, and project goals.
+                Built for businesses worldwide across all industries and sizes.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-                Whether you run a retail brand, restaurant, clinic, studio, ecommerce store, enterprise division, or specialized B2B operation, we structure every build around written scope and deliverables.
+                Every website or web solution is scoped around your actual business goals, content, and workflow rather than restricted to any single industry.
               </p>
             </div>
             <Link
@@ -168,53 +172,76 @@ export default function EnHomePage() {
             </Link>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {enSolutionCategories.map((cat) => (
-              <span
+              <article
                 key={cat.number}
-                className="rounded-full border border-line bg-mist px-3 py-1 text-xs font-semibold text-forest"
+                className="flex flex-col justify-between rounded-2xl border border-line bg-mist p-4 shadow-xs"
               >
-                {cat.name}
-              </span>
+                <div>
+                  <span className="font-mono text-xs font-bold text-accent">{cat.number}</span>
+                  <h3 className="font-display mt-1 text-base font-bold leading-snug text-ink">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{cat.fits}</p>
+                </div>
+                <p className="mt-3 border-t border-line pt-2 text-[11px] font-semibold text-forest">
+                  {cat.scopeTrack}
+                </p>
+              </article>
             ))}
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {enServices.map((service) => (
-              <article
-                key={service.slug}
-                className="en-reveal flex flex-col justify-between rounded-2xl border border-ink/14 bg-white p-6 shadow-soft transition-base hover:border-forest/40"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
-                      {service.startingPriceBadge}
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-ink">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
-                </div>
+          <div className="mt-12 border-t border-line pt-10">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                Featured Scope Blueprints &amp; Specialized Capabilities
+              </p>
+              <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Representative tracks inside our broader global offering.
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                Industrial catalogs, equipment rentals, and B2B engineering sites are specialized capabilities alongside our general business, retail, hospitality, portfolio, and custom application work.
+              </p>
+            </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                  <Link
-                    to={service.path}
-                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
-                  >
-                    Scope &amp; Deliverables
-                    <ArrowRight size={15} weight="bold" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    to={`/en/inquiry?service=${service.slug}`}
-                    className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-forest"
-                  >
-                    Request a Project Quote
-                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+            <div className="mt-7 grid gap-6 md:grid-cols-2">
+              {enServices.map((service) => (
+                <article
+                  key={service.slug}
+                  className="en-reveal flex flex-col justify-between rounded-2xl border border-ink/14 bg-white p-6 shadow-soft transition-base hover:border-forest/40"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
+                        {service.startingPriceBadge}
+                      </span>
+                    </div>
+                    <h4 className="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-ink">
+                      {service.title}
+                    </h4>
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                    <Link
+                      to={service.path}
+                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                    >
+                      Scope &amp; Deliverables
+                      <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to={`/en/inquiry?service=${service.slug}`}
+                      className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-forest"
+                    >
+                      Request a Project Quote
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
@@ -499,7 +526,7 @@ export default function EnHomePage() {
                 Scope-bounded USD starting pricing with clear caps.
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                Every tier has explicit page, SKU, equipment, and revision limits. Custom quotes are confirmed in writing prior to any deposit.
+                Every tier has explicit page, product, unit, and revision limits scoped around your business needs. Custom quotes are confirmed in writing prior to any deposit.
               </p>
             </div>
             <Link
