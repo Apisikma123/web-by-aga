@@ -1,0 +1,218 @@
+import { useEffect } from 'react';
+import { List, X } from '@phosphor-icons/react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { enNavLinks, enSite } from '../../data/en/site';
+import { enServices } from '../../data/en/services';
+import { useDisclosure } from '../../hooks/useDisclosure';
+import { Container } from '../ui/Container';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { Logo } from './Navbar';
+
+export function EnLayout() {
+  const menu = useDisclosure();
+  const { pathname } = useLocation();
+  const cleanPath = pathname.replace(/\/+$/, '') || '/en';
+  const contactHref =
+    cleanPath === '/en' ||
+    cleanPath === '/en/about' ||
+    cleanPath === '/en/services' ||
+    cleanPath.startsWith('/en/services/')
+      ? `${cleanPath}#contact`
+      : '/en#contact';
+
+  useEffect(() => {
+    menu.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  return (
+    <div className="relative flex min-h-[100dvh] flex-col bg-paper text-ink">
+      <a
+        href="#main-content"
+        className="fixed left-4 top-3 z-50 -translate-y-20 rounded-full bg-forest px-4 py-2 text-sm font-semibold text-white focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-[#e7c37e]"
+      >
+        Skip to content
+      </a>
+
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/92 pt-[env(safe-area-inset-top)] text-white backdrop-blur-md">
+        <Container className="flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+          <Link to="/en" aria-label="Web by Aga international home">
+            <Logo light />
+          </Link>
+
+          <nav aria-label="Primary navigation" className="hidden lg:block">
+            <ul className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-white/85">
+              {enNavLinks.map((item) => {
+                const isActive =
+                  item.to === '/en'
+                    ? cleanPath === '/en'
+                    : cleanPath === item.to || cleanPath.startsWith(`${item.to}/`);
+                return (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-4 transition-base ${
+                        isActive
+                          ? 'bg-white/12 text-[#e7c37e]'
+                          : 'hover:bg-white/8 hover:text-[#e7c37e]'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <LanguageSwitcher dark compact />
+
+            <Link
+              to={contactHref}
+              className="hidden min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195] active:scale-[0.98] sm:inline-flex"
+            >
+              Contact Studio
+            </Link>
+
+            <button
+              type="button"
+              onClick={menu.toggle}
+              aria-expanded={menu.open}
+              aria-controls="en-mobile-menu"
+              aria-label={menu.open ? 'Close menu' : 'Open menu'}
+              className="grid size-11 place-items-center rounded-full border border-[#79c2cf]/28 bg-[#0a252e]/80 text-white transition-base hover:bg-white/10 lg:hidden"
+            >
+              {menu.open ? <X size={20} weight="bold" aria-hidden="true" /> : <List size={20} weight="bold" aria-hidden="true" />}
+            </button>
+          </div>
+        </Container>
+
+        <div
+          id="en-mobile-menu"
+          hidden={!menu.open}
+          className="absolute inset-x-0 top-full border-b border-[#79c2cf]/20 bg-[#06181e] shadow-float lg:hidden"
+        >
+          <Container className="pb-6 pt-3">
+            <nav aria-label="Mobile navigation">
+              <ul className="divide-y divide-[#79c2cf]/15">
+                {enNavLinks.map((item) => {
+                  const isActive =
+                    item.to === '/en'
+                      ? cleanPath === '/en'
+                      : cleanPath === item.to || cleanPath.startsWith(`${item.to}/`);
+                  return (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        onClick={menu.close}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`flex min-h-12 items-center text-sm font-semibold transition-base ${
+                          isActive ? 'text-[#e7c37e]' : 'text-white/90 hover:text-[#e7c37e]'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="mt-4 flex flex-col gap-3">
+              <Link
+                to={contactHref}
+                onClick={menu.close}
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#e7c37e] px-6 text-sm font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
+              >
+                Contact Studio
+              </Link>
+            </div>
+          </Container>
+        </div>
+      </header>
+
+      <main id="main-content" className="flex-1">
+        <Outlet />
+      </main>
+
+      <footer className="bg-[#06181e] pb-[env(safe-area-inset-bottom)] text-white">
+        <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <Logo light />
+            <p className="max-w-sm text-sm leading-relaxed text-white/80">
+              {enSite.positioning} Built directly by {enSite.founder}, serving regional and international clients remotely from Indonesia.
+            </p>
+            <div className="pt-1">
+              <LanguageSwitcher dark />
+            </div>
+          </div>
+
+          <nav aria-label="Services" className="lg:col-span-4">
+            <p className="text-sm font-semibold text-white">Services</p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link to="/en/services" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  All Services
+                </Link>
+              </li>
+              {enServices.map((service) => (
+                <li key={service.slug}>
+                  <Link to={service.path} className="text-white/75 transition-base hover:text-[#e7c37e]">
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-3">
+            <p className="text-sm font-semibold text-white">Studio &amp; Channels</p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link to="/en/about" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  About Web by Aga
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={enSite.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/75 transition-base hover:text-[#e7c37e]"
+                >
+                  Instagram (@website_by_aga)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={enSite.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/75 transition-base hover:text-[#e7c37e]"
+                >
+                  Developer Portfolio
+                </a>
+              </li>
+              <li>
+                <Link to="/" hrefLang="id-ID" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  Indonesian Website (ID)
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </Container>
+
+        <div className="border-t border-white/10">
+          <Container className="flex flex-col gap-2 py-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              &copy; {new Date().getFullYear()} {enSite.brand}. Independent studio by {enSite.founder}.
+            </p>
+            <p>Verified client deliveries are labeled separately from concept demonstrations.</p>
+          </Container>
+        </div>
+      </footer>
+    </div>
+  );
+}

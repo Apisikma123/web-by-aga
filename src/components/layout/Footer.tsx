@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { siteConfig, waMessages } from '../../config/site';
 import { guideArticles } from '../../data/guides';
 import { Container } from '../ui/Container';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { Logo } from './Navbar';
 
@@ -34,6 +35,9 @@ export function Footer() {
             {siteConfig.brandMessage} Jasa pembuatan website UMKM dan bisnis di Indonesia oleh {siteConfig.owner}.
           </p>
           <p className="text-xs font-semibold tracking-wide text-lime/90">{siteConfig.tagline}</p>
+          <div className="pt-1">
+            <LanguageSwitcher dark />
+          </div>
         </div>
 
         <nav aria-label="Layanan Web by Aga">

@@ -1,7 +1,14 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { EnLayout } from './components/layout/EnLayout';
 import { RootLayout } from './components/layout/RootLayout';
-import { buildJsonLd, DEFAULT_SITE_URL, getRouteSeo, normalizeRoutePath } from './data/seo';
+import {
+  buildJsonLd,
+  DEFAULT_SITE_URL,
+  getHreflangLinks,
+  getRouteSeo,
+  normalizeRoutePath,
+} from './data/seo';
 import AboutPage from './pages/AboutPage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesIndexPage from './pages/GuidesIndexPage';
@@ -9,6 +16,11 @@ import { Home } from './pages/Home';
 import NotFound from './pages/NotFound';
 import PricingOverviewPage from './pages/PricingOverviewPage';
 import ServiceLandingPage from './pages/ServiceLandingPage';
+import EnAboutPage from './pages/en/EnAboutPage';
+import EnHomePage from './pages/en/EnHomePage';
+import EnNotFound from './pages/en/EnNotFound';
+import EnServiceDetailPage from './pages/en/EnServiceDetailPage';
+import EnServicesPage from './pages/en/EnServicesPage';
 
 const demos = {
   servis: lazy(() => import('./pages/demos/Servis')),
@@ -51,21 +63,42 @@ function SeoSync() {
     const meta = getRouteSeo(cleanPath);
     const origin = window.location.origin.startsWith('http') ? window.location.origin : DEFAULT_SITE_URL;
     const absUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
+    const isNotFound = meta.path === '/404' || meta.path === '/en/404';
 
+    document.documentElement.lang = meta.lang;
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
     document.querySelector('meta[name="robots"]')?.setAttribute('content', meta.robots);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', meta.ogLocale);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', meta.ogImageAlt);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', absUrl);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
 
-    const canon = document.querySelector('link[rel="canonical"]');
-    if (meta.path === '/404') {
+    let canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (isNotFound) {
       canon?.remove();
-    } else if (canon) {
+    } else {
+      if (!canon) {
+        canon = document.createElement('link');
+        canon.rel = 'canonical';
+        document.head.appendChild(canon);
+      }
       canon.setAttribute('href', absUrl);
+    }
+
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    if (!isNotFound) {
+      const alternates = getHreflangLinks(meta.path);
+      for (const alt of alternates) {
+        const linkEl = document.createElement('link');
+        linkEl.rel = 'alternate';
+        linkEl.hreflang = alt.hrefLang;
+        linkEl.href = `${origin}${alt.path === '/' ? '/' : alt.path}`;
+        document.head.appendChild(linkEl);
+      }
     }
 
     const ldScript = document.querySelector('script[type="application/ld+json"]');
@@ -105,6 +138,14 @@ export function AppRoutes() {
       <ScrollManager />
       <Suspense fallback={<div className="min-h-[100dvh]" />}>
         <Routes>
+          <Route path="en" element={<EnLayout />}>
+            <Route index element={<EnHomePage />} />
+            <Route path="about" element={<EnAboutPage />} />
+            <Route path="services" element={<EnServicesPage />} />
+            <Route path="services/:slug" element={<EnServiceDetailPage />} />
+            <Route path="404" element={<EnNotFound />} />
+            <Route path="*" element={<EnNotFound />} />
+          </Route>
           <Route element={<RootLayout />}>
             <Route index element={<Home />} />
             <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />

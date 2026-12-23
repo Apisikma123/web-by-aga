@@ -1,8 +1,9 @@
 import { StrictMode, Suspense } from 'react';
 import { renderToString } from 'react-dom/server';
 import { Route, Routes, StaticRouter } from 'react-router-dom';
+import { EnLayout } from './components/layout/EnLayout';
 import { RootLayout } from './components/layout/RootLayout';
-import { buildJsonLd, prerenderRoutes } from './data/seo';
+import { buildJsonLd, getHreflangLinks, prerenderRoutes } from './data/seo';
 import AboutPage from './pages/AboutPage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesIndexPage from './pages/GuidesIndexPage';
@@ -10,6 +11,11 @@ import { Home } from './pages/Home';
 import NotFound from './pages/NotFound';
 import PricingOverviewPage from './pages/PricingOverviewPage';
 import ServiceLandingPage from './pages/ServiceLandingPage';
+import EnAboutPage from './pages/en/EnAboutPage';
+import EnHomePage from './pages/en/EnHomePage';
+import EnNotFound from './pages/en/EnNotFound';
+import EnServiceDetailPage from './pages/en/EnServiceDetailPage';
+import EnServicesPage from './pages/en/EnServicesPage';
 import AlatBerat from './pages/demos/AlatBerat';
 import Bengkel from './pages/demos/Bengkel';
 import Booking from './pages/demos/Booking';
@@ -31,7 +37,7 @@ import Salon from './pages/demos/Salon';
 import Servis from './pages/demos/Servis';
 import Wedding from './pages/demos/Wedding';
 
-export { buildJsonLd, prerenderRoutes };
+export { buildJsonLd, getHreflangLinks, prerenderRoutes };
 
 export function render(url: string): string {
   return renderToString(
@@ -39,6 +45,14 @@ export function render(url: string): string {
       <StaticRouter location={url}>
         <Suspense fallback={<div className="min-h-[100dvh]" />}>
           <Routes>
+            <Route path="en" element={<EnLayout />}>
+              <Route index element={<EnHomePage />} />
+              <Route path="about" element={<EnAboutPage />} />
+              <Route path="services" element={<EnServicesPage />} />
+              <Route path="services/:slug" element={<EnServiceDetailPage />} />
+              <Route path="404" element={<EnNotFound />} />
+              <Route path="*" element={<EnNotFound />} />
+            </Route>
             <Route element={<RootLayout />}>
               <Route index element={<Home />} />
               <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />

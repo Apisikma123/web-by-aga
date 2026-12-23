@@ -1,14 +1,30 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { onFirstInteraction } from '../../lib/gsap';
 import { Container } from '../ui/Container';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 
+export interface HeroProps {
+  readonly eyebrow?: string;
+  readonly titleLead?: string;
+  readonly titleAccent?: string;
+  readonly subtitle?: string;
+  readonly primaryCta?: { readonly label: string; readonly to: string };
+  readonly secondaryCta?: ReactNode;
+}
+
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
   `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=5`;
 
-export function Hero() {
+export function Hero({
+  eyebrow = 'Web by Aga · Slot Mingguan Terbatas',
+  titleLead = 'Website & sistem digital',
+  titleAccent = 'disesuaikan bisnis Anda.',
+  subtitle = 'Profil, katalog, hingga sistem web—rapi di 1 link, langsung chat WhatsApp. Mulai Rp200.000.',
+  primaryCta = { label: 'Lihat Proyek', to: '/#proyek' },
+  secondaryCta,
+}: HeroProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scrollMediaRef = useRef<HTMLDivElement>(null);
@@ -298,41 +314,43 @@ export function Hero() {
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-              Web by Aga · Slot Mingguan Terbatas
+              {eyebrow}
             </p>
             <h1
               id="hero-title"
               className="font-grotesk max-w-4xl text-balance text-[1.95rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[3rem] lg:text-[3.65rem]"
             >
-              Website &amp; sistem digital{' '}
-              <span className="italic text-[#e7c37e]">disesuaikan bisnis Anda.</span>
+              {titleLead}{' '}
+              <span className="italic text-[#e7c37e]">{titleAccent}</span>
             </h1>
 
             <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
-              Profil, katalog, hingga sistem web—rapi di 1 link, langsung chat WhatsApp. Mulai Rp200.000.
+              {subtitle}
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
               <Link
-                to="/#proyek"
+                to={primaryCta.to}
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
               >
-                Lihat Proyek
+                {primaryCta.label}
               </Link>
-              <WhatsAppLink
-                message={waMessages.general}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#82c9d6]/40 bg-[#071e26]/80 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/70 hover:bg-[#0c2d38] active:scale-[0.98]"
-              >
-                <img
-                  src="/icons/brands/whatsapp-white.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  aria-hidden="true"
-                  className="size-4"
-                />
-                Konsultasi Slot Terbatas
-              </WhatsAppLink>
+              {secondaryCta ?? (
+                <WhatsAppLink
+                  message={waMessages.general}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#82c9d6]/40 bg-[#071e26]/80 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/70 hover:bg-[#0c2d38] active:scale-[0.98]"
+                >
+                  <img
+                    src="/icons/brands/whatsapp-white.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                  Konsultasi Slot Terbatas
+                </WhatsAppLink>
+              )}
             </div>
           </Container>
         </div>

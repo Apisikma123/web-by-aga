@@ -54,16 +54,21 @@ for (const route of routes) {
   const safeTitle = escapeAttr(route.title);
   const safeDesc = escapeAttr(route.description);
   const safeRobots = escapeAttr(route.robots);
+  const safeOgAlt = escapeAttr(route.ogImageAlt);
   const jsonLd = mod.buildJsonLd(route.path, siteUrl);
+  const isNotFound = route.path === '/404' || route.path === '/en/404';
 
   let html = template
+    .replace(/<html\s+lang="[^"]*">/, `<html lang="${route.lang}">`)
     .replace('<div id="root"></div>', `<div id="root" data-prerendered="${route.path}">${appHtml}</div>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${safeTitle}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${safeDesc}$2`)
     .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, `$1${safeRobots}$2`)
     .replace(/(<meta\s+property="og:type"\s+content=")[^"]*(")/, `$1${route.ogType}$2`)
+    .replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/, `$1${route.ogLocale}$2`)
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${safeTitle}$2`)
     .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${safeDesc}$2`)
+    .replace(/(<meta\s+property="og:image:alt"\s+content=")[^"]*(")/, `$1${safeOgAlt}$2`)
     .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${safeTitle}$2`)
     .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${safeDesc}$2`)
     .replace(
@@ -74,12 +79,28 @@ for (const route of routes) {
   if (siteUrl) {
     const absUrl = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
     const absOg = `${siteUrl}/images/og-cover.jpg?v=3`;
-    const canonicalHead =
-      route.path === '/404'
-        ? `  <meta property="og:image:secure_url" content="${absOg}" />\n  </head>`
-        : `  <link rel="canonical" href="${absUrl}" />\n    <meta property="og:url" content="${absUrl}" />\n    <meta property="og:image:secure_url" content="${absOg}" />\n  </head>`;
+    const alternates = isNotFound ? [] : mod.getHreflangLinks(route.path);
+    const hreflangTags = alternates
+      .map(
+        (alt) =>
+          `    <link rel="alternate" hreflang="${alt.hrefLang}" href="${siteUrl}${alt.path === '/' ? '/' : alt.path}" />`
+      )
+      .join('\n');
+
+    const headAdditions = isNotFound
+      ? `    <meta property="og:image:secure_url" content="${absOg}" />\n  </head>`
+      : [
+          `    <link rel="canonical" href="${absUrl}" />`,
+          hreflangTags,
+          `    <meta property="og:url" content="${absUrl}" />`,
+          `    <meta property="og:image:secure_url" content="${absOg}" />`,
+          '  </head>',
+        ]
+          .filter(Boolean)
+          .join('\n');
+
     html = html
-      .replace('</head>', canonicalHead)
+      .replace('</head>', headAdditions)
       .replace(/content="\/images\/og-cover\.jpg(?:\?v=\d+)?"/g, `content="${absOg}"`);
   }
 
@@ -92,14 +113,29 @@ if (siteUrl) {
   const today = new Date().toISOString().slice(0, 10);
   const indexableRoutes = routes.filter((r) => r.sitemapPriority !== null);
   const urlEntries = indexableRoutes
-    .map(
-      (r) =>
-        `  <url>\n    <loc>${siteUrl}${r.path === '/' ? '/' : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${r.sitemapPriority}</priority>\n  </url>`
-    )
+    .map((r) => {
+      const alternates = mod.getHreflangLinks(r.path);
+      const altLines = alternates
+        .map(
+          (alt) =>
+            `    <xhtml:link rel="alternate" hreflang="${alt.hrefLang}" href="${siteUrl}${alt.path === '/' ? '/' : alt.path}" />`
+        )
+        .join('\n');
+      return [
+        '  <url>',
+        `    <loc>${siteUrl}${r.path === '/' ? '/' : r.path}</loc>`,
+        altLines,
+        `    <lastmod>${today}</lastmod>`,
+        `    <priority>${r.sitemapPriority}</priority>`,
+        '  </url>',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    })
     .join('\n');
   writeFileSync(
     join(distDir, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlEntries}\n</urlset>\n`,
     'utf8'
   );
   writeFileSync(

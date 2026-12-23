@@ -1,0 +1,187 @@
+import { ArrowRight, ArrowUpRight, CheckCircle, Plus } from '@phosphor-icons/react';
+import { Link, useParams } from 'react-router-dom';
+import { EnContactBand } from '../../components/sections/EnContactBand';
+import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
+import { Container } from '../../components/ui/Container';
+import { btn } from '../../components/ui/button';
+import { enServices, getEnServiceBySlug } from '../../data/en/services';
+import { enWaMessages } from '../../data/en/site';
+import { getRouteSeo } from '../../data/seo';
+import EnNotFound from './EnNotFound';
+
+export default function EnServiceDetailPage() {
+  const { slug } = useParams();
+  const service = getEnServiceBySlug(slug);
+
+  if (!service) {
+    return <EnNotFound />;
+  }
+
+  const meta = getRouteSeo(service.path);
+  const relatedServices = service.relatedPaths
+    .map((p) => enServices.find((s) => s.path === p))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+  return (
+    <div className="bg-paper text-ink">
+      {/* HERO */}
+      <section className="border-b border-white/10 bg-[#06181e] pb-14 pt-24 text-white sm:pb-18 sm:pt-28">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <Breadcrumbs items={meta.breadcrumbs} dark />
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
+              Service Track {service.number} · {service.title}
+            </p>
+            <h1 className="font-display mt-3 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
+              {service.headline}
+            </h1>
+            <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-white/85 sm:text-base">
+              {service.lead}
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                to={`${service.path}#contact`}
+                className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}
+              >
+                Contact Studio
+                <ArrowRight size={16} weight="bold" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/en/services"
+                className={btn('outlineLight', 'min-h-12 px-6 text-sm font-semibold')}
+              >
+                All Services
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-[#79c2cf]/22 bg-[#0a252e] p-3 shadow-float">
+              <div className="overflow-hidden rounded-xl border border-white/10">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width={1200}
+                  height={750}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+              <p className="mt-2.5 px-1 text-xs leading-relaxed text-white/75">
+                {service.imageCaption}
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* IDEAL SECTORS */}
+      <section className="border-b border-line bg-paper py-14 sm:py-18">
+        <Container>
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Industries &amp; Use Cases
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {service.idealSectors.map((sector) => (
+              <article
+                key={sector.name}
+                className="rounded-2xl border border-line bg-white p-5 shadow-soft"
+              >
+                <h3 className="font-display text-base font-bold text-ink">{sector.name}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                  {sector.detail}
+                </p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ARCHITECTURE & TECHNICAL BASELINE */}
+      <section className="border-b border-line bg-mist py-14 sm:py-18">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Architectural Focus
+            </h2>
+            <div className="mt-6 space-y-4">
+              {service.architectureHighlights.map((item) => (
+                <article key={item.heading} className="rounded-2xl border border-line bg-white p-5">
+                  <h3 className="font-display text-lg font-bold text-ink">{item.heading}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Technical Baseline
+            </h2>
+            <ul className="mt-6 space-y-3 rounded-2xl border border-forest/15 bg-white p-6">
+              {service.technicalBaseline.map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+                  <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed text-ink-muted">
+              Full deliverable schedules, exclusions, and international package tiers will be published following review in our next release.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* PRACTICAL FAQS & RELATED SERVICES */}
+      <section className="bg-paper py-14 sm:py-18">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Common Questions
+            </h2>
+            <div className="mt-5 border-t border-line">
+              {service.faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-line">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
+                    <span>{faq.q}</span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full text-forest transition-transform duration-200 group-open:rotate-45 group-open:bg-forest group-open:text-[#e7c37e]">
+                      <Plus size={16} weight="bold" aria-hidden="true" />
+                    </span>
+                  </summary>
+                  <p className="pb-4 pr-8 text-sm leading-relaxed text-ink-muted">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <aside className="lg:col-span-5">
+            <div className="rounded-2xl border border-line bg-mist p-6">
+              <h2 className="font-display text-lg font-bold text-ink">Related Services</h2>
+              <ul className="mt-4 divide-y divide-line">
+                {relatedServices.map((rel) => (
+                  <li key={rel.slug}>
+                    <Link
+                      to={rel.path}
+                      className="flex min-h-12 items-center justify-between gap-3 py-2 text-sm font-semibold text-forest transition-base hover:text-accent"
+                    >
+                      <span>{rel.title}</span>
+                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </Container>
+      </section>
+
+      <EnContactBand
+        heading={`Discuss ${service.title} for your business.`}
+        summary="Share an overview of your operations and requirements via Instagram DM or optional WhatsApp to explore technical fit."
+        waMessage={enWaMessages.service(service.title)}
+      />
+    </div>
+  );
+}

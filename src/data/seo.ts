@@ -1,5 +1,7 @@
 import { faqs, pricingFaqs } from './content';
+import { enServices, getEnServiceByPath } from './en/services';
 import { guideArticles, getGuideBySlug } from './guides';
+import { getHreflangLinks, isEnglishPath, normalizePathname, type SiteLocale } from './i18n';
 import { portfolioItems } from './portfolio';
 import { pricingPackages } from './pricing';
 import { getStandardBundle } from '../lib/calculator';
@@ -15,6 +17,9 @@ export const OG_IMAGE_PATH = '/images/og-cover.jpg?v=3';
 export interface SeoRouteMeta {
   readonly path: string;
   readonly outFile: string;
+  readonly lang: SiteLocale;
+  readonly ogLocale: 'id_ID' | 'en_US';
+  readonly ogImageAlt: string;
   readonly title: string;
   readonly description: string;
   readonly robots: string;
@@ -27,9 +32,15 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1';
 const DEMO_ROBOTS = 'noindex, follow';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
+const ID_OG_ALT = 'Web by Aga: Jasa Pembuatan Website UMKM & Bisnis Indonesia';
+const EN_OG_ALT = 'Web by Aga: Independent Web Development Studio for Industrial and Service Businesses';
+
 const homeMeta: SeoRouteMeta = {
   path: '/',
   outFile: 'index.html',
+  lang: 'id',
+  ogLocale: 'id_ID',
+  ogImageAlt: ID_OG_ALT,
   title: 'Web by Aga | Jasa Pembuatan Website Bisnis & Solusi Digital',
   description:
     'Jasa pembuatan website bisnis dan perusahaan, katalog produk, serta aplikasi web oleh Muhammad Aga Putra. Solusi sesuai kendala usaha, mulai Rp200.000.',
@@ -45,6 +56,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     (sp): SeoRouteMeta => ({
       path: sp.path,
       outFile: `${sp.path.slice(1)}/index.html`,
+      lang: 'id',
+      ogLocale: 'id_ID',
+      ogImageAlt: ID_OG_ALT,
       title: sp.seoTitle,
       description: sp.seoDescription,
       robots: INDEX_ROBOTS,
@@ -59,6 +73,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
   {
     path: '/harga-pembuatan-website',
     outFile: 'harga-pembuatan-website/index.html',
+    lang: 'id',
+    ogLocale: 'id_ID',
+    ogImageAlt: ID_OG_ALT,
     title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
     description:
       'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp490.000, Digital Lengkap Rp700.000, bayar 50/50.',
@@ -73,6 +90,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
   {
     path: '/tentang',
     outFile: 'tentang/index.html',
+    lang: 'id',
+    ogLocale: 'id_ID',
+    ogImageAlt: ID_OG_ALT,
     title: 'Tentang Web by Aga & Portfolio Klien | Muhammad Aga Putra',
     description:
       'Profil Web by Aga oleh Muhammad Aga Putra: studio pengembangan website UMKM & B2B Indonesia dengan proyek klien aktif terverifikasi dan harga transparan.',
@@ -87,6 +107,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
   {
     path: '/panduan',
     outFile: 'panduan/index.html',
+    lang: 'id',
+    ogLocale: 'id_ID',
+    ogImageAlt: ID_OG_ALT,
     title: 'Panduan Website UMKM, Harga & Katalog Online | Web by Aga',
     description:
       'Kumpulan panduan praktis memilih website UMKM, perbandingan Website Mini vs Company Profile, katalog WhatsApp, serta rincian biaya domain dan hosting.',
@@ -102,6 +125,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     (g): SeoRouteMeta => ({
       path: `/panduan/${g.slug}`,
       outFile: `panduan/${g.slug}/index.html`,
+      lang: 'id',
+      ogLocale: 'id_ID',
+      ogImageAlt: ID_OG_ALT,
       title: g.seoTitle,
       description: g.seoDescription,
       robots: INDEX_ROBOTS,
@@ -116,9 +142,82 @@ const staticCorePages: readonly SeoRouteMeta[] = [
   ),
 ];
 
+const englishCorePages: readonly SeoRouteMeta[] = [
+  {
+    path: '/en',
+    outFile: 'en/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Web by Aga | Independent Web Development Studio for Industrial & Service Businesses',
+    description:
+      'Digital experiences built around your business. Business websites, industrial product catalogs, equipment rental websites, and custom business web applications.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '1.0',
+    ogType: 'website',
+    breadcrumbs: [{ name: 'Home', path: '/en' }],
+  },
+  {
+    path: '/en/about',
+    outFile: 'en/about/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'About Web by Aga | Independent Industrial & Service Web Studio',
+    description:
+      'About Web by Aga by Muhammad Aga Putra: an independent web development studio serving industrial, B2B, and service businesses with direct engineering execution.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.8',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/en' },
+      { name: 'About', path: '/en/about' },
+    ],
+  },
+  {
+    path: '/en/services',
+    outFile: 'en/services/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Web Development Services for Industrial & B2B Businesses | Web by Aga',
+    description:
+      'Four focused web development tracks: Business Websites, Industrial Product Catalogs, Equipment Rental Websites, and Custom Business Web Applications.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.9',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/en' },
+      { name: 'Services', path: '/en/services' },
+    ],
+  },
+  ...enServices.map(
+    (sp): SeoRouteMeta => ({
+      path: sp.path,
+      outFile: `${sp.path.slice(1)}/index.html`,
+      lang: 'en',
+      ogLocale: 'en_US',
+      ogImageAlt: EN_OG_ALT,
+      title: sp.seoTitle,
+      description: sp.seoDescription,
+      robots: INDEX_ROBOTS,
+      sitemapPriority: '0.9',
+      ogType: 'website',
+      breadcrumbs: [
+        { name: 'Home', path: '/en' },
+        { name: 'Services', path: '/en/services' },
+        { name: sp.title, path: sp.path },
+      ],
+    })
+  ),
+];
+
 const demoRoutes: readonly SeoRouteMeta[] = portfolioItems.map((item) => ({
   path: item.demoPath,
   outFile: `${item.demoPath.slice(1)}/index.html`,
+  lang: 'id',
+  ogLocale: 'id_ID',
+  ogImageAlt: ID_OG_ALT,
   title: `${item.brand} | Demo ${item.category} | Web by Aga`,
   description: `Demo konsep ${item.brand} untuk ${item.fitsBusinesses}. Contoh struktur website dari studio Web by Aga.`,
   robots: DEMO_ROBOTS,
@@ -133,6 +232,9 @@ const demoRoutes: readonly SeoRouteMeta[] = portfolioItems.map((item) => ({
 export const notFoundMeta: SeoRouteMeta = {
   path: '/404',
   outFile: '404.html',
+  lang: 'id',
+  ogLocale: 'id_ID',
+  ogImageAlt: ID_OG_ALT,
   title: 'Halaman Tidak Ditemukan (404) | Web by Aga',
   description: 'Halaman yang Anda cari tidak tersedia. Kembali ke beranda atau lihat daftar layanan pembuatan website Web by Aga.',
   robots: NOINDEX_ROBOTS,
@@ -141,17 +243,41 @@ export const notFoundMeta: SeoRouteMeta = {
   breadcrumbs: [{ name: 'Beranda', path: '/' }],
 };
 
-export const prerenderRoutes: readonly SeoRouteMeta[] = [...staticCorePages, ...demoRoutes, notFoundMeta];
+export const enNotFoundMeta: SeoRouteMeta = {
+  path: '/en/404',
+  outFile: 'en/404.html',
+  lang: 'en',
+  ogLocale: 'en_US',
+  ogImageAlt: EN_OG_ALT,
+  title: 'Page Not Found (404) | Web by Aga',
+  description: 'The requested page could not be found. Return to the English homepage or browse Web by Aga services.',
+  robots: NOINDEX_ROBOTS,
+  sitemapPriority: null,
+  ogType: 'website',
+  breadcrumbs: [{ name: 'Home', path: '/en' }],
+};
+
+export const prerenderRoutes: readonly SeoRouteMeta[] = [
+  ...staticCorePages,
+  ...englishCorePages,
+  ...demoRoutes,
+  notFoundMeta,
+  enNotFoundMeta,
+];
 
 export function normalizeRoutePath(pathname: string): string {
-  if (!pathname || pathname === '/') return '/';
-  return pathname.replace(/\/+$/, '') || '/';
+  return normalizePathname(pathname);
 }
 
 export function getRouteSeo(pathname: string): SeoRouteMeta {
   const clean = normalizeRoutePath(pathname);
-  return prerenderRoutes.find((r) => r.path === clean) ?? notFoundMeta;
+  return (
+    prerenderRoutes.find((r) => r.path === clean) ??
+    (isEnglishPath(clean) ? enNotFoundMeta : notFoundMeta)
+  );
 }
+
+export { getHreflangLinks };
 
 function makeBreadcrumbSchema(origin: string, meta: SeoRouteMeta) {
   return {
@@ -213,10 +339,169 @@ function makeOrganizationEntity(origin: string) {
   };
 }
 
+function makeEnglishOrganizationEntity(origin: string) {
+  return {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': `${origin}/en#organization`,
+    name: BRAND_NAME,
+    url: `${origin}/en`,
+    sameAs: [INSTAGRAM_URL],
+    logo: {
+      '@type': 'ImageObject',
+      url: `${origin}/web-by-aga-icon.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${origin}${OG_IMAGE_PATH}`,
+    description:
+      'Independent Web Development Studio for Industrial & Service Businesses: business websites, industrial product catalogs, equipment rental websites, and custom business web applications.',
+    founder: {
+      '@type': 'Person',
+      '@id': `${PORTFOLIO_URL}#person`,
+      name: FOUNDER_NAME,
+      url: PORTFOLIO_URL,
+      sameAs: ['https://github.com/Apisikma123'],
+      worksFor: { '@id': `${origin}/en#organization` },
+    },
+  };
+}
+
+function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRouteMeta): string {
+  const pageUrl = `${cleanOrigin}${cleanPath}`;
+
+  if (meta.path === '/en/404') {
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: meta.title,
+          description: meta.description,
+          inLanguage: 'en',
+          isPartOf: { '@id': `${cleanOrigin}/en#website` },
+        },
+      ],
+    });
+  }
+
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'WebSite',
+      '@id': `${cleanOrigin}/en#website`,
+      url: `${cleanOrigin}/en`,
+      name: BRAND_NAME,
+      inLanguage: 'en',
+      description:
+        'Independent Web Development Studio for Industrial & Service Businesses. Digital experiences built around your business.',
+      publisher: { '@id': `${cleanOrigin}/en#organization` },
+    },
+    makeEnglishOrganizationEntity(cleanOrigin),
+  ];
+
+  if (cleanPath === '/en') {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      about: { '@id': `${cleanOrigin}/en#organization` },
+    });
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  }
+
+  if (cleanPath === '/en/about') {
+    graph.push({
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      mainEntity: { '@id': `${cleanOrigin}/en#organization` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    });
+    graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  }
+
+  if (cleanPath === '/en/services') {
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    });
+    graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  }
+
+  const enService = getEnServiceByPath(cleanPath);
+  if (enService) {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    });
+    graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
+    graph.push({
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: enService.schemaName,
+      description: enService.seoDescription,
+      provider: { '@id': `${cleanOrigin}/en#organization` },
+      url: pageUrl,
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: enService.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a,
+        },
+      })),
+    });
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  }
+
+  graph.push({
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: meta.title,
+    description: meta.description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${cleanOrigin}/en#website` },
+  });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+}
+
 export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string {
   const cleanOrigin = origin.replace(/\/+$/, '') || DEFAULT_SITE_URL;
   const cleanPath = normalizeRoutePath(pathname);
   const meta = getRouteSeo(cleanPath);
+
+  if (isEnglishPath(cleanPath)) {
+    return buildEnglishJsonLd(cleanPath, cleanOrigin, meta);
+  }
+
   const pageUrl = `${cleanOrigin}${cleanPath === '/' ? '/' : cleanPath}`;
 
   if (cleanPath.startsWith('/demo/') || meta.path === '/404') {

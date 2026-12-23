@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/en/:path*",
+      "destination": "/en/404.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

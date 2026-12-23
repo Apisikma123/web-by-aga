@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { navLinks, siteConfig, waMessages } from '../../config/site';
 import { useDisclosure } from '../../hooks/useDisclosure';
 import { Container } from '../ui/Container';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
@@ -172,6 +173,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher dark compact />
           <div className="hidden sm:block">
             <WhatsAppLink
               message={waMessages.general}
@@ -224,6 +226,10 @@ export function Navbar() {
               ))}
             </ul>
           </nav>
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#79c2cf]/15 pt-4">
+            <span className="text-xs font-semibold text-white/75">Bahasa / Language</span>
+            <LanguageSwitcher dark onSwitch={menu.close} />
+          </div>
           <WhatsAppLink message={waMessages.general} className={btn('lime', 'mt-4 w-full text-sm font-bold')}>
             <img
               src="/icons/brands/whatsapp-dark.svg"
