@@ -1,53 +1,52 @@
 > **DRAFT — REQUIRES LEGAL REVIEW**  
-> Concise cross-border Project Agreement template for internal planning at Web by Aga. Do NOT present or execute as an approved contract until reviewed by qualified legal counsel and executed through an authorized adult signatory.
+> Concise cross-border Project Agreement template for internal planning at Web by Aga. This draft does not grant immunity from lawsuits, guarantee zero liability, or replace formal review by qualified legal counsel. Any real contract must be reviewed by counsel and executed by an authorized adult signatory.
 
 # PROJECT AGREEMENT (GLOBAL) — DRAFT
 
 - **Reference:** `[PA-YYYY-XXX]` | **Date:** `[YYYY-MM-DD]`
-- **Developer:** `[Authorized Adult Signatory / Entity Name]`, operating **Web by Aga**, Indonesia (`"Developer"`)
-- **Client:** `[Client Legal Entity Name]`, `[Country & Registration/Tax ID]`, represented by `[Authorized Representative & Title]` (`"Client"`)
+- **Developer:** `[Authorized Adult Legal Name / Registered Entity]`, operating **Web by Aga**, Indonesia (`"Developer"`)
+- **Client:** `[Client Full Legal Name]`, `[Country & Business Registration Number]`, represented by `[Authorized Adult / Corporate Representative Name & Title]` (`"Client"`)
 
 ---
 
-## 1. Scope & Written Statements
-Services, maximum deliverables (routes, SKUs, fleet units, functional workflows), and acceptance benchmarks are defined in an executed project scope sheet / Statement of Work (`"SOW"`). Chat messages alone do not modify price or scope.
+## 1. Contracting Authority
+Each Party represents that it holds legal capacity and full authority (and acts through an authorized adult signatory) to enter into and perform this Agreement and any attached Statement of Work (`"SOW"`).
 
-## 2. Fees, Milestones & Cross-Border Payment
-- **Schedule:** `50%` Deposit upon Agreement & SOW acceptance (cleared funds required prior to kickoff); `50%` Final Balance upon staging acceptance prior to production launch and full source code transfer (Custom Apps may specify `40%/30%/30%`).
-- **Bank & FX Charges:** Client selects `OUR` wire instruction (or covers transfer/provider fees) so invoiced amounts settle net.
-- **Taxes:** Fees exclude Client-side foreign VAT/GST reverse-charge or withholding rules; invoice documentation aligns with applicable Indonesian tax rules (`reviewed by tax advisor prior to use`).
-- **Late Payment:** Unpaid undisputed invoices `> 7` calendar days overdue allow suspension of active work and staging preview until settled.
-- **Dependency Delays:** Client delays in supplying brand copy, images, CSVs, or feedback pause delivery milestones day-for-day.
+## 2. Scope, Deliverables & Acceptance Criteria
+Services, maximum quantitative caps (routes, sections, SKUs, fleet units, or functional modules), client-supplied inputs, and objective testing benchmarks are specified in an executed written SOW. Informal chat messages do not expand scope, timeline, or fees. Client inspects delivered work on a private staging URL and provides written acceptance sign-off or a consolidated defect list within `[7]` business days (`"Review Period"`).
 
-## 3. Cancellation & Proportionate Refund
-- **Client Cancellation After Kickoff:** Developer stops work immediately and provides an itemized accounting of completed hours/milestones. The Deposit covers initial discovery, schedule reservation, and early build effort; documented work completed above the Deposit is billed pro-rata, while unearned prepaid funds exceeding verified completed work are refunded within `[14]` business days via the original payment method.
-- **Developer Default:** If Developer fails to complete agreed milestones due to Developer's own fault, unearned prepaid milestone amounts are refunded.
+## 3. Deposits, Milestones, Late Payment & Cancellation/Refunds
+- **Milestones:** `50%` Deposit upon Agreement & SOW execution (cleared funds required before kickoff); `50%` Final Balance upon staging acceptance prior to production launch and source repository transfer (`Custom Business Web Applications may specify 40%/30%/30% in SOW`).
+- **Transfer Charges & Currency:** Client selects `OUR` wire instructions (or bears third-party transfer charges) so invoiced amounts settle net in the agreed currency.
+- **Statutory Obligations:** Each Party remains independently responsible for any statutory, regulatory, or reporting obligations legally imposed on that Party under applicable law.
+- **Late Payment & Client Delays:** Undisputed invoices overdue `> 7` calendar days permit suspension of active engineering and staging preview access until cleared. Delays in Client-supplied materials or feedback pause milestone dates day-for-day.
+- **Cancellation & Proportionate Refund:** If Client cancels after kickoff, Developer ceases work immediately and provides an itemized accounting of completed work. The Deposit covers initial discovery, reservation, and completed early engineering; work completed beyond the Deposit is invoiced pro-rata, while unearned prepaid milestone funds exceeding verified completed work are refunded within `[14]` business days via the originating payment channel. If Developer fails to complete agreed milestones due to Developer's fault, unearned prepaid milestone amounts are refunded.
 
-## 4. Revisions & Written Change Control
-Included minor revision rounds (`2–3` consolidated staging lists) cover text swaps, image replacements, and minor layout refinements within the approved structure. New pages, extra item batches beyond SOW caps, or functional redesigns require a written **Change Request** stating added fee and schedule impact before execution.
+## 4. Revision Limits & Written Change Requests
+Fixed-scope packages include bounded consolidated minor staging revisions (`2` rounds on Launch; `3` rounds on Growth/Catalog/Rental; spec-scoped passes on Custom Apps) limited to copy edits, client image swaps, and styling refinements within the approved layout. Requests exceeding caps or adding new features require a written **Change Request** signed by both Parties specifying fee and schedule impact before execution.
 
 ## 5. Intellectual Property & Third-Party Licenses
-- **Client Materials:** Client retains `100%` ownership of its trademarks, logos, copy, and media, and warrants legal right to use them.
-- **Deliverable Transfer Timing:** Conditioned strictly on **`100%` cleared payment**, Developer assigns custom deliverable code authored under the SOW to Client. Prior to full payment, Developer retains title to staging code.
-- **Background IP:** Developer retains reusable generic utilities/helpers and grants Client a non-exclusive, perpetual, royalty-free license to use them strictly embedded inside the Deliverables.
-- **Third-Party & Open-Source Software:** Open-source dependencies (`React`, `Tailwind CSS`, `Phosphor/Lucide`, `OFL fonts`, `GSAP Standard`) remain governed by their upstream licenses; any paid commercial fonts/media/APIs requested by Client require Client-owned licenses.
+- **Client Materials:** Client retains `100%` ownership of trademarks, copy, and media supplied by Client and warrants legal permission for their use.
+- **Deliverable IP Transfer Timing:** Conditioned strictly on **`100%` cleared payment**, Developer assigns custom Deliverables authored under the SOW to Client. Prior to full payment, Developer retains all title to staging code and deliverables.
+- **Background IP:** Developer retains pre-existing generic utilities, helpers, and build templates, granting Client a non-exclusive, perpetual, worldwide, royalty-free license to use them strictly as embedded inside the Deliverables.
+- **Third-Party & Open-Source Software:** Underlying open-source packages (`React`, `Tailwind CSS`, `Phosphor/Lucide Icons`, `SIL OFL fonts`, `GSAP Standard`) remain governed by their upstream licenses; any paid commercial fonts, media, or APIs requested by Client require separate Client-owned licenses.
 
-## 6. Confidentiality & Personal Data
-- Both Parties keep non-public credentials, unpublished code, and commercial terms confidential for `[3]` years.
-- For Custom Apps involving Client end-user personal data, Parties must execute data processing safeguards before real PII is loaded into staging; temporary developer credentials are rotated/removed within `7` days after handover.
+## 6. Confidentiality & Personal Data Protection
+- Both Parties treat non-public credentials, pre-launch source logic, and commercial terms as confidential for `[3]` years, protecting access with reasonable security controls (`MFA` and zero plaintext credentials in public code).
+- Where a Custom Application requires processing third-party end-user personal data, Client and Developer establish written data protection safeguards prior to loading real personal data into staging; temporary developer admin tokens are rotated or revoked within `7` days after handover.
 
-## 7. Bounded 14-Day Bug-Fix Warranty
-For `14` calendar days following Final Handover, Developer remedies reproducible defects violating the written SOW at no fee. **Excludes:** new features, post-handover content edits, defects caused by Client/third-party code changes, and third-party hosting, registrar DNS, or external API outages. Developer guarantees neither specific revenue metrics nor search engine rankings.
+## 7. Bounded 14-Day Bug Warranty & Support Exclusions
+For `14` calendar days after Final Handover, Developer repairs reproducible defects violating the written SOW at no fee. **Excludes:** new features, post-handover content edits, defects caused by Client or third-party code edits, and failures caused by external hosting, registrar DNS, or third-party APIs. Ongoing updates after handover require a separate written support agreement. Developer makes no guarantee of sales revenue, business results, or search engine rankings.
 
-## 8. Reasonable Limitation of Liability *(Subject to Mandatory Law)*
-- Nothing in this Agreement excludes or limits liability that cannot legally be excluded or limited under applicable mandatory law (including fraud, intentional misconduct, gross negligence, or non-waivable statutory rights).
-- Subject to the above, neither Party is liable for indirect, incidental, or consequential losses, and Developer's cumulative aggregate liability under an SOW shall not exceed the total fees actually paid by Client under that SOW. Client indemnifies Developer against third-party claims arising strictly from Client-supplied materials.
+## 8. Reasonable Liability Limitations *(Subject to Mandatory Law)*
+- Nothing in this Agreement eliminates liability for fraud, intentional misconduct, gross negligence, or rights that cannot legally be excluded or waived under applicable mandatory law.
+- Subject to the preceding sentence, neither Party is liable for indirect, incidental, or consequential losses, and Developer's cumulative aggregate liability under an SOW is capped at the total fees actually paid by Client under that SOW. Client indemnifies Developer against third-party IP claims arising strictly from Client-supplied materials.
 
 ## 9. Dispute Resolution & Governing Law
-Parties shall attempt good-faith written negotiation for `[14]` calendar days before formal escalation. Governing law and dispute forum (`[Indonesian law / BANI / agreed neutral venue]`) must be verified by qualified legal counsel prior to execution.
+Parties shall attempt good-faith written negotiation between authorized representatives for `[14]` calendar days prior to formal action. Governing law and dispute resolution venue (`[confirm exact jurisdiction / arbitration clause with qualified legal counsel prior to execution]`) apply subject to non-waivable mandatory law.
 
 ---
 
-**Accepted *(Internal Draft Only — Adult Signatory & Legal Review Required Before Execution)*:**
+**Signed *(Internal Draft Only — Authorized Adult Signatory & Legal Review Required Prior to Use)*:**
 - **Developer (Web by Aga):** `_______________________` Date: `___________`
 - **Client:** `_____________________________________` Date: `___________`
