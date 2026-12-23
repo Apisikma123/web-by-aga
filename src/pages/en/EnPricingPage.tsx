@@ -1,10 +1,16 @@
-import { ArrowRight, CheckCircle, Plus, Prohibit } from '@phosphor-icons/react';
+import { ArrowRight, CheckCircle, Info, Plus, Prohibit } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
-import { enPricingComparison, enPricingFaqs, enPricingTiers } from '../../data/en/pricing';
+import {
+  enPricingComparison,
+  enPricingCostSeparation,
+  enPricingFaqs,
+  enPricingTiers,
+} from '../../data/en/pricing';
 import { getRouteSeo } from '../../data/seo';
+import { trackEvent } from '../../lib/analytics';
 
 export default function EnPricingPage() {
   const meta = getRouteSeo('/en/pricing');
@@ -15,18 +21,25 @@ export default function EnPricingPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            Scope &amp; Inquiry-Based Pricing
+            Proposed International Starting Prices · Bounded Scope
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Five structured service tracks quoted around verified scope.
+            Starting prices built around explicit page, SKU, and fleet caps.
           </h1>
-          <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Every project receives a written scope breakdown and quotation before commitment. Fixed-scope brochure and catalog builds carry a clear one-time project fee; custom database applications are quoted per functional Statement of Work.
+          <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
+            Every listed USD amount is a starting price for clearly bounded deliverables—not an unlimited flat-rate promise. Final project pricing is confirmed in writing via Statement of Work after reviewing your materials.
           </p>
+
+          <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
+            <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
+            <p>
+              <strong>Pre-Release Pricing Note:</strong> These international starting targets are currently staged for owner review alongside prerequisite cross-border legal and payment verification. Submit an inquiry brief to receive an individual written quotation.
+            </p>
+          </div>
         </Container>
       </section>
 
-      {/* FIVE SERVICE TIERS */}
+      {/* FIVE SERVICE TIERS WITH REAL STARTING PRICES & STRICT BOUNDARIES */}
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -40,17 +53,20 @@ export default function EnPricingPage() {
                     <span className="rounded-full bg-mist px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest">
                       {tier.modelType}
                     </span>
-                    <span className="text-xs font-bold text-accent">{tier.quoteLabel}</span>
+                    <span className="text-xs font-bold text-accent">{tier.priceStatus}</span>
                   </div>
 
-                  <h2 className="font-display mt-3 text-xl font-bold text-ink">{tier.name}</h2>
+                  <p className="font-display mt-4 text-4xl font-bold tracking-tight text-forest">
+                    {tier.startingPrice}
+                  </p>
+                  <h2 className="font-display mt-1 text-xl font-bold text-ink">{tier.name}</h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{tier.summary}</p>
                   <p className="mt-3 border-t border-line pt-3 text-xs font-semibold text-forest">
                     Ideal for: <span className="font-normal text-ink">{tier.idealFor}</span>
                   </p>
 
                   <div className="mt-4 border-t border-line pt-3">
-                    <p className="text-xs font-bold uppercase tracking-wider text-ink">Deliverables</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-ink">Included Scope</p>
                     <ul className="mt-2.5 space-y-2 text-xs text-ink">
                       {tier.deliverables.map((d) => (
                         <li key={d} className="flex items-start gap-2">
@@ -62,7 +78,7 @@ export default function EnPricingPage() {
                   </div>
 
                   <div className="mt-4 border-t border-line pt-3">
-                    <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Scope Boundaries</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Exclusions &amp; Caps</p>
                     <ul className="mt-2 space-y-1.5 text-xs text-ink-muted">
                       {tier.boundaries.map((b) => (
                         <li key={b} className="flex items-start gap-2">
@@ -77,7 +93,10 @@ export default function EnPricingPage() {
                 <div className="mt-6 border-t border-line pt-4">
                   <Link
                     to={`/en/inquiry?service=${tier.serviceSlug}`}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                    onClick={() =>
+                      trackEvent('pricing_cta_click', { label: tier.name, service: tier.serviceSlug })
+                    }
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                   >
                     Request a Project Quote
                     <ArrowRight size={14} weight="bold" aria-hidden="true" />
@@ -89,15 +108,38 @@ export default function EnPricingPage() {
         </Container>
       </section>
 
-      {/* FIXED-SCOPE VS CUSTOM COMPARISON */}
+      {/* SIX-PART TRANSPARENT COST SEPARATION */}
       <section className="border-b border-line bg-mist py-14 sm:py-18">
         <Container>
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Fixed-Scope Packages vs. Custom Business Web Applications
+              Clear Separation of Included Work, Hosting &amp; Add-Ons
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
-              Understanding when a fixed-scope static architecture is enough versus when custom database engineering is required.
+              No hidden recurring agency markups. Infrastructure, optional requests, and out-of-scope additions stay transparently separated.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {enPricingCostSeparation.map((item) => (
+              <article key={item.title} className="rounded-2xl border border-line bg-white p-6">
+                <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* FIXED-SCOPE VS CUSTOM COMPARISON */}
+      <section className="border-b border-line bg-paper py-14 sm:py-18">
+        <Container>
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Starting Tiers vs. Custom Business Web Applications
+            </h2>
+            <p className="mt-2 text-sm text-ink-muted">
+              Knowing when a lightweight static website solves your problem cleanly versus when relational SQL workflows are needed.
             </p>
           </div>
 
@@ -106,8 +148,8 @@ export default function EnPricingPage() {
               <thead>
                 <tr className="border-b border-line bg-forest text-white">
                   <th className="px-5 py-3.5 font-bold">Aspect</th>
-                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages</th>
-                  <th className="px-5 py-3.5 font-bold">Custom Business Web Applications</th>
+                  <th className="px-5 py-3.5 font-bold">Starting Tiers ($350–$1,100)</th>
+                  <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,500)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -125,7 +167,7 @@ export default function EnPricingPage() {
       </section>
 
       {/* PRICING FAQ */}
-      <section className="bg-paper py-14 sm:py-18">
+      <section className="bg-mist py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -147,14 +189,14 @@ export default function EnPricingPage() {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-line bg-mist p-6">
+            <div className="rounded-2xl border border-line bg-white p-6">
               <h2 className="font-display text-xl font-bold text-ink">How Agreements &amp; Delivery Work</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Review our 4-step workflow, revision limits, handover checklist, and 14-day scope-defect warranty boundaries before requesting a quote.
+                Review our 4-stage workflow, revision limits, handover checklist, and 14-day scope-defect warranty boundaries before requesting a quote.
               </p>
               <Link
                 to="/en/process"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
               >
                 Read Process &amp; Handover Terms
                 <ArrowRight size={14} weight="bold" aria-hidden="true" />
@@ -165,8 +207,8 @@ export default function EnPricingPage() {
       </section>
 
       <EnContactBand
-        heading="Ready for a written project quote?"
-        summary="Use the Project Brief Builder to outline your requirements, deliverables, and timeline without obligation."
+        heading="Ready for a written scope quotation?"
+        summary="Share your project track, materials, and timeline through the Project Inquiry form so we can prepare a written estimate."
       />
     </div>
   );

@@ -5,6 +5,7 @@ import {
   Check,
   CheckCircle,
   Copy,
+  DownloadSimple,
   Info,
   InstagramLogo,
   WarningCircle,
@@ -18,6 +19,7 @@ import { btn } from '../../components/ui/button';
 import { hasWhatsAppConfigured } from '../../config/site';
 import { enSite } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
+import { trackEvent } from '../../lib/analytics';
 
 interface InquiryValues {
   name: string;
@@ -31,13 +33,22 @@ interface InquiryValues {
   honeypot: string;
 }
 
-type FieldErrors = Partial<Record<keyof InquiryValues, string>>;
+type FieldKey = keyof InquiryValues;
+type FieldErrors = Partial<Record<FieldKey, string>>;
+
+interface ApiInquiryResult {
+  readonly ok?: boolean;
+  readonly delivered?: boolean;
+  readonly configured?: boolean;
+  readonly error?: string;
+  readonly message?: string;
+}
 
 const serviceOptions = [
-  { value: 'business-websites', label: 'Business Websites (Launch / Growth)' },
-  { value: 'industrial-product-catalogs', label: 'Industrial Product Catalogs & RFQ' },
-  { value: 'equipment-rental-websites', label: 'Equipment Rental & Fleet Websites' },
-  { value: 'custom-business-web-applications', label: 'Custom Business Web Applications' },
+  { value: 'business-websites', label: 'Business Websites ($350 Launch / $750 Growth)' },
+  { value: 'industrial-product-catalogs', label: 'Industrial Catalog & RFQ (From $1,100)' },
+  { value: 'equipment-rental-websites', label: 'Equipment Rental Website (From $1,000)' },
+  { value: 'custom-business-web-applications', label: 'Custom Business Web Application (From $2,500)' },
   { value: 'unsure', label: 'Not sure yet (Recommend architecture)' },
 ] as const;
 
@@ -49,25 +60,33 @@ const timelineOptions = [
   '3+ months',
 ] as const;
 
+function validateField(key: FieldKey, v: InquiryValues): string | undefined {
+  switch (key) {
+    case 'name':
+      return v.name.trim().length < 2 ? 'Please enter your name (at least 2 characters).' : undefined;
+    case 'email':
+      return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())
+        ? 'Please enter a valid email address (for example, name@company.com).'
+        : undefined;
+    case 'country':
+      return v.country.trim().length < 2 ? 'Please enter your country.' : undefined;
+    case 'service':
+      return !v.service ? 'Please select the service track that best matches your project.' : undefined;
+    case 'description':
+      return v.description.trim().length < 20
+        ? 'Please describe your project scope in at least 20 characters.'
+        : undefined;
+    default:
+      return undefined;
+  }
+}
+
 function validateInquiry(v: InquiryValues): FieldErrors {
   const errs: FieldErrors = {};
-  if (v.name.trim().length < 2) {
-    errs.name = 'Please enter your full name (at least 2 characters).';
-  }
-  if (v.businessName.trim().length < 2) {
-    errs.businessName = 'Please enter your business or organization name.';
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) {
-    errs.email = 'Please enter a valid email address (for example, name@company.com).';
-  }
-  if (v.country.trim().length < 2) {
-    errs.country = 'Please enter your country.';
-  }
-  if (!v.service) {
-    errs.service = 'Please select the service track that best matches your project.';
-  }
-  if (v.description.trim().length < 20) {
-    errs.description = 'Please describe your project goals and scope in at least 20 characters.';
+  const requiredKeys: readonly FieldKey[] = ['name', 'email', 'country', 'service', 'description'];
+  for (const k of requiredKeys) {
+    const msg = validateField(k, v);
+    if (msg) errs[k] = msg;
   }
   return errs;
 }
@@ -91,11 +110,16 @@ export default function EnInquiryPage() {
     timeline: '',
     honeypot: '',
   });
+  const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submittedBrief, setSubmittedBrief] = useState<string | null>(null);
+  const [deliveryState, setDeliveryState] = useState<'idle' | 'submitting' | 'delivered' | 'local-only'>('idle');
+  const [serverError, setServerError] = useState<string | null>(null);
   const [spamBlocked, setSpamBlocked] = useState(false);
   const [copied, setCopied] = useState(false);
   const briefRef = useRef<HTMLDivElement>(null);
+  const mountTimeRef = useRef<number>(Date.now());
+  const formStartedRef = useRef(false);
 
   useEffect(() => {
     if (serviceOptions.some((o) => o.value === initialServiceParam)) {
@@ -103,20 +127,46 @@ export default function EnInquiryPage() {
     }
   }, [initialServiceParam]);
 
-  const setField = (key: keyof InquiryValues, val: string) => {
-    setValues((prev) => ({ ...prev, [key]: val }));
-    if (errors[key]) {
+  const markFormStart = () => {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    trackEvent('inquiry_form_start', { service: values.service });
+  };
+
+  const setField = (key: FieldKey, val: string) => {
+    markFormStart();
+    const nextValues = { ...values, [key]: val };
+    setValues(nextValues);
+    // Clear or update error immediately once field was touched or already had an error (Baymard inline pattern)
+    if (errors[key] || touched[key]) {
+      const msg = validateField(key, nextValues);
       setErrors((prev) => {
         const next = { ...prev };
-        delete next[key];
+        if (msg) next[key] = msg;
+        else delete next[key];
         return next;
       });
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleBlur = (key: FieldKey) => {
+    setTouched((prev) => ({ ...prev, [key]: true }));
+    const msg = validateField(key, values);
+    setErrors((prev) => {
+      const next = { ...prev };
+      if (msg) next[key] = msg;
+      else delete next[key];
+      return next;
+    });
+  };
+
+  const isFieldValid = (key: FieldKey): boolean =>
+    Boolean(touched[key] && !errors[key] && values[key].trim().length > 0 && !validateField(key, values));
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setCopied(false);
+    setServerError(null);
 
     if (values.honeypot.trim().length > 0) {
       setSpamBlocked(true);
@@ -126,9 +176,11 @@ export default function EnInquiryPage() {
 
     setSpamBlocked(false);
     const nextErrors = validateInquiry(values);
+    setTouched({ name: true, email: true, country: true, service: true, description: true });
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setSubmittedBrief(null);
+      setDeliveryState('idle');
       return;
     }
 
@@ -139,9 +191,9 @@ export default function EnInquiryPage() {
       'PROJECT INQUIRY BRIEF: WEB BY AGA',
       '----------------------------------------',
       `Name: ${values.name.trim()}`,
-      `Business: ${values.businessName.trim()}`,
       `Email: ${values.email.trim()}`,
       `Country: ${values.country.trim()}`,
+      `Business Name: ${values.businessName.trim() || 'Not specified (optional)'}`,
       `Service Track: ${serviceLabel}`,
       `Budget Notes: ${values.budget.trim() || 'Not specified (requesting quote)'}`,
       `Expected Timeline: ${values.timeline || 'Not specified'}`,
@@ -152,6 +204,55 @@ export default function EnInquiryPage() {
 
     setErrors({});
     setSubmittedBrief(formattedBrief);
+
+    // Local static preview (localhost/127.0.0.1) has no Vercel serverless runtime unless explicitly forced.
+    const isLocalStaticHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+      import.meta.env.VITE_FORCE_INQUIRY_API !== '1';
+
+    if (isLocalStaticHost) {
+      setDeliveryState('local-only');
+      window.requestAnimationFrame(() => {
+        briefRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      return;
+    }
+
+    setDeliveryState('submitting');
+    try {
+      const resp = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          businessName: values.businessName.trim(),
+          email: values.email.trim(),
+          country: values.country.trim(),
+          service: values.service,
+          description: values.description.trim(),
+          budget: values.budget.trim(),
+          timeline: values.timeline,
+          website_url: values.honeypot,
+          submittedAtMs: Date.now() - mountTimeRef.current,
+        }),
+      });
+
+      const data = (await resp.json()) as ApiInquiryResult;
+      if (resp.ok && data.delivered === true) {
+        setDeliveryState('delivered');
+        trackEvent('inquiry_submission_success', { service: values.service });
+      } else if (data.configured === false) {
+        setDeliveryState('local-only');
+      } else {
+        setDeliveryState('local-only');
+        setServerError(data.error ?? 'Direct email delivery did not confirm receipt. Your brief stays preserved below.');
+      }
+    } catch {
+      setDeliveryState('local-only');
+      setServerError('Network connection unavailable for automated dispatch. Your brief stays preserved below.');
+    }
+
     window.requestAnimationFrame(() => {
       briefRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
@@ -162,10 +263,25 @@ export default function EnInquiryPage() {
     try {
       await navigator.clipboard.writeText(submittedBrief);
       setCopied(true);
+      trackEvent('brief_copied_or_downloaded', { service: values.service, action: 'copy' });
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
+  };
+
+  const handleDownload = () => {
+    if (!submittedBrief) return;
+    const blob = new Blob([submittedBrief], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `web-by-aga-project-brief-${values.service}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    trackEvent('brief_copied_or_downloaded', { service: values.service, action: 'download' });
   };
 
   const errorEntries = Object.entries(errors);
@@ -177,13 +293,13 @@ export default function EnInquiryPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            Project Brief Builder
+            Project Inquiry &amp; Scope Brief
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
             Request a project quote with a clear scope brief.
           </h1>
           <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Complete the fields below to validate your project requirements and generate a structured brief ready to copy or share with {enSite.founder}.
+            Complete the required fields below to validate your project requirements. When email keys are active on the server your brief transmits directly; otherwise, a copyable and downloadable brief is generated locally without storing personal data on unverified third parties.
           </p>
         </Container>
       </section>
@@ -199,7 +315,7 @@ export default function EnInquiryPage() {
               <div className="flex items-start gap-3 rounded-xl border border-forest/20 bg-mist p-4 text-xs leading-relaxed text-ink">
                 <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                 <p>
-                  <strong>Delivery Status:</strong> This form prepares and validates your brief locally in your browser. Automated direct email submission is not connected yet; no form data is transmitted to external servers.
+                  <strong>Delivery Transparency:</strong> Submitted briefs go exclusively to our configured mail endpoint when enabled by the owner. If automatic email dispatch is not connected in this preview environment, no false &ldquo;Sent&rdquo; message is shown—you receive a ready Copy/Download brief instead.
                 </p>
               </div>
 
@@ -246,19 +362,29 @@ export default function EnInquiryPage() {
 
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="inq-name" className="block text-xs font-bold text-ink">
-                    Your Name <span className="text-accent">*</span>
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="inq-name" className="block text-xs font-bold text-ink">
+                      Your Name <span className="text-accent">*</span>
+                    </label>
+                    {isFieldValid('name') && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
+                        <CheckCircle size={13} weight="fill" aria-hidden="true" /> OK
+                      </span>
+                    )}
+                  </div>
                   <input
                     id="inq-name"
                     type="text"
                     required
                     value={values.name}
                     onChange={(e) => setField('name', e.target.value)}
+                    onBlur={() => handleBlur('name')}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'err-name' : undefined}
                     placeholder="e.g., Daniel Tan"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/70"
+                    className={`mt-1.5 min-h-11 w-full rounded-xl border bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
+                      errors.name ? 'border-[#9f1239]' : 'border-line'
+                    }`}
                   />
                   {errors.name && (
                     <p id="err-name" className="mt-1 text-xs font-semibold text-[#9f1239]">
@@ -268,41 +394,29 @@ export default function EnInquiryPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="inq-business" className="block text-xs font-bold text-ink">
-                    Business / Organization Name <span className="text-accent">*</span>
-                  </label>
-                  <input
-                    id="inq-business"
-                    type="text"
-                    required
-                    value={values.businessName}
-                    onChange={(e) => setField('businessName', e.target.value)}
-                    aria-invalid={Boolean(errors.businessName)}
-                    aria-describedby={errors.businessName ? 'err-business' : undefined}
-                    placeholder="e.g., Apex Industrial Supply"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/70"
-                  />
-                  {errors.businessName && (
-                    <p id="err-business" className="mt-1 text-xs font-semibold text-[#9f1239]">
-                      {errors.businessName}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="inq-email" className="block text-xs font-bold text-ink">
-                    Work Email <span className="text-accent">*</span>
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="inq-email" className="block text-xs font-bold text-ink">
+                      Work Email <span className="text-accent">*</span>
+                    </label>
+                    {isFieldValid('email') && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
+                        <CheckCircle size={13} weight="fill" aria-hidden="true" /> OK
+                      </span>
+                    )}
+                  </div>
                   <input
                     id="inq-email"
                     type="email"
                     required
                     value={values.email}
                     onChange={(e) => setField('email', e.target.value)}
+                    onBlur={() => handleBlur('email')}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'err-email' : undefined}
                     placeholder="name@company.com"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/70"
+                    className={`mt-1.5 min-h-11 w-full rounded-xl border bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
+                      errors.email ? 'border-[#9f1239]' : 'border-line'
+                    }`}
                   />
                   {errors.email && (
                     <p id="err-email" className="mt-1 text-xs font-semibold text-[#9f1239]">
@@ -312,25 +426,49 @@ export default function EnInquiryPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="inq-country" className="block text-xs font-bold text-ink">
-                    Country <span className="text-accent">*</span>
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="inq-country" className="block text-xs font-bold text-ink">
+                      Country <span className="text-accent">*</span>
+                    </label>
+                    {isFieldValid('country') && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
+                        <CheckCircle size={13} weight="fill" aria-hidden="true" /> OK
+                      </span>
+                    )}
+                  </div>
                   <input
                     id="inq-country"
                     type="text"
                     required
                     value={values.country}
                     onChange={(e) => setField('country', e.target.value)}
+                    onBlur={() => handleBlur('country')}
                     aria-invalid={Boolean(errors.country)}
                     aria-describedby={errors.country ? 'err-country' : undefined}
-                    placeholder="e.g., Singapore, Australia, Indonesia"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/70"
+                    placeholder="e.g., Singapore, Australia, US"
+                    className={`mt-1.5 min-h-11 w-full rounded-xl border bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
+                      errors.country ? 'border-[#9f1239]' : 'border-line'
+                    }`}
                   />
                   {errors.country && (
                     <p id="err-country" className="mt-1 text-xs font-semibold text-[#9f1239]">
                       {errors.country}
                     </p>
                   )}
+                </div>
+
+                <div>
+                  <label htmlFor="inq-business" className="block text-xs font-bold text-ink">
+                    Business Name <span className="font-normal text-ink-muted">(Optional)</span>
+                  </label>
+                  <input
+                    id="inq-business"
+                    type="text"
+                    value={values.businessName}
+                    onChange={(e) => setField('businessName', e.target.value)}
+                    placeholder="e.g., Apex Industrial Supply"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
+                  />
                 </div>
               </div>
 
@@ -343,6 +481,7 @@ export default function EnInquiryPage() {
                   required
                   value={values.service}
                   onChange={(e) => setField('service', e.target.value)}
+                  onBlur={() => handleBlur('service')}
                   aria-invalid={Boolean(errors.service)}
                   aria-describedby={errors.service ? 'err-service' : undefined}
                   className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink"
@@ -361,11 +500,18 @@ export default function EnInquiryPage() {
               </div>
 
               <div className="mt-5">
-                <label htmlFor="inq-desc" className="block text-xs font-bold text-ink">
-                  Project Description &amp; Scope <span className="text-accent">*</span>
-                </label>
-                <p className="mt-0.5 text-[11px] text-ink-muted">
-                  Describe your business, existing website URL (if any), and the main workflow or pages you need.
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="inq-desc" className="block text-xs font-bold text-ink">
+                    Short Project Description <span className="text-accent">*</span>
+                  </label>
+                  {isFieldValid('description') && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
+                      <CheckCircle size={13} weight="fill" aria-hidden="true" /> OK
+                    </span>
+                  )}
+                </div>
+                <p id="desc-helper" className="mt-0.5 text-[11px] text-ink-muted">
+                  Mention what you offer, estimated page/SKU/unit count, and any current website link (min. 20 characters).
                 </p>
                 <textarea
                   id="inq-desc"
@@ -373,10 +519,13 @@ export default function EnInquiryPage() {
                   rows={5}
                   value={values.description}
                   onChange={(e) => setField('description', e.target.value)}
+                  onBlur={() => handleBlur('description')}
                   aria-invalid={Boolean(errors.description)}
-                  aria-describedby={errors.description ? 'err-desc' : undefined}
-                  placeholder="e.g., We distribute industrial valves and fittings and want to replace our PDF price book with a searchable SKU catalog..."
-                  className="mt-1.5 w-full rounded-xl border border-line bg-paper p-3.5 text-sm text-ink placeholder:text-ink-muted/70"
+                  aria-describedby={errors.description ? 'desc-helper err-desc' : 'desc-helper'}
+                  placeholder="e.g., We supply industrial valves and fittings and want a searchable ~25 SKU catalog with RFQ requests..."
+                  className={`mt-1.5 w-full rounded-xl border bg-paper p-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
+                    errors.description ? 'border-[#9f1239]' : 'border-line'
+                  }`}
                 />
                 {errors.description && (
                   <p id="err-desc" className="mt-1 text-xs font-semibold text-[#9f1239]">
@@ -388,21 +537,21 @@ export default function EnInquiryPage() {
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="inq-budget" className="block text-xs font-bold text-ink">
-                    Budget Range or Preference (Optional)
+                    Budget <span className="font-normal text-ink-muted">(Optional)</span>
                   </label>
                   <input
                     id="inq-budget"
                     type="text"
                     value={values.budget}
                     onChange={(e) => setField('budget', e.target.value)}
-                    placeholder="Optional (or leave blank for quote)"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/70"
+                    placeholder="e.g., $750–$1,100 or leave blank"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="inq-timeline" className="block text-xs font-bold text-ink">
-                    Expected Timeline (Optional)
+                    Expected Timeline <span className="font-normal text-ink-muted">(Optional)</span>
                   </label>
                   <select
                     id="inq-timeline"
@@ -423,20 +572,21 @@ export default function EnInquiryPage() {
               </div>
 
               <p className="mt-5 text-[11px] leading-relaxed text-ink-muted">
-                <strong>Privacy Notice:</strong> Your inputs stay in your local browser session until you choose to copy or send them via your selected communication channel.
+                <strong>Privacy Notice:</strong> Your inputs are used solely to prepare and evaluate your project inquiry. When automated email dispatch is unconfigured, nothing leaves your browser until you copy, download, or send the brief yourself.
               </p>
 
               <button
                 type="submit"
-                className={btn('forest', 'mt-6 min-h-12 w-full text-sm font-bold')}
+                disabled={deliveryState === 'submitting'}
+                className={btn('forest', 'mt-6 min-h-12 w-full text-sm font-bold disabled:opacity-60')}
               >
-                Generate Structured Project Brief
+                {deliveryState === 'submitting' ? 'Submitting Inquiry...' : 'Submit / Prepare Project Brief'}
                 <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </button>
             </form>
           </div>
 
-          {/* RIGHT COLUMN: GENERATED BRIEF OR WORKFLOW GUIDANCE */}
+          {/* RIGHT COLUMN: DELIVERY STATUS / BRIEF OUTPUT */}
           <aside className="lg:col-span-5">
             {submittedBrief ? (
               <div
@@ -445,16 +595,34 @@ export default function EnInquiryPage() {
                 aria-label="Prepared Project Brief"
                 className="rounded-2xl border border-forest/25 bg-white p-6 shadow-float"
               >
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
-                  <CheckCircle size={15} weight="fill" aria-hidden="true" />
-                  Brief Prepared Locally (Not Auto-Sent)
-                </p>
-                <h2 className="font-display mt-3 text-xl font-bold text-ink">
-                  Your Structured Project Brief is Ready
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                  Automated email delivery is not connected yet, so no email has been sent. Copy this brief below or send it directly through an available channel.
-                </p>
+                {deliveryState === 'delivered' ? (
+                  <>
+                    <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
+                      <CheckCircle size={15} weight="fill" aria-hidden="true" />
+                      Inquiry Received by Server
+                    </p>
+                    <h2 className="font-display mt-3 text-xl font-bold text-ink">
+                      Your inquiry has been delivered
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      Our configured mail server confirmed delivery of your project brief. You can still save or copy a copy below for your records.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-accent">
+                      <Info size={15} weight="fill" aria-hidden="true" />
+                      Prepared Locally — Automatic Email Not Connected
+                    </p>
+                    <h2 className="font-display mt-3 text-xl font-bold text-ink">
+                      Your Structured Project Brief is Ready
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      {serverError ||
+                        'Automatic email delivery is not connected on this environment, so no email has been sent yet. Copy or download this brief below and send it through an available contact channel.'}
+                    </p>
+                  </>
+                )}
 
                 <pre className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-line bg-paper p-4 font-sans text-xs leading-relaxed text-ink">
                   {submittedBrief}
@@ -468,6 +636,15 @@ export default function EnInquiryPage() {
                   >
                     {copied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}
                     {copied ? 'Project Brief Copied' : 'Copy Project Brief'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDownload}
+                    className={btn('outline', 'min-h-11 w-full text-xs font-semibold')}
+                  >
+                    <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                    Download Brief (.txt)
                   </button>
 
                   {waReady && (
@@ -499,19 +676,19 @@ export default function EnInquiryPage() {
                   <h2 className="font-display text-xl font-bold text-ink">What Happens Next</h2>
                   <ol className="mt-4 space-y-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
                     <li>
-                      <strong className="text-ink">1. Prepare your brief:</strong> Submit the form to validate fields and generate a clean summary.
+                      <strong className="text-ink">1. Prepare or send your brief:</strong> Required fields validate cleanly before creating a structured scope summary.
                     </li>
                     <li>
-                      <strong className="text-ink">2. Share via your channel:</strong> Copy the brief and send it via optional WhatsApp or Instagram DM.
+                      <strong className="text-ink">2. Scope review:</strong> {enSite.founder} reviews feasibility, asset readiness, and exact route/SKU caps.
                     </li>
                     <li>
-                      <strong className="text-ink">3. Written scope review:</strong> Muhammad Aga Putra reviews technical feasibility and replies with a written scope quote and timeline.
+                      <strong className="text-ink">3. Written quotation:</strong> You receive a clear written proposal and Statement of Work prior to any commitment.
                     </li>
                   </ol>
                 </div>
 
                 <div className="rounded-2xl border border-line bg-white p-6">
-                  <h3 className="font-display text-base font-bold text-ink">Direct Verified Channels</h3>
+                  <h3 className="font-display text-base font-bold text-ink">Other Verified Contact Channels</h3>
                   <div className="mt-4 flex flex-col gap-2.5">
                     <a
                       href={enSite.instagramUrl}
@@ -546,7 +723,7 @@ export default function EnInquiryPage() {
                     </Link>{' '}
                     or{' '}
                     <Link to="/en/pricing" className="font-semibold text-forest underline">
-                      Inquiry-Based Pricing
+                      Starting Prices &amp; Scope
                     </Link>
                     .
                   </p>

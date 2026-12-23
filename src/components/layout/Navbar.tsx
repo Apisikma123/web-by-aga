@@ -177,6 +177,7 @@ export function Navbar() {
           <div className="hidden sm:block">
             <WhatsAppLink
               message={waMessages.general}
+              trackLabel="ID Navbar Konsultasi WA"
               className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-xs font-semibold text-[#071b22] shadow-soft transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
             >
               <img
@@ -187,7 +188,7 @@ export function Navbar() {
                 aria-hidden="true"
                 className="size-3.5"
               />
-              Diskusikan Proyek
+              Konsultasi WhatsApp
             </WhatsAppLink>
           </div>
           <button
@@ -196,7 +197,7 @@ export function Navbar() {
             aria-expanded={menu.open}
             aria-controls="mobile-menu"
             aria-label={menu.open ? 'Tutup menu' : 'Buka menu'}
-            className="grid size-10 place-items-center rounded-full border border-[#79c2cf]/25 bg-[#0a252e]/70 text-white transition-base hover:bg-white/10 lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-[#79c2cf]/25 bg-[#0a252e]/70 text-white transition-base hover:bg-white/10 lg:hidden"
           >
             {menu.open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -230,7 +231,11 @@ export function Navbar() {
             <span className="text-xs font-semibold text-white/75">Bahasa / Language</span>
             <LanguageSwitcher dark onSwitch={menu.close} />
           </div>
-          <WhatsAppLink message={waMessages.general} className={btn('lime', 'mt-4 w-full text-sm font-bold')}>
+          <WhatsAppLink
+            message={waMessages.general}
+            trackLabel="ID Mobile Drawer Konsultasi WA"
+            className={btn('lime', 'mt-4 min-h-12 w-full text-sm font-bold')}
+          >
             <img
               src="/icons/brands/whatsapp-dark.svg"
               alt=""
@@ -239,7 +244,7 @@ export function Navbar() {
               aria-hidden="true"
               className="size-4"
             />
-            Diskusikan Proyek
+            Konsultasi via WhatsApp
           </WhatsAppLink>
         </Container>
       </div>

@@ -1,6 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
+import { trackEvent } from '../../lib/analytics';
 import { onFirstInteraction } from '../../lib/gsap';
 import { Container } from '../ui/Container';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
@@ -12,18 +13,20 @@ export interface HeroProps {
   readonly subtitle?: string;
   readonly primaryCta?: { readonly label: string; readonly to: string };
   readonly secondaryCta?: ReactNode;
+  readonly highlights?: readonly string[];
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
   `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=5`;
 
 export function Hero({
-  eyebrow = 'Web by Aga · Slot Mingguan Terbatas',
-  titleLead = 'Website & sistem digital',
-  titleAccent = 'disesuaikan bisnis Anda.',
-  subtitle = 'Profil, katalog, hingga sistem web—rapi di 1 link, langsung chat WhatsApp. Mulai Rp200.000.',
-  primaryCta = { label: 'Lihat Proyek', to: '/#proyek' },
+  eyebrow = 'Web by Aga · Solusi Website Usaha Indonesia',
+  titleLead = 'Informasi Usaha Lebih Jelas.',
+  titleAccent = 'Pelanggan Lebih Mudah Memahami Layanan Anda.',
+  subtitle = 'Profil usaha, jasa panggilan, katalog produk, rental & portofolio, hingga aplikasi web custom. Paket siap online mulai Rp200.000.',
+  primaryCta = { label: 'Lihat Harga Paket', to: '/id#harga' },
   secondaryCta,
+  highlights,
 }: HeroProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -31,6 +34,15 @@ export function Hero({
   const scrollRayRef = useRef<HTMLDivElement>(null);
   const scrollCopyRef = useRef<HTMLDivElement>(null);
   const scrollExitRef = useRef<HTMLDivElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -48,7 +60,7 @@ export function Hero({
     let rafId = 0;
     let targetP = 0;
     let smoothP = 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const syncCanvasSize = () => {
       if (!canvas) return;
@@ -102,28 +114,28 @@ export function Hero({
       ctx2d.drawImage(img, dx, dy, drawW, drawH);
     };
 
-    const currentFrameIndex = () => Math.round(Math.min(1, smoothP / 0.86) * (frameCount - 1));
+    const currentFrameIndex = () => Math.round(Math.min(1, smoothP / 0.88) * (frameCount - 1));
 
     const applyProgress = (p: number) => {
-      const idx = Math.round(Math.min(1, p / 0.86) * (frameCount - 1));
+      const idx = Math.round(Math.min(1, p / 0.88) * (frameCount - 1));
       if (idx !== lastDrawn) {
         lastDrawn = idx;
         drawBestFrame(idx);
       }
-      if (reducedMotion) return;
+      if (isReduced) return;
       if (scrollMediaRef.current) {
-        scrollMediaRef.current.style.transform = `translate3d(0, ${(-12 * p).toFixed(2)}px, 0) scale(${(1 + 0.025 * p).toFixed(4)})`;
+        scrollMediaRef.current.style.transform = `translate3d(0, ${(-10 * p).toFixed(2)}px, 0) scale(${(1 + 0.02 * p).toFixed(4)})`;
       }
       if (scrollRayRef.current) {
-        scrollRayRef.current.style.transform = `translate3d(${(4 * p).toFixed(2)}%, ${(3 * p).toFixed(2)}%, 0) scale(${(1 + 0.1 * p).toFixed(4)})`;
+        scrollRayRef.current.style.transform = `translate3d(${(3 * p).toFixed(2)}%, ${(2.5 * p).toFixed(2)}%, 0) scale(${(1 + 0.08 * p).toFixed(4)})`;
       }
       if (scrollCopyRef.current) {
-        const cp = Math.min(1, Math.max(0, (p - 0.06) / 0.66));
-        scrollCopyRef.current.style.transform = `translate3d(0, ${(-42 * cp).toFixed(2)}px, 0)`;
-        scrollCopyRef.current.style.opacity = (1 - 0.86 * cp).toFixed(3);
+        const cp = Math.min(1, Math.max(0, (p - 0.12) / 0.72));
+        scrollCopyRef.current.style.transform = `translate3d(0, ${(-28 * cp).toFixed(2)}px, 0)`;
+        scrollCopyRef.current.style.opacity = (1 - 0.65 * cp).toFixed(3);
       }
       if (scrollExitRef.current) {
-        const ep = Math.min(1, Math.max(0, (p - 0.72) / 0.28));
+        const ep = Math.min(1, Math.max(0, (p - 0.76) / 0.24));
         scrollExitRef.current.style.opacity = ep.toFixed(3);
       }
     };
@@ -141,12 +153,12 @@ export function Hero({
       rafId = 0;
       if (!alive) return;
       const diff = targetP - smoothP;
-      if (Math.abs(diff) < 0.0005 || reducedMotion) {
+      if (Math.abs(diff) < 0.0005 || isReduced) {
         smoothP = targetP;
         applyProgress(smoothP);
         return;
       }
-      smoothP += diff * (isMobile ? 0.32 : 0.16);
+      smoothP += diff * (isMobile ? 0.34 : 0.2);
       applyProgress(smoothP);
       rafId = window.requestAnimationFrame(tick);
     };
@@ -172,11 +184,16 @@ export function Hero({
       };
     };
 
-    // Frame 0 memakai gambar preload instan agar canvas siap tanpa request tambahan
     loadSingle(0);
     targetP = readTargetProgress();
     smoothP = targetP;
     applyProgress(smoothP);
+
+    if (isReduced) {
+      return () => {
+        alive = false;
+      };
+    }
 
     const onResize = () => {
       syncCanvasSize();
@@ -195,7 +212,6 @@ export function Hero({
       const pushUnique = (idx: number) => {
         if (idx > 0 && idx < frameCount && !frames[idx] && !loadOrder.includes(idx)) loadOrder.push(idx);
       };
-      // Keyframe merata dulu agar swipe pertama di HP langsung animasi tanpa nunggu semua frame
       const step = Math.max(1, Math.floor(frameCount / 8));
       for (let i = step; i < frameCount; i += step) pushUnique(i);
       pushUnique(frameCount - 1);
@@ -209,8 +225,7 @@ export function Hero({
       let cursor = 0;
       const pumpQueue = () => {
         if (!alive || cursor >= loadOrder.length) return;
-        // Skip heavy background frame queue while user scrolled past hero so showcase/project images load first.
-        if (window.scrollY > window.innerHeight * 2.2) {
+        if (window.scrollY > window.innerHeight * 1.6) {
           pumpTimer = window.setTimeout(pumpQueue, 350);
           return;
         }
@@ -228,7 +243,6 @@ export function Hero({
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const lowBandwidth = Boolean(conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g');
 
-    // Pre-warm 8 keyframe ringan setelah load agar swipe pertama di HP langsung gerak
     let warmTimer: number | null = null;
     const scheduleWarm = () => {
       if (lowBandwidth) return;
@@ -242,7 +256,6 @@ export function Hero({
       window.addEventListener('load', scheduleWarm, { once: true });
     }
 
-    // Unduh seluruh 64/94 frame segera saat interaksi pertama (lewati pada jaringan sangat lambat / Data Saver)
     const cancelInteract = onFirstInteraction(() => {
       sequenceStarted = true;
       if (warmTimer !== null) clearTimeout(warmTimer);
@@ -264,18 +277,27 @@ export function Hero({
   return (
     <section
       ref={sectionRef}
-      className="relative h-[270svh] bg-[#041217] sm:h-[245vh]"
+      className={`relative bg-[#041217] ${
+        reducedMotion ? 'min-h-[100svh]' : 'h-[145svh] sm:h-[138vh]'
+      }`}
       aria-labelledby="hero-title"
     >
-      <div className="sticky top-0 isolate flex h-[100dvh] min-h-[100svh] w-full flex-col justify-center overflow-hidden pb-10 pt-20 text-white sm:pb-12 sm:pt-24">
-        {/* LAYER 1: HD Scroll-Controlled Canvas (outer GSAP Scroll wrapper + inner CSS GPU Idle wrapper) */}
+      <div
+        className={`${
+          reducedMotion ? 'relative min-h-[100svh]' : 'sticky top-0 h-[100dvh] min-h-[100svh]'
+        } isolate flex w-full flex-col justify-center overflow-hidden pb-10 pt-24 text-white sm:pb-12 sm:pt-24`}
+      >
+        {/* LAYER 1: HD Scroll-Controlled Canvas + Static Reduced-Motion Backdrop */}
         <div
           ref={scrollMediaRef}
           data-hero-scroll="media"
           className="pointer-events-none absolute inset-0 -z-30 will-change-transform"
           aria-hidden="true"
         >
-          <div data-hero-idle="media" className="hero-idle-breathe relative h-full w-full will-change-transform">
+          <div
+            data-hero-idle="media"
+            className={`${reducedMotion ? '' : 'hero-idle-breathe '}relative h-full w-full will-change-transform`}
+          >
             <picture>
               <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f00.webp?v=5" />
               <img
@@ -288,12 +310,14 @@ export function Hero({
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
             </picture>
-            <canvas ref={canvasRef} data-hero-canvas className="absolute inset-0 h-full w-full" />
+            {!reducedMotion && (
+              <canvas ref={canvasRef} data-hero-canvas className="absolute inset-0 h-full w-full" />
+            )}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#041217]/72 via-transparent to-[#041217]/74" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#041217]/78 via-[#041217]/48 to-[#041217]/84" />
         </div>
 
-        {/* LAYER 2: Volumetric Light Sheen (outer Scroll + inner CSS GPU Idle) */}
+        {/* LAYER 2: Restrained Atmospheric Sheen */}
         <div
           ref={scrollRayRef}
           data-hero-scroll="ray"
@@ -302,15 +326,15 @@ export function Hero({
         >
           <div
             data-hero-idle="ray"
-            className="hero-ray-pulse absolute inset-[-12%] will-change-transform"
+            className={`${reducedMotion ? '' : 'hero-ray-pulse '}absolute inset-[-12%] will-change-transform`}
             style={{
               background:
-                'linear-gradient(126deg, transparent 22%, rgba(96, 198, 218, 0.20) 41%, rgba(231, 195, 126, 0.15) 53%, transparent 71%)',
+                'linear-gradient(126deg, transparent 22%, rgba(96, 198, 218, 0.18) 41%, rgba(231, 195, 126, 0.14) 53%, transparent 71%)',
             }}
           />
         </div>
 
-        {/* LAYER 3: Hero Copy & CTAs */}
+        {/* LAYER 3: First-Viewport Value Proposition & CTAs */}
         <div ref={scrollCopyRef} className="relative z-10 w-full will-change-transform">
           <Container className="flex flex-col items-center text-center">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
@@ -318,27 +342,34 @@ export function Hero({
             </p>
             <h1
               id="hero-title"
-              className="font-grotesk max-w-4xl text-balance text-[1.95rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[3rem] lg:text-[3.65rem]"
+              className="font-grotesk max-w-4xl text-balance text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.85rem] lg:text-[3.4rem]"
             >
               {titleLead}{' '}
               <span className="italic text-[#e7c37e]">{titleAccent}</span>
             </h1>
 
-            <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-white/88 sm:mt-5 sm:text-base">
+            <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white/90 sm:mt-5 sm:text-base">
               {subtitle}
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
               <Link
                 to={primaryCta.to}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
+                onClick={() =>
+                  trackEvent('primary_cta_click', {
+                    label: primaryCta.label,
+                    location: 'hero',
+                  })
+                }
+                className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
               >
                 {primaryCta.label}
               </Link>
               {secondaryCta ?? (
                 <WhatsAppLink
                   message={waMessages.general}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#82c9d6]/40 bg-[#071e26]/80 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/70 hover:bg-[#0c2d38] active:scale-[0.98]"
+                  trackLabel="Hero Konsultasi via WhatsApp"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#82c9d6]/45 bg-[#071e26]/85 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/75 hover:bg-[#0c2d38] active:scale-[0.98]"
                 >
                   <img
                     src="/icons/brands/whatsapp-white.svg"
@@ -348,19 +379,27 @@ export function Hero({
                     aria-hidden="true"
                     className="size-4"
                   />
-                  Konsultasi Slot Terbatas
+                  Konsultasi via WhatsApp
                 </WhatsAppLink>
               )}
             </div>
+
+            {highlights && highlights.length > 0 && (
+              <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/14 pt-4 text-xs font-medium text-white/80">
+                {highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
           </Container>
         </div>
 
-        {/* LAYER 5: Cinematic Exit Veil into Section 2 (#eef3f4) */}
+        {/* LAYER 5: Smooth Transition Veil */}
         <div
           ref={scrollExitRef}
           className="pointer-events-none absolute inset-0 z-20 opacity-0"
           style={{
-            background: 'linear-gradient(to bottom, rgba(4, 18, 23, 0) 0%, #eef3f4 88%)',
+            background: 'linear-gradient(to bottom, rgba(4, 18, 23, 0) 0%, #eef3f4 90%)',
           }}
           aria-hidden="true"
         />

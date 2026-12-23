@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
-import { enConceptDemos, enVerifiedProjects } from '../../data/en/site';
+import { CONCEPT_DEMO_LABEL, enConceptDemos, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 type WorkTab = 'all' | 'commercial' | 'institutional' | 'concepts';
@@ -31,10 +31,10 @@ export default function EnWorkPage() {
             Portfolio &amp; Case Studies
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Verified deliveries and interactive concept demonstrations.
+            Verified deliveries, institutional software, and concept demos.
           </h1>
-          <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Every entry below is strictly classified: live commercial client deliveries, institutional academic systems, and internal concept demonstrations are never mixed. No fabricated metrics or unverified testimonials are shown.
+          <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
+            Commercial client work, academic/institutional portals, and interactive concept demonstrations are separated below. Every real project states factual build scope, verified tech stack, and its active public URL—zero invented metrics, awards, or testimonials.
           </p>
 
           <div
@@ -77,7 +77,7 @@ export default function EnWorkPage() {
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
               <Buildings size={16} weight="bold" aria-hidden="true" />
-              01 · Commercial Client Projects (Public Live Domains)
+              01 · Commercial Client Projects (Verified Live Domains)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Production websites delivered for commercial businesses
@@ -116,8 +116,10 @@ export default function EnWorkPage() {
 
                       <dl className="mt-4 space-y-2.5 text-sm leading-relaxed">
                         <div>
-                          <dt className="inline font-bold text-ink">Purpose: </dt>
-                          <dd className="inline text-ink-muted">{proj.purpose}</dd>
+                          <dt className="inline font-bold text-ink">Context &amp; Problem: </dt>
+                          <dd className="inline text-ink-muted">
+                            {proj.purpose} {proj.challenge}
+                          </dd>
                         </div>
                         <div>
                           <dt className="inline font-bold text-ink">Work Completed: </dt>
@@ -128,8 +130,8 @@ export default function EnWorkPage() {
                           <dd className="inline text-ink-muted">{proj.technicalConsideration}</dd>
                         </div>
                         <div>
-                          <dt className="inline font-bold text-ink">Verified Outcome: </dt>
-                          <dd className="inline text-ink-muted">{proj.outcome}</dd>
+                          <dt className="inline font-bold text-ink">Public Display Note: </dt>
+                          <dd className="inline text-ink-muted">{proj.displayPermissionNote}</dd>
                         </div>
                       </dl>
 
@@ -177,10 +179,10 @@ export default function EnWorkPage() {
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
               <GraduationCap size={16} weight="bold" aria-hidden="true" />
-              02 · Institutional / Academic Project
+              02 · Institutional / Academic Project (Non-Commercial Context)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Custom web software for institutional operations
+              Custom web software built for institutional operations
             </h2>
 
             <div className="mt-8 space-y-6">
@@ -215,16 +217,20 @@ export default function EnWorkPage() {
                       <h3 className="font-display mt-1 text-2xl font-bold text-ink">{proj.title}</h3>
                       <dl className="mt-4 space-y-2.5 text-sm leading-relaxed">
                         <div>
-                          <dt className="inline font-bold text-ink">Purpose: </dt>
-                          <dd className="inline text-ink-muted">{proj.purpose}</dd>
+                          <dt className="inline font-bold text-ink">Context &amp; Problem: </dt>
+                          <dd className="inline text-ink-muted">
+                            {proj.purpose} {proj.challenge}
+                          </dd>
                         </div>
                         <div>
                           <dt className="inline font-bold text-ink">Work Completed: </dt>
                           <dd className="inline text-ink-muted">{proj.workCompleted}</dd>
                         </div>
                         <div>
-                          <dt className="inline font-bold text-ink">Architecture Note: </dt>
-                          <dd className="inline text-ink-muted">{proj.technicalConsideration}</dd>
+                          <dt className="inline font-bold text-ink">Classification &amp; Disclosure: </dt>
+                          <dd className="inline text-ink-muted">
+                            {proj.technicalConsideration} {proj.displayPermissionNote}
+                          </dd>
                         </div>
                       </dl>
                       <div className="mt-4 flex flex-wrap gap-2">
@@ -271,13 +277,13 @@ export default function EnWorkPage() {
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
               <Flask size={16} weight="bold" aria-hidden="true" />
-              03 · Concept Demonstrations (Not Paying Clients)
+              03 · {CONCEPT_DEMO_LABEL}
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Interactive architecture demos built with sample data
             </h2>
             <p className="mt-2 max-w-[60ch] text-sm text-ink-muted">
-              Each concept demonstration below lets you test filtering, search, and brief workflows before commissioning a custom build.
+              Every demo below uses synthetic sample records to demonstrate search, category filtering, and RFQ/availability brief workflows—never presented as paid client deliveries.
             </p>
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">

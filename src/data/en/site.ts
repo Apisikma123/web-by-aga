@@ -3,10 +3,10 @@ import { siteConfig } from '../../config/site';
 export const enSite = {
   brand: siteConfig.name,
   founder: siteConfig.owner,
-  positioning: 'Independent Web Development Studio for Industrial & Service Businesses.',
-  headline: 'Digital Experiences Built Around Your Business.',
+  positioning: 'Independent Web Development Studio for Industrial, B2B & Service Businesses.',
+  headline: 'Websites and Product Catalogs That Make It Easier for Business Buyers to Understand What You Offer.',
   subheadline:
-    'Fast, structured websites, technical catalogs, rental portals, and custom web applications built directly with the developer.',
+    'Built directly with the developer in Indonesia for industrial suppliers, equipment rental fleets, contractors, commercial services, and custom operational web applications.',
   instagramUrl: siteConfig.instagramUrl,
   portfolioUrl: siteConfig.portfolioUrl,
   githubUrl: 'https://github.com/Apisikma123',
@@ -42,6 +42,7 @@ export interface EnCaseStudy {
   readonly workCompleted: string;
   readonly technicalConsideration: string;
   readonly outcome: string;
+  readonly displayPermissionNote: string;
   readonly stack: readonly string[];
   readonly deliverables: readonly string[];
   readonly image: string;
@@ -66,6 +67,8 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Preserved the viable core codebase while migrating heavy assets to WebP so the site returned to full operation without unnecessary rebuild cost.',
     outcome:
       'Live corporate site and industrial material catalog operating at www.wajamedan.com with verified B2B contact channels.',
+    displayPermissionNote:
+      'Verified live domain link; displayed as factual portfolio reference without client quote or commercial endorsement claims.',
     stack: ['HTML', 'PHP', 'CSS', 'WebP Optimization'],
     deliverables: [
       'Official corporate company profile',
@@ -92,6 +95,8 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Static edge architecture eliminated recurring VPS costs and kept mobile loading fast across variable cellular networks.',
     outcome:
       'Active production website at fastclean.my.id covering residential and commercial service categories.',
+    displayPermissionNote:
+      'Verified live domain link; shown strictly as factual build scope with no fabricated conversion or traffic figures.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages'],
     deliverables: [
       'Commercial & residential service directory',
@@ -118,6 +123,8 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Placed symptom-based service categories above the fold and paired them with structured JSON-LD metadata for clear service indexing.',
     outcome:
       'Active live domain at www.pratama-tehnik.com with structured service details and dispatch links.',
+    displayPermissionNote:
+      'Verified live domain link; presented strictly for technical delivery verification.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Schema.org'],
     deliverables: [
       'Technical symptom & repair guide',
@@ -144,6 +151,8 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
       'Non-commercial academic/PKL institutional project shown as a technical reference without implying official institutional endorsement. Demonstrates the architectural boundary between static business websites and database-driven web applications.',
     outcome:
       'Deployed on the official academic subdomain donasi-buku.wbi.ac.id for library donation operations.',
+    displayPermissionNote:
+      'Institutional academic project (.ac.id); classified separately from paid commercial clients and not an institutional endorsement.',
     stack: ['Laravel 13', 'Tailwind CSS', 'Alpine.js', 'Laravel Reverb', 'MySQL'],
     deliverables: [
       'Authenticated institutional portal (.ac.id)',
@@ -156,11 +165,14 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
   },
 ];
 
+export const CONCEPT_DEMO_LABEL =
+  'Concept Demonstration · Sample Data · Not a Commercial Client Project' as const;
+
 export interface EnConceptDemoItem {
   readonly id: string;
   readonly slug: string;
   readonly title: string;
-  readonly classification: 'Concept Demonstration · Sample Data';
+  readonly classification: typeof CONCEPT_DEMO_LABEL;
   readonly track: string;
   readonly summary: string;
   readonly capabilities: readonly string[];
@@ -174,12 +186,12 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
     id: 'concept-industrial-catalog',
     slug: 'industrial-catalog',
     title: 'Prima Industrial Supply Catalog',
-    classification: 'Concept Demonstration · Sample Data',
+    classification: CONCEPT_DEMO_LABEL,
     track: 'Industrial Product Catalogs',
     summary:
-      'Interactive B2B SKU catalog with category filters, keyword search, technical spec view, and a quote request (RFQ) brief builder.',
+      'Interactive B2B SKU catalog with category filters, keyword search, technical spec view, and a multi-item RFQ brief builder.',
     capabilities: [
-      'Category filter across 4 industrial lines',
+      'Category filter across industrial lines',
       'SKU & specification lookup',
       'Multi-item RFQ brief builder',
     ],
@@ -191,7 +203,7 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
     id: 'concept-equipment-rental',
     slug: 'equipment-rental',
     title: 'Apex Heavy Fleet Rental',
-    classification: 'Concept Demonstration · Sample Data',
+    classification: CONCEPT_DEMO_LABEL,
     track: 'Equipment Rental Websites',
     summary:
       'Interactive fleet showcase for excavators, forklifts, cranes, and loaders with capacity specs and structured availability inquiry generation.',
@@ -208,7 +220,7 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
     id: 'concept-contractor',
     slug: 'contractor',
     title: 'Pilar Civil & MEP Engineering',
-    classification: 'Concept Demonstration · Sample Data',
+    classification: CONCEPT_DEMO_LABEL,
     track: 'Business Websites',
     summary:
       'Interactive corporate contractor showcase with discipline filtering, technical capability overview, and site survey request brief builder.',

@@ -150,9 +150,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Web by Aga | Independent Web Development Studio for Industrial & Service Businesses',
+    title: 'Web by Aga | Industrial Websites, Product Catalogs & Custom Web Apps',
     description:
-      'Digital experiences built around your business. Business websites, industrial product catalogs, equipment rental websites, and custom business web applications.',
+      'Websites and product catalogs that make it easier for business buyers to understand what you offer. Independent web development studio for industrial suppliers, equipment rentals, contractors, and service businesses.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle, Plus, Prohibit } from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
@@ -7,11 +8,18 @@ import { btn } from '../../components/ui/button';
 import { enServices, getEnServiceBySlug } from '../../data/en/services';
 import { enWaMessages } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
+import { trackEvent } from '../../lib/analytics';
 import EnNotFound from './EnNotFound';
 
 export default function EnServiceDetailPage() {
   const { slug } = useParams();
   const service = getEnServiceBySlug(slug);
+
+  useEffect(() => {
+    if (service) {
+      trackEvent('service_page_view', { service: service.slug });
+    }
+  }, [service]);
 
   if (!service) {
     return <EnNotFound />;
@@ -30,7 +38,7 @@ export default function EnServiceDetailPage() {
           <div className="lg:col-span-7">
             <Breadcrumbs items={meta.breadcrumbs} dark />
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-              Service Track {service.number} · {service.title}
+              Service Track {service.number} · {service.startingPriceBadge}
             </p>
             <h1 className="font-display mt-3 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
               {service.headline}
@@ -41,16 +49,23 @@ export default function EnServiceDetailPage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to={`/en/inquiry?service=${service.slug}`}
-                className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}
+                onClick={() =>
+                  trackEvent('pricing_cta_click', {
+                    label: 'Service Hero Request Quote',
+                    service: service.slug,
+                  })
+                }
+                className={btn('lime', 'min-h-12 whitespace-nowrap px-7 text-sm font-bold')}
               >
                 Request a Project Quote
                 <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </Link>
               <Link
-                to="/en/pricing"
-                className={btn('outlineLight', 'min-h-12 px-6 text-sm font-semibold')}
+                to={service.referenceLink.to}
+                className={btn('outlineLight', 'min-h-12 whitespace-nowrap px-6 text-sm font-semibold')}
               >
-                Pricing Overview
+                {service.referenceLink.label}
+                <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -80,7 +95,7 @@ export default function EnServiceDetailPage() {
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container>
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Suitable Business Types &amp; Core Problems Addressed
+            Who This Service Is For &amp; Problems Addressed
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {service.idealSectors.map((sector) => (
@@ -97,7 +112,7 @@ export default function EnServiceDetailPage() {
           </div>
 
           <div className="mt-8 rounded-2xl border border-line bg-mist p-6">
-            <h3 className="font-display text-lg font-bold text-ink">Operational Problems Addressed</h3>
+            <h3 className="font-display text-lg font-bold text-ink">Business Problems Addressed</h3>
             <ul className="mt-4 grid gap-3 md:grid-cols-3">
               {service.problemsAddressed.map((prob) => (
                 <li key={prob} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
@@ -115,7 +130,7 @@ export default function EnServiceDetailPage() {
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-forest/15 bg-white p-6 lg:col-span-6">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              Included Deliverables
+              What You Receive (Deliverables)
             </h2>
             <ul className="mt-5 space-y-3">
               {service.deliverables.map((item) => (
@@ -129,7 +144,7 @@ export default function EnServiceDetailPage() {
 
           <div className="rounded-2xl border border-line bg-white p-6 lg:col-span-6">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              Scope Boundaries &amp; Exclusions
+              What Is Excluded (Scope Boundaries)
             </h2>
             <ul className="mt-5 space-y-3">
               {service.exclusions.map((item) => (
@@ -143,12 +158,47 @@ export default function EnServiceDetailPage() {
         </Container>
       </section>
 
-      {/* DELIVERY PROCESS, CLIENT INPUTS & OPTIONAL ADD-ONS */}
+      {/* STARTING PRICE COVERAGE & SCOPE GROWTH RULES */}
       <section className="border-b border-line bg-paper py-14 sm:py-18">
+        <Container className="grid gap-8 lg:grid-cols-12">
+          <div className="rounded-2xl border border-forest/20 bg-mist p-6 lg:col-span-7">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+              Starting Price Benchmark (Draft for Review)
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink">
+              {service.startingPriceBadge}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink">{service.startingPriceDetail}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                to="/en/pricing"
+                className={btn('forest', 'min-h-11 whitespace-nowrap px-5 text-xs font-bold')}
+              >
+                Compare All Pricing Tiers
+                <ArrowRight size={14} weight="bold" aria-hidden="true" />
+              </Link>
+              <Link
+                to={service.referenceLink.to}
+                className={btn('outline', 'min-h-11 whitespace-nowrap bg-white px-5 text-xs font-semibold')}
+              >
+                {service.referenceLink.label}
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-white p-6 lg:col-span-5">
+            <h2 className="font-display text-xl font-bold text-ink">If Your Scope Grows</h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{service.scopeGrowthRule}</p>
+          </div>
+        </Container>
+      </section>
+
+      {/* DELIVERY PROCESS, CLIENT INPUTS & OPTIONAL ADD-ONS */}
+      <section className="border-b border-line bg-mist py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Estimated Delivery Process
+              How Delivery Works
             </h2>
             <div className="mt-6 space-y-4">
               {service.deliveryProcess.map((step) => (
@@ -163,8 +213,8 @@ export default function EnServiceDetailPage() {
           </div>
 
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-line bg-mist p-6">
-              <h2 className="font-display text-xl font-bold text-ink">Information Needed From You</h2>
+            <div className="rounded-2xl border border-line bg-white p-6">
+              <h2 className="font-display text-xl font-bold text-ink">Materials Needed From You</h2>
               <ul className="mt-4 space-y-2.5">
                 {service.clientInputsNeeded.map((input) => (
                   <li key={input} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
@@ -191,7 +241,7 @@ export default function EnServiceDetailPage() {
       </section>
 
       {/* PRACTICAL FAQS & RELATED SERVICES */}
-      <section className="bg-mist py-14 sm:py-18">
+      <section className="bg-paper py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -213,7 +263,7 @@ export default function EnServiceDetailPage() {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-line bg-white p-6">
+            <div className="rounded-2xl border border-line bg-mist p-6">
               <h2 className="font-display text-lg font-bold text-ink">Related Services</h2>
               <ul className="mt-4 divide-y divide-line">
                 {relatedServices.map((rel) => (

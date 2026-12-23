@@ -184,7 +184,7 @@ export function BusinessSolutions() {
               </p>
             </div>
             <Link
-              to="/#harga"
+              to="/id#harga"
               className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/40 hover:text-accent"
             >
               Bandingkan Harga Paket

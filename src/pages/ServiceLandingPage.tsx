@@ -59,7 +59,7 @@ export default function ServiceLandingPage() {
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </WhatsAppLink>
             <Link
-              to="/#kalkulator"
+              to="/harga-pembuatan-website#kalkulator"
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
             >
               Hitung di Kalkulator

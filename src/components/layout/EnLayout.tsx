@@ -66,7 +66,7 @@ export function EnLayout() {
               to="/en/inquiry"
               className="hidden min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195] active:scale-[0.98] sm:inline-flex"
             >
-              Request a Quote
+              Request a Project Quote
             </Link>
 
             <button
@@ -113,13 +113,18 @@ export function EnLayout() {
               </ul>
             </nav>
 
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#79c2cf]/15 pt-4">
+              <span className="text-xs font-semibold text-white/75">Language / Bahasa</span>
+              <LanguageSwitcher dark onSwitch={menu.close} />
+            </div>
+
             <div className="mt-4 flex flex-col gap-3">
               <Link
                 to="/en/inquiry"
                 onClick={menu.close}
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#e7c37e] px-6 text-sm font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
               >
-                Request a Quote
+                Request a Project Quote
               </Link>
             </div>
           </Container>
@@ -185,7 +190,7 @@ export function EnLayout() {
               </li>
               <li>
                 <Link to="/en/inquiry" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  Request a Quote
+                  Request a Project Quote
                 </Link>
               </li>
             </ul>

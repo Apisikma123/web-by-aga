@@ -106,13 +106,13 @@ export default function EnEquipmentRentalDemo() {
         <Container className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-widest text-[#e7c37e]">
-              Concept Demonstration · Sample Data
+              Concept Demonstration · Sample Data · Not a Commercial Client Project
             </p>
             <h1 className="font-display mt-2.5 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
               Heavy Equipment Fleet Directory &amp; Dispatch Brief
             </h1>
             <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-white/85 sm:text-base">
-              Reference structure for machinery and fleet rental operators showing unit capacities, rental terms, and structured availability requests.
+              Reference structure for machinery and fleet rental operators showing unit capacities, rental terms, and structured availability requests (manual dispatch inquiry rather than automated calendar slot locking).
             </p>
           </div>
           <div className="lg:col-span-5">

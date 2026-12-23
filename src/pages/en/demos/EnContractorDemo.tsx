@@ -74,7 +74,7 @@ export default function EnContractorDemo() {
         <Container className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-widest text-[#e7c37e]">
-              Concept Demonstration · Sample Data
+              Concept Demonstration · Sample Data · Not a Commercial Client Project
             </p>
             <h1 className="font-display mt-2.5 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
               Civil &amp; MEP Contractor Corporate Showcase

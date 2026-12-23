@@ -1,16 +1,112 @@
 import { useEffect, useRef } from 'react';
-import { AddOns } from '../components/sections/AddOns';
-import { BrandStory } from '../components/sections/BrandStory';
-import { Faq } from '../components/sections/Faq';
+import { ArrowUpRight, Check, Layers, MessageSquareWarning, Plus, ShieldCheck, Wrench } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
 import { Hero } from '../components/sections/Hero';
-import { OverviewBento } from '../components/sections/OverviewBento';
-import { BusinessSolutions } from '../components/sections/BusinessSolutions';
-import { Portfolio } from '../components/sections/Portfolio';
-import { Pricing } from '../components/sections/Pricing';
 import { Process } from '../components/sections/Process';
 import { RealProjects } from '../components/sections/RealProjects';
+import { BrowserFrame, PhoneFrame } from '../components/ui/DeviceFrames';
+import { Container } from '../components/ui/Container';
+import { WhatsAppLink } from '../components/ui/WhatsAppLink';
+import { btn } from '../components/ui/button';
+import { waMessages } from '../config/site';
+import { faqs } from '../data/content';
+import { portfolioItems } from '../data/portfolio';
+import { formatRupiah, pricingPackages } from '../data/pricing';
+import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
 import { loadGsap, onFirstInteraction } from '../lib/gsap';
+
+const businessProblems = [
+  {
+    icon: MessageSquareWarning,
+    title: 'Info layanan tercecer di chat & media sosial',
+    detail: 'Calon pelanggan sulit melihat daftar jasa, wilayah kerja, dan contoh proyek secara utuh sebelum menghubungi Anda.',
+  },
+  {
+    icon: Wrench,
+    title: 'Admin terus mengulang jawaban dasar',
+    detail: 'Pertanyaan berulang soal tarif mulai, spek layanan, dan cara pemesanan menghabiskan waktu sebelum deal terjadi.',
+  },
+  {
+    icon: Layers,
+    title: 'Katalog produk masih berupa PDF berat',
+    detail: 'File brosur puluhan megabyte sulit dibuka di HP pembeli dan tidak bisa difilter cepat per kategori.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Usaha aktif masih diragukan kredibilitasnya',
+    detail: 'Menumpang link bio gratisan membuat calon klien komersial atau B2B ragu memverifikasi usaha Anda.',
+  },
+] as const;
+
+const coreSolutions = [
+  {
+    name: 'Website Profil Usaha',
+    detail: 'Profil perusahaan, bidang layanan, area pengerjaan, dan tombol kontak WhatsApp.',
+    priceHint: 'Profil Usaha Rp490.000 Thn-1',
+    to: '/jasa-website-company-profile',
+  },
+  {
+    name: 'Website Jasa & Layanan Panggilan',
+    detail: 'Penawaran ringkas untuk teknisi, klinik, perbaikan, dan layanan lokal agar cepat dipahami.',
+    priceHint: 'Mini Rp200.000 / Digital Lengkap Rp700.000',
+    to: '/jasa-landing-page',
+  },
+  {
+    name: 'Website Katalog Produk',
+    detail: 'Etalase kategori barang, spesifikasi teknis SKU, dan tombol permintaan harga ke WhatsApp.',
+    priceHint: 'Katalog Produk Rp540.000 Thn-1',
+    to: '/jasa-website-katalog-produk',
+  },
+  {
+    name: 'Website Rental & Portofolio',
+    detail: 'Menampilkan daftar armada, kapasitas unit, galeri proyek selesai, dan form cek unit WA.',
+    priceHint: 'Kost & Rental / Portofolio Rp490.000 Thn-1',
+    to: '/jasa-website-umkm',
+  },
+  {
+    name: 'Aplikasi Web Custom',
+    detail: 'Sistem login admin, database, booking anti-bentrok, atau dashboard internal operasional.',
+    priceHint: 'Mulai Rp1.940.000 Thn-1 (Server Pro)',
+    to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
+  },
+] as const;
+
+const relevantDemoSlugs = ['industrial-catalog', 'contractor', 'cargo'] as const;
+const curatedDemos = relevantDemoSlugs
+  .map((slug) => portfolioItems.find((item) => item.slug === slug))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const corePackageIds = [
+  'PKG_WEB_MINI',
+  'PKG_PROFIL_USAHA',
+  'PKG_KATALOG_PRODUK',
+  'PKG_DIGITAL_LENGKAP',
+] as const;
+const homePackages = corePackageIds
+  .map((id) => pricingPackages.find((p) => p.id === id))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const paymentSummaryCards = [
+  {
+    title: 'DP 50% dari Total Paket',
+    detail: 'Pembayaran awal 50% dihitung dari total investasi tahun pertama (termasuk domain & fitur wajib), pelunasan 50% setelah website selesai sebelum tayang.',
+  },
+  {
+    title: 'Revisi Minor Gratis',
+    detail: 'Termasuk 2 putaran revisi minor untuk paket standar (4 putaran untuk Digital Lengkap) agar isi halaman sesuai usaha Anda.',
+  },
+  {
+    title: 'Domain & Source Code Milik Klien',
+    detail: 'Domain terdaftar resmi dan seluruh source code diserahkan penuh setelah pelunasan 100% tanpa iuran bulanan wajib.',
+  },
+  {
+    title: 'Garansi Bug Teknis 14 Hari',
+    detail: 'Garansi perbaikan bug teknis gratis selama 14 hari kalender setelah serah terima untuk fitur yang disepakati.',
+  },
+] as const;
+
+const conciseHomeFaqs = faqs.slice(0, 5);
 
 export function Home() {
   const homeRef = useRef<HTMLDivElement>(null);
@@ -20,116 +116,31 @@ export function Home() {
     let revert: (() => void) | null = null;
 
     const cancelInteract = onFirstInteraction(() => {
-      void loadGsap().then(({ gsap, ScrollTrigger }) => {
+      void loadGsap().then(({ gsap }) => {
         if (!alive || !homeRef.current) return;
-        ScrollTrigger.config({ ignoreMobileResize: true });
-        const dx = window.innerWidth < 768 ? 14 : 32;
         const mm = gsap.matchMedia();
-
         mm.add('(prefers-reduced-motion: no-preference)', () => {
           const ctx = gsap.context(() => {
-            const scrub = (
-              selector: string,
-              spec: (el: HTMLElement, idx: number) => {
-                from: gsap.TweenVars;
-                to: gsap.TweenVars;
-                start?: string;
-                end?: string;
-              }
-            ) => {
-              gsap.utils.toArray<HTMLElement>(selector).forEach((el, idx) => {
-                const { from, to, start = 'top 94%', end = 'top 58%' } = spec(el, idx);
-                gsap.fromTo(el, from, {
-                  ...to,
-                  ease: 'none',
-                  force3D: true,
-                  scrollTrigger: { trigger: el, start, end, scrub: 0.7, invalidateOnRefresh: true },
-                });
-              });
-            };
-
-            // Removed h2 vertical y:26 scrub so section headings never overlap sibling descriptions mid-scroll.
-
-            scrub('.scroll-bento-left', () => ({
-              from: { x: -dx * 0.6, y: 22 },
-              to: { x: 0, y: 0 },
-              end: 'top 56%',
-            }));
-
-            scrub('.scroll-bento-right', () => ({
-              from: { y: 42, scale: 0.96 },
-              to: { y: -12, scale: 1 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            scrub('.scroll-stagger-row', (_, i) => ({
-              from: { x: -dx * 0.65 },
-              to: { x: 0 },
-              start: `top ${94 - i * 4}%`,
-              end: 'top 62%',
-            }));
-
-            scrub('.scroll-device-browser', () => ({
-              from: { y: 18 },
-              to: { y: -12 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            scrub('.scroll-device-phone', () => ({
-              from: { y: 40, rotate: 3 },
-              to: { y: -22, rotate: -1.8 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            scrub('.scroll-proj-media', () => ({
-              from: { scale: 1.07, yPercent: -3 },
-              to: { scale: 1, yPercent: 3 },
-              start: 'top bottom',
-              end: 'bottom top',
-            }));
-
-            scrub('.scroll-step-rise', () => ({
-              from: { y: 36, scale: 0.97 },
-              to: { y: 0, scale: 1 },
-              start: 'top 95%',
-              end: 'top 62%',
-            }));
-
-            scrub('.scroll-focal-pop', () => ({
-              from: { scale: 0.93, y: 28 },
-              to: { scale: 1, y: 0 },
-              start: 'top 95%',
-              end: 'top 58%',
-            }));
-
-            scrub('.scroll-process-step', (_, i) => ({
-              from: { y: 28, opacity: 0.65 },
-              to: { y: 0, opacity: 1 },
-              start: `top ${95 - i * 2}%`,
-              end: 'top 64%',
-            }));
-
-            scrub('.scroll-faq-item', (_, i) => ({
-              from: { x: (i % 2 === 0 ? -1 : 1) * dx * 0.55 },
-              to: { x: 0 },
-              start: 'top 95%',
-              end: 'top 64%',
-            }));
-
-            scrub('.scroll-expand-frame', () => ({
-              from: { scale: 0.92, y: 36 },
-              to: { scale: 1, y: 0 },
-              start: 'top 95%',
-              end: 'top 54%',
-            }));
+            gsap.utils.toArray<HTMLElement>('.id-fade-in').forEach((el) => {
+              gsap.fromTo(
+                el,
+                { opacity: 0, y: 16 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.5,
+                  ease: 'power2.out',
+                  scrollTrigger: {
+                    trigger: el,
+                    start: 'top 90%',
+                    once: true,
+                  },
+                }
+              );
+            });
           }, homeRef);
-
           return () => ctx.revert();
         });
-
         revert = () => mm.revert();
       });
     });
@@ -142,17 +153,320 @@ export function Home() {
   }, []);
 
   return (
-    <div ref={homeRef}>
-      <Hero />
+    <div ref={homeRef} className="bg-paper text-ink">
+      {/* 1. CLEAR INDONESIAN HERO */}
+      <Hero
+        eyebrow="Web by Aga · Jasa Pembuatan Website Usaha"
+        titleLead="Informasi Usaha Lebih Jelas."
+        titleAccent="Pelanggan Lebih Mudah Memahami Layanan Anda."
+        subtitle="Website profil usaha, jasa & layanan panggilan, katalog produk, rental & portofolio, hingga aplikasi web custom. Paket siap online mulai Rp200.000."
+        primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
+        highlights={[
+          'Paket siap online mulai Rp200.000',
+          'Skema bayar 50% di awal & 50% sebelum live',
+          'Tanpa biaya bulanan wajib (Cloudflare Rp0)',
+        ]}
+      />
+
+      {/* 2. BUSINESS PROBLEMS WEB BY AGA ADDRESSES */}
+      <section id="kendala" className="border-b border-line bg-mist py-12 sm:py-16">
+        <Container>
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+              Masalah yang Sering Dialami Pemilik Usaha
+            </p>
+            <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+              Kenapa banyak usaha aktif tetap kewalahan menjawab chat pelanggan?
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {businessProblems.map((prob) => {
+              const Icon = prob.icon;
+              return (
+                <article
+                  key={prob.title}
+                  className="id-fade-in rounded-2xl border border-line bg-white p-5 shadow-soft"
+                >
+                  <span className="grid size-10 place-items-center rounded-xl bg-mist text-forest">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{prob.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{prob.detail}</p>
+                </article>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* 3. MAIN WEBSITE SOLUTIONS */}
+      <section id="solusi" className="border-b border-line bg-paper py-12 sm:py-16">
+        <Container>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+                Solusi Website Utama
+              </p>
+              <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+                Pilih format website yang paling sesuai dengan jenis usaha Anda.
+              </h2>
+            </div>
+            <Link
+              to="/harga-pembuatan-website"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
+            >
+              Lihat semua 9 paket lengkap
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {coreSolutions.map((sol) => (
+              <Link
+                key={sol.name}
+                to={sol.to}
+                className="id-fade-in group flex flex-col justify-between rounded-2xl border border-ink/12 bg-white p-5 shadow-soft transition-base hover:border-forest/45"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-display text-lg font-bold text-ink group-hover:text-forest">
+                      {sol.name}
+                    </h3>
+                    <ArrowUpRight className="mt-1 size-4 shrink-0 text-forest" aria-hidden="true" />
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{sol.detail}</p>
+                </div>
+                <p className="mt-4 border-t border-line pt-3 text-xs font-bold text-accent">{sol.priceHint}</p>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 4. THREE RELEVANT DEMO PREVIEWS */}
+      <section id="contoh" className="border-b border-white/10 bg-[#071920] py-12 text-white sm:py-16">
+        <Container>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
+                Demo Konsep Interaktif
+              </p>
+              <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-4xl">
+                Contoh struktur halaman siap coba sesuai sektor usaha.
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
+                Ketiga contoh di bawah adalah <strong>Demo Konsep · Contoh Data</strong> yang dibuat internal studio untuk memperlihatkan tampilan di HP &amp; desktop, bukan hasil klien berbayar.
+              </p>
+            </div>
+            <Link
+              to="/jasa-website-umkm"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/40 hover:text-white sm:text-sm"
+            >
+              Lihat detail paket &amp; contoh UMKM
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {curatedDemos.map((demo) => (
+              <article
+                key={demo.id}
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/14 bg-[#0a252e]/85 p-5"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span className="rounded-full border border-[#e7c37e]/40 px-2.5 py-0.5 font-bold uppercase tracking-wider text-[#e7c37e]">
+                      {demo.status}
+                    </span>
+                    <span className="text-white/75">{demo.category}</span>
+                  </div>
+                  <h3 className="font-display mt-3 text-xl font-bold text-white">{demo.name}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/80">{demo.summary}</p>
+                </div>
+
+                <div className="relative mx-auto my-5 w-full max-w-[300px] pb-3">
+                  <div className="w-[82%]">
+                    <BrowserFrame src={demo.desktopImage} alt={`Tampilan desktop demo ${demo.brand}`} />
+                  </div>
+                  <div className="absolute bottom-1 right-0 w-[23%]">
+                    <PhoneFrame src={demo.mobileImage} alt={`Tampilan mobile demo ${demo.brand}`} />
+                  </div>
+                </div>
+
+                <Link
+                  to={demo.previewUrl}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#e7c37e]"
+                >
+                  Buka Demo Interaktif
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 5. SELECTED REAL CLIENT PROJECTS */}
       <RealProjects />
-      <BrandStory />
-      <BusinessSolutions />
-      <Portfolio />
-      <OverviewBento />
+
+      {/* 6. PACKAGE PRICE OVERVIEW (PRESERVING SINGLE SOURCE OF TRUTH) */}
+      <section id="harga" className="border-b border-line bg-mist py-12 sm:py-16">
+        <Container>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+                Ringkasan Harga Paket Resmi
+              </p>
+              <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+                Investasi tahun pertama transparan, tanpa biaya bulanan wajib.
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                Sudah termasuk jasa pembuatan, domain <strong>.my.id Rp40.000</strong> tahun pertama, serta hosting <strong>Cloudflare Static Rp0</strong>. Pembayaran <strong>DP 50% dari total paket di awal</strong> dan pelunasan 50% sebelum online.
+              </p>
+            </div>
+            <Link
+              to="/harga-pembuatan-website#kalkulator"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+            >
+              Lihat 9 Paket &amp; Kalkulator
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {homePackages.map((pkg) => {
+              const bundle = getStandardBundle(pkg.id);
+              const isFeatured = pkg.id === 'PKG_DIGITAL_LENGKAP';
+              return (
+                <article
+                  key={pkg.id}
+                  className={`flex flex-col justify-between rounded-2xl border p-5 shadow-soft ${
+                    isFeatured
+                      ? 'border-forest bg-forest text-white'
+                      : 'border-ink/12 bg-white text-ink'
+                  }`}
+                >
+                  <div>
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                        isFeatured ? 'bg-white/15 text-[#e7c37e]' : 'bg-mist text-forest'
+                      }`}
+                    >
+                      {pkg.tierLabel}
+                    </span>
+                    <h3 className="font-display mt-3 text-xl font-bold">{pkg.name}</h3>
+                    <p className={`mt-2 font-display text-3xl font-bold tabular-nums ${isFeatured ? 'text-[#e7c37e]' : 'text-forest'}`}>
+                      {standardBundlePriceLabel(bundle)}
+                    </p>
+                    <p className={`mt-1 text-xs font-medium tabular-nums ${isFeatured ? 'text-white/80' : 'text-ink-muted'}`}>
+                      DP 50%: {formatRupiah(bundle.initialUpfrontTotal)} + Lunas {formatRupiah(bundle.finalPaymentAmount)}
+                    </p>
+                    <p className={`mt-3 text-xs leading-relaxed ${isFeatured ? 'text-white/85' : 'text-ink-muted'}`}>
+                      {pkg.benefit}
+                    </p>
+                    <ul className={`mt-4 space-y-1.5 border-t pt-3 text-xs ${isFeatured ? 'border-white/15 text-white/90' : 'border-line text-ink'}`}>
+                      {pkg.scope.slice(0, 3).map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <Check className={`mt-0.5 size-3.5 shrink-0 ${isFeatured ? 'text-[#e7c37e]' : 'text-forest'}`} aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <WhatsAppLink
+                    message={waMessages.package(pkg.name, standardBundlePriceLabel(bundle))}
+                    trackLabel={`ID Home Package: ${pkg.name}`}
+                    className={btn(isFeatured ? 'lime' : 'forest', 'mt-5 min-h-11 w-full text-xs font-bold')}
+                  >
+                    Konsultasi via WhatsApp
+                  </WhatsAppLink>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
+              <strong className="text-ink">Butuh login, database, atau sistem booking anti-bentrok?</strong> Tersedia{' '}
+              <strong className="text-forest">Custom Web Application</strong> mulai Rp1.940.000 tahun pertama (jasa mulai Rp1.500.000 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
+            </p>
+            <Link
+              to="/harga-pembuatan-website"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
+            >
+              Bandingkan semua paket
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* 7. SIMPLE WORK PROCESS */}
       <Process />
-      <Pricing />
-      <AddOns />
-      <Faq />
+
+      {/* 8. PAYMENT, REVISIONS & HANDOVER SUMMARY */}
+      <section className="border-b border-line bg-mist py-12 sm:py-14">
+        <Container>
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+              Aturan Transparan
+            </p>
+            <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-3xl">
+              Ringkasan pembayaran, revisi, kepemilikan &amp; garansi.
+            </h2>
+          </div>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {paymentSummaryCards.map((card) => (
+              <article key={card.title} className="rounded-2xl border border-line bg-white p-5">
+                <h3 className="font-display text-base font-bold text-ink">{card.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{card.detail}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 9. SHORT FAQ */}
+      <section id="faq" className="border-b border-line bg-paper py-12 sm:py-14">
+        <Container className="max-w-4xl">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Pertanyaan yang sering ditanyakan
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted sm:text-sm">
+                Jawaban ringkas soal biaya, DP 50% total paket, domain, revisi, dan kepemilikan kode.
+              </p>
+            </div>
+            <Link
+              to="/panduan"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+            >
+              Baca Panduan Lengkap
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-5 border-t border-line">
+            {conciseHomeFaqs.map((f) => (
+              <details key={f.q} name="id-home-faq" className="group border-b border-line">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
+                  <span>{f.q}</span>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full text-forest transition-base group-open:rotate-45 group-open:bg-forest group-open:text-lime">
+                    <Plus className="size-4" aria-hidden="true" />
+                  </span>
+                </summary>
+                <p className="pb-4 pr-8 text-xs leading-relaxed text-ink-muted sm:text-sm">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 10. WHATSAPP CTA */}
       <FinalCta />
     </div>
   );

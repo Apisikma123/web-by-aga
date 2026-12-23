@@ -1,5 +1,7 @@
 import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { AddOns } from '../components/sections/AddOns';
+import { Pricing } from '../components/sections/Pricing';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
@@ -42,15 +44,15 @@ export default function PricingOverviewPage() {
             </p>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/#kalkulator" className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}>
+            <a href="#kalkulator" className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}>
               Buka Kalkulator Interaktif
-            </Link>
+            </a>
             <WhatsAppLink
               message={waMessages.pricing}
               trackLabel="Pricing Page Hero"
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
             >
-              Diskusikan Proyek
+              Konsultasi via WhatsApp
             </WhatsAppLink>
           </div>
         </Container>
@@ -313,6 +315,9 @@ export default function PricingOverviewPage() {
           </div>
         </Container>
       </section>
+
+      <Pricing />
+      <AddOns />
     </div>
   );
 }

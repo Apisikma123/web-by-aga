@@ -76,7 +76,7 @@ export function DemoBar({ title }: DemoBarProps) {
       >
         <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-2.5 sm:gap-3 sm:px-8">
           <Link
-            to="/#contoh"
+            to="/id#contoh"
             className="inline-flex min-h-9 shrink-0 items-center gap-1 text-xs font-medium text-white/85 transition-base hover:text-[#e7c37e] sm:gap-1.5 sm:text-sm"
           >
             <ArrowLeft className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
