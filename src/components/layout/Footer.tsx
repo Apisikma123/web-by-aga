@@ -1,3 +1,4 @@
+import { Instagram, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { siteConfig, waMessages } from '../../config/site';
 import { guideArticles } from '../../data/guides';
@@ -81,8 +82,20 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-[14px]">
             <li className="text-white/75">{siteConfig.owner}</li>
             <li>
-              <WhatsAppLink message={waMessages.general} trackLabel="Footer Diskusikan Proyek" className={linkClass}>
-                Diskusikan Proyek (WhatsApp)
+              <WhatsAppLink
+                message={waMessages.general}
+                trackLabel="Footer Diskusikan Proyek"
+                className={`inline-flex items-center gap-2 ${linkClass}`}
+              >
+                <img
+                  src="/icons/brands/whatsapp-white.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                />
+                <span>Diskusikan Proyek (WhatsApp)</span>
               </WhatsAppLink>
             </li>
             <li>
@@ -90,9 +103,21 @@ export function Footer() {
                 href={siteConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={linkClass}
+                className={`inline-flex items-center gap-2 ${linkClass}`}
               >
-                Instagram (@website_by_aga)
+                <Instagram className="size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                <span>Instagram (@website_by_aga)</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.googleBusinessUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 ${linkClass}`}
+              >
+                <MapPin className="size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                <span>Google Bisnis</span>
               </a>
             </li>
             <li>

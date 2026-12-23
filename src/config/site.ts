@@ -7,6 +7,7 @@ export interface SiteConfig {
   readonly siteUrl: string;
   readonly portfolioUrl: string;
   readonly instagramUrl: string;
+  readonly googleBusinessUrl: string;
   readonly whatsappConfigured: boolean;
 }
 
@@ -29,6 +30,7 @@ export const siteConfig: SiteConfig = {
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/+$/, '') ?? '',
   portfolioUrl: 'https://porto-aga.vercel.app/',
   instagramUrl: 'https://www.instagram.com/website_by_aga/',
+  googleBusinessUrl: 'https://share.google/isQGyGIH6n2D5ixnO',
   whatsappConfigured: WA_OBF.length > 0 || Boolean(import.meta.env.VITE_WHATSAPP_NUMBER),
 };
 

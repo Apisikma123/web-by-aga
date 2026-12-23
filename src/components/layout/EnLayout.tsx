@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
-import { List, X } from '@phosphor-icons/react';
+import { InstagramLogo, List, MapPin, WhatsappLogo, X } from '@phosphor-icons/react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { enNavLinks, enSite } from '../../data/en/site';
+import { hasWhatsAppConfigured } from '../../config/site';
+import { enNavLinks, enSite, enWaMessages } from '../../data/en/site';
 import { enServices } from '../../data/en/services';
 import { useDisclosure } from '../../hooks/useDisclosure';
 import { Container } from '../ui/Container';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { Logo } from './Navbar';
 
 export function EnLayout() {
@@ -209,14 +211,38 @@ export function EnLayout() {
           <div className="lg:col-span-3">
             <p className="text-sm font-semibold text-white">Verified Channels</p>
             <ul className="mt-4 space-y-2.5 text-sm">
+              {hasWhatsAppConfigured() && (
+                <li>
+                  <WhatsAppLink
+                    message={enWaMessages.general}
+                    trackLabel="EN Footer WhatsApp"
+                    className="inline-flex items-center gap-2 text-white/75 transition-base hover:text-[#e7c37e]"
+                  >
+                    <WhatsappLogo size={16} weight="bold" className="shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                    <span>WhatsApp Chat</span>
+                  </WhatsAppLink>
+                </li>
+              )}
               <li>
                 <a
                   href={enSite.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/75 transition-base hover:text-[#e7c37e]"
+                  className="inline-flex items-center gap-2 text-white/75 transition-base hover:text-[#e7c37e]"
                 >
-                  Instagram (@website_by_aga)
+                  <InstagramLogo size={16} weight="bold" className="shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                  <span>Instagram (@website_by_aga)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={enSite.googleBusinessUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-white/75 transition-base hover:text-[#e7c37e]"
+                >
+                  <MapPin size={16} weight="bold" className="shrink-0 text-[#e7c37e]" aria-hidden="true" />
+                  <span>Google Business Profile</span>
                 </a>
               </li>
               <li>

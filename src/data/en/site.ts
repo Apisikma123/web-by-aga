@@ -8,6 +8,7 @@ export const enSite = {
   subheadline:
     'Serving solo owners, SMBs, startups, retail, hospitality, professional services, ecommerce, specialized B2B/industrial firms, and enterprises worldwide. Built remotely from Indonesia around clear written scope.',
   instagramUrl: siteConfig.instagramUrl,
+  googleBusinessUrl: siteConfig.googleBusinessUrl,
   portfolioUrl: siteConfig.portfolioUrl,
   githubUrl: 'https://github.com/Apisikma123',
   baseLocation: 'Indonesia (remote delivery for businesses worldwide)',
