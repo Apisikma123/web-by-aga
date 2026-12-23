@@ -70,7 +70,12 @@ Three independent English concept demonstrations were redesigned on `main` (buil
 - **Lint & Build (`npm run lint`, `npm run build`):** Passed (`0` ESLint errors/warnings, `tsc --noEmit` clean, `56` prerendered HTML routes, `31` indexable URLs in `sitemap.xml` with all 3 demos excluded and `noindex, follow` intact).
 - **6-Viewport & Interactive QA (`360px`, `390px`, `768px`, `1024px`, `1440px`, `1920px`):** `0` failures across all 3 demos (`overflow <= 0`, `brokenImages = 0`, `h1Count = 1`, `console = 0`, `pageErrors = 0`, all filters/modals/CSV downloads/Copy Brief/WhatsApp URL handoffs verified against `wa.me/6285169084136` without sending messages).
 
-### D. Remaining Owner & Operational Items
+### D. Complete Legal Risk & Business Protection System (`docs/legal/` & `/terms`, `/privacy`)
+- **Audit & Canonical Templates (`docs/legal/01`–`14`):** Audited live codebase and drafts (`RR-01`–`RR-14`), produced 14 structured risk/legal/operational files (`MSA`, `SOW + Scope Matrix`, `Change Request`, `Payment & Refund`, `Privacy`, `EN/ID Terms`, `IP & Asset Policy`, `Acceptance & Handover`, `19 Operational Checklists`, `Incident/Dispute Response`, `Jurisdiction Review Matrix`, and `QA Report`), aligned `docs/global/` + `docs/templates/`, and fixed stale pricing notes in `public/llms.txt`.
+- **Public Draft Policy Pages (`/en/terms`, `/en/privacy`, `/id/terms`, `/id/privacy`):** Built shared accessible `LegalDocumentPage` with reciprocal `hreflang`, explicit Draft status banners, plain-language inquiry disclosures on `/en/inquiry` & ID calculators, and footer links (`zero changes to approved IDR/USD prices, limits, or WA 6285169084136`).
+- **Verification:** `npm run lint`, `npm run build` (`60` prerendered routes, `35` in `sitemap.xml`), and headless Chromium QA across `1440px` & `390px` passed with `0` failures (`docs/` verified absent from `dist/`).
+
+### E. Remaining Owner & Operational Items
 
 1. **Owner & Legal Sign-Off:** Final owner confirmation on USD introductory pricing publication and legal review of `docs/global/` drafts plus client portfolio display permissions.
 2. **Cross-Border Payment Settlement Setup:** Authorized adult verification and payout channel setup (invoice issuer & international wire/transfer details) for manual milestone settlement before formal international SOW execution.

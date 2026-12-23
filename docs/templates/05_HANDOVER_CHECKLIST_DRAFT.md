@@ -1,5 +1,5 @@
-> **INTERNAL DRAFT — NOT LEGALLY REVIEWED**  
-> Operational project handover checklist template.
+> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> Summary handover checklist aligned with canonical `docs/legal/10_ACCEPTANCE_AND_HANDOVER_TEMPLATE_DRAFT.md`.
 
 # PROJECT HANDOVER CHECKLIST (DRAFT)
 
@@ -15,7 +15,7 @@
 - [ ] Domain registered / confirmed under Client’s own registrar account.
 - [ ] DNS records (A / CNAME / SSL HTTPS) verified active on production domain.
 - [ ] Hosting environment (`[Cloudflare Pages / Client VPS / cPanel]`) accessible by Client.
-- [ ] Temporary developer access tokens rotated or removed (if requested by Client).
+- [ ] Temporary developer access tokens rotated or removed (`verified within 7 calendar days after handover`).
 
 ## 2. Source Code & Assets Transfer
 - [ ] Complete source code repository / archive handed over (`[GitHub repo / ZIP archive]`).

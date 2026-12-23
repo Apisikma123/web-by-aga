@@ -271,6 +271,17 @@ export default function PricingOverviewPage() {
               >
                 Konsultasi Gratis via WhatsApp
               </WhatsAppLink>
+              <p className="mt-3 text-[11px] leading-relaxed text-white/75">
+                Konsultasi awal belum mengikat kontrak ataupun memesan jadwal otomatis; rincian lengkap mengikuti{' '}
+                <Link to="/id/terms" className="font-semibold text-lime underline hover:text-white">
+                  Syarat &amp; Ketentuan
+                </Link>{' '}
+                dan{' '}
+                <Link to="/id/privacy" className="font-semibold text-lime underline hover:text-white">
+                  Kebijakan Privasi
+                </Link>
+                .
+              </p>
             </div>
             <div className="mt-5 rounded-2xl border border-line bg-white p-5">
               <p className="text-xs font-bold uppercase tracking-wider text-accent">Pilih Layanan Berdasarkan Kebutuhan</p>

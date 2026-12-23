@@ -1156,6 +1156,17 @@ export function Pricing() {
                           : 'Lunas: file website & source code diserahkan untuk hosting Anda.'}{' '}
                       Tarif perpanjangan mengikuti harga layanan yang berlaku.
                     </p>
+                      <p className="mt-2 text-[10px] leading-snug text-white/75">
+                        Konsultasi via WhatsApp membantu menyusun estimasi awal &amp; belum merupakan kontrak kerja atau penguncian jadwal otomatis.{' '}
+                        <Link to="/id/privacy" className="font-semibold text-lime underline hover:text-white">
+                          Kebijakan Privasi
+                        </Link>{' '}
+                        ·{' '}
+                        <Link to="/id/terms" className="font-semibold text-lime underline hover:text-white">
+                          Syarat &amp; Ketentuan
+                        </Link>
+                        .
+                      </p>
                   </div>
                 </div>
               </div>

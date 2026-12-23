@@ -105,6 +105,16 @@ export function Footer() {
                 Portfolio Developer (porto-aga)
               </a>
             </li>
+            <li>
+              <Link to="/id/terms" className={linkClass}>
+                Syarat &amp; Ketentuan (Draf)
+              </Link>
+            </li>
+            <li>
+              <Link to="/id/privacy" className={linkClass}>
+                Kebijakan Privasi (Draf)
+              </Link>
+            </li>
           </ul>
         </div>
       </Container>

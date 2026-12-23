@@ -179,13 +179,26 @@ export default function EnProcessPage() {
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
                 Review live commercial client deliveries, our institutional portal, and interactive concept demos before starting a brief.
               </p>
-              <Link
-                to="/en/work"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
-              >
-                Explore Portfolio
-                <ArrowRight size={14} weight="bold" aria-hidden="true" />
-              </Link>
+              <div className="mt-5 flex flex-col gap-2.5">
+                <Link
+                  to="/en/work"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
+                >
+                  Explore Portfolio
+                  <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                </Link>
+                <p className="text-center text-[11px] text-white/75">
+                  Review{' '}
+                  <Link to="/en/terms" className="font-semibold text-[#e7c37e] underline hover:text-white">
+                    Terms of Service (Draft)
+                  </Link>{' '}
+                  &amp;{' '}
+                  <Link to="/en/privacy" className="font-semibold text-[#e7c37e] underline hover:text-white">
+                    Privacy Notice (Draft)
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
           </aside>
         </Container>

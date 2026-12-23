@@ -5,12 +5,12 @@
 ## Ringkasan Bisnis & Pemisahan Entitas
 - **Brand:** Web by Aga (`Beyond Websites. We Build Business Solutions.`)
 - **Pengelola:** Muhammad Aga Putra
-- **Website Utama & Harga Resmi:** https://web-by-aga.vercel.app/ (daftar paket & rincian di https://web-by-aga.vercel.app/harga-pembuatan-website)
+- **Website Utama & Harga Resmi:** https://web-by-aga.vercel.app/ (Beranda Internasional EN) · https://web-by-aga.vercel.app/id (Beranda Indonesia) · Rincian harga di https://web-by-aga.vercel.app/harga-pembuatan-website
 - **Portfolio Personal Developer:** https://porto-aga.vercel.app/ (profil karier Software Engineer & proyek engineering khusus oleh Muhammad Aga Putra; BUKAN daftar harga paket standar Web by Aga)
-- **Positioning & Penawaran:** Kami membantu bisnis memahami masalah komunikasi, kredibilitas, katalog produk, dan operasional digital sebelum merancang website atau aplikasi web yang sesuai. Pilihan paket lengkap mulai dari paket entry Website Mini (Rp200.000 siap online tahun pertama), Profil Usaha (Rp490.000), Katalog Produk (Rp540.000), Paket Digital Lengkap (Rp700.000), hingga Custom Web Application berdatabase mulai Rp1.940.000.
-- **Wilayah Layanan:** Indonesia (pengerjaan jarak jauh / online)
-- **Model Biaya:** Jasa pembuatan dibayar sekali (DP 50% murni dari harga jasa, pelunasan 50% sebelum publikasi). Tidak ada kewajiban langganan bulanan untuk 8 paket statis (perpanjangan .my.id + DNS tahun ke-2+ Rp60.000/tahun).
-- **Garansi & Kepemilikan:** Domain didaftarkan atas nama usaha klien; source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender.
+- **Positioning & Penawaran:** Kami membantu bisnis memahami masalah komunikasi, kredibilitas, katalog produk, dan operasional digital sebelum merancang website atau aplikasi web yang sesuai. Pilihan paket Indonesia lengkap mulai Website Mini (Rp200.000 siap online tahun pertama), Profil Usaha (Rp490.000), Katalog Produk (Rp540.000), Paket Digital Lengkap (Rp700.000), hingga Custom Web Application berdatabase mulai Rp1.940.000.
+- **Wilayah Layanan:** Indonesia & klien internasional (pengerjaan jarak jauh / remote dari Indonesia)
+- **Model Biaya (Indonesia):** Jasa pembuatan dibayar sekali dengan skema **50/50 dari total investasi paket tahun pertama** (`DP 50%` di awal setelah lingkup disepakati tertulis, pelunasan `50%` setelah website selesai sebelum live). Tidak ada kewajiban langganan bulanan untuk 8 paket statis (perpanjangan `.my.id` + DNS tahun ke-2+ `Rp60.000/tahun`).
+- **Garansi & Kepemilikan:** Domain didaftarkan atas nama usaha klien; source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender dalam ruang lingkup yang disepakati.
 
 ## Paket Layanan Utama (Bundling Siap Online Tahun Ke-1)
 Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application:
@@ -20,14 +20,15 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - **Profil Usaha (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). 1 halaman profil perusahaan, maks. 6 layanan dasar, kontak & WhatsApp.
 - **Website Portofolio (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). Galeri maks. 12 proyek, rincian layanan, FAQ & WhatsApp.
 - **Katalog Produk (Business):** Rp540.000 (Jasa Rp500.000 + .my.id Rp40.000). Etalase maks. 20 produk, filter kategori, pencarian & order WhatsApp.
-- **Kost & Rental (Business):** Rp540.000 (Jasa Rp500.000 + .my.id Rp40.000). Daftar maks. 20 unit/kamar/armada, tarif & cek ketersediaan via WhatsApp.
-- **Paket Digital Lengkap (Recommended):** Rp700.000 (Jasa Rp660.000 + .my.id Rp40.000). Profil multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor.
+- **Kost & Rental (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). Daftar maks. 20 unit/kamar/armada, tarif & cek ketersediaan via WhatsApp (tanpa kunci slot real-time).
+- **Paket Digital Lengkap (Recommended):** Rp700.000 (Jasa Rp660.000 + .my.id Rp40.000). Profil multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor (belum termasuk SEO & form booking).
 - **Custom Web Application (Specialist):** Mulai Rp1.940.000 tahun pertama (Jasa mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn). Untuk sistem database, API backend, panel admin & booking anti-nabrak.
 - **Perpanjangan Domain .my.id + DNS (Tahun Ke-2 dst):** Rp60.000/tahun.
-- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Website Care Lite Rp100.000/bln.
+- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp100.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Website Care Lite (By Request), Video Animasi Storytelling (By Request).
 
 ## Halaman Resmi Utama
-- Beranda & Kalkulator Harga: https://web-by-aga.vercel.app/
+- Beranda Internasional (EN): https://web-by-aga.vercel.app/
+- Beranda & Kalkulator Harga (ID): https://web-by-aga.vercel.app/id
 - Jasa Website UMKM: https://web-by-aga.vercel.app/jasa-website-umkm
 - Jasa Website Company Profile: https://web-by-aga.vercel.app/jasa-website-company-profile
 - Jasa Website Katalog Produk: https://web-by-aga.vercel.app/jasa-website-katalog-produk

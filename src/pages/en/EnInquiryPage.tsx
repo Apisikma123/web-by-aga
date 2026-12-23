@@ -485,7 +485,15 @@ export default function EnInquiryPage() {
               </div>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
-                <strong>Next Step:</strong> Your project details will open in WhatsApp. Review the message and press <strong>Send</strong> to contact Web by Aga.
+                <strong>Before You Continue:</strong> You enter only project scoping details so we can evaluate deliverables and issue a written quote. Clicking <strong>Continue to WhatsApp</strong> prepares a brief inside WhatsApp for you to review and send yourself; preparing or sending an inquiry is <strong>not</strong> a signed agreement, invoice, or confirmed booking. See our{' '}
+                <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
+                  Privacy Notice (Draft)
+                </Link>{' '}
+                and{' '}
+                <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
+                  Terms of Service (Draft)
+                </Link>
+                .
               </p>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">

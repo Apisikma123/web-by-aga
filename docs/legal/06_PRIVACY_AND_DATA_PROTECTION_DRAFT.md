@@ -1,0 +1,46 @@
+> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> Privacy & Data Protection Reference aligned to the verified technical architecture of `https://web-by-aga.vercel.app`. Does not claim automated legal compliance or non-existent encryption/deletion mechanisms.
+
+# 06 — PRIVACY & DATA PROTECTION DOCUMENTATION (EN & ID) — DRAFT
+
+**Last Technical Audit Date:** `2026-12-23` (`Commit baseline: cc3c9b6`)  
+**Website Covered:** `https://web-by-aga.vercel.app` (`/` English homepage, `/en/*`, `/id`, `/harga-pembuatan-website`, `/jasa-*`, `/tentang`, `/panduan/*`, `/demo/*`, `/en/demos/*`)
+
+---
+
+## 1. Audited Data Collection Inventory (Actual Implementation)
+
+| Touchpoint / Route | Fields / Data Collected | Required vs Optional | Purpose | Movement & Storage Behavior (`Verified Code Audit`) |
+|---|---|---|---|---|
+| **English Inquiry Brief Builder (`/en/inquiry`)** | Name, Country, Service Track, Project Description, Business Name, Work Email, Budget, Expected Timeline | **Required:** Name, Country, Service, Description. **Optional:** Business Name, Work Email, Budget, Timeline. | Format a structured project scope summary so Web by Aga can evaluate project fit and reply with a quotation. | Stored **only** in ephemeral React component state (`useState`) inside visitor's browser memory. Zero cookies, zero `localStorage`, zero backend `/api/inquiry` POST. When visitor clicks **`Continue to WhatsApp`**, data is URL-encoded into `https://wa.me/6285169084136?text=...` (max `1950` chars) and opened in WhatsApp (`Meta`) for manual user review and manual pressing of Send. `Copy Project Brief` writes plain text to OS clipboard locally. |
+| **English Interactive Concept Demos (`/en/demos/*`)** | Sample Buyer/Company/Contact name, site location, selected sample SKUs/units, optional notes | Illustrative brief builder inputs (`Name`, `Location` / `Scope` when submitting sample WhatsApp brief) | Demonstrate how interactive RFQ, availability, and site-survey briefs work cleanly with WhatsApp. | Local React state only; never posted to any database. Opening WhatsApp handoff formats a sample inquiry URL (`wa.me/6285169084136`) requiring manual Send click. |
+| **Indonesian Package Calculator & WhatsApp CTAs (`/id`, `/harga-pembuatan-website`, `/jasa-*`)** | Package selection, domain/hosting option, add-on checkboxes (no personal PII inputs on calculator itself) | Optional interactive selection | Calculate Year-1 estimate and prefill Indonesian consultation message to WhatsApp. | Calculated locally in React state (`calculator.ts`). Clicking WhatsApp CTA opens `wa.me/6285169084136` over HTTPS for user-initiated chat. |
+| **Indonesian Demo Custom App (`/demo/custom-app`)** | Interactive sample tasks/records inside demo | Sample placeholder rows only | Demonstrate CRUD/persistence UX in browser. | Saves sample placeholder data strictly inside visitor's local browser `localStorage` (`can be cleared anytime via Reset button`). |
+| **Web Hosting (`Vercel`) & Optional GA4 (`analytics.ts`)** | Standard HTTP request headers (IP address, user-agent, URL, timestamp) + non-PII navigation/CTA click events if GA4 env var is configured | Automatic infrastructure metadata | Serve static assets, enforce HTTPS/security headers, and prevent abuse. GA4 (`VITE_GA_MEASUREMENT_ID`) is **OFF by default** unless set at deploy time (`anonymize_ip: true`, non-PII events only). | Logged by Vercel edge infrastructure per Vercel privacy/log retention policies. Zero ad-tech retargeting pixels run on the site. |
+
+---
+
+## 2. How Data Moves (`Browser -> WhatsApp` Truthfulness Statement)
+1. **No Server-Side Inquiry Database:** There is no active `/api/inquiry` backend endpoint, no Resend email integration, and no studio database storing inquiry submissions from the website.
+2. **Manual User Action Only:** Clicking **`Continue to WhatsApp`** / **`Konsultasi via WhatsApp`** passes the formatted text in a standard HTTPS URL parameter (`?text=...`) to `wa.me/6285169084136`. **We do NOT claim that WhatsApp chat transcripts are automatically deleted or stored solely on Web by Aga servers**; once you press Send inside WhatsApp, your message is processed under **WhatsApp / Meta Platforms' Terms and Privacy Policy** and received on the operator's WhatsApp business communication device.
+3. **Zero Fictitious Checkboxes:** No deceptive consent checkboxes or fake unsubscribe buttons exist where no email marketing database exists.
+
+---
+
+## 3. Infrastructure, Subprocessors & Cross-Border Handling
+- **Vercel Inc. (`Hosting / CDN / SSL`):** Hosts static prerendered HTML/assets globally (`vercel.json` enforces HTTPS, `X-Content-Type-Options: nosniff`, `SAMEORIGIN`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, CSP).
+- **Cloudflare (`DNS / Static Edge where used for client projects`):** Used for static domain/DNS management where applicable.
+- **WhatsApp (`Meta Platforms`):** Primary voluntary inquiry handoff channel chosen by visitor (`wa.me/6285169084136`).
+- **Google Analytics 4 (`Disabled by Default`):** Activated solely if `VITE_GA_MEASUREMENT_ID` is explicitly populated in build env, with `anonymize_ip: true` and zero form PII in custom events.
+- **Cross-Border Transfer Note:** Because Vercel edge nodes and Meta/WhatsApp servers operate internationally while Web by Aga operates from Indonesia, voluntary WhatsApp inquiries or hosting HTTP requests may traverse international servers subject to those providers' infrastructure safeguards and applicable laws (`e.g., Indonesian Law No. 27/2022 on Personal Data Protection / UU PDP principles, and GDPR applicability assessment where targeting EU/EEA individuals`).
+
+---
+
+## 4. Retention, Security Controls, DSAR & Incident Escalation
+- **Retention & Deletion:**
+  - Website inquiry form memory clears automatically when the browser tab refreshes or closes.
+  - Voluntary WhatsApp inquiry correspondence is retained only as long as reasonably needed to evaluate quotations or maintain agreed business records (`target manual review/cleanup at 12 months for unconverted chats`), or deleted earlier upon verified written request unless retention is legally required (`e.g., active SOW/invoice accounting`).
+  - Temporary staging/server access tokens created during client builds are rotated or deleted within **`7` calendar days** after Final Handover.
+- **Security Controls (`Actual`):** Static build architecture (minimal attack surface, zero public database credentials or `.env` secrets in git, zero `dangerouslySetInnerHTML`), strict security HTTP headers in `vercel.json`, and device/account MFA on GitHub/Vercel/WhatsApp operator accounts. We do **not** claim end-to-end backend encryption for plain URL query parameters prior to WhatsApp launch.
+- **Data Subject Requests (`DSAR`) & Privacy Contact Channel:** Visitors may request access, correction, or deletion of past inquiry/project contact records by contacting the studio via **WhatsApp (`https://wa.me/6285169084136`)** or official Instagram (`@website_by_aga`) — `[replace with verified business email once dedicated custom email is provisioned and approved]`.
+- **Incident Response:** Suspected unauthorized access to staging portals, WhatsApp accounts, or client project files follows `12_COMPLAINT_AND_INCIDENT_RESPONSE_DRAFT.md` (contain/revoke tokens immediately, preserve logs, notify affected client/authorized adult promptly, and evaluate statutory notification obligations with qualified counsel).

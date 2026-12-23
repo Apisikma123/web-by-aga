@@ -1,9 +1,9 @@
-> **INTERNAL DRAFT — NOT LEGALLY REVIEWED**  
-> This template is an internal operational draft prepared for Web by Aga. It is not approved legal advice and does not eliminate legal risk. Have qualified legal counsel review before formal cross-border adoption.
+> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> Concise template aligned with canonical `docs/legal/02_MASTER_SERVICES_AGREEMENT_DRAFT.md` & `docs/legal/05_PAYMENT_AND_REFUND_POLICY_DRAFT.md`.
 
 # PROJECT AGREEMENT (MASTER SERVICE AGREEMENT DRAFT)
 
-This Project Agreement (`"Agreement"`) is entered into as of `[YYYY-MM-DD]` between **Muhammad Aga Putra**, operating independently as **Web by Aga** (`"Developer"`), based in Indonesia, and **`[Client Legal Name]`** (`"Client"`), located at `[Client Address / Country]`.
+This Project Agreement (`"Agreement"`) is entered into as of `[YYYY-MM-DD]` between **`[Authorized Adult Legal Name / Registered Entity]`**, operating **Web by Aga** (`"Developer"`), based in Indonesia, and **`[Client Legal Name]`** (`"Client"`), located at `[Client Address / Country]`, represented by `[Authorized Adult Signatory Name]`.
 
 ---
 
@@ -12,7 +12,7 @@ Developer agrees to perform web development services described in one or more mu
 
 ## 2. Fees, Milestones & Payment Terms
 - Fees and currency are set forth in the applicable SOW (`[Fixed-Scope Fee / Milestone Quote]`).
-- Standard schedule: `50%` non-refundable kickoff deposit prior to commencement; `50%` balance due upon staging acceptance prior to production launch and source handover.
+- Standard schedule: `50%` kickoff deposit after SOW approval prior to commencement (`from agreed Year-1 project total; see docs/legal/05_PAYMENT_AND_REFUND_POLICY_DRAFT.md for cancellation/proportionate refund accounting`); `50%` balance due upon staging acceptance prior to production launch and source handover.
 - Client is responsible for international transfer/FX fees unless agreed otherwise in writing, and for direct payment of third-party domain, hosting, and SaaS subscriptions.
 
 ## 3. Cancellation & Refund Terms (For Legal Review)

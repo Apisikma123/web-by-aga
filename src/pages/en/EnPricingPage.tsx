@@ -194,13 +194,21 @@ export default function EnPricingPage() {
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                 Review our 4-stage workflow, revision limits, handover checklist, and 14-day scope-defect warranty boundaries before requesting a quote.
               </p>
-              <Link
-                to="/en/process"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
-              >
-                Read Process &amp; Handover Terms
-                <ArrowRight size={14} weight="bold" aria-hidden="true" />
-              </Link>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  to="/en/process"
+                  className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                >
+                  Read Process &amp; Handover Terms
+                  <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/en/terms"
+                  className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-4 text-xs font-semibold text-forest transition-base hover:border-forest"
+                >
+                  Terms (Draft)
+                </Link>
+              </div>
             </div>
           </aside>
         </Container>

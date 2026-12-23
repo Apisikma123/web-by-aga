@@ -122,6 +122,40 @@ const staticCorePages: readonly SeoRouteMeta[] = [
       { name: 'Panduan Website UMKM', path: '/panduan' },
     ],
   },
+  {
+    path: '/id/terms',
+    outFile: 'id/terms/index.html',
+    lang: 'id',
+    ogLocale: 'id_ID',
+    ogImageAlt: ID_OG_ALT,
+    title: 'Syarat & Ketentuan Website (Draf) | Web by Aga',
+    description:
+      'Ketentuan layanan website Web by Aga: batasan penawaran awal, rincian paket Rp200.000-Rp700.000, skema 50/50, revisi, pembatalan, dan garansi bug 14 hari.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.4',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Beranda', path: '/id' },
+      { name: 'Syarat & Ketentuan', path: '/id/terms' },
+    ],
+  },
+  {
+    path: '/id/privacy',
+    outFile: 'id/privacy/index.html',
+    lang: 'id',
+    ogLocale: 'id_ID',
+    ogImageAlt: ID_OG_ALT,
+    title: 'Kebijakan Privasi Website (Draf) | Web by Aga',
+    description:
+      'Kebijakan privasi Web by Aga Indonesia: cara kerja kalkulator lokal, pengalihan manual ke WhatsApp, log hosting statis Vercel, serta hak permintaan data.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.4',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Beranda', path: '/id' },
+      { name: 'Kebijakan Privasi', path: '/id/privacy' },
+    ],
+  },
   ...guideArticles.map(
     (g): SeoRouteMeta => ({
       path: `/panduan/${g.slug}`,
@@ -224,6 +258,40 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Project Inquiry', path: '/en/inquiry' },
+    ],
+  },
+  {
+    path: '/en/terms',
+    outFile: 'en/terms/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Website Terms of Service (Draft) | Web by Aga',
+    description:
+      'Draft website terms for Web by Aga: non-binding inquiry scope boundaries, introductory USD tier caps, 14-day bug-fix warranty, and IP/license rules pending legal review.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.4',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Terms of Service (Draft)', path: '/en/terms' },
+    ],
+  },
+  {
+    path: '/en/privacy',
+    outFile: 'en/privacy/index.html',
+    lang: 'en',
+    ogLocale: 'en_US',
+    ogImageAlt: EN_OG_ALT,
+    title: 'Website Privacy Notice (Draft) | Web by Aga',
+    description:
+      'Factual privacy disclosure for Web by Aga: browser-only brief preparation, manual WhatsApp handoff, Vercel hosting logs, disabled-by-default GA4, and data rights.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.4',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Privacy Notice (Draft)', path: '/en/privacy' },
     ],
   },
   ...enConceptDemos.map(
@@ -523,7 +591,9 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     cleanPath === '/en/work' ||
     cleanPath === '/en/pricing' ||
     cleanPath === '/en/process' ||
-    cleanPath === '/en/inquiry'
+    cleanPath === '/en/inquiry' ||
+    cleanPath === '/en/terms' ||
+    cleanPath === '/en/privacy'
   ) {
     graph.push({
       '@type': cleanPath === '/en/inquiry' ? 'ContactPage' : cleanPath === '/en/services' || cleanPath === '/en/work' ? 'CollectionPage' : 'WebPage',

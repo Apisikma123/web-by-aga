@@ -193,6 +193,16 @@ export function EnLayout() {
                   Request a Project Quote
                 </Link>
               </li>
+              <li>
+                <Link to="/en/terms" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  Terms of Service (Draft)
+                </Link>
+              </li>
+              <li>
+                <Link to="/en/privacy" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                  Privacy Notice (Draft)
+                </Link>
+              </li>
             </ul>
           </nav>
 

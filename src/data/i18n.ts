@@ -20,6 +20,8 @@ export const RECIPROCAL_ROUTE_PAIRS: readonly RouteLocalePair[] = [
   { idPath: '/tentang', enPath: '/en/about' },
   { idPath: '/jasa-website-company-profile', enPath: '/en/services/business-websites' },
   { idPath: '/jasa-website-katalog-produk', enPath: '/en/services/industrial-product-catalogs' },
+  { idPath: '/id/terms', enPath: '/en/terms' },
+  { idPath: '/id/privacy', enPath: '/en/privacy' },
 ];
 
 /**

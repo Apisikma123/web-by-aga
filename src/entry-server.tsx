@@ -20,6 +20,7 @@ import EnProcessPage from './pages/en/EnProcessPage';
 import EnServiceDetailPage from './pages/en/EnServiceDetailPage';
 import EnServicesPage from './pages/en/EnServicesPage';
 import EnWorkPage from './pages/en/EnWorkPage';
+import LegalDocumentPage from './pages/LegalDocumentPage';
 import EnContractorDemo from './pages/en/demos/EnContractorDemo';
 import EnEquipmentRentalDemo from './pages/en/demos/EnEquipmentRentalDemo';
 import EnIndustrialCatalogDemo from './pages/en/demos/EnIndustrialCatalogDemo';
@@ -64,6 +65,8 @@ export function render(url: string): string {
               <Route path="pricing" element={<EnPricingPage />} />
               <Route path="process" element={<EnProcessPage />} />
               <Route path="inquiry" element={<EnInquiryPage />} />
+              <Route path="terms" element={<LegalDocumentPage docKey="en-terms" />} />
+              <Route path="privacy" element={<LegalDocumentPage docKey="en-privacy" />} />
               <Route path="404" element={<EnNotFound />} />
               <Route path="*" element={<EnNotFound />} />
             </Route>
@@ -72,6 +75,8 @@ export function render(url: string): string {
             <Route path="en/demos/contractor" element={<EnContractorDemo />} />
             <Route element={<RootLayout />}>
               <Route path="id" element={<Home />} />
+              <Route path="id/terms" element={<LegalDocumentPage docKey="id-terms" />} />
+              <Route path="id/privacy" element={<LegalDocumentPage docKey="id-privacy" />} />
               <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />
               <Route path="jasa-website-company-profile" element={<ServiceLandingPage />} />
               <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />

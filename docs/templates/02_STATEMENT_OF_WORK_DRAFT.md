@@ -1,12 +1,12 @@
-> **INTERNAL DRAFT — NOT LEGALLY REVIEWED**  
-> This template is an internal operational draft prepared for Web by Aga. It is not approved legal advice and does not eliminate legal risk. Have qualified legal counsel review before formal cross-border adoption.
+> **DRAFT — NOT APPROVED FOR EXECUTION — REQUIRES REVIEW BY QUALIFIED LEGAL COUNSEL AND AN AUTHORIZED ADULT.**  
+> Summary SOW template aligned with canonical `docs/legal/03_STATEMENT_OF_WORK_TEMPLATE_DRAFT.md` (use `docs/legal/` for complete clause & package matrix coverage).
 
 # STATEMENT OF WORK (SOW) — DRAFT
 
 - **SOW Reference:** `[SOW-YYYY-XXX]`
-- **Governing Agreement:** `[Project Agreement Reference]`
-- **Developer:** Muhammad Aga Putra (Web by Aga, Indonesia)
-- **Client:** `[Client Legal Entity Name]`, `[Address / Country]`
+- **Governing Agreement:** `[MSA-YYYY-XXX]`
+- **Developer:** `[Authorized Adult Legal Name / Registered Entity]`, operating **Web by Aga**, Indonesia (`Lead Engineer: Muhammad Aga Putra`)
+- **Client:** `[Client Legal Entity Name]`, `[Address / Country]`, represented by `[Authorized Adult Signatory Name]`
 
 ---
 
@@ -23,7 +23,7 @@
 - SEO ranking guarantees or ongoing post-launch content administration.
 
 ## 3. Revision & Scope Change Procedure
-- **Included Revisions:** `[2 or 4]` consolidated minor revision rounds during staging review (text edits, color/spacing tweaks, replacing client-provided images within the approved layout).
+- **Included Revisions:** `[2 minor rounds on Global Launch / Indonesian Standard; 3 on Global Growth/Catalog/Rental; 4 on Digital Lengkap]` during staging review (text edits, color/spacing tweaks, replacing client-provided images within the approved layout).
 - **Major Redesigns / New Features:** Any structural change or new capability after layout sign-off requires a written **Change Request** specifying added cost and timeline impact before work begins.
 
 ## 4. Milestone Schedule & Acceptance Criteria

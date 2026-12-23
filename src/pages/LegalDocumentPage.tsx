@@ -1,0 +1,149 @@
+import { AlertTriangle, ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { Container } from '../components/ui/Container';
+import { btn } from '../components/ui/button';
+import { legalDocuments, type LegalDocKey } from '../data/legalDocuments';
+import { getRouteSeo } from '../data/seo';
+
+export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDocKey }) {
+  const doc = legalDocuments[docKey];
+  const meta = getRouteSeo(doc.path);
+  const isEn = doc.lang === 'en';
+
+  return (
+    <div className="bg-paper text-ink">
+      <section
+        className={`border-b border-white/10 bg-[#06181e] pb-12 text-white sm:pb-16 ${
+          isEn ? 'pt-24 sm:pt-28' : 'pt-24 sm:pt-32'
+        }`}
+      >
+        <Container>
+          <Breadcrumbs items={meta.breadcrumbs} dark />
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">{doc.eyebrow}</p>
+          <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
+            {doc.title}
+          </h1>
+          <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">{doc.lead}</p>
+
+          <div
+            role="note"
+            aria-label={isEn ? 'Legal draft notice' : 'Pemberitahuan status draf'}
+            className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/45 bg-[#e7c37e]/10 p-4 text-xs leading-relaxed text-white/90"
+          >
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
+            <div>
+              <p className="font-bold uppercase tracking-wider text-[#e7c37e]">{doc.draftBadge}</p>
+              <p className="mt-1 text-white/90">{doc.draftNotice}</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <article className="min-w-0 space-y-6 lg:col-span-8">
+            <div className="rounded-2xl border border-line bg-mist p-5 text-xs leading-relaxed text-ink">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <span className="block font-bold text-forest">
+                    {isEn ? 'Document Version' : 'Versi Dokumen'}
+                  </span>
+                  <span>
+                    {doc.meta.version} · {isEn ? 'Last technical review' : 'Tinjauan teknis'}: {doc.meta.lastReviewed}
+                  </span>
+                </div>
+                <div>
+                  <span className="block font-bold text-forest">
+                    {isEn ? 'Operator & Authority' : 'Pengelola & Otoritas'}
+                  </span>
+                  <span>{doc.meta.operator}</span>
+                </div>
+              </div>
+              <p className="mt-3 border-t border-line pt-3">
+                <strong className="text-forest">
+                  {isEn ? 'Requests / Contact Channel:' : 'Kanal Permintaan / Kontak:'}
+                </strong>{' '}
+                {doc.meta.contactChannelLabel}
+              </p>
+            </div>
+
+            {doc.sections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                className="scroll-mt-24 rounded-2xl border border-ink/12 bg-white p-6 shadow-soft"
+              >
+                <h2 className="font-display text-xl font-bold tracking-[-0.015em] text-ink sm:text-2xl">
+                  {section.heading}
+                </h2>
+                <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink-muted">
+                  {section.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul className="mt-4 space-y-2 border-t border-line pt-4 text-xs leading-relaxed text-ink sm:text-sm">
+                    {section.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2.5">
+                        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </article>
+
+          <aside className="min-w-0 space-y-5 lg:col-span-4">
+            <div className="rounded-2xl border border-line bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">
+                {isEn ? 'Quick Navigation' : 'Daftar Isi Bagian'}
+              </p>
+              <ul className="mt-3 space-y-1.5 text-xs">
+                {doc.sections.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={`#${s.id}`}
+                      className="inline-flex min-h-8 items-center text-ink-muted hover:text-forest hover:underline"
+                    >
+                      {s.heading}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-mist p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-forest">
+                {isEn ? 'Related Policies & Pages' : 'Kebijakan & Halaman Terkait'}
+              </p>
+              <ul className="mt-3 divide-y divide-line text-xs font-semibold">
+                {doc.relatedLinks.map((lnk) => (
+                  <li key={lnk.to}>
+                    <Link
+                      to={lnk.to}
+                      className="flex min-h-10 items-center justify-between gap-2 text-forest hover:text-accent"
+                    >
+                      <span>{lnk.label}</span>
+                      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                to={doc.inquiryCta.to}
+                className={btn(isEn ? 'forest' : 'lime', 'mt-5 min-h-11 w-full text-xs font-bold')}
+              >
+                {doc.inquiryCta.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
+        </Container>
+      </section>
+    </div>
+  );
+}
