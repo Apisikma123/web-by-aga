@@ -181,9 +181,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Service Scope & Inquiry-Based Pricing | Web by Aga',
+    title: 'Introductory USD Pricing & Scope Boundaries | Web by Aga',
     description:
-      'Five structured web development tracks with transparent deliverables, scope boundaries, fixed-scope vs custom comparison, and inquiry-based quoting.',
+      'Transparent scope-bounded starting prices from $350 (Launch) to $1,100 (Industrial Catalog & RFQ) and Custom Web Apps from $2,500 via written SOW quotation.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -198,9 +198,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Project Process, Handover & Warranty Terms | Web by Aga',
+    title: 'Project Process, Ordering Steps & Handover | Web by Aga',
     description:
-      'How Web by Aga collaborates remotely: four-stage workflow, client agreement steps, source code handover, and bounded 14-day bug-fix window.',
+      'How Web by Aga works from WhatsApp project inquiry and written SOW quotation to staging review, final payment, launch, and source code handover.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.8',
     ogType: 'website',

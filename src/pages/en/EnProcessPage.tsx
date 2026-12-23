@@ -27,25 +27,28 @@ export default function EnProcessPage() {
             Clear workflow, direct engineering, and honest scope boundaries.
           </h1>
           <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Led remotely from Indonesia by {enSite.founder}. Every engagement follows documented scope, structured feedback rounds, clean source code handover, and clearly bounded post-launch support.
+            Led remotely from Indonesia by {enSite.founder}. Development projects are contracted via written quotation and manual milestone settlement (no instant online booking or automated card checkout).
           </p>
         </Container>
       </section>
 
-      {/* 4-STAGE PROJECT WORKFLOW */}
+      {/* 6-STEP HONEST ORDERING & DELIVERY WORKFLOW */}
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container>
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Four-Stage Project Workflow
+            Six-Step Ordering &amp; Delivery Process
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <p className="mt-2 max-w-[62ch] text-sm text-ink-muted">
+            Every stage requires clear written alignment and verified payment milestones before execution and handover.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {enProcessWorkflow.map((item) => (
               <article
                 key={item.step}
                 className="rounded-2xl border border-ink/14 bg-white p-6 shadow-soft"
               >
-                <span className="font-mono text-xs font-bold text-accent">Stage {item.step}</span>
-                <h3 className="font-display mt-2 text-xl font-bold text-ink">{item.title}</h3>
+                <span className="font-mono text-xs font-bold text-accent">Step {item.step}</span>
+                <h3 className="font-display mt-2 text-lg font-bold text-ink">{item.title}</h3>
                 <p className="mt-2 text-sm font-semibold text-forest">{item.summary}</p>
                 <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{item.detail}</p>
               </article>
@@ -97,7 +100,7 @@ export default function EnProcessPage() {
               Client Agreement Process
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
-              No automatic e-signing or unreviewed legal claims are published online. Written project documents are reviewed and agreed per engagement:
+              No online payment gateway or instant click-through contract booking is active on this website. Written project documents are reviewed and agreed per project:
             </p>
             <ol className="mt-6 space-y-4">
               {enAgreementWalkthrough.map((doc, idx) => (

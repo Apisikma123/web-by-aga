@@ -163,7 +163,7 @@ export default function EnServiceDetailPage() {
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-forest/20 bg-mist p-6 lg:col-span-7">
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              Starting Price Benchmark (Draft for Review)
+              Introductory Scope &amp; Starting Estimate
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink">
               {service.startingPriceBadge}

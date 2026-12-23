@@ -26,7 +26,7 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
     : 'text-ink-muted hover:text-forest';
 
   const pillSize = compact
-    ? 'min-h-10 min-w-10 px-2.5 sm:min-h-9 sm:min-w-9'
+    ? 'min-h-11 min-w-11 px-3'
     : 'min-h-11 min-w-11 px-3.5';
 
   return (

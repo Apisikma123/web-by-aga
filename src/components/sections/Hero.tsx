@@ -279,7 +279,7 @@ export function Hero({
       ref={sectionRef}
       data-hero-root
       className={`relative bg-[#041217] ${
-        reducedMotion ? 'min-h-[100svh]' : 'h-[145svh] sm:h-[138vh]'
+        reducedMotion ? 'min-h-[100dvh]' : 'h-[116svh] sm:h-[114dvh]'
       }`}
       aria-labelledby="hero-title"
     >
@@ -346,7 +346,7 @@ export function Hero({
               className="font-grotesk max-w-4xl text-balance text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.85rem] lg:text-[3.4rem]"
             >
               {titleLead}{' '}
-              <span className="italic text-[#e7c37e]">{titleAccent}</span>
+              <span className="inline-block pb-0.5 italic leading-[1.12] text-[#e7c37e]">{titleAccent}</span>
             </h1>
 
             <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white/90 sm:mt-5 sm:text-base">

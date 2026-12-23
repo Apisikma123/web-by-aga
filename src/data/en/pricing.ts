@@ -3,8 +3,8 @@ export interface EnPricingTier {
   readonly name: string;
   readonly serviceSlug: string;
   readonly startingPrice: string;
-  readonly priceStatus: 'Proposed Starting Price';
-  readonly modelType: 'Fixed-Scope Starting Tier' | 'Custom SOW Quotation';
+  readonly priceStatus: 'Introductory Starting Price' | 'Custom Written Quotation';
+  readonly modelType: 'Fixed-Scope Package' | 'Custom SOW Quotation';
   readonly idealFor: string;
   readonly summary: string;
   readonly deliverables: readonly string[];
@@ -12,9 +12,8 @@ export interface EnPricingTier {
 }
 
 /**
- * Phase 3 preview pricing tiers per GLOBAL_PRICING_DECISION.md.
- * Displayed for owner review with explicit scope boundaries; final cross-border release
- * remains subject to owner sign-off and legal/currency review.
+ * Scope-bounded introductory USD starting prices and custom SOW floors.
+ * Final pricing is confirmed in a written quotation and Statement of Work before any deposit.
  */
 export const enPricingTiers: readonly EnPricingTier[] = [
   {
@@ -22,8 +21,8 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     name: 'Business Launch Website',
     serviceSlug: 'business-websites',
     startingPrice: '$350',
-    priceStatus: 'Proposed Starting Price',
-    modelType: 'Fixed-Scope Starting Tier',
+    priceStatus: 'Introductory Starting Price',
+    modelType: 'Fixed-Scope Package',
     idealFor: 'Contractors, field technicians, and local B2B operators needing one clear corporate landing page.',
     summary:
       'Focused single-page responsive website structured around your core service lines, operating area, and direct contact CTA.',
@@ -45,8 +44,8 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     name: 'Business Growth Website',
     serviceSlug: 'business-websites',
     startingPrice: '$750',
-    priceStatus: 'Proposed Starting Price',
-    modelType: 'Fixed-Scope Starting Tier',
+    priceStatus: 'Introductory Starting Price',
+    modelType: 'Fixed-Scope Package',
     idealFor: 'Established contractors, engineering firms, and commercial operators needing multi-page credibility.',
     summary:
       'Structured multi-page corporate website with project documentation, Schema.org metadata, and clean source handover.',
@@ -68,8 +67,8 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     name: 'Industrial Catalog & RFQ',
     serviceSlug: 'industrial-product-catalogs',
     startingPrice: '$1,100',
-    priceStatus: 'Proposed Starting Price',
-    modelType: 'Fixed-Scope Starting Tier',
+    priceStatus: 'Introductory Starting Price',
+    modelType: 'Fixed-Scope Package',
     idealFor: 'B2B industrial distributors, metal suppliers, PPE vendors, and spare-parts wholesalers.',
     summary:
       'Searchable SKU showcase replacing heavy PDFs with category filters, technical spec sheets, and structured RFQ inquiry building.',
@@ -91,8 +90,8 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     name: 'Equipment Rental Website',
     serviceSlug: 'equipment-rental-websites',
     startingPrice: '$1,000',
-    priceStatus: 'Proposed Starting Price',
-    modelType: 'Fixed-Scope Starting Tier',
+    priceStatus: 'Introductory Starting Price',
+    modelType: 'Fixed-Scope Package',
     idealFor: 'Heavy equipment rental, generator hire, scaffolding suppliers, and commercial fleet operators.',
     summary:
       'Fleet showcase built for project coordinators to verify unit capacities, review rental terms, and send availability requests.',
@@ -114,7 +113,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     name: 'Custom Business Web Application',
     serviceSlug: 'custom-business-web-applications',
     startingPrice: 'From $2,500',
-    priceStatus: 'Proposed Starting Price',
+    priceStatus: 'Custom Written Quotation',
     modelType: 'Custom SOW Quotation',
     idealFor: 'Businesses requiring user logins, relational SQL databases, live booking locks, or internal operational portals.',
     summary:
@@ -126,7 +125,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
       'Full repository handover, runbook, and 14-day scope-defect warranty',
     ],
     boundaries: [
-      'Custom quotation only — no unlimited features or arbitrary third-party integrations',
+      'Custom quotation only: no unlimited features or arbitrary third-party integrations',
       'Additional modules or sprints expand solely through separate written quotes',
       'Client owns and pays recurring cloud/VPS server, database, and external API bills',
     ],
@@ -169,12 +168,12 @@ export const enPricingCostSeparation = [
 export const enPricingComparison = [
   {
     dimension: 'Starting Pricing Model',
-    fixed: 'Scope-bounded starting prices ($350–$1,100) confirmed in writing after brief review.',
+    fixed: 'Scope-bounded introductory prices ($350-$1,100) confirmed in writing after brief review.',
     custom: 'Custom SOW quotation starting from $2,500 after written Functional Specification.',
   },
   {
     dimension: 'Hosting Architecture',
-    fixed: 'Static edge hosting (e.g., Cloudflare Pages free tier within limits) — zero mandatory VPS retainer.',
+    fixed: 'Static edge hosting (Cloudflare Pages free tier within limits) with zero mandatory VPS retainer.',
     custom: 'Active backend server runtime + relational SQL database paid directly by Client.',
   },
   {
@@ -192,7 +191,7 @@ export const enPricingComparison = [
 export const enPricingFaqs = [
   {
     q: 'Are the USD amounts listed on this page unlimited flat-rate guarantees?',
-    a: 'No. Every listed USD figure is a proposed starting price tied to strict page, SKU, unit, and revision caps. Once you submit a project brief, we review your exact materials and issue a written scope quotation before any commitment.',
+    a: 'No. Every listed USD figure is an introductory, scope-bounded starting price tied to strict page, SKU, unit, and revision caps. Once you share your project brief on WhatsApp, we review your exact materials and issue a written quotation before any deposit.',
   },
   {
     q: 'What happens if my catalog has more than 25 SKUs or my fleet exceeds 20 units?',

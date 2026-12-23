@@ -59,21 +59,21 @@ for (const route of routes) {
   const isNotFound = route.path === '/404' || route.path === '/en/404';
 
   let html = template
-    .replace(/<html\s+lang="[^"]*">/, `<html lang="${route.lang}">`)
-    .replace('<div id="root"></div>', `<div id="root" data-prerendered="${route.path}">${appHtml}</div>`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${safeTitle}</title>`)
-    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${safeDesc}$2`)
-    .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, `$1${safeRobots}$2`)
-    .replace(/(<meta\s+property="og:type"\s+content=")[^"]*(")/, `$1${route.ogType}$2`)
-    .replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/, `$1${route.ogLocale}$2`)
-    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, `$1${safeTitle}$2`)
-    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${safeDesc}$2`)
-    .replace(/(<meta\s+property="og:image:alt"\s+content=")[^"]*(")/, `$1${safeOgAlt}$2`)
-    .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${safeTitle}$2`)
-    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${safeDesc}$2`)
+    .replace(/<html\s+lang="[^"]*">/, () => `<html lang="${route.lang}">`)
+    .replace('<div id="root"></div>', () => `<div id="root" data-prerendered="${route.path}">${appHtml}</div>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${safeTitle}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (_, a, b) => `${a}${safeDesc}${b}`)
+    .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, (_, a, b) => `${a}${safeRobots}${b}`)
+    .replace(/(<meta\s+property="og:type"\s+content=")[^"]*(")/, (_, a, b) => `${a}${route.ogType}${b}`)
+    .replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/, (_, a, b) => `${a}${route.ogLocale}${b}`)
+    .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, (_, a, b) => `${a}${safeTitle}${b}`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, (_, a, b) => `${a}${safeDesc}${b}`)
+    .replace(/(<meta\s+property="og:image:alt"\s+content=")[^"]*(")/, (_, a, b) => `${a}${safeOgAlt}${b}`)
+    .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, (_, a, b) => `${a}${safeTitle}${b}`)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, (_, a, b) => `${a}${safeDesc}${b}`)
     .replace(
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-      `<script type="application/ld+json">${jsonLd}</script>`
+      () => `<script type="application/ld+json">${jsonLd}</script>`
     );
 
   if (siteUrl) {

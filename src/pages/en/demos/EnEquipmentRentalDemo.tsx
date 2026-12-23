@@ -100,6 +100,7 @@ export default function EnEquipmentRentalDemo() {
       <EnDemoBar
         title="Apex Heavy Fleet Rental"
         servicePath="/en/services/equipment-rental-websites"
+        serviceSlug="equipment-rental-websites"
       />
 
       <section className="border-b border-[#d6e0e2] bg-[#06181e] py-12 text-white">

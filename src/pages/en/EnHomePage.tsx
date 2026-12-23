@@ -43,7 +43,7 @@ const homeFaqs = [
   },
   {
     q: 'Are the listed USD figures final fixed-price quotes for unlimited pages?',
-    a: 'No. The USD amounts shown on this preview ($350 to From $2,500) are proposed starting prices bounded by exact route, SKU, rental unit, and revision caps. Every project receives a written scope quotation after brief review.',
+    a: 'No. The USD amounts shown here ($350 to From $2,500) are introductory starting prices bounded by exact route, SKU, rental unit, and revision caps. Every project receives a written scope quotation and SOW after brief review.',
   },
   {
     q: 'Do you handle both static business sites and database web applications?',
@@ -176,8 +176,7 @@ export default function EnHomePage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-accent">Track {service.number}</span>
-                    <span className="rounded-full bg-mist px-3 py-1 text-[11px] font-bold text-forest">
+                    <span className="rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
                       {service.startingPriceBadge}
                     </span>
                   </div>
@@ -243,7 +242,6 @@ export default function EnHomePage() {
                       alt={`Screenshot of live commercial client website ${leadCommercial.title}`}
                       width={1200}
                       height={750}
-                      loading="lazy"
                       decoding="async"
                       className="aspect-[16/10] w-full object-cover object-top"
                     />
@@ -337,7 +335,6 @@ export default function EnHomePage() {
                       alt={`Institutional portal screenshot ${institutionalProject.title}`}
                       width={1200}
                       height={750}
-                      loading="lazy"
                       decoding="async"
                       className="aspect-[16/10] w-full object-cover object-top"
                     />
@@ -352,7 +349,7 @@ export default function EnHomePage() {
                     <span className="font-mono text-ink-muted">{institutionalProject.domainLabel}</span>
                   </div>
                   <h3 className="font-display mt-2 text-xl font-bold text-ink sm:text-2xl">
-                    {institutionalProject.title} — Custom Web Application Reference
+                    {institutionalProject.title}: Custom Web Application Reference
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     {institutionalProject.purpose} {institutionalProject.technicalConsideration}
@@ -397,7 +394,7 @@ export default function EnHomePage() {
               Test our industrial and fleet interfaces interactively.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-              Each demo below uses sample data built internally to demonstrate layout, search, filtering, and quote brief flows—not paid commercial client projects.
+              Each demo below uses sample data built internally to demonstrate layout, search, filtering, and quote brief flows, not paid commercial client projects.
             </p>
           </div>
 
@@ -414,7 +411,6 @@ export default function EnHomePage() {
                       alt={`${concept.title} concept demonstration`}
                       width={1200}
                       height={750}
-                      loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover"
                     />
@@ -453,7 +449,7 @@ export default function EnHomePage() {
                 Project Workflow
               </p>
               <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-4xl">
-                Four structured stages from written scope to code handover.
+                Six steps from WhatsApp inquiry to code handover.
               </h2>
             </div>
             <Link
@@ -465,13 +461,13 @@ export default function EnHomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {enProcessWorkflow.map((stage) => (
               <article
                 key={stage.step}
                 className="en-reveal rounded-2xl border border-white/14 bg-[#06181e]/75 p-6"
               >
-                <span className="font-mono text-xs font-bold text-[#e7c37e]">Stage {stage.step}</span>
+                <span className="font-mono text-xs font-bold text-[#e7c37e]">Step {stage.step}</span>
                 <h3 className="font-display mt-2 text-xl font-bold text-white">{stage.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-[13px]">{stage.summary}</p>
               </article>
@@ -486,7 +482,7 @@ export default function EnHomePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Transparent Starting Prices (Draft Launch Schedule)
+                Introductory Starting Prices · Written SOW Before Deposit
               </p>
               <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
                 Scope-bounded USD starting pricing with clear caps.

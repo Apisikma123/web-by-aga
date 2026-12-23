@@ -54,7 +54,7 @@ export function RealProjects() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActive(tab)}
-                  className={`min-h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-base ${
+                  className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-semibold transition-base ${
                     selected
                       ? 'bg-forest text-white shadow-soft'
                       : 'border border-ink/14 bg-white text-ink-muted hover:border-forest hover:text-ink'
@@ -70,7 +70,6 @@ export function RealProjects() {
         <div className="mt-7 grid gap-6 md:grid-cols-2 lg:gap-8">
           {items.map((item, idx) => {
             const leadFeature = idx === 0 && active === 'Semua' && items.length > 2;
-            const num = String(idx + 1).padStart(2, '0');
             return (
               <article
                 key={item.id}
@@ -96,7 +95,6 @@ export function RealProjects() {
                         alt={`Tampilan proyek klien ${item.title}`}
                         width={1200}
                         height={750}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
                         decoding="async"
                         className="h-full w-full object-cover object-top transition-base duration-500 group-hover:scale-[1.02]"
                       />
@@ -108,7 +106,7 @@ export function RealProjects() {
                   <div>
                     <div className="flex items-baseline justify-between gap-2 border-b border-ink/10 pb-2.5">
                       <span className="font-mono text-xs font-semibold text-accent">
-                        {num} / {item.category}
+                        {item.category}
                       </span>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-forest">
                         {item.status}

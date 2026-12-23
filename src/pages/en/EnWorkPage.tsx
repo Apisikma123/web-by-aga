@@ -34,7 +34,7 @@ export default function EnWorkPage() {
             Verified deliveries, institutional software, and concept demos.
           </h1>
           <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Commercial client work, academic/institutional portals, and interactive concept demonstrations are separated below. Every real project states factual build scope, verified tech stack, and its active public URL—zero invented metrics, awards, or testimonials.
+            Commercial client work, academic/institutional portals, and interactive concept demonstrations are separated below. Every real project states factual build scope, verified tech stack, and its active public URL with zero invented metrics, awards, or testimonials.
           </p>
 
           <div
@@ -77,14 +77,17 @@ export default function EnWorkPage() {
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
               <Buildings size={16} weight="bold" aria-hidden="true" />
-              01 · Commercial Client Projects (Verified Live Domains)
+              Commercial Client Projects (Verified Live Domains)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Production websites delivered for commercial businesses
             </h2>
 
             <div className="mt-8 space-y-8">
-              {commercialProjects.map((proj) => (
+              {commercialProjects.map((proj) => {
+                const relatedService =
+                  proj.id === 'waja-mulia-indah' ? 'industrial-product-catalogs' : 'business-websites';
+                return (
                 <article
                   key={proj.id}
                   className="grid gap-6 overflow-hidden rounded-2xl border border-ink/14 bg-white p-5 shadow-soft sm:p-7 lg:grid-cols-12"
@@ -100,7 +103,6 @@ export default function EnWorkPage() {
                         alt={`Screenshot of live commercial client website ${proj.title}`}
                         width={1200}
                         height={750}
-                        loading="lazy"
                         decoding="async"
                         className="aspect-[16/10] w-full object-cover object-top"
                       />
@@ -159,7 +161,7 @@ export default function EnWorkPage() {
                         <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                       </a>
                       <Link
-                        to="/en/inquiry"
+                        to={`/en/inquiry?service=${relatedService}`}
                         className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-ink hover:text-forest"
                       >
                         Request a Quote for Similar Scope
@@ -168,7 +170,8 @@ export default function EnWorkPage() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </Container>
         </section>
@@ -179,7 +182,7 @@ export default function EnWorkPage() {
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
               <GraduationCap size={16} weight="bold" aria-hidden="true" />
-              02 · Institutional / Academic Project (Non-Commercial Context)
+              Institutional / Academic Project (Non-Commercial Context)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Custom web software built for institutional operations
@@ -202,7 +205,6 @@ export default function EnWorkPage() {
                         alt={`Screenshot of live institutional web application ${proj.title}`}
                         width={1200}
                         height={750}
-                        loading="lazy"
                         decoding="async"
                         className="aspect-[16/10] w-full object-cover object-top"
                       />
@@ -277,13 +279,13 @@ export default function EnWorkPage() {
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
               <Flask size={16} weight="bold" aria-hidden="true" />
-              03 · {CONCEPT_DEMO_LABEL}
+              {CONCEPT_DEMO_LABEL}
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
               Interactive architecture demos built with sample data
             </h2>
             <p className="mt-2 max-w-[60ch] text-sm text-ink-muted">
-              Every demo below uses synthetic sample records to demonstrate search, category filtering, and RFQ/availability brief workflows—never presented as paid client deliveries.
+              Every demo below uses synthetic sample records to demonstrate search, category filtering, and RFQ/availability brief workflows, never presented as paid client deliveries.
             </p>
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -299,7 +301,6 @@ export default function EnWorkPage() {
                         alt={`${demo.title} concept demonstration`}
                         width={1200}
                         height={750}
-                        loading="lazy"
                         decoding="async"
                         className="h-full w-full object-cover"
                       />

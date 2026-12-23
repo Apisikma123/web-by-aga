@@ -18,6 +18,9 @@ export default defineConfig(({ isSsrBuild }) => ({
               ) {
                 return 'react-vendor';
               }
+              if (id.includes('node_modules/@phosphor-icons/') || id.includes('node_modules/lucide-react/')) {
+                return 'icons-vendor';
+              }
             },
           },
         },

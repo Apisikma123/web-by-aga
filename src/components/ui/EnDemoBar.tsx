@@ -6,16 +6,17 @@ import { Container } from './Container';
 interface EnDemoBarProps {
   readonly title: string;
   readonly servicePath: string;
+  readonly serviceSlug: string;
 }
 
-export function EnDemoBar({ title, servicePath }: EnDemoBarProps) {
+export function EnDemoBar({ title, servicePath, serviceSlug }: EnDemoBarProps) {
   return (
     <div className="sticky top-0 z-40 border-b border-[#79c2cf]/25 bg-[#06181e] text-white">
       <Container className="flex flex-wrap items-center justify-between gap-3 py-2.5">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             to="/en/work"
-            className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 px-3.5 text-xs font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
+            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 px-3.5 text-xs font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
           >
             <ArrowLeft size={14} weight="bold" aria-hidden="true" />
             Portfolio
@@ -32,13 +33,13 @@ export function EnDemoBar({ title, servicePath }: EnDemoBarProps) {
         <div className="flex items-center gap-2">
           <Link
             to={servicePath}
-            className="hidden min-h-10 items-center whitespace-nowrap rounded-full border border-white/20 px-3.5 text-xs font-semibold text-white/85 transition-base hover:border-[#e7c37e] hover:text-white sm:inline-flex"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-full border border-white/20 px-3.5 text-xs font-semibold text-white/85 transition-base hover:border-[#e7c37e] hover:text-white sm:inline-flex"
           >
             Service Scope
           </Link>
           <Link
-            to="/en/inquiry"
-            className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#e7c37e] px-4 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
+            to={`/en/inquiry?service=${serviceSlug}`}
+            className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#e7c37e] px-4 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
           >
             Request a Project Quote
             <ArrowRight size={14} weight="bold" aria-hidden="true" />

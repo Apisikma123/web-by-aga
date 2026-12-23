@@ -56,8 +56,8 @@ function validateField(key: FieldKey, v: InquiryValues): string | undefined {
     case 'name':
       return v.name.trim().length < 2 ? 'Please enter your name (at least 2 characters).' : undefined;
     case 'email':
-      return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())
-        ? 'Please enter a valid email address (for example, name@company.com).'
+      return v.email.trim().length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())
+        ? 'Please enter a valid work email address or leave this field blank.'
         : undefined;
     case 'country':
       return v.country.trim().length < 2 ? 'Please enter your country.' : undefined;
@@ -74,8 +74,8 @@ function validateField(key: FieldKey, v: InquiryValues): string | undefined {
 
 function validateInquiry(v: InquiryValues): FieldErrors {
   const errs: FieldErrors = {};
-  const requiredKeys: readonly FieldKey[] = ['name', 'email', 'country', 'service', 'description'];
-  for (const k of requiredKeys) {
+  const keysToValidate: readonly FieldKey[] = ['name', 'email', 'country', 'service', 'description'];
+  for (const k of keysToValidate) {
     const msg = validateField(k, v);
     if (msg) errs[k] = msg;
   }
@@ -90,7 +90,7 @@ export default function EnInquiryPage() {
     ? initialServiceParam
     : 'business-websites';
 
-  const [values, setValues] = useState<InquiryValues>({
+  const [values, setValues] = useState<Omit<InquiryValues, 'honeypot'>>({
     name: '',
     businessName: '',
     email: '',
@@ -99,15 +99,12 @@ export default function EnInquiryPage() {
     description: '',
     budget: '',
     timeline: '',
-    honeypot: '',
   });
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [errors, setErrors] = useState<FieldErrors>({});
   const [preparedBrief, setPreparedBrief] = useState<string | null>(null);
-  const [spamBlocked, setSpamBlocked] = useState(false);
   const [copied, setCopied] = useState(false);
   const briefRef = useRef<HTMLDivElement>(null);
-  const mountTimeRef = useRef<number>(Date.now());
   const formStartedRef = useRef(false);
 
   useEffect(() => {
@@ -122,12 +119,14 @@ export default function EnInquiryPage() {
     trackEvent('inquiry_form_start', { service: values.service });
   };
 
-  const setField = (key: FieldKey, val: string) => {
+  const fullValues = (v: Omit<InquiryValues, 'honeypot'>): InquiryValues => ({ ...v, honeypot: '' });
+
+  const setField = (key: keyof Omit<InquiryValues, 'honeypot'>, val: string) => {
     markFormStart();
     const nextValues = { ...values, [key]: val };
     setValues(nextValues);
     if (errors[key] || touched[key]) {
-      const msg = validateField(key, nextValues);
+      const msg = validateField(key, fullValues(nextValues));
       setErrors((prev) => {
         const next = { ...prev };
         if (msg) next[key] = msg;
@@ -137,9 +136,9 @@ export default function EnInquiryPage() {
     }
   };
 
-  const handleBlur = (key: FieldKey) => {
+  const handleBlur = (key: keyof Omit<InquiryValues, 'honeypot'>) => {
     setTouched((prev) => ({ ...prev, [key]: true }));
-    const msg = validateField(key, values);
+    const msg = validateField(key, fullValues(values));
     setErrors((prev) => {
       const next = { ...prev };
       if (msg) next[key] = msg;
@@ -148,61 +147,56 @@ export default function EnInquiryPage() {
     });
   };
 
-  const isFieldValid = (key: FieldKey): boolean =>
-    Boolean(touched[key] && !errors[key] && values[key].trim().length > 0 && !validateField(key, values));
+  const isFieldValid = (key: keyof Omit<InquiryValues, 'honeypot'>): boolean =>
+    Boolean(
+      touched[key] &&
+        !errors[key] &&
+        values[key].trim().length > 0 &&
+        !validateField(key, fullValues(values))
+    );
 
-  const buildBriefText = (v: InquiryValues): string => {
+  const buildBriefText = (v: Omit<InquiryValues, 'honeypot'>): string => {
     const serviceLabel =
       serviceOptions.find((o) => o.value === v.service)?.label ?? v.service;
-    return [
+    const lines = [
       'PROJECT INQUIRY BRIEF: WEB BY AGA',
       '----------------------------------------',
       `Name: ${v.name.trim()}`,
-      `Business: ${v.businessName.trim() || 'Not specified'}`,
-      `Reply Email: ${v.email.trim()}`,
-      `Country: ${v.country.trim()}`,
-      `Selected Service: ${serviceLabel}`,
-      `Budget: ${v.budget.trim() || 'Not specified (requesting quote)'}`,
-      `Expected Timeline: ${v.timeline || 'Not specified'}`,
-      '',
-      'Project Description:',
-      v.description.trim(),
-    ].join('\n');
+    ];
+    if (v.businessName.trim()) lines.push(`Business: ${v.businessName.trim()}`);
+    if (v.email.trim()) lines.push(`Work Email: ${v.email.trim()}`);
+    lines.push(`Country: ${v.country.trim()}`);
+    lines.push(`Selected Service: ${serviceLabel}`);
+    if (v.budget.trim()) lines.push(`Budget: ${v.budget.trim()}`);
+    if (v.timeline) lines.push(`Expected Timeline: ${v.timeline}`);
+    lines.push('', 'Project Description:', v.description.trim());
+    return lines.join('\n');
+  };
+
+  const validateAndPrepareBrief = (): string | null => {
+    const nextErrors = validateInquiry(fullValues(values));
+    setTouched({ name: true, email: true, country: true, service: true, description: true });
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setPreparedBrief(null);
+      return null;
+    }
+
+    const formattedBrief = buildBriefText(values);
+    setErrors({});
+    setPreparedBrief(formattedBrief);
+    return formattedBrief;
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setCopied(false);
 
-    if (values.honeypot.trim().length > 0) {
-      setSpamBlocked(true);
-      setPreparedBrief(null);
-      return;
-    }
-
-    // Light anti-bot timing check (< 800ms since page mount)
-    if (Date.now() - mountTimeRef.current < 800) {
-      setSpamBlocked(true);
-      setPreparedBrief(null);
-      return;
-    }
-
-    setSpamBlocked(false);
-    const nextErrors = validateInquiry(values);
-    setTouched({ name: true, email: true, country: true, service: true, description: true });
-    if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors);
-      setPreparedBrief(null);
-      return;
-    }
-
-    const formattedBrief = buildBriefText(values);
-    setErrors({});
-    setPreparedBrief(formattedBrief);
+    const formattedBrief = validateAndPrepareBrief();
+    if (!formattedBrief) return;
 
     const waHref = buildWhatsAppUrl(formattedBrief);
     if (waHref && typeof window !== 'undefined') {
-      // Open WhatsApp directly on this user-initiated click; visitor still reviews and presses Send inside WhatsApp.
       const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
       if (opened) {
         trackEvent('whatsapp_click', { label: 'EN Inquiry Submit Continue to WhatsApp', location: '/en/inquiry' });
@@ -215,9 +209,10 @@ export default function EnInquiryPage() {
   };
 
   const handleCopy = async () => {
-    if (!preparedBrief) return;
+    const briefToCopy = preparedBrief ?? validateAndPrepareBrief();
+    if (!briefToCopy) return;
     try {
-      await navigator.clipboard.writeText(preparedBrief);
+      await navigator.clipboard.writeText(briefToCopy);
       setCopied(true);
       trackEvent('brief_copied_or_downloaded', { service: values.service, action: 'copy' });
       window.setTimeout(() => setCopied(false), 2000);
@@ -241,7 +236,7 @@ export default function EnInquiryPage() {
             Prepare your scope brief and continue on WhatsApp.
           </h1>
           <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Complete the project details below to validate your requirements and prepare a clean structured brief prefilled into Web by Aga&apos;s official WhatsApp chat—so you never start from a blank message.
+            Complete the project details below to prepare a clean, structured brief prefilled for Web by Aga&apos;s official WhatsApp chat, so you never start from a blank message.
           </p>
         </Container>
       </section>
@@ -257,18 +252,9 @@ export default function EnInquiryPage() {
               <div className="flex items-start gap-3 rounded-xl border border-forest/20 bg-mist p-4 text-xs leading-relaxed text-ink">
                 <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                 <p>
-                  <strong>How This Works:</strong> Your structured brief is prepared locally inside your browser. Nothing is transmitted automatically—when you click <strong>Continue to WhatsApp</strong>, WhatsApp opens with your prefilled summary so you can review it and press <strong>Send</strong> yourself.
+                  <strong>How This Works:</strong> Your brief is formatted locally inside your browser without storing form data or sending it to any server. Clicking <strong>Continue to WhatsApp</strong> opens WhatsApp so you can review and send it directly.
                 </p>
               </div>
-
-              {spamBlocked && (
-                <div
-                  role="alert"
-                  className="mt-4 rounded-xl border border-accent/40 bg-paper p-4 text-xs font-semibold text-accent"
-                >
-                  Submission could not be processed. Please clear browser autofill from hidden fields and retry.
-                </div>
-              )}
 
               {errorEntries.length > 0 && (
                 <div
@@ -287,20 +273,6 @@ export default function EnInquiryPage() {
                   </ul>
                 </div>
               )}
-
-              {/* Honeypot anti-spam field */}
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor="inq-honeypot">Leave this field blank</label>
-                <input
-                  id="inq-honeypot"
-                  name="website_url"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={values.honeypot}
-                  onChange={(e) => setField('honeypot', e.target.value)}
-                />
-              </div>
 
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
@@ -338,10 +310,10 @@ export default function EnInquiryPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <label htmlFor="inq-email" className="block text-xs font-bold text-ink">
-                      Contact Email <span className="text-accent">*</span>
+                      Work Email <span className="font-normal text-ink-muted">(Optional)</span>
                     </label>
                     {isFieldValid('email') && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-forest">
                         <CheckCircle size={13} weight="fill" aria-hidden="true" /> OK
                       </span>
                     )}
@@ -349,13 +321,12 @@ export default function EnInquiryPage() {
                   <input
                     id="inq-email"
                     type="email"
-                    required
                     value={values.email}
                     onChange={(e) => setField('email', e.target.value)}
                     onBlur={() => handleBlur('email')}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'err-email' : undefined}
-                    placeholder="name@company.com"
+                    placeholder="name@company.com (optional)"
                     className={`mt-1.5 min-h-11 w-full rounded-xl border bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
                       errors.email ? 'border-[#9f1239]' : 'border-line'
                     }`}
@@ -486,7 +457,7 @@ export default function EnInquiryPage() {
                     type="text"
                     value={values.budget}
                     onChange={(e) => setField('budget', e.target.value)}
-                    placeholder="e.g., $750–$1,100 or leave blank"
+                    placeholder="e.g., $750-$1,100 or leave blank"
                     className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
                   />
                 </div>
@@ -514,17 +485,27 @@ export default function EnInquiryPage() {
               </div>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
-                <strong>Next Step Notice:</strong> Clicking <strong>Continue to WhatsApp</strong> below formats your brief and opens WhatsApp in a new window. Nothing is sent automatically—you must review the message and press <strong>Send</strong> inside WhatsApp. Your brief text also stays visible for copying.
+                <strong>Next Step:</strong> Your project details will open in WhatsApp. Review the message and press <strong>Send</strong> to contact Web by Aga.
               </p>
 
-              <button
-                type="submit"
-                className={btn('forest', 'mt-5 min-h-12 w-full text-sm font-bold')}
-              >
-                <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
-                Continue to WhatsApp
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
-              </button>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="submit"
+                  className={btn('forest', 'min-h-12 flex-1 text-sm font-bold')}
+                >
+                  <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
+                  Continue to WhatsApp
+                  <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className={btn('outline', 'min-h-12 text-xs font-semibold sm:px-5')}
+                >
+                  {copied ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} weight="bold" aria-hidden="true" />}
+                  {copied ? 'Project Brief Copied' : 'Copy Project Brief'}
+                </button>
+              </div>
             </form>
           </div>
 
@@ -539,13 +520,13 @@ export default function EnInquiryPage() {
               >
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
                   <Info size={15} weight="fill" aria-hidden="true" />
-                  Brief Ready — Press Send Inside WhatsApp
+                  Message Ready for Review in WhatsApp
                 </p>
                 <h2 className="font-display mt-3 text-xl font-bold text-ink">
-                  Your Structured Project Brief is Ready
+                  Review Your Message in WhatsApp
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                  Your brief has <strong>not</strong> been auto-sent. Review the formatted text below—if WhatsApp did not open automatically, click <strong>Continue to WhatsApp</strong> or copy the text manually.
+                  Nothing is sent automatically. Check the structured message below, review it inside WhatsApp, and press <strong>Send</strong> to contact Web by Aga (or copy the text below).
                 </p>
 
                 <pre className="mt-4 max-h-72 overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-paper p-4 font-sans text-xs leading-relaxed text-ink">

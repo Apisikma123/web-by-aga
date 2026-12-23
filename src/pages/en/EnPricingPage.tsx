@@ -21,19 +21,19 @@ export default function EnPricingPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            Proposed International Starting Prices · Bounded Scope
+            Introductory International Starting Prices
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
             Starting prices built around explicit page, SKU, and fleet caps.
           </h1>
           <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Every listed USD amount is a starting price for clearly bounded deliverables—not an unlimited flat-rate promise. Final project pricing is confirmed in writing via Statement of Work after reviewing your materials.
+            Every listed USD figure is an introductory, scope-bounded starting price for clearly defined deliverables, distinct from a final written quotation. Final scope, timeline, and pricing are confirmed in a written Statement of Work after reviewing your materials.
           </p>
 
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Pre-Release Pricing Note:</strong> These international starting targets are currently staged for owner review alongside prerequisite cross-border legal and payment verification. Submit an inquiry brief to receive an individual written quotation.
+              <strong>Written Quotation Process:</strong> Website builds are commissioned by agreement, not instant online booking or card checkout. Fixed-scope website packages cover explicit caps ($350 to $1,100), while custom web applications (from $2,500) are quoted strictly from a written Functional Specification &amp; SOW.
             </p>
           </div>
         </Container>
@@ -148,7 +148,7 @@ export default function EnPricingPage() {
               <thead>
                 <tr className="border-b border-line bg-forest text-white">
                   <th className="px-5 py-3.5 font-bold">Aspect</th>
-                  <th className="px-5 py-3.5 font-bold">Starting Tiers ($350–$1,100)</th>
+                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages ($350-$1,100)</th>
                   <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,500)</th>
                 </tr>
               </thead>

@@ -68,7 +68,11 @@ export default function EnContractorDemo() {
 
   return (
     <div className="min-h-[100dvh] bg-[#faf9f6] text-[#0b1e24]">
-      <EnDemoBar title="Pilar Civil & MEP Engineering" servicePath="/en/services/business-websites" />
+      <EnDemoBar
+        title="Pilar Civil & MEP Engineering"
+        servicePath="/en/services/business-websites"
+        serviceSlug="business-websites"
+      />
 
       <section className="border-b border-[#d6e0e2] bg-[#0a343f] py-12 text-white">
         <Container className="grid gap-8 lg:grid-cols-12 lg:items-center">

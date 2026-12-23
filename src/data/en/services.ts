@@ -50,7 +50,7 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '01',
     title: 'Business Websites',
     shortTitle: 'Business Websites',
-    startingPriceBadge: 'Proposed Launch: $350 · Growth: $750',
+    startingPriceBadge: 'Introductory Starting: Launch $350 / Growth $750',
     startingPriceDetail:
       'Business Launch ($350) covers 1 responsive landing page (max 6 sections), core service info, contact CTA, basic technical SEO, and 2 minor revisions. Business Growth ($750) covers max 5 pages, company profile & showcase (max 12 projects), 3 minor revisions, and full source handover.',
     scopeGrowthRule:
@@ -169,9 +169,9 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '02',
     title: 'Industrial Product Catalogs',
     shortTitle: 'Industrial Catalogs',
-    startingPriceBadge: 'Proposed Starting Price: $1,100',
+    startingPriceBadge: 'Introductory Starting: $1,100',
     startingPriceDetail:
-      'Industrial Catalog & RFQ ($1,100 proposed starting price) covers a searchable catalog seeded up to 25 SKUs across max 5 categories, keyword search, category filters, technical spec view, multi-item RFQ brief builder, and 3 minor revision rounds.',
+      'Industrial Catalog & RFQ ($1,100 introductory starting price) covers a searchable catalog seeded up to 25 SKUs across max 5 categories, keyword search, category filters, technical spec view, multi-item RFQ brief builder, and 3 minor revision rounds.',
     scopeGrowthRule:
       'Additional SKU batches beyond 25 items are quoted per CSV batch; live ERP inventory sync or self-service admin CMS login quotes under Custom Business Web Applications.',
     referenceLink: {
@@ -287,9 +287,9 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '03',
     title: 'Equipment Rental Websites',
     shortTitle: 'Equipment Rental',
-    startingPriceBadge: 'Proposed Starting Price: $1,000',
+    startingPriceBadge: 'Introductory Starting: $1,000',
     startingPriceDetail:
-      'Equipment Rental ($1,000 proposed starting price) covers a fleet directory up to 20 rental units across max 4 categories, equipment capacity and spec cards, rental terms, availability inquiry brief builder, and 3 minor revision rounds.',
+      'Equipment Rental ($1,000 introductory starting price) covers a fleet directory up to 20 rental units across max 4 categories, equipment capacity and spec cards, rental terms, availability inquiry brief builder, and 3 minor revision rounds.',
     scopeGrowthRule:
       'Extra unit imports beyond 20 machines are quoted separately; automated calendar locking and real-time dispatch control require Custom Business Web Application scope.',
     referenceLink: {
@@ -401,7 +401,7 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '04',
     title: 'Custom Business Web Applications',
     shortTitle: 'Custom Web Apps',
-    startingPriceBadge: 'Proposed Custom Quote: From $2,500',
+    startingPriceBadge: 'Custom SOW Quote: From $2,500',
     startingPriceDetail:
       'Custom Business Web Application (From $2,500) is quoted strictly from a written Functional Specification & SOW. Minimum MVP floor covers 1 core workflow, role-based auth (max 2 roles), relational SQL DB (max 4 entities), 2 spec sign-offs, and 2 UAT passes.',
     scopeGrowthRule:

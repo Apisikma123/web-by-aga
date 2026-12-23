@@ -148,6 +148,7 @@ export default function EnIndustrialCatalogDemo() {
       <EnDemoBar
         title="Prima Industrial Supply Catalog"
         servicePath="/en/services/industrial-product-catalogs"
+        serviceSlug="industrial-product-catalogs"
       />
 
       {/* Demo Header */}
