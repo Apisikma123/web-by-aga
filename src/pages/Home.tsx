@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Check, Layers, MessageSquareWarning, Plus, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowUpRight, Building2, Check, Code2, Compass, Layers, MessageSquare, Plus, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
 import { Hero } from '../components/sections/Hero';
@@ -16,59 +16,83 @@ import { formatRupiah, pricingPackages } from '../data/pricing';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
 import { loadGsap, onFirstInteraction } from '../lib/gsap';
 
-const businessProblems = [
+const directBenefits = [
   {
-    icon: MessageSquareWarning,
-    title: 'Info layanan tercecer di chat & media sosial',
-    detail: 'Calon pelanggan sulit melihat daftar jasa, wilayah kerja, dan contoh proyek secara utuh sebelum menghubungi Anda.',
-  },
-  {
-    icon: Wrench,
-    title: 'Admin terus mengulang jawaban dasar',
-    detail: 'Pertanyaan berulang soal tarif mulai, spek layanan, dan cara pemesanan menghabiskan waktu sebelum deal terjadi.',
-  },
-  {
-    icon: Layers,
-    title: 'Katalog produk masih berupa PDF berat',
-    detail: 'File brosur puluhan megabyte sulit dibuka di HP pembeli dan tidak bisa difilter cepat per kategori.',
+    icon: MessageSquare,
+    title: 'Komunikasi Langsung dengan Developer',
+    detail: 'Anda berdiskusi dan menyepakati rincian pekerjaan langsung bersama saya tanpa melalui perantara admin atau sales.',
   },
   {
     icon: ShieldCheck,
-    title: 'Usaha aktif masih diragukan kredibilitasnya',
-    detail: 'Menumpang link bio gratisan membuat calon klien komersial atau B2B ragu memverifikasi usaha Anda.',
+    title: 'Lingkup & Biaya Disepakati Tertulis',
+    detail: 'Semua daftar halaman, batas produk/unit, revisi, dan harga paket dijelaskan sejak awal sebelum proyek berjalan.',
+  },
+  {
+    icon: Layers,
+    title: 'Informasi Usaha Tersusun Rapi',
+    detail: 'Calon pelanggan dapat memahami layanan, produk, wilayah kerja, dan cara menghubungi usaha Anda dalam satu tautan.',
+  },
+  {
+    icon: Code2,
+    title: 'Domain & Source Code Diserahkan Penuh',
+    detail: 'Setelah pelunasan selesai, domain terdaftar untuk usaha Anda dan file website diserahkan beserta garansi bug 14 hari.',
   },
 ] as const;
 
 const coreSolutions = [
   {
+    icon: Building2,
     name: 'Website Profil Usaha',
     detail: 'Profil perusahaan, bidang layanan, area pengerjaan, dan tombol kontak WhatsApp.',
     priceHint: 'Profil Usaha Rp490.000 Thn-1',
     to: '/jasa-website-company-profile',
   },
   {
-    name: 'Website Jasa & Layanan Panggilan',
+    icon: Compass,
+    name: 'Website Jasa & Layanan Lokal',
     detail: 'Penawaran ringkas untuk teknisi, klinik, perbaikan, dan layanan lokal agar cepat dipahami.',
     priceHint: 'Mini Rp200.000 / Digital Lengkap Rp700.000',
     to: '/jasa-landing-page',
   },
   {
+    icon: ShoppingBag,
     name: 'Website Katalog Produk',
-    detail: 'Etalase kategori barang, spesifikasi teknis SKU, dan tombol permintaan harga ke WhatsApp.',
+    detail: 'Etalase kategori barang, spesifikasi produk, dan tombol permintaan harga ke WhatsApp.',
     priceHint: 'Katalog Produk Rp540.000 Thn-1',
     to: '/jasa-website-katalog-produk',
   },
   {
+    icon: Truck,
     name: 'Website Rental & Portofolio',
     detail: 'Menampilkan daftar armada, kapasitas unit, galeri proyek selesai, dan form cek unit WA.',
     priceHint: 'Kost & Rental / Portofolio Rp490.000 Thn-1',
     to: '/jasa-website-umkm',
   },
   {
+    icon: Code2,
     name: 'Aplikasi Web Custom',
     detail: 'Sistem login admin, database, booking anti-bentrok, atau dashboard internal operasional.',
     priceHint: 'Mulai Rp1.940.000 Thn-1 (Server Pro)',
     to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
+  },
+] as const;
+
+const featuredEnSectorDemos = [
+  {
+    title: 'Saffron & Hearth Bistro',
+    category: 'Kuliner & Menu Restoran',
+    badge: 'Demo Konsep · Bahasa Inggris',
+    summary: 'Contoh menu digital berfoto dengan filter kategori, catatan diet, pilihan Dine-In/Takeaway, dan kirim pesanan ke WhatsApp.',
+    image: '/images/demos/menu-qr/croissant-matcha.webp',
+    to: '/en/demos/restaurant-bistro',
+  },
+  {
+    title: 'Soraia Artisan Goods',
+    category: 'Retail & Fashion',
+    badge: 'Demo Konsep · Bahasa Inggris',
+    summary: 'Contoh etalase lookbook produk retail, pencarian SKU, pilih varian ukuran/warna, dan rekap pesan manual via WhatsApp.',
+    image: '/images/demos/catalog/hero.webp',
+    to: '/en/demos/retail-catalog',
   },
 ] as const;
 
@@ -156,43 +180,43 @@ export function Home() {
     <div ref={homeRef} className="bg-paper text-ink">
       {/* 1. CLEAR INDONESIAN HERO */}
       <Hero
-        eyebrow="Web by Aga · Jasa Pembuatan Website Usaha"
-        titleLead="Informasi Usaha Lebih Jelas."
-        titleAccent="Pelanggan Lebih Mudah Memahami Layanan Anda."
-        subtitle="Website profil usaha, jasa & layanan panggilan, katalog produk, rental & portofolio, hingga aplikasi web custom. Paket siap online mulai Rp200.000."
+        eyebrow="Web by Aga · Studio Web Independen — Muhammad Aga Putra"
+        titleLead="Website yang membuat usaha Anda"
+        titleAccent="lebih mudah dipahami dan dihubungi."
+        subtitle="Saya membantu pemilik usaha merancang website yang menampilkan profil, layanan, produk, dan informasi kontak dengan jelas. Anda berkomunikasi langsung dengan saya, mulai dari pembahasan kebutuhan hingga serah terima website."
         primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
         highlights={[
+          'Dikerjakan langsung oleh developer',
           'Paket siap online mulai Rp200.000',
-          'Skema bayar 50% di awal & 50% sebelum live',
-          'Tanpa biaya bulanan wajib (Cloudflare Rp0)',
+          'Skema bayar 50/50 · Cloudflare Rp0',
         ]}
       />
 
-      {/* 2. BUSINESS PROBLEMS WEB BY AGA ADDRESSES */}
+      {/* 2. STUDIO DIFFERENTIATORS & DIRECT BENEFITS */}
       <section id="kendala" className="border-b border-line bg-mist py-12 sm:py-16">
         <Container>
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              Masalah yang Sering Dialami Pemilik Usaha
+              Keunggulan Bekerja Langsung dengan Developer
             </p>
             <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-              Kenapa banyak usaha aktif tetap kewalahan menjawab chat pelanggan?
+              Informasi usaha tersusun jelas dengan rincian kerja yang terbuka.
             </h2>
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {businessProblems.map((prob) => {
-              const Icon = prob.icon;
+            {directBenefits.map((item) => {
+              const Icon = item.icon;
               return (
                 <article
-                  key={prob.title}
+                  key={item.title}
                   className="id-fade-in rounded-2xl border border-line bg-white p-5 shadow-soft"
                 >
                   <span className="grid size-10 place-items-center rounded-xl bg-mist text-forest">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{prob.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{prob.detail}</p>
+                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
                 </article>
               );
             })}
@@ -222,24 +246,32 @@ export function Home() {
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {coreSolutions.map((sol) => (
-              <Link
-                key={sol.name}
-                to={sol.to}
-                className="id-fade-in group flex flex-col justify-between rounded-2xl border border-ink/12 bg-white p-5 shadow-soft transition-base hover:border-forest/45"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-display text-lg font-bold text-ink group-hover:text-forest">
-                      {sol.name}
-                    </h3>
-                    <ArrowUpRight className="mt-1 size-4 shrink-0 text-forest" aria-hidden="true" />
+            {coreSolutions.map((sol) => {
+              const SolIcon = sol.icon;
+              return (
+                <Link
+                  key={sol.name}
+                  to={sol.to}
+                  className="id-fade-in group flex flex-col justify-between rounded-2xl border border-ink/12 bg-white p-5 shadow-soft transition-base hover:border-forest/45"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-mist text-forest">
+                          <SolIcon className="size-4.5" aria-hidden="true" />
+                        </span>
+                        <h3 className="font-display text-lg font-bold text-ink group-hover:text-forest">
+                          {sol.name}
+                        </h3>
+                      </div>
+                      <ArrowUpRight className="mt-1 size-4 shrink-0 text-forest" aria-hidden="true" />
+                    </div>
+                    <p className="mt-2.5 text-xs leading-relaxed text-ink-muted sm:text-sm">{sol.detail}</p>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{sol.detail}</p>
-                </div>
-                <p className="mt-4 border-t border-line pt-3 text-xs font-bold text-accent">{sol.priceHint}</p>
-              </Link>
-            ))}
+                  <p className="mt-4 border-t border-line pt-3 text-xs font-bold text-accent">{sol.priceHint}</p>
+                </Link>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -303,6 +335,47 @@ export function Home() {
                 </Link>
               </article>
             ))}
+          </div>
+
+          <div className="mt-8 border-t border-white/12 pt-6">
+            <p className="text-xs font-semibold text-white/80">
+              Contoh tambahan untuk usaha F&amp;B Restoran &amp; Retail Fashion (antarmuka berbahasa Inggris):
+            </p>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              {featuredEnSectorDemos.map((demo) => (
+                <article
+                  key={demo.to}
+                  className="flex flex-col gap-4 rounded-2xl border border-white/14 bg-[#0a252e]/75 p-4 sm:flex-row sm:items-center"
+                >
+                  <img
+                    src={demo.image}
+                    alt={`${demo.title} (${demo.badge})`}
+                    width={320}
+                    height={200}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/10] w-full rounded-xl object-cover sm:w-40 sm:shrink-0"
+                  />
+                  <div className="flex flex-1 flex-col justify-between">
+                    <div>
+                      <span className="inline-flex rounded-full border border-[#e7c37e]/45 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#e7c37e]">
+                        {demo.badge}
+                      </span>
+                      <h3 className="font-display mt-1.5 text-lg font-bold text-white">{demo.title}</h3>
+                      <p className="text-[11px] font-medium text-white/75">{demo.category}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-white/80">{demo.summary}</p>
+                    </div>
+                    <Link
+                      to={demo.to}
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white"
+                    >
+                      Buka Demo (Bahasa Inggris)
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

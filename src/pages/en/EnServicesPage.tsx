@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
 import { enServices } from '../../data/en/services';
-import { enCustomerJourneys, enSolutionCategories } from '../../data/en/site';
+import { enCustomerJourneys } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 export default function EnServicesPage() {
@@ -22,7 +23,7 @@ export default function EnServicesPage() {
             Web solutions structured around your business goals, across any industry.
           </h1>
           <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Web by Aga serves solo entrepreneurs, small and medium businesses, retail and hospitality brands, professional services, ecommerce stores, enterprises, and specialized B2B or industrial operators worldwide. Every project is defined in writing with clear deliverables, exclusions, and handover terms.
+            I work directly with solo business owners, small and medium businesses, retail and hospitality brands, professional services, ecommerce stores, and B2B operators worldwide. Every project is defined in writing with clear deliverables, exclusions, and handover terms.
           </p>
         </Container>
       </section>
@@ -38,32 +39,18 @@ export default function EnServicesPage() {
               Potential project types matched to written scope
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              These categories describe project solutions we can scope and engineer. Listing a category does not imply that complex features are automatically included in entry static packages.
+              These categories show the types of websites I scope and build. Complex features such as live booking locks or online checkout are quoted separately rather than squeezed into entry static packages.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {enSolutionCategories.map((cat) => (
-              <article
-                key={cat.number}
-                className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-xs"
-              >
-                <div>
-                  <span className="font-mono text-xs font-bold text-accent">{cat.number}</span>
-                  <h3 className="font-display mt-1.5 text-base font-bold text-ink">{cat.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">{cat.fits}</p>
-                </div>
-                <p className="mt-3 border-t border-line pt-2.5 text-[11px] font-semibold text-forest">
-                  {cat.scopeTrack}
-                </p>
-              </article>
-            ))}
+          <div className="mt-8">
+            <EnSolutionGrid cardTone="paper" />
           </div>
 
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-forest/20 bg-white p-4 text-xs leading-relaxed text-ink">
             <ShieldWarning size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
             <p>
-              <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW. Review our{' '}
+              <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW. Read the public{' '}
               <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
                 Terms (Draft)
               </Link>{' '}
@@ -224,7 +211,7 @@ export default function EnServicesPage() {
 
       <EnContactBand
         heading="Unsure which service architecture fits your operations?"
-        summary="Tell us what your team sells, rents, or manages. We will recommend the simplest architecture that handles your real workflow."
+        summary="Tell me what your business sells, books, or manages. I will recommend the simplest structure that handles your real workflow."
       />
     </div>
   );

@@ -142,7 +142,7 @@ export function EnLayout() {
           <div className="space-y-4 lg:col-span-4">
             <Logo light />
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
-              {enSite.positioning} Built directly by {enSite.founder}, serving regional and international clients remotely from Indonesia.
+              {enSite.positioning} I work directly with business owners remotely for regional and international builds.
             </p>
             <div className="pt-1">
               <LanguageSwitcher dark />
@@ -267,7 +267,7 @@ export function EnLayout() {
         <div className="border-t border-white/10">
           <Container className="flex flex-col gap-3 py-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              &copy; {new Date().getFullYear()} {enSite.brand}. Independent studio by {enSite.founder}.
+              &copy; {new Date().getFullYear()} {enSite.brand}. Independent web studio operated by {enSite.developer}.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link to="/en/terms" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">

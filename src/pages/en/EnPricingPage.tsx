@@ -27,13 +27,13 @@ export default function EnPricingPage() {
             Straightforward starting rates with everything clearly spelled out.
           </h1>
           <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Listed USD figures show realistic starting prices for defined website packages. Before you commit, we review your content and confirm the exact scope, timeline, and final price in writing.
+            Listed USD figures show realistic starting prices for defined website packages. Before you commit, I review your content and confirm the exact scope, timeline, and final price in writing.
           </p>
 
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Simple Written Agreement:</strong> Projects start after we review your brief and agree on scope — no instant online card checkout or surprise retainers. Standard packages cover clear limits ($350 to $1,100), while custom web apps (from $2,500) are quoted around your workflow.
+              <strong>Simple Written Agreement:</strong> Projects start after I review your brief and we agree on scope — no instant online card checkout or surprise retainers. Standard packages cover clear limits ($350 to $1,100), while custom web apps (from $2,500) are quoted around your workflow.
             </p>
           </div>
         </Container>
@@ -192,7 +192,7 @@ export default function EnPricingPage() {
             <div className="rounded-2xl border border-line bg-white p-6">
               <h2 className="font-display text-xl font-bold text-ink">How Agreements &amp; Delivery Work</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Review our 6-step ordering &amp; delivery workflow, revision limits, handover checklist, and 14-day scope-defect warranty boundaries before requesting a quote.
+                Review the 6-step ordering &amp; delivery workflow, revision limits, handover checklist, and 14-day scope-defect warranty boundaries before requesting a quote.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
@@ -216,7 +216,7 @@ export default function EnPricingPage() {
 
       <EnContactBand
         heading="Ready for a written scope quotation?"
-        summary="Share your project track, materials, and timeline through the Project Inquiry form so we can prepare a written estimate."
+        summary="Share your project track, materials, and timeline through the Project Inquiry form so I can prepare a written estimate."
       />
     </div>
   );

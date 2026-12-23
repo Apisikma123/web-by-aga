@@ -13,33 +13,35 @@ import {
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Hero } from '../../components/sections/Hero';
+import { BrowserFrame } from '../../components/ui/DeviceFrames';
 import { Container } from '../../components/ui/Container';
+import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
 import { enPricingTiers } from '../../data/en/pricing';
 import { enProcessWorkflow } from '../../data/en/process';
 import { enServices } from '../../data/en/services';
-import { enConceptDemos, enSolutionCategories, enVerifiedProjects } from '../../data/en/site';
+import { enConceptDemos, enSite, enVerifiedProjects } from '../../data/en/site';
 import { trackEvent } from '../../lib/analytics';
 import { loadGsap, onFirstInteraction } from '../../lib/gsap';
 
 const trustFacts = [
   {
     icon: Code,
-    text: 'Direct execution with founder Muhammad Aga Putra',
+    text: `Direct communication with ${enSite.developer}`,
   },
   {
     icon: Compass,
-    text: 'Serving businesses worldwide across industries & sizes from Indonesia',
+    text: 'Based in Indonesia, working remotely with clients worldwide',
   },
   {
     icon: ShieldCheck,
-    text: 'Commercial, institutional & concept demos clearly separated',
+    text: 'Written scope, clear exclusions, and commercial vs. demo separation',
   },
 ] as const;
 
 const homeFaqs = [
   {
-    q: 'Why work directly with Web by Aga instead of a large multi-layer agency?',
-    a: 'You communicate directly with the developer responsible for architecture, frontend code, and deployment. There are no account-manager handoffs, inflated retainers, or ambiguous outsourcing chains.',
+    q: 'Why work directly with one developer instead of a large multi-layer agency?',
+    a: 'You communicate directly with me from initial planning through source code handover. There are no account-manager handoffs, inflated retainers, or ambiguous outsourcing chains.',
   },
   {
     q: 'Are the listed USD figures final fixed-price quotes for unlimited pages?',
@@ -47,15 +49,15 @@ const homeFaqs = [
   },
   {
     q: 'Which industries and countries do you work with?',
-    a: 'Web by Aga builds websites and web solutions remotely from Indonesia for businesses worldwide across all industries and sizes: solo owners, startups, SMEs, retail, food and beverage, hospitality, fashion, education, healthcare (subject to regulations), professional services, property, ecommerce, manufacturing, construction, logistics, and enterprises.',
+    a: 'I work remotely from Indonesia with businesses worldwide across industries and sizes, including solo owners, retail, food & beverage, hospitality, consultants, contractors, suppliers, and companies needing custom web software.',
   },
   {
-    q: 'Do you handle both static business sites and database web applications?',
-    a: 'Yes. Business profiles, landing pages, portfolios, product catalogs (<=25 SKUs), and booking or rental showcases run on lightweight static edge hosting without mandatory monthly retainers. Authenticated portals, ecommerce checkouts, live booking locks, and dashboards are scoped separately as Custom Business Web Applications.',
+    q: 'Do you build both simple business websites and custom web applications?',
+    a: 'Yes. Business profiles, landing pages, menus, portfolios, product catalogs, and fleet showcases run on fast static hosting without mandatory monthly retainers. User logins, live booking locks, ecommerce checkouts, and databases are scoped separately as Custom Business Web Applications.',
   },
   {
     q: 'Who owns the domain name and source code once launched?',
-    a: 'You register and own your domain in your business account. Upon final milestone settlement, the full source repository and deployment documentation are transferred directly to you.',
+    a: 'You register and own your domain in your business account. Upon final milestone settlement, I hand over the complete source repository and deployment documentation directly to you.',
   },
 ] as const;
 
@@ -113,10 +115,10 @@ export default function EnHomePage() {
     <div ref={pageRef} className="bg-paper text-ink">
       {/* 1. HERO & DIRECT VALUE PROPOSITION */}
       <Hero
-        eyebrow="Web by Aga · Global Web Development Studio"
-        titleLead="Websites & Web Solutions"
-        titleAccent="Built Around Your Business."
-        subtitle="Professional websites and web solutions for businesses worldwide across all industries and sizes: solo owners, startups, SMEs, retail, food & beverage, hospitality, fashion, education, healthcare (subject to regulations), professional services, property, ecommerce, manufacturing, construction, logistics, and enterprises."
+        eyebrow="Web by Aga · Independent Web Developer"
+        titleLead="A website that makes your business"
+        titleAccent="easier to understand."
+        subtitle={enSite.subheadline}
         primaryCta={{ label: 'Request a Project Quote', to: '/en/inquiry' }}
         secondaryCta={
           <Link
@@ -172,36 +174,20 @@ export default function EnHomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {enSolutionCategories.map((cat) => (
-              <article
-                key={cat.number}
-                className="flex flex-col justify-between rounded-2xl border border-line bg-mist p-4 shadow-xs"
-              >
-                <div>
-                  <span className="font-mono text-xs font-bold text-accent">{cat.number}</span>
-                  <h3 className="font-display mt-1 text-base font-bold leading-snug text-ink">
-                    {cat.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{cat.fits}</p>
-                </div>
-                <p className="mt-3 border-t border-line pt-2 text-[11px] font-semibold text-forest">
-                  {cat.scopeTrack}
-                </p>
-              </article>
-            ))}
+          <div className="mt-8">
+            <EnSolutionGrid cardTone="mist" />
           </div>
 
           <div className="mt-12 border-t border-line pt-10">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                Featured Scope Blueprints &amp; Specialized Capabilities
+                Core Service Blueprints
               </p>
               <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                Representative tracks inside our broader global offering.
+                Detailed scope guides across common project types.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Industrial catalogs, equipment rentals, and B2B engineering sites are specialized capabilities alongside our general business, retail, hospitality, portfolio, and custom application work.
+                Every website is scoped around your goals and content. Alongside general business sites, I also build technical industrial catalogs, fleet rental sites, and custom database web applications.
               </p>
             </div>
 
@@ -273,17 +259,15 @@ export default function EnHomePage() {
           {leadCommercial && (
             <div className="mt-10 grid gap-6 lg:grid-cols-12">
               <article className="en-reveal flex flex-col overflow-hidden rounded-2xl border border-ink/14 bg-white shadow-soft lg:col-span-7">
-                <div className="border-b border-line bg-paper p-3">
-                  <div className="overflow-hidden rounded-xl border border-line">
-                    <img
-                      src={leadCommercial.image}
-                      alt={`Screenshot of live commercial client website ${leadCommercial.title}`}
-                      width={1200}
-                      height={750}
-                      decoding="async"
-                      className="aspect-[16/10] w-full object-cover object-top"
-                    />
+                <div className="border-b border-line bg-paper p-3.5">
+                  <div className="mb-2 flex items-center justify-between px-1 text-[11px]">
+                    <span className="font-mono text-ink-muted">{leadCommercial.domainLabel}</span>
+                    <span className="font-semibold text-forest">{leadCommercial.classification}</span>
                   </div>
+                  <BrowserFrame
+                    src={leadCommercial.image}
+                    alt={`Screenshot of live commercial client website ${leadCommercial.title}`}
+                  />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
@@ -367,16 +351,10 @@ export default function EnHomePage() {
             <div className="en-reveal mt-10 rounded-2xl border border-forest/20 bg-white p-6 shadow-soft sm:p-7">
               <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-4">
-                  <div className="overflow-hidden rounded-xl border border-line bg-mist">
-                    <img
-                      src={institutionalProject.image}
-                      alt={`Institutional portal screenshot ${institutionalProject.title}`}
-                      width={1200}
-                      height={750}
-                      decoding="async"
-                      className="aspect-[16/10] w-full object-cover object-top"
-                    />
-                  </div>
+                  <BrowserFrame
+                    src={institutionalProject.image}
+                    alt={`Institutional portal screenshot ${institutionalProject.title}`}
+                  />
                 </div>
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -426,13 +404,13 @@ export default function EnHomePage() {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
               <Flask size={14} weight="fill" aria-hidden="true" />
-              Interactive Studio Prototypes
+              Interactive Concept Demonstrations
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-              Explore specialized interactive capability demos.
+              Explore live capability prototypes by sector.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-              These three specialized B2B, rental, and contractor prototypes show examples of catalog search, filtering, and quote-brief capabilities within our broader cross-industry service offering. All use illustrative sample data and are not commercial client projects.
+              Five interactive demos covering F&amp;B hospitality, retail fashion, industrial SKU catalogs, equipment fleet rentals, and contractor sites. All use sample data and are strictly separated from commercial client deliveries.
             </p>
           </div>
 
@@ -478,7 +456,7 @@ export default function EnHomePage() {
         </Container>
       </section>
 
-      {/* 7. HOW PROJECTS WORK */}
+      {/* 7. VISUAL PROCESS TIMELINE PREVIEW */}
       <section className="border-b border-white/10 bg-forest py-14 text-white sm:py-20">
         <Container>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -487,30 +465,34 @@ export default function EnHomePage() {
                 Project Workflow
               </p>
               <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-4xl">
-                Six steps from WhatsApp inquiry to code handover.
+                Six clear milestones from WhatsApp inquiry to source handover.
               </h2>
             </div>
             <Link
               to="/en/process"
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white sm:text-sm"
             >
-              Read Full Process &amp; Warranty
+              View Full Visual Timeline &amp; Warranty
               <ArrowRight size={14} weight="bold" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="relative mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {enProcessWorkflow.map((stage) => (
-              <article
+              <li
                 key={stage.step}
-                className="en-reveal rounded-2xl border border-white/14 bg-[#06181e]/75 p-6"
+                className="en-reveal relative flex gap-4 border-t border-white/18 pt-5"
               >
-                <span className="font-mono text-xs font-bold text-[#e7c37e]">Step {stage.step}</span>
-                <h3 className="font-display mt-2 text-xl font-bold text-white">{stage.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-[13px]">{stage.summary}</p>
-              </article>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#e7c37e]/50 bg-[#06181e] font-mono text-xs font-bold text-[#e7c37e]">
+                  {stage.step}
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-white">{stage.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/80 sm:text-[13px]">{stage.summary}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
 

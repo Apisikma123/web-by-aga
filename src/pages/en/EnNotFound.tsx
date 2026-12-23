@@ -13,7 +13,7 @@ export default function EnNotFound() {
           The page you requested could not be found.
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-          Return to the international homepage, browse our core web development services, or read about Web by Aga.
+          Return to the international homepage, browse web development services, or read about my independent studio.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link to="/" className={btn('forest', 'min-h-12 px-6 text-sm font-bold')}>

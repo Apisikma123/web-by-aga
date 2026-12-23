@@ -184,6 +184,33 @@ export function Portfolio() {
           ))}
         </SnapCarousel>
 
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-white/12 bg-white/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#e7c37e]">
+              Demo Konsep Sektor F&amp;B &amp; Retail · Bahasa Inggris
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-white/80">
+              Untuk referensi menu restoran/bistro maupun katalog fashion retail, tersedia juga dua demo interaktif berbahasa Inggris yang dapat langsung dicoba.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/en/demos/restaurant-bistro"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 px-4 text-xs font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
+            >
+              Demo Restoran (EN)
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/en/demos/retail-catalog"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 px-4 text-xs font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
+            >
+              Demo Retail Fashion (EN)
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
         {sector === 'all' && (
           <details className="mt-4 rounded-xl border border-white/12 bg-white/[0.03] px-4 py-3 text-xs text-white/85">
             <summary className="flex cursor-pointer items-center justify-between font-semibold text-[#e7c37e]">

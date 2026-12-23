@@ -639,8 +639,8 @@ export function Pricing() {
               <strong className="text-ink">Domain .my.id + pengaturan awal: Rp40.000</strong> (tahun ke-1),{' '}
               <strong className="text-ink">garansi bug 14 hari</strong>, dan{' '}
               <strong className="text-ink">serah terima source code setelah pelunasan</strong>. Mulai tahun ke-2:{' '}
-              <strong className="text-ink">Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun</strong>. DP 50% adalah
-              50% dari <strong className="text-ink">harga jasa</strong>, bukan total siap online.
+              <strong className="text-ink">Perpanjangan domain + pengelolaan DNS: Rp60.000/tahun</strong>. Skema 50/50:{' '}
+              DP 50% dihitung dari <strong className="text-ink">total investasi tahun pertama</strong> saat mulai, pelunasan 50% setelah website selesai sebelum live.
             </div>
             <div className="rounded-xl border border-ink/12 bg-white px-4 py-3 text-xs leading-relaxed text-ink-muted">
               <strong className="text-ink">Ketentuan Logo (Semua Paket):</strong>{' '}

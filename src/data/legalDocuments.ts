@@ -41,7 +41,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     meta: {
       version: 'Draft v2.0',
       lastReviewed: '2026-12-23',
-      operator: 'Web by Aga (Independent Web Studio operated by Muhammad Aga Putra, Indonesia; formal commercial agreements and payout accounts require an authorized adult signatory)',
+      operator: 'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia (formal commercial contracts and payout accounts require an authorized adult signatory)',
       contactChannelLabel: 'Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga)',
     },
     sections: [
@@ -116,13 +116,13 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     eyebrow: 'Privacy Notice · Actual Data Practices',
     title: 'Website Privacy Notice (Draft)',
     lead: 'Factual disclosure covering (1) Web by Aga website & inquiry data, (2) project materials supplied by clients, and (3) end-user data collected by websites built for clients.',
-    draftBadge: 'DRAFT - REQUIRES QUALIFIED LEGAL REVIEW - NOT APPROVED FOR EXECUTION.',
+    draftBadge: 'DRAFT - REQUIRES FACTUAL & LEGAL REVIEW.',
     draftNotice:
-      'This notice reflects audited website code behavior as of 2026-12-23 and requires review by qualified privacy counsel and an authorized adult operator. Publishing a Privacy Notice alone does not make a website legally compliant.',
+      'This notice is a public factual disclosure of how the static site operates as of 2026-12-23 — it is not a click-through contract executed by visitors. It remains in draft status until reviewed by qualified legal counsel and an authorized adult operator.',
     meta: {
       version: 'Draft v2.0',
       lastReviewed: '2026-12-23',
-      operator: 'Web by Aga (Muhammad Aga Putra, Indonesia; legal/privacy administration subject to Authorized Adult confirmation)',
+      operator: 'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia (legal/privacy sign-off subject to authorized adult operator review)',
       contactChannelLabel: 'Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga)',
     },
     sections: [
@@ -198,7 +198,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     meta: {
       version: 'Draft v2.0',
       lastReviewed: '2026-12-23',
-      operator: 'Web by Aga (Studio Web Independen oleh Muhammad Aga Putra, Indonesia; kontrak resmi & akun pembayaran oleh pihak dewasa berwenang)',
+      operator: 'Studio Web Independen dikelola oleh Muhammad Aga Putra di Indonesia (perjanjian kontrak resmi & rekening pembayaran memerlukan pihak dewasa berwenang)',
       contactChannelLabel: 'WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga)',
     },
     sections: [
@@ -270,13 +270,13 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     eyebrow: 'Kebijakan Privasi · Praktik Data Aktual',
     title: 'Kebijakan Privasi Website (Draf)',
     lead: 'Penjelasan faktual mengenai (1) data pengunjung situs & form konsultasi Web by Aga, (2) materi proyek dari klien, dan (3) data pelanggan akhir pada website milik klien.',
-    draftBadge: 'DRAF - MEMERLUKAN TINJAUAN HUKUM BERKUALIFIKASI - BELUM DISETUJUI UNTUK EKSEKUSI.',
+    draftBadge: 'DRAF - MEMERLUKAN TINJAUAN HUKUM & FAKTUAL.',
     draftNotice:
-      'Kebijakan ini mencerminkan kondisi teknis website per 2026-12-23 dan memerlukan tinjauan konsultan hukum serta pihak dewasa berwenang. Keberadaan Kebijakan Privasi saja tidak otomatis membuat suatu website patuh hukum secara penuh.',
+      'Halaman ini adalah keterbukaan informasi faktual situs (bukan perjanjian yang ditandatangani pengunjung) sesuai kondisi teknis per 2026-12-23. Status tetap draf sampai ditinjau konsultan hukum dan pihak dewasa berwenang.',
     meta: {
       version: 'Draft v2.0',
       lastReviewed: '2026-12-23',
-      operator: 'Web by Aga (Muhammad Aga Putra, Indonesia)',
+      operator: 'Studio Web Independen dikelola oleh Muhammad Aga Putra, Indonesia',
       contactChannelLabel: 'WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga)',
     },
     sections: [
@@ -314,7 +314,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         id: 'retensi-dan-hak-id',
         heading: '4. Penyimpanan, Keamanan & Permintaan Data',
         paragraphs: [
-          'Kami tidak menjual atau menyewakan kontak calon klien. Riwayat chat konsultasi disimpan seperlunya untuk penawaran harga, proyek tertulis, atau arsip transaksi sah (peninjauan manual berkala hingga 12 bulan untuk chat yang tidak berlanjut).',
+          'Saya tidak menjual atau menyewakan kontak calon klien. Riwayat chat konsultasi disimpan seperlunya untuk penawaran harga, proyek tertulis, atau arsip transaksi sah (peninjauan manual berkala hingga 12 bulan untuk chat yang tidak berlanjut).',
           'Pengiriman HTTPS melalui infrastruktur global (Vercel dan WhatsApp/Meta) tunduk pada pengamanan penyedia terkait dan prinsip UU PDP No. 27/2022. Untuk permintaan akses, koreksi, atau penghapusan data korespondensi, hubungi WhatsApp resmi (wa.me/6285169084136) atau Instagram @website_by_aga.',
         ],
       },

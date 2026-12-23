@@ -23,9 +23,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     startingPrice: '$350',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
-    idealFor: 'Solo owners, cafes, clinics, local shops, or consultants needing a clean single-page site.',
+    idealFor: 'Any business needing a clear, focused single-page website: solo owners, consultants, cafes, clinics, or local services.',
     summary:
-      'Focused single-page responsive website structured around your core service lines, operating area, and direct contact CTA.',
+      'Focused single-page responsive website structured around what you offer, your service area, and direct customer contact.',
     deliverables: [
       'One landing page (maximum 6 sections)',
       'Responsive layout across desktop, tablet, and mobile',
@@ -46,9 +46,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     startingPrice: '$750',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
-    idealFor: 'Growing businesses, retail brands, studios, contractors, and teams needing a multi-page site.',
+    idealFor: 'Any business needing a multi-page website: growing companies, studios, retail brands, professional firms, and contractors.',
     summary:
-      'Structured multi-page corporate website with project documentation, Schema.org metadata, and clean source handover.',
+      'Structured multi-page business website with service breakdowns, portfolio/showcase pages, Schema.org metadata, and clean source handover.',
     deliverables: [
       'Maximum 5 static pages/routes',
       'Structured company profile & project showcase (up to 12 projects)',
@@ -191,11 +191,11 @@ export const enPricingComparison = [
 export const enPricingFaqs = [
   {
     q: 'Are the USD amounts listed on this page unlimited flat-rate guarantees?',
-    a: 'No. Listed USD amounts are starting prices for standard package limits (pages, products, units, and revisions). After reviewing your WhatsApp brief, we send a clear final quote before any deposit.',
+    a: 'No. Listed USD amounts are starting prices for standard package limits (pages, products, units, and revisions). After reviewing your WhatsApp brief, I send a clear final quote before any deposit.',
   },
   {
     q: 'What happens if my catalog has more than 25 SKUs or my fleet exceeds 20 units?',
-    a: 'Additional structured SKU/unit batches can be quoted transparently from a clean CSV import, or if your team needs a self-service admin login to manage large inventory dynamically, we quote under Custom Business Web Applications.',
+    a: 'Additional structured SKU/unit batches can be quoted transparently from a clean CSV import, or if your business needs a self-service admin login to manage larger inventory independently, I quote under Custom Business Web Applications.',
   },
   {
     q: 'Are hosting, domains, or monthly retainers mandatory?',

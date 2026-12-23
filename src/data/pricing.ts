@@ -672,7 +672,11 @@ export function priceLabel(pkg: PricingPackage): string {
 }
 
 export function downPaymentAmount(pkg: PricingPackage): number {
-  return Math.round(pkg.price * (paymentTerms.downPaymentPercent / 100));
+  const defaultDomainFirstYear = 40000;
+  const miniMandatoryBundle = pkg.id === 'PKG_WEB_MINI' ? 61000 : 0;
+  const customMandatoryServer = pkg.requiresBackend ? 400000 : 0;
+  const firstYearTotal = pkg.price + miniMandatoryBundle + defaultDomainFirstYear + customMandatoryServer;
+  return Math.round(firstYearTotal * (paymentTerms.downPaymentPercent / 100));
 }
 
 export function downPaymentLabel(pkg: PricingPackage): string {

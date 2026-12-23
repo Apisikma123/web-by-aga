@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Buildings, CheckCircle, Flask, GraduationCap 
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
+import { BrowserFrame } from '../../components/ui/DeviceFrames';
 import { Container } from '../../components/ui/Container';
 import { CONCEPT_DEMO_LABEL, enConceptDemos, enDemoRoadmap, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -93,18 +94,14 @@ export default function EnWorkPage() {
                   className="grid gap-6 overflow-hidden rounded-2xl border border-ink/14 bg-white p-5 shadow-soft sm:p-7 lg:grid-cols-12"
                 >
                   <div className="lg:col-span-5">
-                    <div className="overflow-hidden rounded-xl border border-line bg-mist">
-                      <div className="flex items-center justify-between border-b border-line bg-paper px-3 py-1.5 text-[11px]">
+                    <div className="rounded-xl border border-line bg-mist p-2.5">
+                      <div className="mb-2 flex items-center justify-between px-1 text-[11px]">
                         <span className="font-mono text-ink-muted">{proj.domainLabel}</span>
                         <span className="font-semibold text-forest">{proj.classification}</span>
                       </div>
-                      <img
+                      <BrowserFrame
                         src={proj.image}
                         alt={`Screenshot of live commercial client website ${proj.title}`}
-                        width={1200}
-                        height={750}
-                        decoding="async"
-                        className="aspect-[16/10] w-full object-cover object-top"
                       />
                     </div>
                   </div>
@@ -195,18 +192,14 @@ export default function EnWorkPage() {
                   className="grid gap-6 overflow-hidden rounded-2xl border border-forest/18 bg-white p-5 shadow-soft sm:p-7 lg:grid-cols-12"
                 >
                   <div className="lg:col-span-5">
-                    <div className="overflow-hidden rounded-xl border border-line bg-mist">
-                      <div className="flex items-center justify-between border-b border-line bg-paper px-3 py-1.5 text-[11px]">
+                    <div className="rounded-xl border border-line bg-mist p-2.5">
+                      <div className="mb-2 flex items-center justify-between px-1 text-[11px]">
                         <span className="font-mono text-ink-muted">{proj.domainLabel}</span>
                         <span className="font-semibold text-forest">{proj.classification}</span>
                       </div>
-                      <img
+                      <BrowserFrame
                         src={proj.image}
                         alt={`Screenshot of live institutional web application ${proj.title}`}
-                        width={1200}
-                        height={750}
-                        decoding="async"
-                        className="aspect-[16/10] w-full object-cover object-top"
                       />
                     </div>
                   </div>

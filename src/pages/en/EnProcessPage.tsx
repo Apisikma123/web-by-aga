@@ -21,39 +21,64 @@ export default function EnProcessPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            How We Work &amp; Project Governance
+            How I Work &amp; Project Governance
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Clear workflow, direct engineering, and honest scope boundaries.
+            Clear workflow, direct development, and honest scope boundaries.
           </h1>
           <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Led remotely from Indonesia by {enSite.founder}. Development projects are contracted via written quotation and manual milestone settlement (no instant online booking or automated card checkout).
+            Operated remotely from Indonesia by {enSite.developer}. Projects move from WhatsApp brief to written quotation and manual milestone payment (no instant online booking or automated card checkout).
           </p>
         </Container>
       </section>
 
-      {/* 6-STEP HONEST ORDERING & DELIVERY WORKFLOW */}
+      {/* 6-STEP VISUAL TIMELINE FROM INQUIRY TO HANDOVER */}
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Six-Step Ordering &amp; Delivery Process
-          </h2>
-          <p className="mt-2 max-w-[62ch] text-sm text-ink-muted">
-            Every stage requires clear written alignment and verified payment milestones before execution and handover.
-          </p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {enProcessWorkflow.map((item) => (
-              <article
-                key={item.step}
-                className="rounded-2xl border border-ink/14 bg-white p-6 shadow-soft"
-              >
-                <span className="font-mono text-xs font-bold text-accent">Step {item.step}</span>
-                <h3 className="font-display mt-2 text-lg font-bold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm font-semibold text-forest">{item.summary}</p>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{item.detail}</p>
-              </article>
-            ))}
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Visual Project Timeline: Inquiry to Handover
+            </h2>
+            <p className="mt-2 text-sm text-ink-muted">
+              Every project progresses sequentially through written gates so scope, timing, and ownership stay clear for both sides.
+            </p>
           </div>
+
+          <ol className="relative mt-10 max-w-4xl space-y-6 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-[2px] before:bg-forest/20">
+            {enProcessWorkflow.map((item, idx) => (
+              <li key={item.step} className="relative pl-14">
+                <span
+                  className={`absolute left-0 top-1 grid size-10 place-items-center rounded-full border-2 font-mono text-xs font-bold shadow-xs ${
+                    idx === 0 || idx === 5
+                      ? 'border-forest bg-forest text-[#e7c37e]'
+                      : 'border-forest/35 bg-paper text-forest'
+                  }`}
+                >
+                  {item.step}
+                </span>
+                <div className="border-b border-line pb-5 last:border-b-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-lg font-bold text-ink sm:text-xl">{item.title}</h3>
+                    <span className="font-mono text-[11px] font-semibold text-accent">
+                      {idx === 0
+                        ? 'Starting Point'
+                        : idx === 2
+                          ? 'Written Scope Gate'
+                          : idx === 3
+                            ? 'Kickoff Gate (50% Deposit)'
+                            : idx === 4
+                              ? 'Staging Review'
+                              : idx === 5
+                                ? 'Final 50% · Live & 14-Day Warranty'
+                                : 'Alignment'}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-sm font-semibold text-forest">{item.summary}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
@@ -170,7 +195,7 @@ export default function EnProcessPage() {
               { q: 'What website can I get?', a: 'Static business sites, menus, retail/B2B catalogs, rental directories, portfolios, or custom database web apps scoped in writing.' },
               { q: 'What does it cost?', a: 'Introductory USD starting tiers: $350 Launch, $750 Growth, $1,000 Rental, $1,100 Catalog & RFQ, or Custom Apps from $2,500.' },
               { q: 'What is included and excluded?', a: 'Each SOW lists exact page, SKU, unit, and revision caps. Excluded items (live DB lock, payment gateways, ERP sync) require a separate quote.' },
-              { q: 'What happens after inquiry?', a: 'We review your WhatsApp brief, check scope fit and materials, and return a written quotation and SOW proposal.' },
+              { q: 'What happens after inquiry?', a: 'I review your WhatsApp brief, check scope fit and materials, and return a written quotation and SOW proposal.' },
               { q: 'When does development begin?', a: 'Strictly after written scope approval, receipt of required content/assets, and verified initial milestone payment.' },
               { q: 'How do revisions work?', a: 'Minor copy/layout edits are bundled into included rounds (2 for Launch, 3 for Growth/Catalog/Rental). Extra scope uses a written Change Request.' },
               { q: 'When do I pay?', a: 'Standard builds use 50% deposit upon kickoff and 50% final balance upon staging approval before launch. Custom apps follow SOW milestones.' },
@@ -212,7 +237,7 @@ export default function EnProcessPage() {
             <div className="rounded-2xl bg-forest p-6 text-white">
               <h2 className="font-display text-xl font-bold">Inspect Real Work First</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
-                Review live commercial client deliveries, our institutional portal, and interactive concept demos before starting a brief.
+                Inspect live commercial client websites, the academic institutional portal, and interactive concept demos before preparing a brief.
               </p>
               <div className="mt-5 flex flex-col gap-2.5">
                 <Link

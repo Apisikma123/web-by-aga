@@ -32,16 +32,16 @@ export function BrandStory() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-              Beyond Websites · Solusi Bisnis
+              Studio Web Independen · Komunikasi Langsung
             </p>
             <h2
               id="story-title"
               className="font-display mt-3 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl"
             >
-              Bereskan cara bisnis Anda dijelaskan.
+              Website yang menjelaskan usaha Anda dengan jelas.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-[15px]">
-              Dikelola{' '}
+              Dikerjakan langsung oleh{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
@@ -50,7 +50,7 @@ export function BrandStory() {
               >
                 {siteConfig.owner}
               </a>
-              . Melayani UMKM &amp; perusahaan se-Indonesia—investasi 1x bayar mulai Rp200.000, tanpa langganan bulanan wajib.
+              . Rincian pekerjaan disepakati tertulis sebelum proyek dimulai, dengan investasi 1x bayar mulai Rp200.000 tanpa langganan bulanan wajib.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

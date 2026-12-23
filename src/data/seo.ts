@@ -202,9 +202,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Web by Aga | Global Web Development for Businesses Worldwide',
+    title: 'Web by Aga | Independent Web Developer Studio by Muhammad Aga Putra',
     description:
-      'Web by Aga builds professional websites and web solutions for businesses worldwide across all industries and sizes: solo owners, startups, SMEs, retail, hospitality, ecommerce, specialized B2B, and enterprises.',
+      'Independent web development studio operated by Muhammad Aga Putra in Indonesia. Clear websites, catalogs, and custom web apps for businesses worldwide across industries.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -482,7 +482,7 @@ function makeOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'Penyedia solusi digital dan jasa pembuatan website perusahaan, profil usaha, katalog produk, dan aplikasi web di Indonesia dengan paket transparan mulai Rp200.000.',
+      'penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -528,7 +528,7 @@ function makeEnglishOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'Global Web Development Studio serving businesses worldwide across industries and sizes: business websites, catalogs, booking and ecommerce solutions, specialized B2B/industrial sites, and custom web applications.',
+      'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia, building business websites, product catalogs, ecommerce, and custom web apps for businesses worldwide.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -711,7 +711,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
       name: BRAND_NAME,
       inLanguage: 'id-ID',
       description:
-        'Beyond Websites. We Build Business Solutions: solusi website perusahaan, profil usaha, katalog produk, dan sistem web bisnis di Indonesia mulai Rp200.000.',
+        'Solusi website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
       publisher: { '@id': `${cleanOrigin}/#organization` },
     },
     makeOrganizationEntity(cleanOrigin),

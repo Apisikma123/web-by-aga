@@ -25,3 +25,14 @@ Do not start development or buy third-party infrastructure until all 5 checks pa
 8. **Final Balance (`Doc 04` -> `Doc 05`):** Issue `50%` balance invoice; verify cleared funds before DNS production cutover or repo transfer; issue final `Doc 05` Receipt.
 9. **Production Cutover & Handover (`Doc 07 Part B`):** Launch on Client-owned domain/host, hand over repository/archive, rotate/revoke temporary developer credentials within **`7` calendar days**, and **never** put plaintext passwords/private keys inside any PDF.
 10. **14-Day Bug Warranty:** Track `handover + 14 calendar days`. Fix reproducible SOW defects at zero charge; route new features, post-launch copy swaps, or third-party outages cleanly per `03_COMPLAINT_AND_DISPUTE_PROCEDURE.md`.
+
+---
+
+## AUTHORIZED ADULT PRE-CONTRACT VERIFICATION LIST (MANDATORY BEFORE COMMERCIAL EXECUTION)
+Never fabricate legal status or company identifiers in code, public policies, or templates. An authorized adult operator must verify and approve all 6 items below before issuing binding commercial agreements or receiving live client funds:
+1. **Legal Contracting Party Name & Capacity:** Confirm whether contracts execute under a sole individual adult legal name or registered entity (`do not invent PT/CV status`).
+2. **Registration & Tax Identifiers (`Only If Applicable`):** Confirm NIB, NPWP, or local registration numbers strictly from official documents (`leave bracketed placeholder if unregistered/unconfirmed`).
+3. **Verified Physical / Service Address:** Confirm an accurate correspondence address (`do not publish unverified office addresses`).
+4. **Authorized Receiving Payment Rail:** Confirm bank / Wise account owned by the authorized adult contracting party (`insert privately at invoice issuance only; never store in git`).
+5. **Cross-Border Currency & Tax Compliance (`When Billing Foreign Clients`):** Confirm USD public pricing display (`Bank Indonesia PBI 17/3/PBI/2015`) and invoicing/withholding treatment with qualified counsel/tax advisor.
+6. **Public Policy & Portfolio Consents:** Approve factual accuracy of `/en/terms`, `/en/privacy`, `/id/terms`, `/id/privacy` and archive written permission before claiming client endorsements.

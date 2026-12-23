@@ -11,9 +11,9 @@ export const enProcessWorkflow = [
     step: '02',
     title: 'Scope & Material Review',
     summary:
-      'We inspect your existing links, page/SKU/fleet requirements, and client-supplied content to determine the cleanest fit.',
+      'I inspect your existing links, page/SKU/fleet requirements, and client-supplied content to recommend the cleanest fit.',
     detail:
-      'We verify whether a fixed-scope static website ($350 to $1,100) fits cleanly or whether authentication, relational databases, and custom logic require a custom application quote.',
+      'I verify whether a fixed-scope static website ($350 to $1,100) fits cleanly or whether authentication, relational databases, and custom logic require a custom application quote.',
   },
   {
     step: '03',
@@ -101,6 +101,6 @@ export const enTrustFaqs = [
   },
   {
     q: 'Do you provide legally binding contracts directly on the website?',
-    a: 'Internal proposal, SOW, agreement, and invoice templates are prepared in draft form and reviewed with each client per project. We do not offer instant click-through e-signing or claim that internal drafts replace independent legal counsel.',
+    a: 'Internal proposal, SOW, agreement, and invoice templates are prepared in draft form and reviewed directly with each client per project. I do not offer instant click-through e-signing or claim that internal drafts replace independent legal counsel.',
   },
 ] as const;

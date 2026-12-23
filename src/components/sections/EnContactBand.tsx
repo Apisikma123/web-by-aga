@@ -36,7 +36,7 @@ export function EnContactBand({
               {summary}
             </p>
             <p className="mt-4 text-xs leading-relaxed text-white/75">
-              Direct communication with {enSite.founder} · Based in {enSite.baseLocation}.
+              Direct communication with {enSite.developer} · {enSite.baseLocation}.
             </p>
           </div>
 

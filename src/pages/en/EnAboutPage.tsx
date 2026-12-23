@@ -8,10 +8,10 @@ import { enSite, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 const standards = [
-  'Direct collaboration with founder and lead developer Muhammad Aga Putra from scoping to launch.',
+  'Direct communication with Muhammad Aga Putra from scoping through handover — no account managers or handoffs.',
   'Clear separation between commercial client projects, institutional software, and internal concept demonstrations.',
-  'No fabricated testimonials, no invented international branch offices, and no unsupported search ranking guarantees.',
-  'Clean architecture matched to operational reality: lightweight static websites where suitable, database-backed web apps when workflows require them.',
+  'No fabricated testimonials, no invented office branches, and no unsupported search ranking guarantees.',
+  'Architecture matched to real needs: lightweight static sites when appropriate, database-backed web apps when workflows require them.',
 ] as const;
 
 export default function EnAboutPage() {
@@ -29,7 +29,7 @@ export default function EnAboutPage() {
             Global web development built around real business goals.
           </h1>
           <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Web by Aga is an independent studio operated remotely from Indonesia by {enSite.founder}, serving businesses worldwide across industries and sizes, from solo founders, retail, hospitality, professional services, and ecommerce brands to specialized B2B, industrial, and enterprise projects.
+            Web by Aga is an independent web development studio operated by {enSite.developer}, based in Indonesia. I work directly with business owners worldwide across industries and sizes, from solo operators, retail, hospitality, professional services, and ecommerce brands to specialized B2B and custom web projects.
           </p>
         </Container>
       </section>
@@ -38,10 +38,10 @@ export default function EnAboutPage() {
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Why work with an independent studio
+              Why work directly with one developer
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-              Businesses across industries often struggle with slow, abandoned agency websites or bloated templates that fail to explain what the company actually offers. Web by Aga focuses on clear information architecture, fast mobile performance, and transparent engineering delivery directly with the developer.
+              Many businesses run into bloated agency retainers or vague templates that fail to explain what they actually offer. I focus on plain information architecture, dependable mobile performance, and clear written scope agreed directly between client and developer.
             </p>
             <ul className="mt-6 space-y-3.5">
               {standards.map((point) => (
@@ -66,11 +66,11 @@ export default function EnAboutPage() {
             <div className="rounded-2xl border border-forest/18 bg-mist p-6">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-accent">
                 <Globe size={16} weight="bold" aria-hidden="true" />
-                Founder &amp; Lead Developer
+                Independent Web Developer
               </div>
-              <h3 className="font-display mt-2 text-2xl font-bold text-ink">{enSite.founder}</h3>
+              <h3 className="font-display mt-2 text-2xl font-bold text-ink">{enSite.developer}</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                Full-stack developer building React, TypeScript, Next.js, and Laravel web systems for B2B suppliers, field service operators, and academic institutions.
+                I build React, TypeScript, Next.js, and Laravel web systems directly from scoping through launch for commercial companies, service operators, and academic institutions.
               </p>
               <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-xs">
                 <div className="flex justify-between gap-4">
@@ -119,7 +119,7 @@ export default function EnAboutPage() {
                 Verified Live Projects
               </h2>
               <p className="mt-2 text-sm text-ink-muted">
-                Active public domains delivered by {enSite.founder}, separated from internal concept demonstrations.
+                Active public domains delivered by {enSite.developer}, separated from internal concept demonstrations.
               </p>
             </div>
             <Link
@@ -176,7 +176,7 @@ export default function EnAboutPage() {
 
       <EnContactBand
         heading="Want to see if Web by Aga fits your project?"
-        summary="Prepare a structured project brief or share your existing site URL so we can advise honestly on technical scope."
+        summary="Prepare a structured project brief or share your existing site URL so I can advise honestly on scope and fit."
       />
     </div>
   );

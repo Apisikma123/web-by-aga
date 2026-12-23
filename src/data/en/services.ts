@@ -61,31 +61,31 @@ export const enServices: readonly EnServiceSpec[] = [
     },
     seoTitle: 'Business Websites for Companies & Service Brands Worldwide | Web by Aga',
     seoDescription:
-      'Structured corporate and business websites for companies across industries worldwide. Clear deliverables, starting scope benchmarks ($350 / $750), and defined exclusions.',
+      'Focused single-page ($350 Launch) and multi-page ($750 Growth) websites for solo owners, startups, SMEs, cafes, clinics, and companies across industries.',
     schemaName: 'Business Website Development',
     summary:
-      'Company profiles, brand websites, and service pages structured clearly around what your business offers, for clients across all industries.',
-    headline: 'Structured business websites for solo brands, growing companies, and service providers.',
-    lead: 'Procurement teams and business buyers check your website before requesting a quote. We build fast, readable company websites that explain what you do, where you operate, and how to reach your team.',
+      'Company profiles, solo business sites, and multi-page company websites built around what you offer, for businesses across all industries.',
+    headline: 'Clear websites for solo owners, growing companies, and service brands.',
+    lead: 'Buyers check your website before reaching out. I plan and build fast, readable single-page ($350 Launch) or multi-page ($750 Growth) websites that explain what you offer, where you operate, and how to contact you.',
     image: '/images/demos/contractor/hero.webp',
-    imageAlt: 'Concept demonstration visual for an industrial contractor business website',
+    imageAlt: 'Concept demonstration visual for a multi-page business website',
     imageCaption: 'Concept Demonstration · Sample Data · Not a Commercial Client Project.',
     idealSectors: [
       {
-        name: 'General, Civil & MEP Contractors',
-        detail: 'Present core trades, project documentation, safety readiness, and survey request channels clearly.',
+        name: 'Solo Owners, Consultants & Startups',
+        detail: 'Present core services, credentials, and direct WhatsApp or brief inquiries in a focused single-page layout.',
       },
       {
-        name: 'Industrial & HVAC Maintenance',
-        detail: 'Organize service lines, commercial maintenance coverage, and emergency dispatch contacts.',
+        name: 'Retail, F&B & Local Service Businesses',
+        detail: 'Show menus, opening hours, locations, and primary services clearly without forcing an industrial RFQ template.',
       },
       {
-        name: 'Facility & Commercial Cleaning',
-        detail: 'Separate commercial contracts from residential requests with clear service scope and coverage areas.',
+        name: 'Growing Companies & Studios',
+        detail: 'Organize multi-page capability breakdowns, team or case documentation, and inquiry routing.',
       },
       {
-        name: 'Logistics & Corporate Services',
-        detail: 'Communicate operational routes, service reliability, and verified company background without filler copy.',
+        name: 'Contractors, Facilities & Field Trades',
+        detail: 'Present service districts, project documentation, safety readiness, and direct survey request channels.',
       },
     ],
     problemsAddressed: [
@@ -151,14 +151,14 @@ export const enServices: readonly EnServiceSpec[] = [
     faqs: [
       {
         q: 'Who are Business Websites built for?',
-        a: 'They are built for contractors, engineering teams, maintenance firms, commercial cleaners, and B2B service businesses that need a credible digital presence without maintaining a heavy CMS.',
+        a: 'Business Launch ($350) fits any solo owner, consultant, shop, cafe, or trade needing one crisp landing page. Business Growth ($750) serves any growing company, studio, retail brand, or contractor needing up to 5 structured routes.',
       },
       {
         q: 'What is included in Business Launch ($350) vs Business Growth ($750)?',
-        a: 'Launch covers 1 structured landing page (max 6 sections) and 2 minor revisions for essential service positioning. Growth expands up to 5 pages, project showcase cards, Schema/Open Graph metadata, 3 minor revisions, and full source handover.',
+        a: 'Launch covers 1 structured landing page (max 6 sections) and 2 minor revisions for essential business positioning. Growth expands up to 5 pages, showcase cards (max 12 projects), Schema/Open Graph metadata, 3 minor revisions, and full source handover.',
       },
       {
-        q: 'What happens if we need more pages later?',
+        q: 'What happens if I need more pages later?',
         a: 'Additional pages or division profiles can be added cleanly via a written Change Request specifying the added scope and timeline before work begins.',
       },
     ],
@@ -185,7 +185,7 @@ export const enServices: readonly EnServiceSpec[] = [
     summary:
       'Searchable digital catalogs replacing heavy PDFs with structured SKU specs, category filters, and direct RFQ inquiry flows.',
     headline: 'Searchable B2B catalogs built for industrial suppliers and distributors.',
-    lead: 'Buyers should not have to download a 40 MB PDF on their phone just to check a material grade or SKU dimension. We turn complex product lines into fast web catalogs designed around quote-based B2B sales.',
+    lead: 'Buyers should not have to download a 40 MB PDF on their phone just to check a material grade or SKU dimension. I turn technical product lines into fast web catalogs designed around quote-based B2B sales.',
     image: '/images/demos/industrial-catalog/hero.webp',
     imageAlt: 'Concept demonstration visual for an industrial product catalog website',
     imageCaption: 'Concept Demonstration · Sample Data · Not a Commercial Client Project.',
@@ -272,12 +272,12 @@ export const enServices: readonly EnServiceSpec[] = [
         a: 'A B2B product catalog focuses on technical specifications, category discovery, and RFQ requests where pricing depends on volume, delivery terms, or custom specs. Retail checkout carts and ERP sync are excluded from the $1,100 static catalog tier.',
       },
       {
-        q: 'Can our team update product items or exceed 25 SKUs?',
-        a: 'Yes. Extra SKU batches from CSV can be quoted separately, or if internal staff need a login dashboard to edit hundreds of items independently, we scope a Custom Business Web Application.',
+        q: 'Can my team update product items or exceed 25 SKUs?',
+        a: 'Yes. Extra SKU batches from CSV can be quoted separately, or if internal staff need a login dashboard to manage larger inventory independently, I scope a Custom Business Web Application.',
       },
       {
-        q: 'Have you worked on real B2B supplier catalogs?',
-        a: 'Yes. We maintained and built the industrial metal product catalog module for PT. Waja Mulia Indah (wajamedan.com) covering Stainless Steel, Aluminium, Brass, and Copper lines.',
+        q: 'Have you built a real B2B supplier catalog?',
+        a: 'Yes. I maintained and built the industrial metal product catalog module for PT. Waja Mulia Indah (wajamedan.com) covering Stainless Steel, Aluminium, Brass, and Copper lines.',
       },
     ],
   },
@@ -303,7 +303,7 @@ export const enServices: readonly EnServiceSpec[] = [
     summary:
       'Fleet and machinery showcase sites presenting unit capacities, operating specs, rental terms, and fast availability checks.',
     headline: 'Fleet and machinery websites built for equipment rental operators.',
-    lead: 'Site managers and project coordinators need unit capacity, operating specifications, and availability answers fast. We build rental websites that organize your fleet cleanly so inquiries arrive with the right machine already selected.',
+    lead: 'Site managers and project coordinators need unit capacity, operating specifications, and availability answers fast. I build rental websites that organize your fleet cleanly so inquiries arrive with the right machine already selected.',
     image: '/images/demos/alat-berat/hero.webp',
     imageAlt: 'Concept demonstration visual for a heavy equipment rental website',
     imageCaption: 'Concept Demonstration · Sample Data · Not a Commercial Client Project.',
@@ -376,7 +376,7 @@ export const enServices: readonly EnServiceSpec[] = [
       },
       {
         heading: 'Clear Distinction: Inquiry vs. Live Slot Locking',
-        detail: 'We clearly separate static inquiry fleets from database-locked live reservation calendars so you never pay for infrastructure you do not need.',
+        detail: 'I clearly separate static inquiry fleets from database-locked live reservation calendars so you never pay for infrastructure you do not need.',
       },
     ],
     relatedPaths: [
@@ -386,7 +386,7 @@ export const enServices: readonly EnServiceSpec[] = [
     ],
     faqs: [
       {
-        q: 'Can we show hourly, daily, or monthly rental rates, or hide rates for quote-only units?',
+        q: 'Can I show hourly, daily, or monthly rental rates, or hide rates for quote-only units?',
         a: 'Both approaches are supported. Many heavy equipment operators show baseline specs with quote-based mobilization pricing, while fleet operators display standard rate tiers.',
       },
       {
@@ -417,7 +417,7 @@ export const enServices: readonly EnServiceSpec[] = [
     summary:
       'Tailored portals, internal operational dashboards, database systems, and custom booking workflows built when static websites are not enough.',
     headline: 'Custom web applications for real operational workflows and structured data.',
-    lead: 'When your business needs user roles, relational databases, live booking conflict locks, or automated reporting, a standard brochure website is not the right tool. We build focused web applications matched to your actual workflow.',
+    lead: 'When your business needs user roles, relational databases, live booking conflict locks, or automated reporting, a standard brochure website is not the right tool. I build focused web applications matched to your actual workflow.',
     image: '/images/projects/wilmarbuku.webp',
     imageAlt: 'Live institutional web application Wilmar Buku built with authentication and database reporting',
     imageCaption: 'Institutional academic (.ac.id) portal reference: Wilmar Buku (donasi-buku.wbi.ac.id) with OAuth, WebSockets, and PDF export.',
@@ -506,7 +506,7 @@ export const enServices: readonly EnServiceSpec[] = [
       },
       {
         q: 'Can you share a verified example of a custom web application?',
-        a: 'Yes. Wilmar Buku (donasi-buku.wbi.ac.id) is an institutional academic application built with Laravel 13, Google OAuth, real-time WebSocket updates, MySQL, and automated PDF reporting.',
+        a: 'Yes. Wilmar Buku (donasi-buku.wbi.ac.id) is an institutional academic application I built with Laravel 13, Google OAuth, real-time WebSocket updates, MySQL, and automated PDF reporting.',
       },
     ],
   },

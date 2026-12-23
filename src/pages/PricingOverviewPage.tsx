@@ -262,7 +262,7 @@ export default function PricingOverviewPage() {
             <div className="rounded-2xl bg-forest p-6 text-white">
               <h2 className="font-display text-xl font-bold text-white">Bingung Memilih Paket?</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
-                Ceritakan jenis usaha Anda lewat WhatsApp, kami bantu rekomendasikan paket paling pas tanpa memaksa add-on yang tidak diperlukan.
+                Ceritakan jenis usaha Anda lewat WhatsApp — saya bantu rekomendasikan paket yang paling pas dan menjelaskan batasannya secara tertulis.
               </p>
               <WhatsAppLink
                 message={waMessages.pricing}

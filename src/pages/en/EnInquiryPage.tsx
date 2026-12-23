@@ -542,7 +542,7 @@ export default function EnInquiryPage() {
               </div>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
-                <strong>Before You Continue:</strong> You enter only project scoping details so we can evaluate deliverables and issue a written quote. Clicking <strong>Continue to WhatsApp</strong> prepares a brief inside WhatsApp for you to review and send yourself; preparing or sending an inquiry is <strong>not</strong> a signed agreement, invoice, or confirmed booking. See our{' '}
+                <strong>Before You Continue:</strong> You enter only project scoping details so I can evaluate deliverables and issue a written quote. Clicking <strong>Continue to WhatsApp</strong> prepares a brief inside WhatsApp for you to review and send yourself; preparing or sending an inquiry is <strong>not</strong> a signed agreement, invoice, or confirmed booking. See the{' '}
                 <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
                   Privacy Notice (Draft)
                 </Link>{' '}
@@ -644,7 +644,7 @@ export default function EnInquiryPage() {
                       <strong className="text-ink">2. Send on WhatsApp:</strong> Click Continue to WhatsApp (or Copy Project Brief) and press Send inside WhatsApp.
                     </li>
                     <li>
-                      <strong className="text-ink">3. Written scope quotation:</strong> {enSite.founder} reviews feasibility and replies with clear deliverables and milestones.
+                      <strong className="text-ink">3. Written scope quotation:</strong> {enSite.developer} reviews feasibility and replies with clear deliverables and milestones.
                     </li>
                   </ol>
                 </div>

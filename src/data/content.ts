@@ -59,7 +59,7 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa menggunakan domain sendiri?',
-    a: 'Bisa. Jika Anda sudah memiliki domain atau hosting aktif sendiri, Anda cukup berinvestasi pada jasa pembuatan website saja dan kami bantu arahkan pengaturannya.',
+    a: 'Bisa. Jika Anda sudah memiliki domain atau hosting aktif sendiri, Anda cukup berinvestasi pada jasa pembuatan website saja dan saya bantu arahkan pengaturannya.',
   },
   {
     q: 'Apakah website bisa dibuka melalui HP?',
@@ -114,6 +114,6 @@ export const pricingFaqs = [
   },
   {
     q: 'Apa perbedaan Web by Aga dan portfolio Muhammad Aga Putra (porto-aga.vercel.app)?',
-    a: 'Web by Aga (web-by-aga.vercel.app) adalah layanan resmi jasa pembuatan website UMKM dan bisnis dengan paket transparan mulai Rp200.000 hingga Rp700.000 serta Custom Web Application mulai Rp1.940.000. Sedangkan porto-aga.vercel.app adalah portofolio personal founder Muhammad Aga Putra sebagai Software Engineer untuk kebutuhan karier dan kontrak engineering khusus, bukan daftar harga paket disesuaikan UMKM Web by Aga.',
+    a: 'Web by Aga (web-by-aga.vercel.app) adalah studio pembuatan website independen yang dikelola langsung oleh Muhammad Aga Putra dengan paket mulai Rp200.000 hingga Rp700.000 serta Custom Web Application mulai Rp1.940.000. Sedangkan porto-aga.vercel.app adalah portofolio personal Muhammad Aga Putra sebagai Software Engineer.',
   },
 ] as const;
