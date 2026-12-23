@@ -33,11 +33,11 @@ export const siteConfig: SiteConfig = {
 };
 
 export const navLinks = [
-  { label: 'Beranda', to: '/' },
+  { label: 'Beranda', to: '/id' },
   { label: 'Website UMKM', to: '/jasa-website-umkm' },
-  { label: 'Layanan', to: '/#solusi' },
+  { label: 'Layanan', to: '/id#solusi' },
   { label: 'Harga', to: '/harga-pembuatan-website' },
-  { label: 'Demo Konsep', to: '/#contoh' },
+  { label: 'Demo Konsep', to: '/id#contoh' },
   { label: 'Panduan', to: '/panduan' },
   { label: 'Tentang', to: '/tentang' },
 ] as const;

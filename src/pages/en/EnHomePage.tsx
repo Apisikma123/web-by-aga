@@ -86,7 +86,7 @@ export default function EnHomePage() {
         primaryCta={{ label: 'Explore Services', to: '/en/services' }}
         secondaryCta={
           <Link
-            to="/en#contact"
+            to="/#contact"
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#82c9d6]/40 bg-[#071e26]/80 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/70 hover:bg-[#0c2d38] active:scale-[0.98]"
           >
             Contact Studio

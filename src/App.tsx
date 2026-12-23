@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { EnLayout } from './components/layout/EnLayout';
 import { RootLayout } from './components/layout/RootLayout';
 import {
@@ -138,8 +138,11 @@ export function AppRoutes() {
       <ScrollManager />
       <Suspense fallback={<div className="min-h-[100dvh]" />}>
         <Routes>
-          <Route path="en" element={<EnLayout />}>
+          <Route path="/" element={<EnLayout />}>
             <Route index element={<EnHomePage />} />
+          </Route>
+          <Route path="en" element={<EnLayout />}>
+            <Route index element={<Navigate to="/" replace />} />
             <Route path="about" element={<EnAboutPage />} />
             <Route path="services" element={<EnServicesPage />} />
             <Route path="services/:slug" element={<EnServiceDetailPage />} />
@@ -147,7 +150,7 @@ export function AppRoutes() {
             <Route path="*" element={<EnNotFound />} />
           </Route>
           <Route element={<RootLayout />}>
-            <Route index element={<Home />} />
+            <Route path="id" element={<Home />} />
             <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />
             <Route path="jasa-website-company-profile" element={<ServiceLandingPage />} />
             <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />

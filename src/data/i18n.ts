@@ -12,10 +12,10 @@ export interface HreflangLink {
 
 /**
  * Only genuine reciprocal equivalents belong here.
- * Unpaired Indonesian or English routes remain self-referenced without fake cross-links.
+ * Root `/` is the English homepage; `/id` is the Indonesian homepage.
  */
 export const RECIPROCAL_ROUTE_PAIRS: readonly RouteLocalePair[] = [
-  { idPath: '/', enPath: '/en' },
+  { idPath: '/id', enPath: '/' },
   { idPath: '/tentang', enPath: '/en/about' },
   { idPath: '/jasa-website-company-profile', enPath: '/en/services/business-websites' },
   { idPath: '/jasa-website-katalog-produk', enPath: '/en/services/industrial-product-catalogs' },
@@ -28,7 +28,7 @@ export function normalizePathname(pathname: string): string {
 
 export function isEnglishPath(pathname: string): boolean {
   const clean = normalizePathname(pathname);
-  return clean === '/en' || clean.startsWith('/en/');
+  return clean === '/' || clean === '/en' || clean.startsWith('/en/');
 }
 
 export function getLocaleFromPath(pathname: string): SiteLocale {
@@ -42,11 +42,11 @@ export function getAlternatePath(pathname: string, targetLocale: SiteLocale): st
 
   if (targetLocale === 'en') {
     const pair = RECIPROCAL_ROUTE_PAIRS.find((p) => p.idPath === clean);
-    return pair ? pair.enPath : '/en';
+    return pair ? pair.enPath : '/';
   }
 
   const pair = RECIPROCAL_ROUTE_PAIRS.find((p) => p.enPath === clean);
-  return pair ? pair.idPath : '/';
+  return pair ? pair.idPath : '/id';
 }
 
 export function getHreflangLinks(pathname: string): readonly HreflangLink[] {

@@ -16,7 +16,7 @@ const footerGuides = [
 ].filter((g): g is NonNullable<typeof g> => Boolean(g));
 
 const serviceLinks = [
-  { label: 'Beranda', to: '/' },
+  { label: 'Beranda', to: '/id' },
   { label: 'Jasa Website UMKM', to: '/jasa-website-umkm' },
   { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
   { label: 'Jasa Website Katalog Produk', to: '/jasa-website-katalog-produk' },
@@ -69,7 +69,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/#contoh" className={linkClass}>
+              <Link to="/id#contoh" className={linkClass}>
                 20 Demo Konsep Usaha
               </Link>
             </li>

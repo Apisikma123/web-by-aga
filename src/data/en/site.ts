@@ -14,7 +14,7 @@ export const enSite = {
 } as const;
 
 export const enNavLinks = [
-  { label: 'Home', to: '/en' },
+  { label: 'Home', to: '/' },
   { label: 'Services', to: '/en/services' },
   { label: 'About', to: '/en/about' },
 ] as const;

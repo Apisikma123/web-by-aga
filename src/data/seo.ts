@@ -36,8 +36,8 @@ const ID_OG_ALT = 'Web by Aga: Jasa Pembuatan Website UMKM & Bisnis Indonesia';
 const EN_OG_ALT = 'Web by Aga: Independent Web Development Studio for Industrial and Service Businesses';
 
 const homeMeta: SeoRouteMeta = {
-  path: '/',
-  outFile: 'index.html',
+  path: '/id',
+  outFile: 'id/index.html',
   lang: 'id',
   ogLocale: 'id_ID',
   ogImageAlt: ID_OG_ALT,
@@ -47,7 +47,7 @@ const homeMeta: SeoRouteMeta = {
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
-  breadcrumbs: [{ name: 'Beranda', path: '/' }],
+  breadcrumbs: [{ name: 'Beranda', path: '/id' }],
 };
 
 const staticCorePages: readonly SeoRouteMeta[] = [
@@ -65,7 +65,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
       sitemapPriority: '0.9',
       ogType: 'website',
       breadcrumbs: [
-        { name: 'Beranda', path: '/' },
+        { name: 'Beranda', path: '/id' },
         { name: sp.navLabel, path: sp.path },
       ],
     })
@@ -83,7 +83,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Beranda', path: '/' },
+      { name: 'Beranda', path: '/id' },
       { name: 'Harga Pembuatan Website', path: '/harga-pembuatan-website' },
     ],
   },
@@ -100,7 +100,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Beranda', path: '/' },
+      { name: 'Beranda', path: '/id' },
       { name: 'Tentang Web by Aga', path: '/tentang' },
     ],
   },
@@ -117,7 +117,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Beranda', path: '/' },
+      { name: 'Beranda', path: '/id' },
       { name: 'Panduan Website UMKM', path: '/panduan' },
     ],
   },
@@ -134,7 +134,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
       sitemapPriority: '0.7',
       ogType: 'article',
       breadcrumbs: [
-        { name: 'Beranda', path: '/' },
+        { name: 'Beranda', path: '/id' },
         { name: 'Panduan', path: '/panduan' },
         { name: g.title, path: `/panduan/${g.slug}` },
       ],
@@ -144,8 +144,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
 
 const englishCorePages: readonly SeoRouteMeta[] = [
   {
-    path: '/en',
-    outFile: 'en/index.html',
+    path: '/',
+    outFile: 'index.html',
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
@@ -155,7 +155,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
-    breadcrumbs: [{ name: 'Home', path: '/en' }],
+    breadcrumbs: [{ name: 'Home', path: '/' }],
   },
   {
     path: '/en/about',
@@ -170,7 +170,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'About', path: '/en/about' },
     ],
   },
@@ -187,7 +187,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Services', path: '/en/services' },
     ],
   },
@@ -204,7 +204,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
       sitemapPriority: '0.9',
       ogType: 'website',
       breadcrumbs: [
-        { name: 'Home', path: '/en' },
+        { name: 'Home', path: '/' },
         { name: 'Services', path: '/en/services' },
         { name: sp.title, path: sp.path },
       ],
@@ -400,7 +400,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     makeEnglishOrganizationEntity(cleanOrigin),
   ];
 
-  if (cleanPath === '/en') {
+  if (cleanPath === '/') {
     graph.push({
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
@@ -535,7 +535,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
     makeOrganizationEntity(cleanOrigin),
   ];
 
-  if (cleanPath === '/') {
+  if (cleanPath === '/id') {
     graph.push({
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,

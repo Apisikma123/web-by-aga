@@ -1,6 +1,6 @@
 import { StrictMode, Suspense } from 'react';
 import { renderToString } from 'react-dom/server';
-import { Route, Routes, StaticRouter } from 'react-router-dom';
+import { Navigate, Route, Routes, StaticRouter } from 'react-router-dom';
 import { EnLayout } from './components/layout/EnLayout';
 import { RootLayout } from './components/layout/RootLayout';
 import { buildJsonLd, getHreflangLinks, prerenderRoutes } from './data/seo';
@@ -45,8 +45,11 @@ export function render(url: string): string {
       <StaticRouter location={url}>
         <Suspense fallback={<div className="min-h-[100dvh]" />}>
           <Routes>
-            <Route path="en" element={<EnLayout />}>
+            <Route path="/" element={<EnLayout />}>
               <Route index element={<EnHomePage />} />
+            </Route>
+            <Route path="en" element={<EnLayout />}>
+              <Route index element={<Navigate to="/" replace />} />
               <Route path="about" element={<EnAboutPage />} />
               <Route path="services" element={<EnServicesPage />} />
               <Route path="services/:slug" element={<EnServiceDetailPage />} />
@@ -54,7 +57,7 @@ export function render(url: string): string {
               <Route path="*" element={<EnNotFound />} />
             </Route>
             <Route element={<RootLayout />}>
-              <Route index element={<Home />} />
+              <Route path="id" element={<Home />} />
               <Route path="jasa-website-umkm" element={<ServiceLandingPage />} />
               <Route path="jasa-website-company-profile" element={<ServiceLandingPage />} />
               <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />

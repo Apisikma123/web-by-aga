@@ -52,15 +52,15 @@ export function Navbar() {
   const menu = useDisclosure();
   const location = useLocation();
   const ribbonRef = useRef<HTMLDivElement>(null);
-  const [activeTo, setActiveTo] = useState<string>('/');
+  const [activeTo, setActiveTo] = useState<string>('/id');
 
   const handleNavClick = (to: string, e: MouseEvent<HTMLAnchorElement>) => {
     setActiveTo(to);
     menu.close();
-    if (location.pathname !== '/') return;
-    if (to === '/') {
+    if (location.pathname !== '/id') return;
+    if (to === '/id') {
       e.preventDefault();
-      window.history.pushState(null, '', '/');
+      window.history.pushState(null, '', '/id');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -70,7 +70,7 @@ export function Navbar() {
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    window.history.pushState(null, '', `/#${id}`);
+    window.history.pushState(null, '', `/id#${id}`);
     window.requestAnimationFrame(() => {
       const header = document.querySelector('header');
       const offset = header ? header.getBoundingClientRect().height : window.innerWidth >= 1024 ? 72 : 64;
@@ -88,7 +88,7 @@ export function Navbar() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       el.style.transform = `scaleX(${p})`;
-      if (window.scrollY < 180) setActiveTo('/');
+      if (window.scrollY < 180) setActiveTo('/id');
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(sync);
@@ -104,7 +104,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (location.pathname !== '/') {
+    if (location.pathname !== '/id') {
       setActiveTo(location.pathname.startsWith('/panduan') ? '/panduan' : location.pathname);
     }
   }, [location.pathname]);
@@ -122,7 +122,7 @@ export function Navbar() {
       (entries) => {
         const hit = entries.find((e) => e.isIntersecting);
         if (hit?.target.id) {
-          setActiveTo(`/#${hit.target.id}`);
+          setActiveTo(`/id#${hit.target.id}`);
         }
       },
       { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
@@ -141,7 +141,7 @@ export function Navbar() {
       />
 
       <Container className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
-        <Link to="/" onClick={(e) => handleNavClick('/', e)}>
+        <Link to="/id" onClick={(e) => handleNavClick('/id', e)}>
           <Logo light />
         </Link>
 
@@ -149,7 +149,7 @@ export function Navbar() {
           <ul className="flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.07em] text-white/80 xl:gap-1.5 xl:text-xs">
             {navLinks.map((l) => {
               const isActive =
-                location.pathname === '/'
+                location.pathname === '/id'
                   ? activeTo === l.to
                   : l.to === location.pathname || (l.to === '/panduan' && location.pathname.startsWith('/panduan'));
               return (

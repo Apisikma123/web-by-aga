@@ -14,7 +14,7 @@ export default function NotFound() {
           Silakan kembali ke beranda atau lihat daftar layanan pembuatan website UMKM, company profile, dan rincian paket Web by Aga.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Link to="/" className={btn('forest', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
+          <Link to="/id" className={btn('forest', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
             Kembali ke Beranda
           </Link>
           <Link to="/jasa-website-umkm" className={btn('outline', 'min-h-11 px-6 text-xs font-semibold sm:text-sm')}>

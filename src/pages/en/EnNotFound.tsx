@@ -16,8 +16,8 @@ export default function EnNotFound() {
           Return to the international homepage, browse our core web development services, or read about Web by Aga.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Link to="/en" className={btn('forest', 'min-h-12 px-6 text-sm font-bold')}>
-            Back to English Home
+          <Link to="/" className={btn('forest', 'min-h-12 px-6 text-sm font-bold')}>
+            Back to Home
           </Link>
           <Link to="/en/services" className={btn('outline', 'min-h-12 px-6 text-sm font-semibold')}>
             Explore Services
