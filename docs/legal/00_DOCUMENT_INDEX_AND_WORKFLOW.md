@@ -65,11 +65,15 @@
 
 ---
 
-## 3. Folder Structure & Naming Convention
-- `docs/legal/00..19_*.md` — **Canonical Editable Master Templates & Policies** (UTF-8 Markdown; plain text version-controlled).
-- `docs/legal/pdf/*.pdf` — **Print-Ready PDF Exports** of client-facing templates generated cleanly for review/sharing; regenerated whenever master Markdown changes.
+## 3. Executive PDF & Editable DOCX Production Suite (`docs/legal/templates/`)
+- `docs/legal/templates/pdf/en/` (`11` A4 PDFs: `01_Quotation` through `11_IP_Schedule_and_DPA`)
+- `docs/legal/templates/pdf/id/` (`10` A4 PDFs: `01_Penawaran_Harga` through `10_Catatan_Pembatalan_Garansi_dan_Keluhan`)
+- `docs/legal/templates/docx/en/` (`11` editable Word `.docx` master files)
+- `docs/legal/templates/docx/id/` (`10` editable Word `.docx` master files)
+- `docs/legal/templates/qa/` (`CONTACT_SHEET_FIRST_PAGES.png`, `CONTACT_SHEET_INTERIOR_PAGES.png`, `pdf_manifest.json`, and `edge_cases/` covering US Letter, short IDR quote, 18-deliverable SOW repeating headers, long legal entity name, EUR invoice, and multi-CR scope)
+- `docs/legal/00..19_*.md` — Canonical Markdown policies & checklists (`internal ops reference`)
 - **Per-Client Private Project Archive Convention (`NEVER store inside public git repo`):**  
-  `client-records/[YYYY]/[PRJ-YYYY-XXX]-[client-slug]/` containing filled `.md` / signed `.pdf` copies (`PRB-XXX`, `QT-XXX`, `MSA-XXX`, `SOW-XXX`, `APR-XXX`, `INV-DP-XXX`, `RCT-DP-XXX`, `MR-XXX`, `CR-XXX`, `ACC-XXX`, `INV-FIN-XXX`, `RCT-FIN-XXX`, `HND-XXX`, `IPS-XXX`, and optional `DPA-XXX` / `REF-XXX` / `WR-XXX` / `DSP-XXX` / `INC-XXX`).
+  `client-records/[YYYY]/[PRJ-YYYY-XXX]-[client-slug]/` containing filled `.docx` / signed `.pdf` copies (`never place plaintext passwords or private keys inside any PDF`).
 - **Public Exposure Rule:** `docs/` sits strictly outside `public/` and `vite` bundle inputs (`verified absent from dist/`).
 
 ---

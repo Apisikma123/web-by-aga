@@ -1,0 +1,149 @@
+[
+  {
+    "group": "en",
+    "file": "01_Quotation_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 421717,
+    "pages": 2
+  },
+  {
+    "group": "en",
+    "file": "02_Master_Services_Agreement_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 341291,
+    "pages": 3
+  },
+  {
+    "group": "en",
+    "file": "03_Statement_of_Work_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 433776,
+    "pages": 3
+  },
+  {
+    "group": "en",
+    "file": "04_Initial_Payment_Invoice_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 368809,
+    "pages": 1
+  },
+  {
+    "group": "en",
+    "file": "05_Final_Payment_Invoice_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 348175,
+    "pages": 1
+  },
+  {
+    "group": "en",
+    "file": "06_Payment_Receipt_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 300243,
+    "pages": 1
+  },
+  {
+    "group": "en",
+    "file": "07_Change_Request_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 327563,
+    "pages": 1
+  },
+  {
+    "group": "en",
+    "file": "08_Kickoff_and_Milestone_Approval_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 323684,
+    "pages": 1
+  },
+  {
+    "group": "en",
+    "file": "09_Client_Acceptance_and_Handover_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 354866,
+    "pages": 2
+  },
+  {
+    "group": "en",
+    "file": "10_Cancellation_Refund_Warranty_Dispute_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 328845,
+    "pages": 2
+  },
+  {
+    "group": "en",
+    "file": "11_IP_Schedule_and_DPA_EN_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 351239,
+    "pages": 2
+  },
+  {
+    "group": "id",
+    "file": "01_Penawaran_Harga_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 410634,
+    "pages": 2
+  },
+  {
+    "group": "id",
+    "file": "02_Perjanjian_Layanan_Utama_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 321725,
+    "pages": 2
+  },
+  {
+    "group": "id",
+    "file": "03_Ruang_Lingkup_Kerja_SOW_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 388919,
+    "pages": 2
+  },
+  {
+    "group": "id",
+    "file": "04_Tagihan_DP_Awal_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 347363,
+    "pages": 1
+  },
+  {
+    "group": "id",
+    "file": "05_Tagihan_Pelunasan_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 347112,
+    "pages": 1
+  },
+  {
+    "group": "id",
+    "file": "06_Kuitansi_Pembayaran_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 284319,
+    "pages": 1
+  },
+  {
+    "group": "id",
+    "file": "07_Permintaan_Perubahan_CR_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 317884,
+    "pages": 1
+  },
+  {
+    "group": "id",
+    "file": "08_Otorisasi_Mulai_dan_Persetujuan_Tahapan_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 310476,
+    "pages": 1
+  },
+  {
+    "group": "id",
+    "file": "09_Berita_Acara_Penerimaan_dan_Serah_Terima_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 348662,
+    "pages": 2
+  },
+  {
+    "group": "id",
+    "file": "10_Catatan_Pembatalan_Garansi_dan_Keluhan_ID_DRAFT.pdf",
+    "validHdr": true,
+    "bytes": 314822,
+    "pages": 2
+  }
+]
