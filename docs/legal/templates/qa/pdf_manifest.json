@@ -3,140 +3,120 @@
     "folder": "en",
     "file": "01_Project_Quotation_and_Scope_EN_DRAFT.pdf",
     "pages": 2,
-    "bytes": 472667,
-    "validHdr": true
+    "bytes": 397379
   },
   {
     "folder": "en",
     "file": "02_Project_Service_Agreement_EN_DRAFT.pdf",
     "pages": 2,
-    "bytes": 323076,
-    "validHdr": true
+    "bytes": 276300
   },
   {
     "folder": "en",
     "file": "03_Initial_Payment_Invoice_EN_DRAFT.pdf",
     "pages": 1,
-    "bytes": 390194,
-    "validHdr": true
+    "bytes": 291295
   },
   {
     "folder": "en",
     "file": "04_Final_Payment_Invoice_EN_DRAFT.pdf",
     "pages": 1,
-    "bytes": 370264,
-    "validHdr": true
+    "bytes": 281750
   },
   {
     "folder": "en",
     "file": "05_Payment_Receipt_EN_DRAFT.pdf",
     "pages": 1,
-    "bytes": 320287,
-    "validHdr": true
+    "bytes": 234098
   },
   {
     "folder": "en",
     "file": "06_Change_Request_Approval_EN_DRAFT.pdf",
     "pages": 1,
-    "bytes": 318854,
-    "validHdr": true
+    "bytes": 266834
   },
   {
     "folder": "en",
     "file": "07_Project_Handover_and_Acceptance_EN_DRAFT.pdf",
     "pages": 2,
-    "bytes": 335999,
-    "validHdr": true
+    "bytes": 254879
   },
   {
     "folder": "en/complex",
     "file": "08_Complex_Master_Services_Agreement_EN_DRAFT.pdf",
     "pages": 3,
-    "bytes": 342857,
-    "validHdr": true
+    "bytes": 294966
   },
   {
     "folder": "en/complex",
     "file": "09_Detailed_Statement_of_Work_EN_DRAFT.pdf",
-    "pages": 3,
-    "bytes": 449995,
-    "validHdr": true
+    "pages": 4,
+    "bytes": 343157
   },
   {
     "folder": "en/complex",
     "file": "10_Conditional_DPA_and_IP_Schedule_EN_DRAFT.pdf",
     "pages": 2,
-    "bytes": 332494,
-    "validHdr": true
+    "bytes": 321975
   },
   {
     "folder": "id",
     "file": "01_Penawaran_dan_Ruang_Lingkup_ID_DRAFT.pdf",
     "pages": 2,
-    "bytes": 466542,
-    "validHdr": true
+    "bytes": 388266
   },
   {
     "folder": "id",
     "file": "02_Perjanjian_Layanan_Proyek_ID_DRAFT.pdf",
     "pages": 2,
-    "bytes": 320228,
-    "validHdr": true
+    "bytes": 267862
   },
   {
     "folder": "id",
     "file": "03_Tagihan_DP_Awal_ID_DRAFT.pdf",
     "pages": 1,
-    "bytes": 365834,
-    "validHdr": true
+    "bytes": 272799
   },
   {
     "folder": "id",
     "file": "04_Tagihan_Pelunasan_Akhir_ID_DRAFT.pdf",
     "pages": 1,
-    "bytes": 364027,
-    "validHdr": true
+    "bytes": 270795
   },
   {
     "folder": "id",
     "file": "05_Kuitansi_Pembayaran_ID_DRAFT.pdf",
     "pages": 1,
-    "bytes": 294827,
-    "validHdr": true
+    "bytes": 221095
   },
   {
     "folder": "id",
     "file": "06_Persetujuan_Perubahan_CR_ID_DRAFT.pdf",
     "pages": 1,
-    "bytes": 310281,
-    "validHdr": true
+    "bytes": 250938
   },
   {
     "folder": "id",
     "file": "07_Serah_Terima_dan_Penerimaan_Proyek_ID_DRAFT.pdf",
     "pages": 2,
-    "bytes": 330592,
-    "validHdr": true
+    "bytes": 241828
   },
   {
     "folder": "id/complex",
     "file": "08_MSA_Aplikasi_Kompleks_ID_DRAFT.pdf",
     "pages": 2,
-    "bytes": 324678,
-    "validHdr": true
+    "bytes": 271261
   },
   {
     "folder": "id/complex",
     "file": "09_SOW_Rinci_Aplikasi_Kompleks_ID_DRAFT.pdf",
-    "pages": 2,
-    "bytes": 406658,
-    "validHdr": true
+    "pages": 3,
+    "bytes": 293752
   },
   {
     "folder": "id/complex",
     "file": "10_DPA_dan_Jadwal_HaKI_ID_DRAFT.pdf",
     "pages": 2,
-    "bytes": 330099,
-    "validHdr": true
+    "bytes": 313508
   }
 ]

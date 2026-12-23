@@ -27,7 +27,7 @@
 ### B. Complex-Project Expansion Track (`templates/{pdf,docx}/{en,id}/complex/`)
 *Used strictly for custom business web applications, user accounts/logins, live calendar/DB locks, ecommerce checkouts, or regulated/sensitive live personal data (`Context 3`):*
 - **08:** `08_Complex_Master_Services_Agreement_EN_DRAFT` (`3p`) / `08_MSA_Aplikasi_Kompleks_ID_DRAFT` (`2p`)
-- **09:** `09_Detailed_Statement_of_Work_EN_DRAFT` (`3p`, 16 sections) / `09_SOW_Rinci_Aplikasi_Kompleks_ID_DRAFT` (`2p`)
+- **09:** `09_Detailed_Statement_of_Work_EN_DRAFT` (`4p`, 16 sections) / `09_SOW_Rinci_Aplikasi_Kompleks_ID_DRAFT` (`3p`)
 - **10:** `10_Conditional_DPA_and_IP_Schedule_EN_DRAFT` (`2p`) / `10_DPA_dan_Jadwal_HaKI_ID_DRAFT` (`2p`)
 
 ---
