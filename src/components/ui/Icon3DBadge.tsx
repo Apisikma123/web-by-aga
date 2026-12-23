@@ -1,11 +1,11 @@
 import { useRef, type PointerEvent } from 'react';
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import type { LucideIcon } from 'lucide-react';
 
 type BadgeTone = 'petrol' | 'champagne' | 'ivory' | 'obsidian';
 type BadgeSize = 'sm' | 'md' | 'lg';
 
 interface Icon3DBadgeProps {
-  icon: PhosphorIcon;
+  icon: LucideIcon;
   tone?: BadgeTone;
   size?: BadgeSize;
   className?: string;
@@ -23,16 +23,12 @@ const toneClasses: Record<BadgeTone, string> = {
 };
 
 const sizeClasses: Record<BadgeSize, { box: string; icon: number }> = {
-  sm: { box: 'size-9 rounded-xl', icon: 19 },
+  sm: { box: 'size-10 rounded-xl', icon: 20 },
   md: { box: 'size-12 rounded-2xl', icon: 24 },
-  lg: { box: 'size-14 rounded-[18px]', icon: 28 },
+  lg: { box: 'size-14 rounded-[18px]', icon: 26 },
 };
 
-/**
- * Tactile 2.5D Icon System powered by Phosphor Duotone icons: warm, human,
- * uniform top-left lighting, multi-layered shadow, and cursor-tracking sheen
- * without heavy 3D image assets or React state re-renders.
- */
+/** Tactile icon badge powered by Lucide (24px optical canvas, 2px stroke). */
 export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', className = '' }: Icon3DBadgeProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -68,11 +64,7 @@ export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', classNam
         }}
         className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-300 group-hover/icon3d:opacity-100"
       />
-      <Icon
-        size={sz.icon}
-        weight="duotone"
-        className="relative z-10 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.18)]"
-      />
+      <Icon size={sz.icon} strokeWidth={2} className="relative z-10 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.18)]" />
     </div>
   );
 }

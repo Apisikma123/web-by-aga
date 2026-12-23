@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CheckCircle, Globe, ShieldCheck } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Globe, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -46,7 +46,7 @@ export default function EnAboutPage() {
             <ul className="mt-6 space-y-3.5">
               {standards.map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
-                  <ShieldCheck size={18} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <ShieldCheck size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -54,7 +54,7 @@ export default function EnAboutPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/en/process" className={btn('forest', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
                 Workflow &amp; Handover Terms
-                <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
               </Link>
               <Link to="/en/work" className={btn('outline', 'min-h-11 px-6 text-xs font-semibold sm:text-sm')}>
                 View Case Studies
@@ -65,7 +65,7 @@ export default function EnAboutPage() {
           <aside className="lg:col-span-5">
             <div className="rounded-2xl border border-forest/18 bg-mist p-6">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-accent">
-                <Globe size={16} weight="bold" aria-hidden="true" />
+                <Globe size={16} strokeWidth={2} aria-hidden="true" />
                 Independent Web Developer
               </div>
               <h3 className="font-display mt-2 text-2xl font-bold text-ink">{enSite.developer}</h3>
@@ -94,7 +94,7 @@ export default function EnAboutPage() {
                   className={btn('forest', 'min-h-11 w-full text-xs font-bold')}
                 >
                   Engineering Portfolio
-                  <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                 </a>
                 <a
                   href={enSite.githubUrl}
@@ -103,7 +103,7 @@ export default function EnAboutPage() {
                   className={btn('outline', 'min-h-11 w-full bg-white text-xs font-semibold')}
                 >
                   GitHub Profile
-                  <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -127,7 +127,7 @@ export default function EnAboutPage() {
               className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
             >
               Read Full Case Studies
-              <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
 
@@ -151,7 +151,7 @@ export default function EnAboutPage() {
                         key={tech}
                         className="inline-flex items-center gap-1 rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest"
                       >
-                        <CheckCircle size={12} weight="fill" aria-hidden="true" />
+                        <CheckCircle2 size={12} strokeWidth={2} aria-hidden="true" />
                         {tech}
                       </li>
                     ))}
@@ -165,7 +165,7 @@ export default function EnAboutPage() {
                     className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
                   >
                     Visit {proj.domainLabel}
-                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                    <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                   </a>
                 </div>
               </article>

@@ -1,15 +1,15 @@
-import { useEffect, useRef } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle,
-  Code,
+  CheckCircle2,
+  Code2,
   Compass,
-  Flask,
+  FlaskConical,
   GraduationCap,
   Plus,
   ShieldCheck,
-} from '@phosphor-icons/react';
+} from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Hero } from '../../components/sections/Hero';
@@ -25,23 +25,23 @@ import { loadGsap, onFirstInteraction } from '../../lib/gsap';
 
 const trustFacts = [
   {
-    icon: Code,
+    icon: Code2,
     text: `Direct communication with ${enSite.developer}`,
   },
   {
     icon: Compass,
-    text: 'Based in Indonesia, working remotely with clients worldwide',
+    text: 'Written project scope & transparent costs before work starts',
   },
   {
     icon: ShieldCheck,
-    text: 'Written scope, clear exclusions, and commercial vs. demo separation',
+    text: 'Clear source code ownership & structured handover terms',
   },
 ] as const;
 
 const homeFaqs = [
   {
     q: 'Why work directly with one developer instead of a large multi-layer agency?',
-    a: 'You communicate directly with me from initial planning through source code handover. There are no account-manager handoffs, inflated retainers, or ambiguous outsourcing chains.',
+    a: 'You communicate directly with me from initial planning through source code handover. There are no account managers, agency retainers, or hidden layers of outsourcing.',
   },
   {
     q: 'Are the listed USD figures final fixed-price quotes for unlimited pages?',
@@ -140,7 +140,7 @@ export default function EnHomePage() {
               return (
                 <li key={fact.text} className="flex items-center gap-3 text-xs font-semibold text-ink sm:text-sm">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-forest text-[#e7c37e]">
-                    <Icon size={18} weight="duotone" aria-hidden="true" />
+                    <Icon size={20} strokeWidth={2} aria-hidden="true" />
                   </span>
                   <span>{fact.text}</span>
                 </li>
@@ -170,7 +170,7 @@ export default function EnHomePage() {
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
             >
               Explore All 10 Solution Categories
-              <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+              <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
 
@@ -215,14 +215,14 @@ export default function EnHomePage() {
                       className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                     >
                       Scope &amp; Deliverables
-                      <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                      <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                     </Link>
                     <Link
                       to={`/en/inquiry?service=${service.slug}`}
                       className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-forest"
                     >
                       Request a Project Quote
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                     </Link>
                   </div>
                 </article>
@@ -252,7 +252,7 @@ export default function EnHomePage() {
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
             >
               Read Full Case Studies
-              <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+              <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
 
@@ -276,7 +276,12 @@ export default function EnHomePage() {
                       <span className="font-mono text-ink-muted">{leadCommercial.domainLabel}</span>
                     </div>
                     <h3 className="font-display mt-2 text-2xl font-bold text-ink">{leadCommercial.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{leadCommercial.workCompleted}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      <strong className="text-ink">What the client needed:</strong> {leadCommercial.clientNeed}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                      <strong className="text-ink">What I built:</strong> {leadCommercial.workCompleted}
+                    </p>
                   </div>
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
                     <div className="flex flex-wrap gap-1.5">
@@ -296,7 +301,7 @@ export default function EnHomePage() {
                       className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
                     >
                       Visit Live Site
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -337,7 +342,7 @@ export default function EnHomePage() {
                         className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
                       >
                         Open Live Site
-                        <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                        <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                       </a>
                     </div>
                   </article>
@@ -359,7 +364,7 @@ export default function EnHomePage() {
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 font-bold text-forest">
-                      <GraduationCap size={14} weight="bold" aria-hidden="true" />
+                      <GraduationCap size={14} strokeWidth={2} aria-hidden="true" />
                       {institutionalProject.classification}
                     </span>
                     <span className="font-mono text-ink-muted">{institutionalProject.domainLabel}</span>
@@ -388,7 +393,7 @@ export default function EnHomePage() {
                       className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
                     >
                       Inspect Portal ({institutionalProject.domainLabel})
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -403,7 +408,7 @@ export default function EnHomePage() {
         <Container>
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-              <Flask size={14} weight="fill" aria-hidden="true" />
+              <FlaskConical size={14} strokeWidth={2} aria-hidden="true" />
               Interactive Concept Demonstrations
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
@@ -447,7 +452,7 @@ export default function EnHomePage() {
                     className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
                   >
                     Launch Interactive Demo
-                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                    <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -473,7 +478,7 @@ export default function EnHomePage() {
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white sm:text-sm"
             >
               View Full Visual Timeline &amp; Warranty
-              <ArrowRight size={14} weight="bold" aria-hidden="true" />
+              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
 
@@ -516,7 +521,7 @@ export default function EnHomePage() {
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
             >
               See Full Scope Breakdown
-              <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+              <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
 
@@ -533,7 +538,7 @@ export default function EnHomePage() {
                   <ul className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs text-ink-muted">
                     {tier.deliverables.slice(0, 3).map((d) => (
                       <li key={d} className="flex items-start gap-1.5">
-                        <CheckCircle size={14} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                        <CheckCircle2 size={14} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -567,7 +572,7 @@ export default function EnHomePage() {
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
                   <span>{faq.q}</span>
                   <span className="grid size-8 shrink-0 place-items-center rounded-full text-forest transition-transform duration-200 group-open:rotate-45 group-open:bg-forest group-open:text-[#e7c37e]">
-                    <Plus size={16} weight="bold" aria-hidden="true" />
+                    <Plus size={16} strokeWidth={2} aria-hidden="true" />
                   </span>
                 </summary>
                 <p className="pb-4 pr-8 text-sm leading-relaxed text-ink-muted">{faq.a}</p>

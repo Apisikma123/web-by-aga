@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, InstagramLogo, WhatsappLogo } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { hasWhatsAppConfigured } from '../../config/site';
 import { enSite, enWaMessages } from '../../data/en/site';
@@ -46,7 +46,7 @@ export function EnContactBand({
               className={btn('lime', 'min-h-12 w-full justify-between px-6 text-sm font-bold')}
             >
               <span>Prepare WhatsApp Brief</span>
-              <ArrowRight size={16} weight="bold" aria-hidden="true" />
+              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
             </Link>
 
             {waReady && (
@@ -56,10 +56,17 @@ export function EnContactBand({
                 className={btn('outlineLight', 'min-h-12 w-full justify-between px-6 text-sm font-semibold')}
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
+                  <img
+                    src="/icons/brands/whatsapp-white.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    aria-hidden="true"
+                    className="size-[18px] shrink-0"
+                  />
                   Continue to WhatsApp
                 </span>
-                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+                <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
               </WhatsAppLink>
             )}
 
@@ -70,10 +77,10 @@ export function EnContactBand({
               className={btn('outlineLight', 'min-h-12 w-full justify-between px-6 text-sm font-semibold')}
             >
               <span className="inline-flex items-center gap-2.5">
-                <InstagramLogo size={18} weight="bold" aria-hidden="true" />
+                <Instagram size={18} strokeWidth={2} aria-hidden="true" />
                 Message on Instagram
               </span>
-              <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+              <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
             </a>
           </div>
         </div>

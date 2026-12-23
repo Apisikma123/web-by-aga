@@ -1,13 +1,15 @@
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
-import { ChartLineUp } from '@phosphor-icons/react/dist/ssr/ChartLineUp';
-import { Globe } from '@phosphor-icons/react/dist/ssr/Globe';
-import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
-import { MapPinArea } from '@phosphor-icons/react/dist/ssr/MapPinArea';
-import { Megaphone } from '@phosphor-icons/react/dist/ssr/Megaphone';
-import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
-import { ShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
-import { SlidersHorizontal } from '@phosphor-icons/react/dist/ssr/SlidersHorizontal';
-import { TrendUp } from '@phosphor-icons/react/dist/ssr/TrendUp';
+import type { LucideIcon } from 'lucide-react';
+import {
+  BarChart2,
+  Globe,
+  MapPin,
+  Megaphone,
+  Paintbrush,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  TrendingUp,
+} from 'lucide-react';
 import { useState } from 'react';
 import { formatRupiah, pricingAddons, type AddonCategory } from '../../data/pricing';
 import { Container } from '../ui/Container';
@@ -16,22 +18,22 @@ import { SnapCarousel } from '../ui/SnapCarousel';
 
 type AddonTab = 'all' | AddonCategory;
 
-const addonIconMap: Record<string, PhosphorIcon> = {
-  ADD_LOGO_SIMPLE: PaintBrushBroad,
-  ADD_PIN_QR_BUNDLE: MapPinArea,
-  ADD_GMAPS_SETUP: MapPinArea,
+const addonIconMap: Record<string, LucideIcon> = {
+  ADD_LOGO_SIMPLE: Paintbrush,
+  ADD_PIN_QR_BUNDLE: MapPin,
+  ADD_GMAPS_SETUP: MapPin,
   ADD_REVISI_EKSTRA: SlidersHorizontal,
   ADD_FORM_BOOKING: SlidersHorizontal,
   ADD_BRANCH_PAGE: Globe,
-  ADD_THEME_TOGGLE: PaintBrushBroad,
+  ADD_THEME_TOGGLE: Paintbrush,
   ADD_BILINGUAL_ID_EN: Globe,
-  ADD_SCROLL_SEQUENCE: PaintBrushBroad,
-  ADD_INTERACTIVE_3D: PaintBrushBroad,
-  ADD_SEO_AUTHORITY: MagnifyingGlass,
-  ADD_GOOGLE_ADS: TrendUp,
+  ADD_SCROLL_SEQUENCE: Paintbrush,
+  ADD_INTERACTIVE_3D: Paintbrush,
+  ADD_SEO_AUTHORITY: Search,
+  ADD_GOOGLE_ADS: TrendingUp,
   ADD_META_ADS: Megaphone,
   ADD_SERVER_CARE: ShieldCheck,
-  ADD_ADS_MGMT: ChartLineUp,
+  ADD_ADS_MGMT: BarChart2,
 };
 
 const addonTabs: readonly { id: AddonTab; label: string }[] = [

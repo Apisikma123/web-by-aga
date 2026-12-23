@@ -279,7 +279,7 @@ export function Hero({
       ref={sectionRef}
       data-hero-root
       className={`relative bg-[#041217] ${
-        reducedMotion ? 'min-h-[100dvh]' : 'h-[116svh] sm:h-[114dvh]'
+        reducedMotion ? 'min-h-[92dvh]' : 'min-h-[600px] h-[104svh] sm:h-[106dvh]'
       }`}
       aria-labelledby="hero-title"
     >

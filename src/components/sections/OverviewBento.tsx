@@ -1,11 +1,13 @@
-import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
-import { Check } from '@phosphor-icons/react/dist/ssr/Check';
-import { Coffee } from '@phosphor-icons/react/dist/ssr/Coffee';
-import { DeviceMobile } from '@phosphor-icons/react/dist/ssr/DeviceMobile';
-import { ShieldCheck as PhShieldCheck } from '@phosphor-icons/react/dist/ssr/ShieldCheck';
-import { ShoppingBag } from '@phosphor-icons/react/dist/ssr/ShoppingBag';
-import { SquaresFour } from '@phosphor-icons/react/dist/ssr/SquaresFour';
-import { Storefront } from '@phosphor-icons/react/dist/ssr/Storefront';
+import {
+  ArrowUpRight,
+  Check,
+  Coffee,
+  LayoutGrid,
+  ShieldCheck,
+  ShoppingBag,
+  Smartphone,
+  Store,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../ui/Container';
@@ -16,19 +18,19 @@ type PhoneScene = 'portal' | 'menu' | 'katalog';
 
 const valueRows = [
   {
-    icon: Storefront,
+    icon: Store,
     tone: 'petrol' as const,
     title: 'Layanan & tarif langsung terbaca',
-    text: 'Stop kirim foto menu atau daftar harga satu-satu lewat chat.',
+    text: 'Pelanggan melihat daftar jasa, harga, dan cara pemesanan sebelum membuka WhatsApp.',
   },
   {
-    icon: DeviceMobile,
+    icon: Smartphone,
     tone: 'champagne' as const,
     title: 'Nyaman di HP & tombol WhatsApp',
-    text: 'Pengunjung klik pesan, data order langsung tersusun rapi ke WA admin.',
+    text: 'Pengunjung klik pesan, data order langsung tersusun rapi ke WA Anda.',
   },
   {
-    icon: PhShieldCheck,
+    icon: ShieldCheck,
     tone: 'ivory' as const,
     title: 'Jasa 1x bayar, tanpa bulanan wajib',
     text: 'DP 50% dari total paket di awal, gratis 2x revisi minor (4x Digital Lengkap), garansi bug 14 hari.',
@@ -119,7 +121,7 @@ export function OverviewBento() {
                       <div className="flex items-center justify-between">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold">
                           <span className="grid size-6 place-items-center rounded-full bg-[#EF5A29] text-white">
-                            <SquaresFour className="size-3" aria-hidden="true" />
+                            <LayoutGrid className="size-3" strokeWidth={2} aria-hidden="true" />
                           </span>
                           AgaOps Portal
                         </span>

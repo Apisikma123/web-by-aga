@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, CheckCircle, Plus, Prohibit } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, Ban, CheckCircle2, Plus } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -58,14 +58,14 @@ export default function EnServiceDetailPage() {
                 className={btn('lime', 'min-h-12 whitespace-nowrap px-7 text-sm font-bold')}
               >
                 Request a Project Quote
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
               </Link>
               <Link
                 to={service.referenceLink.to}
                 className={btn('outlineLight', 'min-h-12 whitespace-nowrap px-6 text-sm font-semibold')}
               >
                 {service.referenceLink.label}
-                <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function EnServiceDetailPage() {
             <ul className="mt-4 grid gap-3 md:grid-cols-3">
               {service.problemsAddressed.map((prob) => (
                 <li key={prob} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
-                  <CheckCircle size={17} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <CheckCircle2 size={17} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                   <span>{prob}</span>
                 </li>
               ))}
@@ -135,7 +135,7 @@ export default function EnServiceDetailPage() {
             <ul className="mt-5 space-y-3">
               {service.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
-                  <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                  <CheckCircle2 size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -149,7 +149,7 @@ export default function EnServiceDetailPage() {
             <ul className="mt-5 space-y-3">
               {service.exclusions.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted">
-                  <Prohibit size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  <Ban size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -175,7 +175,7 @@ export default function EnServiceDetailPage() {
                 className={btn('forest', 'min-h-11 whitespace-nowrap px-5 text-xs font-bold')}
               >
                 Compare All Pricing Tiers
-                <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
               </Link>
               <Link
                 to={service.referenceLink.to}
@@ -218,7 +218,7 @@ export default function EnServiceDetailPage() {
               <ul className="mt-4 space-y-2.5">
                 {service.clientInputsNeeded.map((input) => (
                   <li key={input} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
-                    <CheckCircle size={16} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                    <CheckCircle2 size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                     <span>{input}</span>
                   </li>
                 ))}
@@ -230,7 +230,7 @@ export default function EnServiceDetailPage() {
               <ul className="mt-4 space-y-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
                 {service.optionalAddOns.map((addon) => (
                   <li key={addon} className="flex items-start gap-2">
-                    <Plus size={14} weight="bold" className="mt-1 shrink-0 text-accent" aria-hidden="true" />
+                    <Plus size={14} strokeWidth={2} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
                     <span>{addon}</span>
                   </li>
                 ))}
@@ -253,7 +253,7 @@ export default function EnServiceDetailPage() {
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
                     <span>{faq.q}</span>
                     <span className="grid size-8 shrink-0 place-items-center rounded-full text-forest transition-transform duration-200 group-open:rotate-45 group-open:bg-forest group-open:text-[#e7c37e]">
-                      <Plus size={16} weight="bold" aria-hidden="true" />
+                      <Plus size={16} strokeWidth={2} aria-hidden="true" />
                     </span>
                   </summary>
                   <p className="pb-4 pr-8 text-sm leading-relaxed text-ink-muted">{faq.a}</p>
@@ -273,7 +273,7 @@ export default function EnServiceDetailPage() {
                       className="flex min-h-12 items-center justify-between gap-3 py-2 text-sm font-semibold text-forest transition-base hover:text-accent"
                     >
                       <span>{rel.title}</span>
-                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                     </Link>
                   </li>
                 ))}

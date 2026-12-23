@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle, Info, Plus, Prohibit } from '@phosphor-icons/react';
+import { ArrowRight, Ban, CheckCircle2, Info, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -31,7 +31,7 @@ export default function EnPricingPage() {
           </p>
 
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
-            <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
+            <Info size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
               <strong>Simple Written Agreement:</strong> Projects start after I review your brief and we agree on scope — no instant online card checkout or surprise retainers. Standard packages cover clear limits ($350 to $1,100), while custom web apps (from $2,500) are quoted around your workflow.
             </p>
@@ -70,7 +70,7 @@ export default function EnPricingPage() {
                     <ul className="mt-2.5 space-y-2 text-xs text-ink">
                       {tier.deliverables.map((d) => (
                         <li key={d} className="flex items-start gap-2">
-                          <CheckCircle size={15} weight="fill" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                          <CheckCircle2 size={15} strokeWidth={2} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -82,7 +82,7 @@ export default function EnPricingPage() {
                     <ul className="mt-2 space-y-1.5 text-xs text-ink-muted">
                       {tier.boundaries.map((b) => (
                         <li key={b} className="flex items-start gap-2">
-                          <Prohibit size={14} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                          <Ban size={14} strokeWidth={2} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -99,7 +99,7 @@ export default function EnPricingPage() {
                     className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                   >
                     Request a Project Quote
-                    <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                    <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -179,7 +179,7 @@ export default function EnPricingPage() {
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-ink hover:text-forest [&::-webkit-details-marker]:hidden">
                     <span>{faq.q}</span>
                     <span className="grid size-8 shrink-0 place-items-center rounded-full text-forest transition-transform duration-200 group-open:rotate-45 group-open:bg-forest group-open:text-[#e7c37e]">
-                      <Plus size={16} weight="bold" aria-hidden="true" />
+                      <Plus size={16} strokeWidth={2} aria-hidden="true" />
                     </span>
                   </summary>
                   <p className="pb-4 pr-8 text-sm leading-relaxed text-ink-muted">{faq.a}</p>
@@ -200,7 +200,7 @@ export default function EnPricingPage() {
                   className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                 >
                   Read Process &amp; Handover Terms
-                  <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                  <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                 </Link>
                 <Link
                   to="/en/terms"

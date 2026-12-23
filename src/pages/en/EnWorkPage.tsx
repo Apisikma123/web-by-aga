@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Buildings, CheckCircle, Flask, GraduationCap } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, Building2, CheckCircle2, FlaskConical, GraduationCap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -77,7 +77,7 @@ export default function EnWorkPage() {
         <section className="border-b border-line bg-paper py-14 sm:py-18">
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <Buildings size={16} weight="bold" aria-hidden="true" />
+              <Building2 size={16} strokeWidth={2} aria-hidden="true" />
               Commercial Client Projects (Verified Live Domains)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -115,22 +115,20 @@ export default function EnWorkPage() {
 
                       <dl className="mt-4 space-y-2.5 text-sm leading-relaxed">
                         <div>
-                          <dt className="inline font-bold text-ink">Context &amp; Problem: </dt>
-                          <dd className="inline text-ink-muted">
-                            {proj.purpose} {proj.challenge}
-                          </dd>
+                          <dt className="inline font-bold text-ink">What the client needed: </dt>
+                          <dd className="inline text-ink-muted">{proj.clientNeed}</dd>
                         </div>
                         <div>
-                          <dt className="inline font-bold text-ink">Work Completed: </dt>
+                          <dt className="inline font-bold text-ink">Problem addressed: </dt>
+                          <dd className="inline text-ink-muted">{proj.challenge}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-bold text-ink">What I built / improved: </dt>
                           <dd className="inline text-ink-muted">{proj.workCompleted}</dd>
                         </div>
                         <div>
-                          <dt className="inline font-bold text-ink">Technical Consideration: </dt>
-                          <dd className="inline text-ink-muted">{proj.technicalConsideration}</dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-bold text-ink">Public Display Note: </dt>
-                          <dd className="inline text-ink-muted">{proj.displayPermissionNote}</dd>
+                          <dt className="inline font-bold text-ink">What the website includes: </dt>
+                          <dd className="inline text-ink-muted">{proj.deliverables.join(' · ')}.</dd>
                         </div>
                       </dl>
 
@@ -140,7 +138,7 @@ export default function EnWorkPage() {
                             key={tech}
                             className="inline-flex items-center gap-1 rounded-full border border-line bg-mist px-3 py-1 text-xs font-semibold text-forest"
                           >
-                            <CheckCircle size={13} weight="fill" aria-hidden="true" />
+                            <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" />
                             {tech}
                           </span>
                         ))}
@@ -154,15 +152,15 @@ export default function EnWorkPage() {
                         rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                       >
-                        Visit Live Site ({proj.domainLabel})
-                        <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                        See It Live ({proj.domainLabel})
+                        <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                       </a>
                       <Link
                         to={`/en/inquiry?service=${relatedService}`}
                         className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-ink hover:text-forest"
                       >
                         Request a Quote for Similar Scope
-                        <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -178,7 +176,7 @@ export default function EnWorkPage() {
         <section className="border-b border-line bg-mist py-14 sm:py-18">
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <GraduationCap size={16} weight="bold" aria-hidden="true" />
+              <GraduationCap size={16} strokeWidth={2} aria-hidden="true" />
               Institutional / Academic Project (Non-Commercial Context)
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -212,19 +210,21 @@ export default function EnWorkPage() {
                       <h3 className="font-display mt-1 text-2xl font-bold text-ink">{proj.title}</h3>
                       <dl className="mt-4 space-y-2.5 text-sm leading-relaxed">
                         <div>
-                          <dt className="inline font-bold text-ink">Context &amp; Problem: </dt>
-                          <dd className="inline text-ink-muted">
-                            {proj.purpose} {proj.challenge}
-                          </dd>
+                          <dt className="inline font-bold text-ink">What the institution needed: </dt>
+                          <dd className="inline text-ink-muted">{proj.clientNeed}</dd>
                         </div>
                         <div>
-                          <dt className="inline font-bold text-ink">Work Completed: </dt>
+                          <dt className="inline font-bold text-ink">Problem addressed: </dt>
+                          <dd className="inline text-ink-muted">{proj.challenge}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-bold text-ink">What I built: </dt>
                           <dd className="inline text-ink-muted">{proj.workCompleted}</dd>
                         </div>
                         <div>
-                          <dt className="inline font-bold text-ink">Classification &amp; Disclosure: </dt>
+                          <dt className="inline font-bold text-ink">Deliverables &amp; classification: </dt>
                           <dd className="inline text-ink-muted">
-                            {proj.technicalConsideration} {proj.displayPermissionNote}
+                            {proj.deliverables.join(' · ')}. {proj.displayPermissionNote}
                           </dd>
                         </div>
                       </dl>
@@ -234,7 +234,7 @@ export default function EnWorkPage() {
                             key={tech}
                             className="inline-flex items-center gap-1 rounded-full border border-line bg-mist px-3 py-1 text-xs font-semibold text-forest"
                           >
-                            <CheckCircle size={13} weight="fill" aria-hidden="true" />
+                            <CheckCircle2 size={13} strokeWidth={2} aria-hidden="true" />
                             {tech}
                           </span>
                         ))}
@@ -248,15 +248,15 @@ export default function EnWorkPage() {
                         rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                       >
-                        Visit Portal ({proj.domainLabel})
-                        <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                        See It Live ({proj.domainLabel})
+                        <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                       </a>
                       <Link
                         to="/en/services/custom-business-web-applications"
                         className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-ink hover:text-forest"
                       >
                         Explore Custom Web Applications
-                        <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -307,7 +307,7 @@ export default function EnWorkPage() {
         <section className="border-b border-line bg-paper py-14 sm:py-18">
           <Container>
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <Flask size={16} weight="bold" aria-hidden="true" />
+              <FlaskConical size={16} strokeWidth={2} aria-hidden="true" />
               {CONCEPT_DEMO_LABEL}
             </div>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
@@ -345,7 +345,7 @@ export default function EnWorkPage() {
                       <ul className="mt-4 space-y-1.5 border-t border-line pt-3 text-xs text-ink">
                         {demo.capabilities.map((cap) => (
                           <li key={cap} className="flex items-center gap-2">
-                            <CheckCircle size={13} weight="fill" className="shrink-0 text-forest" aria-hidden="true" />
+                            <CheckCircle2 size={13} strokeWidth={2} className="shrink-0 text-forest" aria-hidden="true" />
                             <span>{cap}</span>
                           </li>
                         ))}
@@ -358,7 +358,7 @@ export default function EnWorkPage() {
                       className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                     >
                       Launch Interactive Demo
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
                     </Link>
                     <Link
                       to={demo.servicePath}

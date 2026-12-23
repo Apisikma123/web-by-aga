@@ -6,7 +6,7 @@ export const enSite = {
   positioning: 'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia.',
   headline: 'A website that makes your business easier to understand.',
   subheadline:
-    "I'm Muhammad Aga Putra, an independent web developer based in Indonesia. I work directly with business owners worldwide to plan and build websites that explain what they offer and make it easier for customers to get in touch.",
+    "I'm Muhammad Aga Putra, an independent web developer based in Indonesia. I work directly with business owners to plan and build websites that clearly present what they offer and make it easier for customers to get in touch.",
   instagramUrl: siteConfig.instagramUrl,
   googleBusinessUrl: siteConfig.googleBusinessUrl,
   portfolioUrl: siteConfig.portfolioUrl,
@@ -118,6 +118,7 @@ export interface EnCaseStudy {
   readonly classification: EnProjectClassification;
   readonly sector: string;
   readonly location: string;
+  readonly clientNeed: string;
   readonly purpose: string;
   readonly challenge: string;
   readonly workCompleted: string;
@@ -138,23 +139,25 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
     classification: 'Commercial Client',
     sector: 'B2B Metal & Industrial Material Supplier',
     location: 'Medan, Indonesia',
+    clientNeed:
+      'A working company profile and searchable industrial metal catalog so construction buyers can check available grades and contact sales directly.',
     purpose:
-      'Restore and modernize the corporate website and industrial metal catalog for a B2B material supplier serving procurement teams and contractors.',
+      'Restore and modernize the corporate website and metal catalog for a steel and non-ferrous material supplier.',
     challenge:
-      'Development on the previous vendor codebase had stalled without a structured material catalog, and unoptimized media slowed down mobile loading.',
+      'The previous site had stalled partway through development without a structured product catalog, and large unoptimized images slowed down mobile browsing.',
     workCompleted:
-      'Took over codebase maintenance (HTML, PHP, CSS), built the Our Products catalog module covering Stainless Steel, Aluminium, Brass, and Copper, converted heavy imagery to WebP, and updated B2B sales contact routing.',
+      'I took over the existing PHP, HTML, and CSS codebase, added an Our Products catalog covering Stainless Steel, Aluminium, Brass, and Copper, converted oversized photos to WebP, and updated sales contact links.',
     technicalConsideration:
-      'Preserved the viable core codebase while migrating heavy assets to WebP so the site returned to full operation without unnecessary rebuild cost.',
+      'Keeping the working foundation while fixing images and missing catalog sections brought the site back online cleanly without unnecessary rebuild costs.',
     outcome:
-      'Live corporate site and industrial material catalog operating at www.wajamedan.com with verified B2B contact channels.',
+      'Live corporate site and metal catalog active at www.wajamedan.com with updated business contact channels.',
     displayPermissionNote:
-      'Verified live domain link; displayed as factual portfolio reference without client quote or commercial endorsement claims.',
+      'Verified live domain link; displayed as a factual build reference without invented testimonials or metrics.',
     stack: ['HTML', 'PHP', 'CSS', 'WebP Optimization'],
     deliverables: [
-      'Official corporate company profile',
-      'Industrial metal product catalog module',
-      'Verified B2B sales inquiry routing',
+      'Official company profile pages',
+      'Industrial metal product catalog (Stainless Steel, Aluminium, Brass, Copper)',
+      'Direct B2B sales contact routing',
     ],
     image: '/images/projects/waja-mulia-indah.webp',
     liveUrl: 'https://www.wajamedan.com/',
@@ -166,23 +169,25 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
     classification: 'Commercial Client',
     sector: 'Commercial & Residential Cleaning',
     location: 'Semarang, Indonesia',
+    clientNeed:
+      'One fast mobile website showing commercial and home cleaning services, covered areas, and direct messaging buttons.',
     purpose:
-      'Organize commercial and residential cleaning services, regional service coverage, and direct mobile inquiry pathways in one lightweight site.',
+      'Present cleaning service categories, local service coverage, and straightforward booking inquiries cleanly.',
     challenge:
-      'Local field customers frequently open the site on mobile connections and need clear service coverage and fast inquiry actions without heavy multi-step forms.',
+      'Customers browsing on mobile connections need quick answers on what cleaning services are offered and which neighborhoods are covered.',
     workCompleted:
-      'Built a static business and service website using Next.js, TypeScript, and Tailwind CSS deployed on Cloudflare Pages edge hosting with zero monthly server overhead.',
+      'I designed and built a lightweight static website with Next.js, TypeScript, and Tailwind CSS deployed on Cloudflare Pages edge hosting with zero monthly server cost.',
     technicalConsideration:
-      'Static edge architecture eliminated recurring VPS costs and kept mobile loading fast across variable cellular networks.',
+      'Static hosting keeps mobile loading quick across varying data speeds without ongoing VPS fees.',
     outcome:
-      'Active production website at fastclean.my.id covering residential and commercial service categories.',
+      'Active live website at fastclean.my.id separating residential and commercial cleaning information.',
     displayPermissionNote:
-      'Verified live domain link; shown strictly as factual build scope with no fabricated conversion or traffic figures.',
+      'Verified live domain link; factual build scope only with no invented traffic or conversion figures.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages'],
     deliverables: [
-      'Commercial & residential service directory',
-      'City coverage documentation',
-      'Direct mobile messaging flow',
+      'Commercial & residential cleaning service directory',
+      'Regional service coverage list',
+      'Direct WhatsApp messaging buttons',
     ],
     image: '/images/projects/fastclean.webp',
     liveUrl: 'https://fastclean.my.id/',
@@ -194,23 +199,25 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
     classification: 'Commercial Client',
     sector: 'Field Technical Repair Service',
     location: 'Jakarta, Indonesia',
+    clientNeed:
+      'A clear service landing page helping urgent repair customers check supported appliance issues, Jakarta districts covered, and contact buttons immediately.',
     purpose:
-      'Help customers identify equipment repair issues, verify technician service coverage across Jakarta, and dispatch inquiries directly.',
+      'Organize repair categories and service coverage areas clearly before a customer calls or sends a message.',
     challenge:
-      'Urgent repair visitors need immediate clarity on supported technical issues and service districts before contacting a technician.',
+      'Visitors needing urgent technician dispatch leave quickly if supported repair issues and covered areas are hidden below long text.',
     workCompleted:
-      'Designed and built a technical service landing page with Next.js 16, React 19, TypeScript, Tailwind CSS, issue diagnostic breakdowns, and structured Schema.org LocalBusiness markup.',
+      'I built a structured service site using Next.js, React, TypeScript, Tailwind CSS, symptom breakdowns, district coverage, and clean Schema.org metadata.',
     technicalConsideration:
-      'Placed symptom-based service categories above the fold and paired them with structured JSON-LD metadata for clear service indexing.',
+      'Placing common repair issues and service districts upfront helps callers confirm fit before starting a chat.',
     outcome:
-      'Active live domain at www.pratama-tehnik.com with structured service details and dispatch links.',
+      'Active live domain at www.pratama-tehnik.com with clear repair guides and direct contact links.',
     displayPermissionNote:
-      'Verified live domain link; presented strictly for technical delivery verification.',
+      'Verified live domain link; presented strictly for technical delivery reference.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Schema.org'],
     deliverables: [
-      'Technical symptom & repair guide',
-      'Multi-district service coverage mapping',
-      'LocalBusiness structured schema & direct dispatch',
+      'Appliance repair & symptom overview',
+      'Jakarta district coverage breakdown',
+      'Direct WhatsApp contact & LocalBusiness schema',
     ],
     image: '/images/projects/pratama-tehnik.webp',
     liveUrl: 'https://www.pratama-tehnik.com/',
@@ -222,23 +229,25 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
     classification: 'Institutional / Academic Project',
     sector: 'Academic Library Portal (.ac.id)',
     location: 'Deli Serdang, Indonesia (.ac.id)',
+    clientNeed:
+      'An institutional web portal for Politeknik Wilmar Bisnis Indonesia library operations to record book donations and generate printable certificates.',
     purpose:
-      'Academic/internship (PKL) institutional portal built for Politeknik Wilmar Bisnis Indonesia library operations to manage book donations with real-time tracking and automated reporting.',
+      'Academic/internship (PKL) library portal managing book donation submissions, review status, and PDF receipts.',
     challenge:
-      'Manual spreadsheet tracking made it difficult to verify donation receipt status immediately or generate standardized donor certificates and reports.',
+      'Tracking donation statuses in spreadsheets made it difficult to verify submissions cleanly or generate consistent PDF donation records.',
     workCompleted:
-      'Engineered a custom database web application using Laravel 13, Tailwind CSS, Alpine.js, Laravel Reverb (WebSockets), and MySQL featuring Google OAuth 2.0 login and automated PDF report generation.',
+      'I built a database-backed web portal with Laravel 13, Tailwind CSS, Alpine.js, Laravel Reverb (WebSockets), MySQL, Google OAuth 2.0 sign-in, and automated PDF generation.',
     technicalConsideration:
-      'Non-commercial academic/PKL institutional project shown as a technical reference without implying official institutional endorsement. Demonstrates the architectural boundary between static business websites and database-driven web applications.',
+      'Non-commercial academic/PKL portal presented purely as a software reference without implying institutional endorsement. Shows the clear difference between static brochure sites and custom database applications.',
     outcome:
-      'Deployed on the official academic subdomain donasi-buku.wbi.ac.id for library donation operations.',
+      'Operating on the official academic subdomain donasi-buku.wbi.ac.id for library donation tracking.',
     displayPermissionNote:
-      'Institutional academic project (.ac.id); classified separately from paid commercial clients and not an institutional endorsement.',
+      'Institutional academic project (.ac.id); classified separately from paid commercial clients.',
     stack: ['Laravel 13', 'Tailwind CSS', 'Alpine.js', 'Laravel Reverb', 'MySQL'],
     deliverables: [
-      'Authenticated institutional portal (.ac.id)',
-      'Google OAuth 2.0 & MySQL data model',
-      'Real-time WebSocket updates & PDF export',
+      'Authenticated library donation portal (.ac.id)',
+      'Google OAuth 2.0 sign-in & MySQL data schema',
+      'Real-time status tracking & PDF report export',
     ],
     image: '/images/projects/wilmarbuku.webp',
     liveUrl: 'https://donasi-buku.wbi.ac.id/',

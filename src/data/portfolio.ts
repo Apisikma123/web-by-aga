@@ -624,7 +624,7 @@ export const realProjects: readonly RealProject[] = [
     location: 'Medan, Sumatera Utara',
     businessContext: 'Supplier logam dan material stainless steel industri B2B.',
     initialNeed: 'Memperbarui tampilan profil perusahaan PT serta menata katalog produk dan kontak bisnis B2B.',
-    challenge: 'Website lama perusahaan terhenti pengerjaannya dari vendor sebelumnya tanpa serah terima katalog material logam yang terstruktur dan aset gambar masih berat.',
+    challenge: 'Website lama perusahaan terhenti pengerjaannya dari pengembang sebelumnya tanpa serah terima katalog material logam yang terstruktur dan aset gambar masih berat.',
     solution: 'Mengambil alih maintenance codebase (HTML/PHP/CSS), membangun modul katalog produk (Stainless Steel, Aluminium, Brass, Copper), mengoptimasi aset gambar, dan memperbarui saluran kontak sales.',
     technicalConsideration: 'Mempertahankan kerangka codebase yang masih layak sambil memindahkan aset gambar ke format WebP ringan agar perbaikan selesai efisien tanpa biaya bangun ulang yang tidak perlu.',
     outcome: 'Website resmi perusahaan kembali operasional penuh di www.wajamedan.com lengkap dengan modul katalog Our Products dan kontak B2B terverifikasi.',

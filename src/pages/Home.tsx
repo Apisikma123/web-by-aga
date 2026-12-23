@@ -19,8 +19,8 @@ import { loadGsap, onFirstInteraction } from '../lib/gsap';
 const directBenefits = [
   {
     icon: MessageSquare,
-    title: 'Komunikasi Langsung dengan Developer',
-    detail: 'Anda berdiskusi dan menyepakati rincian pekerjaan langsung bersama saya tanpa melalui perantara admin atau sales.',
+    title: 'Komunikasi Langsung dengan Pengembang',
+    detail: 'Anda berkomunikasi langsung dengan saya sejak pembahasan awal, pembuatan website, hingga serah terima selesai.',
   },
   {
     icon: ShieldCheck,
@@ -183,10 +183,10 @@ export function Home() {
         eyebrow="Web by Aga · Studio Web Independen — Muhammad Aga Putra"
         titleLead="Website yang membuat usaha Anda"
         titleAccent="lebih mudah dipahami dan dihubungi."
-        subtitle="Saya membantu pemilik usaha merancang website yang menampilkan profil, layanan, produk, dan informasi kontak dengan jelas. Anda berkomunikasi langsung dengan saya, mulai dari pembahasan kebutuhan hingga serah terima website."
+        subtitle="Saya Muhammad Aga Putra. Saya membantu pemilik usaha menampilkan profil, layanan, produk, dan informasi kontak melalui website yang dirancang sesuai kebutuhan usaha. Anda berkomunikasi langsung dengan saya, dari pembahasan awal hingga serah terima website."
         primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
         highlights={[
-          'Dikerjakan langsung oleh developer',
+          'Dikerjakan langsung oleh pengembang',
           'Paket siap online mulai Rp200.000',
           'Skema bayar 50/50 · Cloudflare Rp0',
         ]}
@@ -197,7 +197,7 @@ export function Home() {
         <Container>
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              Keunggulan Bekerja Langsung dengan Developer
+              Keunggulan Bekerja Langsung dengan Pengembang
             </p>
             <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
               Informasi usaha tersusun jelas dengan rincian kerja yang terbuka.

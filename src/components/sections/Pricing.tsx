@@ -1,11 +1,12 @@
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
-import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
-import { Calculator } from '@phosphor-icons/react/dist/ssr/Calculator';
-import { Check } from '@phosphor-icons/react/dist/ssr/Check';
-import { Globe as PhGlobe } from '@phosphor-icons/react/dist/ssr/Globe';
-import { HardDrives } from '@phosphor-icons/react/dist/ssr/HardDrives';
-import { Package as PhPackage } from '@phosphor-icons/react/dist/ssr/Package';
-import { WarningCircle } from '@phosphor-icons/react/dist/ssr/WarningCircle';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Calculator,
+  Check,
+  Globe,
+  HardDrive,
+  Package,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioItems } from '../../data/portfolio';
@@ -260,7 +261,7 @@ function PackageCard({
             >
               <Check
                 className={`mt-0.5 size-3.5 shrink-0 ${featured ? 'text-lime' : 'text-forest'}`}
-                weight="bold"
+                strokeWidth={2.5}
                 aria-hidden="true"
               />
               <span>{item}</span>
@@ -316,7 +317,7 @@ function InfraColumn({
   title: string;
   subtitle: string;
   items: readonly DomainHostingItem[];
-  icon: PhosphorIcon;
+  icon: typeof Globe;
   className?: string;
 }) {
   return (
@@ -831,7 +832,7 @@ export function Pricing() {
                         role="status"
                         className="flex items-start gap-2 rounded-xl border border-forest/25 bg-mist px-3 py-2 text-xs leading-snug text-ink"
                       >
-                        <WarningCircle className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
+                        <AlertCircle className="mt-0.5 size-4 shrink-0 text-forest" strokeWidth={2} aria-hidden="true" />
                         <p>{autoSwitchNotice ?? estimate.backendWarning}</p>
                       </div>
                     )}
@@ -1196,21 +1197,21 @@ export function Pricing() {
                     title="Pilihan Nama Web (Domain)"
                     subtitle="Alamat website usaha Anda (bayar per tahun)"
                     items={domainHostingOptions.domains}
-                    icon={PhGlobe}
+                    icon={Globe}
                     className="w-[88%] shrink-0 snap-start sm:w-[68%] lg:w-[calc(33.333%-11px)]"
                   />
                   <InfraColumn
                     title="Tempat Simpan Web (Hosting)"
                     subtitle="Mulai Gratis Rp0 sampai server cPanel bisnis"
                     items={domainHostingOptions.hosting}
-                    icon={HardDrives}
+                    icon={HardDrive}
                     className="w-[88%] shrink-0 snap-start sm:w-[68%] lg:w-[calc(33.333%-11px)]"
                   />
                   <InfraColumn
                     title="Paket Gabungan Lebih Hemat"
                     subtitle="Domain + Server dalam 1 paket tahun pertama"
                     items={domainHostingOptions.bundling}
-                    icon={PhPackage}
+                    icon={Package}
                     className="w-[88%] shrink-0 snap-start sm:w-[68%] lg:w-[calc(33.333%-11px)]"
                   />
                 </SnapCarousel>

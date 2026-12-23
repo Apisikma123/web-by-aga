@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 type DemoBarTone = 'prima' | 'apex' | 'pilar' | 'bistro' | 'soraia';
@@ -66,7 +66,7 @@ export function EnDemoBar({ title, servicePath, serviceSlug, tone = 'prima' }: E
             to="/en/work"
             className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap font-semibold transition-base ${s.link}`}
           >
-            <ArrowLeft size={13} weight="bold" aria-hidden="true" />
+            <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
             <span>Web by Aga</span>
           </Link>
           <span aria-hidden="true" className={s.muted}>/</span>
@@ -88,7 +88,7 @@ export function EnDemoBar({ title, servicePath, serviceSlug, tone = 'prima' }: E
           >
             <span className="sm:hidden">Quote</span>
             <span className="hidden sm:inline">Request This Architecture</span>
-            <ArrowRight size={13} weight="bold" aria-hidden="true" />
+            <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>
       </div>

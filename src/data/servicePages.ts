@@ -66,13 +66,13 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
     ],
     packageIds: ['PKG_WEB_MINI', 'PKG_MENU_DIGITAL', 'PKG_BOOKING_LITE', 'PKG_PROFIL_USAHA'],
-    comparisonTitle: 'Perbandingan Akun Sosmed / Linktree vs Website UMKM Sendiri',
-    comparisonHeaders: ['Faktor', 'Hanya Instagram / Linktree', 'Website Mini Web by Aga (Rp200.000)'],
+    comparisonTitle: 'Perbandingan Akun Media Sosial vs Website UMKM Sendiri',
+    comparisonHeaders: ['Faktor', 'Profil Media Sosial', 'Website Mini Web by Aga (Rp200.000)'],
     comparisonRows: [
-      ['Alamat Website', 'Menumpang domain platform lain', 'Domain sendiri (.my.id / .com) milik usaha Anda'],
-      ['Kejelasan Layanan & Tarif', 'Tenggelam di feed atau sekadar daftar tombol', 'Profil ringkas + maks. 5 layanan & lokasi Maps'],
-      ['Aksi Calon Pelanggan', 'Harus DM/chat tanya daftar harga ulang', 'Klik tombol langsung buka WhatsApp usaha Anda'],
-      ['Biaya Jasa Pembuatan', 'Gratis terbatas fitur', 'Rp99.000 jasa (1x bayar) + Maps/QR + .my.id = Rp200.000'],
+      ['Alamat Website', 'Berbagi tautan profil media sosial', 'Domain sendiri (.my.id / .com) milik usaha Anda'],
+      ['Kejelasan Layanan & Tarif', 'Postingan layanan terpisah di berbagai unggahan', 'Profil ringkas + maks. 5 layanan & lokasi Maps'],
+      ['Aksi Calon Pelanggan', 'Perlu tanya daftar harga satu per satu lewat DM', 'Klik tombol langsung buka WhatsApp usaha Anda'],
+      ['Biaya Jasa Pembuatan', 'Gratis untuk akun standar', 'Rp99.000 jasa (1x bayar) + Maps/QR + .my.id = Rp200.000'],
     ],
     deliverables: [
       'Website responsif nyaman dibuka dari HP maupun layar komputer',
@@ -120,7 +120,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     serviceSchemaName: 'Jasa Website Company Profile & Profil Usaha',
     eyebrow: 'Profil Perusahaan, Kontraktor & B2B',
     h1: 'Jasa Website Company Profile & Profil Usaha Profesional.',
-    lead: 'Profil resmi PT, CV, kontraktor, supplier, dan distributor agar tim pengadaan cepat cek kapabilitas, portofolio proyek, dan kontak bisnis Anda.',
+    lead: 'Profil resmi PT, CV, kontraktor, supplier, dan distributor agar calon klien bisnis cepat memeriksa kapabilitas, portofolio proyek, dan kontak Anda.',
     directAnswer:
       'Profil Usaha mulai Rp490.000 tahun pertama (1 halaman formal, jasa Rp450.000 + .my.id Rp40.000). Butuh multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Pro (Rp0), dan 4x revisi minor? Pilih Paket Digital Lengkap Rp700.000.',
     idealFor: [
@@ -171,7 +171,7 @@ export const servicePages: readonly ServicePageSpec[] = [
         a: 'Paket Profil Usaha 1 halaman mulai Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000) dan Paket Digital Lengkap mulai Rp700.000 tahun pertama (jasa Rp660.000 + .my.id Rp40.000). Jika memilih domain .com, biaya domain menjadi Rp250.000/tahun.',
       },
       {
-        q: 'Bagaimana jika perusahaan sudah punya website lama yang lambat atau terhenti dari vendor sebelumnya?',
+        q: 'Bagaimana jika perusahaan sudah punya website lama yang lambat atau terhenti dari pengembang sebelumnya?',
         a: 'Jika domain masih aktif, Web by Aga memeriksa apakah struktur lama cukup dirapikan dan dioptimasi gambarnya (seperti penanganan PT. Waja Mulia Indah) atau lebih hemat dibangun ulang ke halaman statis modern tanpa biaya server bulanan berat.',
       },
       {

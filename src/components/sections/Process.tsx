@@ -1,18 +1,14 @@
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
-import { ChatsCircle } from '@phosphor-icons/react/dist/ssr/ChatsCircle';
-import { PaintBrushBroad } from '@phosphor-icons/react/dist/ssr/PaintBrushBroad';
-import { CheckCircle } from '@phosphor-icons/react/dist/ssr/CheckCircle';
-import { RocketLaunch } from '@phosphor-icons/react/dist/ssr/RocketLaunch';
+import { CheckCircle2, MessageSquare, Paintbrush, Rocket, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { processSteps, terms } from '../../data/content';
 import { loadGsap } from '../../lib/gsap';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
 
-const stepIcons: readonly PhosphorIcon[] = [
-  ChatsCircle,
-  PaintBrushBroad,
-  RocketLaunch,
+const stepIcons: readonly LucideIcon[] = [
+  MessageSquare,
+  Paintbrush,
+  Rocket,
 ];
 
 export function Process() {
@@ -111,7 +107,7 @@ export function Process() {
               <ul className="mt-3 space-y-2.5">
                 {terms.map((t) => (
                   <li key={t} className="flex gap-2.5 text-xs leading-relaxed text-white/85">
-                    <CheckCircle className="mt-0.5 size-4 shrink-0 text-lime" weight="regular" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-lime" strokeWidth={2} aria-hidden="true" />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -134,7 +130,7 @@ export function Process() {
             />
 
             {processSteps.map((s, i) => {
-              const StepIcon = stepIcons[i] ?? RocketLaunch;
+              const StepIcon = stepIcons[i] ?? Rocket;
               return (
                 <li
                   key={s.title}
