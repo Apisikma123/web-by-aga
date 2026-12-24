@@ -280,7 +280,7 @@ export default function EnPricingPage() {
                   to="/en/terms"
                   className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-4 text-xs font-semibold text-forest transition-base hover:border-forest"
                 >
-                  Terms (Draft)
+                  Website Terms of Use
                 </Link>
               </div>
             </div>

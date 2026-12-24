@@ -354,13 +354,13 @@ export default function ServiceLandingPage() {
                 ))}
                 <li>
                   <Link to="/id/terms" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
-                    Syarat &amp; Ketentuan Website (Draf)
+                    Ketentuan Penggunaan Situs
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
                   <Link to="/id/privacy" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
-                    Kebijakan Privasi Website (Draf)
+                    Pemberitahuan Privasi
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 </li>

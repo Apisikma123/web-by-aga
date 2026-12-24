@@ -608,11 +608,11 @@ export default function EnInquiryPage() {
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
                 <strong>Before You Continue:</strong> This form prepares your project brief locally in your browser without storing data in a website database or charging payment. Clicking <strong>Continue to WhatsApp</strong> opens your draft in WhatsApp so you can review and send it manually; sending an inquiry is <strong>not</strong> a binding contract, invoice, or reserved slot. Use <strong>Copy Project Brief</strong> if you want to paste the text into another messaging channel. See the{' '}
                 <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
-                  Privacy Notice (Draft)
+                  Privacy Notice
                 </Link>{' '}
                 and{' '}
                 <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
-                  Terms of Service (Draft)
+                  Website Terms of Use
                 </Link>
                 .
               </p>

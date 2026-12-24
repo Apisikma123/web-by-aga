@@ -197,12 +197,12 @@ export function EnLayout() {
               </li>
               <li>
                 <Link to="/en/terms" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  Website Terms of Use (Draft)
+                  Website Terms of Use
                 </Link>
               </li>
               <li>
                 <Link to="/en/privacy" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  Privacy Notice (Draft)
+                  Privacy Notice
                 </Link>
               </li>
             </ul>
@@ -278,10 +278,10 @@ export function EnLayout() {
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link to="/en/terms" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
-                Website Terms of Use (Draft)
+                Website Terms of Use
               </Link>
               <Link to="/en/privacy" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
-                Privacy Notice (Draft)
+                Privacy Notice
               </Link>
               <span>Commercial clients, institutional work &amp; concept demos separated.</span>
             </div>

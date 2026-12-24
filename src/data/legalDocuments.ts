@@ -14,8 +14,8 @@ export interface LegalDocSpec {
   readonly eyebrow: string;
   readonly title: string;
   readonly lead: string;
-  readonly draftBadge: string;
-  readonly draftNotice: string;
+  readonly scopeBadge: string;
+  readonly scopeNotice: string;
   readonly meta: {
     readonly version: string;
     readonly lastReviewed: string;
@@ -32,16 +32,16 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     key: 'en-terms',
     path: '/en/terms',
     lang: 'en',
-    eyebrow: 'Website Terms of Use · Independent Studio Notice',
-    title: 'Website Terms of Use (Draft)',
+    eyebrow: 'Website Terms of Use · Independent Studio',
+    title: 'Website Terms of Use',
     lead: 'Governs informational browsing, interactive concept demos, published website intellectual property, external links, and non-binding inquiries on https://web-by-aga.vercel.app.',
-    draftBadge: 'DRAFT - REQUIRES QUALIFIED LEGAL REVIEW - NOT APPROVED FOR EXECUTION.',
-    draftNotice:
-      'This website notice is published as a pre-approval draft. It covers browsing and use of this public website only and does not replace a written Project Service Agreement or formal legal counsel review.',
+    scopeBadge: 'PUBLIC WEBSITE TERMS · DOES NOT REPLACE A WRITTEN PROJECT CONTRACT.',
+    scopeNotice:
+      'These terms govern browsing and informational use of this public website only. Paid website development engagements are governed separately by a written Project Quotation, Scope of Work, and Service Agreement agreed by the contracting parties.',
     meta: {
-      version: 'Draft v2.0',
-      lastReviewed: '2026-12-23',
-      operator: 'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia (formal commercial contracts and payout accounts require an authorized adult signatory)',
+      version: 'Public Site v2.1',
+      lastReviewed: '2026-12-24',
+      operator: 'Web by Aga — Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia',
       contactChannelLabel: 'Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga)',
     },
     sections: [
@@ -101,7 +101,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
       { label: 'Privacy Notice (/en/privacy)', to: '/en/privacy' },
       { label: 'USD Starting Pricing (/en/pricing)', to: '/en/pricing' },
       { label: 'How Projects Work (/en/process)', to: '/en/process' },
-      { label: 'Syarat & Ketentuan (Indonesia)', to: '/id/terms' },
+      { label: 'Ketentuan Penggunaan Situs (Indonesia)', to: '/id/terms' },
     ],
     inquiryCta: {
       label: 'Prepare a Project Brief',
@@ -114,15 +114,15 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     path: '/en/privacy',
     lang: 'en',
     eyebrow: 'Privacy Notice · Actual Data Practices',
-    title: 'Website Privacy Notice (Draft)',
+    title: 'Privacy Notice',
     lead: 'Factual disclosure covering (1) Web by Aga website & inquiry data, (2) project materials supplied by clients, and (3) end-user data collected by websites built for clients.',
-    draftBadge: 'DRAFT - REQUIRES FACTUAL & LEGAL REVIEW.',
-    draftNotice:
-      'This notice is a public factual disclosure of how the static site operates as of 2026-12-23 — it is not a click-through contract executed by visitors. It remains in draft status until reviewed by qualified legal counsel and an authorized adult operator.',
+    scopeBadge: 'FACTUAL PRIVACY DISCLOSURE · AS OF 2026-12-24.',
+    scopeNotice:
+      'This Privacy Notice describes how this static website actually handles visitor and inquiry information. It is an informational disclosure for website visitors rather than a click-through project contract.',
     meta: {
-      version: 'Draft v2.0',
-      lastReviewed: '2026-12-23',
-      operator: 'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia (legal/privacy sign-off subject to authorized adult operator review)',
+      version: 'Public Site v2.1',
+      lastReviewed: '2026-12-24',
+      operator: 'Web by Aga — Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia',
       contactChannelLabel: 'Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga)',
     },
     sections: [
@@ -144,7 +144,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
         paragraphs: [
           'There is no /api/inquiry email server endpoint, no contact database on this static website, and no automated background transmission of form inputs. Text stays in ephemeral React browser state and clears on refresh.',
           'Clicking "Continue to WhatsApp" encodes your brief (up to 1,950 URL-safe characters) into https://wa.me/6285169084136?text=... and opens WhatsApp so you review and manually press Send. Once sent, correspondence is processed by WhatsApp (Meta Platforms) under Meta Terms and Privacy Policy.',
-          'Static host Vercel Inc. processes standard HTTP connection metadata (such as IP address, user-agent, URL, and timestamp) as part of hosting delivery and platform security. Optional Google Analytics 4 support (src/lib/analytics.ts) initializes only if VITE_GA_MEASUREMENT_ID is configured at build time (with anonymize_ip enabled and no inquiry form PII); otherwise no analytics tracking script loads. No ad-retargeting pixels are installed. Within this site, only the interactive demo /demo/custom-app stores temporary sample records locally in browser localStorage.',
+          'Static host Vercel Inc. processes standard HTTP connection metadata (such as IP address, user-agent, URL, and timestamp) as part of hosting delivery and platform security. Non-PII campaign UTM parameters (if present in the URL) are kept only in browser sessionStorage without cookies. Optional Google Analytics 4 support (src/lib/analytics.ts) is currently NOT active on live builds unless VITE_GA_MEASUREMENT_ID is configured at build time (with anonymize_ip enabled and no inquiry form PII). No ad-retargeting pixels are installed. Within this site, only the interactive demo /demo/custom-app stores temporary sample records locally in browser localStorage.',
         ],
       },
       {
@@ -177,7 +177,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
       { label: 'Website Terms of Use (/en/terms)', to: '/en/terms' },
       { label: 'Project Brief Builder (/en/inquiry)', to: '/en/inquiry' },
       { label: 'Services Overview (/en/services)', to: '/en/services' },
-      { label: 'Kebijakan Privasi (Indonesia)', to: '/id/privacy' },
+      { label: 'Pemberitahuan Privasi (Indonesia)', to: '/id/privacy' },
     ],
     inquiryCta: {
       label: 'Prepare a Project Brief',
@@ -190,15 +190,15 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     path: '/id/terms',
     lang: 'id',
     eyebrow: 'Ketentuan Penggunaan Situs · Studio Independen',
-    title: 'Syarat & Ketentuan Situs Website (Draf)',
+    title: 'Ketentuan Penggunaan Situs',
     lead: 'Mengatur penggunaan situs, batas non-ikatan penawaran dan kalkulator, status demo konsep, hak cipta konten situs, serta tautan pihak ketiga pada https://web-by-aga.vercel.app.',
-    draftBadge: 'DRAF - MEMERLUKAN TINJAUAN HUKUM BERKUALIFIKASI - BELUM DISETUJUI UNTUK EKSEKUSI.',
-    draftNotice:
-      'Halaman ini hanya mengatur penggunaan situs web informasi ini dan berstatus draf pra-tinjauan hukum. Syarat pengerjaan proyek berbayar diatur terpisah melalui Penawaran & Kesepakatan Proyek tertulis.',
+    scopeBadge: 'KETENTUAN PENGGUNAAN SITUS PUBLIK · BUKAN PENGGANTI KONTRAK PROYEK.',
+    scopeNotice:
+      'Halaman ini hanya mengatur penggunaan situs web informasi publik ini. Pengerjaan proyek berbayar diatur terpisah melalui Penawaran, Ruang Lingkup, dan Perjanjian Layanan Proyek tertulis yang disepakati para pihak sebelum pekerjaan dimulai.',
     meta: {
-      version: 'Draft v2.0',
-      lastReviewed: '2026-12-23',
-      operator: 'Studio Web Independen dikelola oleh Muhammad Aga Putra di Indonesia (perjanjian kontrak resmi & rekening pembayaran memerlukan pihak dewasa berwenang)',
+      version: 'Situs Publik v2.1',
+      lastReviewed: '2026-12-24',
+      operator: 'Web by Aga — Studio Web Independen dikelola oleh Muhammad Aga Putra di Indonesia',
       contactChannelLabel: 'WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga)',
     },
     sections: [
@@ -252,7 +252,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
       },
     ],
     relatedLinks: [
-      { label: 'Kebijakan Privasi (/id/privacy)', to: '/id/privacy' },
+      { label: 'Pemberitahuan Privasi (/id/privacy)', to: '/id/privacy' },
       { label: 'Daftar Harga & Kalkulator', to: '/harga-pembuatan-website' },
       { label: 'Form Ringkasan Proyek (/id/inquiry)', to: '/id/inquiry' },
       { label: 'Website Terms of Use (English)', to: '/en/terms' },
@@ -267,16 +267,16 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     key: 'id-privacy',
     path: '/id/privacy',
     lang: 'id',
-    eyebrow: 'Kebijakan Privasi · Praktik Data Aktual',
-    title: 'Kebijakan Privasi Website (Draf)',
+    eyebrow: 'Pemberitahuan Privasi · Praktik Data Aktual',
+    title: 'Pemberitahuan Privasi',
     lead: 'Penjelasan faktual mengenai (1) data pengunjung situs & form konsultasi Web by Aga, (2) materi proyek dari klien, dan (3) data pelanggan akhir pada website milik klien.',
-    draftBadge: 'DRAF - MEMERLUKAN TINJAUAN HUKUM & FAKTUAL.',
-    draftNotice:
-      'Halaman ini adalah keterbukaan informasi faktual situs (bukan perjanjian yang ditandatangani pengunjung) sesuai kondisi teknis per 2026-12-23. Status tetap draf sampai ditinjau konsultan hukum dan pihak dewasa berwenang.',
+    scopeBadge: 'KETERBUKAAN PRIVASI AKTUAL · PER 2026-12-24.',
+    scopeNotice:
+      'Pemberitahuan ini menjelaskan cara situs statis ini menangani data pengunjung dan ringkasan konsultasi secara faktual — bukan kontrak proyek klik-setuju.',
     meta: {
-      version: 'Draft v2.0',
-      lastReviewed: '2026-12-23',
-      operator: 'Studio Web Independen dikelola oleh Muhammad Aga Putra, Indonesia',
+      version: 'Situs Publik v2.1',
+      lastReviewed: '2026-12-24',
+      operator: 'Web by Aga — Studio Web Independen dikelola oleh Muhammad Aga Putra, Indonesia',
       contactChannelLabel: 'WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga)',
     },
     sections: [
@@ -287,11 +287,11 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
           'Halaman Indonesia (/id, /id/inquiry, /harga-pembuatan-website, /jasa-*) bersifat statis tanpa database pendaftaran akun maupun pengiriman email server otomatis.',
         ],
         bullets: [
-          'Form Ringkasan Proyek (/id/inquiry): Mengumpulkan Nama, Kota/Wilayah, Paket/Kebutuhan, dan Cerita Usaha secara wajib, serta Nama Usaha, Email, Anggaran, dan Target Waktu secara opsional hanya di memori browser sementara.',
+          'Form Ringkasan Proyek (/id/inquiry): Mengumpulkan Nama, Email, Kota/Wilayah, Paket/Kebutuhan, dan Cerita Usaha secara wajib untuk menyusun brief, serta Nama Usaha, Anggaran, dan Target Waktu secara opsional hanya di memori browser sementara.',
           'Kalkulator Paket & Add-On (/id, /harga-pembuatan-website): Pilihan dihitung lokal di browser Anda untuk estimasi biaya.',
           'Tautan Konsultasi WhatsApp: Menekan Lanjutkan ke WhatsApp membuka https://wa.me/6285169084136?text=... agar Anda memeriksa lalu menekan Kirim secara manual. Percakapan terkirim diproses di WhatsApp / Meta Platforms.',
-          'Demo Custom App (/demo/custom-app): Menyimpan data contoh sementara hanya di penyimpanan lokal browser (localStorage).',
-          'Log Infrastruktur & Analitik: Penyedia hosting Vercel memproses metadata koneksi HTTP standar (seperti alamat IP, browser, URL, dan waktu) untuk pengiriman situs dan keamanan infrastruktur. Dukungan opsional Google Analytics 4 (src/lib/analytics.ts) hanya aktif bila VITE_GA_MEASUREMENT_ID disetel saat build (dengan anonymize_ip aktif dan tanpa PII formulir); tanpa konfigurasi tersebut, skrip pelacakan GA4 tidak dimuat.',
+          'Demo Custom App (/demo/custom-app) & Atribusi UTM: Hanya demo AgaOps (/demo/custom-app) yang memakai localStorage browser untuk data contoh, dan parameter UTM kampanye (jika ada, tanpa PII/cookie) disimpan di sessionStorage browser.',
+          'Log Infrastruktur & Status GA4: Penyedia hosting Vercel memproses metadata koneksi HTTP standar (seperti alamat IP, browser, URL, dan waktu) untuk pengiriman situs dan keamanan infrastruktur. Google Analytics 4 saat ini BELUM aktif di build produksi karena VITE_GA_MEASUREMENT_ID belum disetel; tanpa konfigurasi tersebut, skrip pelacakan GA4 tidak dimuat.',
         ],
       },
       {
@@ -320,7 +320,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
       },
     ],
     relatedLinks: [
-      { label: 'Syarat & Ketentuan (/id/terms)', to: '/id/terms' },
+      { label: 'Ketentuan Penggunaan Situs (/id/terms)', to: '/id/terms' },
       { label: 'Form Ringkasan Proyek (/id/inquiry)', to: '/id/inquiry' },
       { label: 'Daftar Harga & Kalkulator', to: '/harga-pembuatan-website' },
       { label: 'Privacy Notice (English)', to: '/en/privacy' },

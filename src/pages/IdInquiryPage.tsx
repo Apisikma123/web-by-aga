@@ -547,11 +547,11 @@ export default function IdInquiryPage() {
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
                 <strong>Catatan Sebelum Melanjutkan:</strong> Form ini hanya menyusun ringkasan pesan secara lokal di browser (tidak disimpan ke database). Ini <strong>bukan</strong> kontrak, tagihan, atau jadwal kerja otomatis. Gunakan <strong>Salin Ringkasan</strong> jika ingin menempelkan pesan ke WhatsApp atau Instagram DM secara manual. DP 50% baru diminta setelah ruang lingkup, total harga, dan jadwal disepakati tertulis. Lihat{' '}
                 <Link to="/id/privacy" className="font-semibold text-forest underline hover:text-accent">
-                  Kebijakan Privasi (Draf)
+                  Pemberitahuan Privasi
                 </Link>{' '}
                 dan{' '}
                 <Link to="/id/terms" className="font-semibold text-forest underline hover:text-accent">
-                  Syarat &amp; Ketentuan (Draf)
+                  Ketentuan Penggunaan Situs
                 </Link>
                 .
               </p>

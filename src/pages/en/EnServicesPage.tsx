@@ -52,11 +52,11 @@ export default function EnServicesPage() {
             <p>
               <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW. Read the public{' '}
               <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
-                Terms (Draft)
+                Website Terms of Use
               </Link>{' '}
               and{' '}
               <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
-                Privacy Notice (Draft)
+                Privacy Notice
               </Link>
               .
             </p>

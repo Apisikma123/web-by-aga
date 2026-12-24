@@ -1,4 +1,4 @@
-import { Warning, ArrowRight, ArrowUpRight, ShieldCheck } from '@phosphor-icons/react';
+import { Info, ArrowRight, ArrowUpRight, ShieldCheck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
@@ -28,13 +28,13 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
 
           <div
             role="note"
-            aria-label={isEn ? 'Legal draft notice' : 'Pemberitahuan status draf'}
-            className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/45 bg-[#e7c37e]/10 p-4 text-xs leading-relaxed text-white/90"
+            aria-label={isEn ? 'Public website scope notice' : 'Pemberitahuan ruang lingkup situs'}
+            className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-white/15 bg-white/6 p-4 text-xs leading-relaxed text-white/90"
           >
-            <Warning className="mt-0.5 size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
+            <Info className="mt-0.5 size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <div>
-              <p className="font-bold uppercase tracking-wider text-[#e7c37e]">{doc.draftBadge}</p>
-              <p className="mt-1 text-white/90">{doc.draftNotice}</p>
+              <p className="font-bold uppercase tracking-wider text-[#e7c37e]">{doc.scopeBadge}</p>
+              <p className="mt-1 text-white/90">{doc.scopeNotice}</p>
             </div>
           </div>
         </Container>

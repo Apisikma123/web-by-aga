@@ -100,7 +100,7 @@ export const enTrustFaqs = [
     a: 'Upon final payment, your domain remains registered in your own account and you receive the complete source code and production assets alongside a handover checklist.',
   },
   {
-    q: 'Do you provide legally binding contracts directly on the website?',
-    a: 'Internal proposal, SOW, agreement, and invoice templates are prepared in draft form and reviewed directly with each client per project. I do not offer instant click-through e-signing or claim that internal drafts replace independent legal counsel.',
+    q: 'How are project agreements handled?',
+    a: 'Project proposals, scope statements, and payment milestones are agreed directly in writing with each client before development starts. I do not use automated click-through contracts on the website, and clients are always welcome to review terms with their own legal advisor.',
   },
 ] as const;

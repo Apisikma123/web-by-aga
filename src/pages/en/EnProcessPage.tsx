@@ -258,11 +258,11 @@ export default function EnProcessPage() {
                 <p className="text-center text-[11px] text-white/75">
                   Review{' '}
                   <Link to="/en/terms" className="font-semibold text-[#e7c37e] underline hover:text-white">
-                    Terms of Service (Draft)
+                    Website Terms of Use
                   </Link>{' '}
                   &amp;{' '}
                   <Link to="/en/privacy" className="font-semibold text-[#e7c37e] underline hover:text-white">
-                    Privacy Notice (Draft)
+                    Privacy Notice
                   </Link>
                   .
                 </p>
