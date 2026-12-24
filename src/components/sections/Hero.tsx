@@ -315,7 +315,7 @@ export function Hero({
     <section
       ref={sectionRef}
       data-hero-root
-      className={`relative bg-[#041217] ${
+      className={`relative overflow-x-clip bg-[#041217] ${
         reducedMotion ? 'min-h-[92dvh]' : 'min-h-[900px] h-[175svh] sm:h-[185dvh]'
       }`}
       aria-labelledby="hero-title"

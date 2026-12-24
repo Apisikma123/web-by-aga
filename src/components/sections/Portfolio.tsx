@@ -17,6 +17,7 @@ import { WhatsAppLink } from '../ui/WhatsAppLink';
 type SectorFilter = 'all' | BusinessSectorId;
 
 const packageById = new Map(pricingPackages.map((p) => [p.id, p]));
+const featuredDemoSlugs = new Set(['catering', 'servis', 'contractor', 'industrial-catalog', 'alat-berat', 'mini']);
 
 function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   const pkg = packageById.get(item.packageId);
@@ -83,9 +84,10 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
 export function Portfolio() {
   const [sector, setSector] = useState<SectorFilter>('all');
   const [query, setQuery] = useState('');
+  const [showAllDemos, setShowAllDemos] = useState(false);
 
   const normalizedQuery = query.trim().toLowerCase();
-  const visibleItems = portfolioItems.filter((item) => {
+  const filteredItems = portfolioItems.filter((item) => {
     const matchSector = sector === 'all' || item.sectors.includes(sector);
     if (!matchSector) return false;
     if (!normalizedQuery) return true;
@@ -97,6 +99,11 @@ export function Portfolio() {
       item.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
     );
   });
+
+  const isCollapsedDefault = sector === 'all' && !normalizedQuery && !showAllDemos;
+  const visibleItems = isCollapsedDefault
+    ? filteredItems.filter((item) => featuredDemoSlugs.has(item.slug))
+    : filteredItems;
 
   const activeSector = businessSectors.find((s) => s.id === sector);
 
@@ -116,7 +123,7 @@ export function Portfolio() {
                 Semua demo konsep website untuk berbagai bidang usaha.
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-white/78 sm:text-sm">
-                Seluruh <strong>{portfolioItems.length} Demo Konsep</strong> tampil langsung di bawah ini agar Anda bisa memilih struktur yang paling sesuai. Proyek klien nyata ditampilkan terpisah di bagian <strong>Proyek Klien Aktif</strong> di atas.
+                Tersedia <strong>{portfolioItems.length} Demo Konsep</strong> lintas bidang usaha (6 unggulan ditampilkan lebih dulu agar nyaman di ponsel, klik <strong>Lihat Semua {portfolioItems.length} Demo</strong> atau gunakan filter &amp; pencarian). Proyek klien nyata ditampilkan terpisah di bagian <strong>Proyek Klien Aktif</strong>.
               </p>
             </div>
 
@@ -182,12 +189,13 @@ export function Portfolio() {
 
           <div className="mt-3 flex flex-col gap-2 text-xs text-white/78 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-3xl leading-relaxed">
-              <span className="font-semibold text-white">
-                Menampilkan {visibleItems.length} dari {portfolioItems.length} demo.
+              <span data-testid="portfolio-visible-count" className="font-semibold text-white">
+                Menampilkan {visibleItems.length} dari {filteredItems.length} demo{filteredItems.length !== portfolioItems.length ? ` (total ${portfolioItems.length} demo)` : ''}.
               </span>{' '}
               {activeSector ? (
                 <>
-                  <span className="font-semibold text-[#e7c37e]">{activeSector.label}:</span> {activeSector.examples}.
+                  <span className="font-semibold text-[#e7c37e]">{activeSector.label}:</span> {activeSector.examples}.{' '}
+                  <span className="opacity-75">(Sebagian demo relevan di lebih dari satu kategori.)</span>
                 </>
               ) : (
                 'Mencakup katering, kuliner, laundry, bengkel, teknisi, kontraktor, rental alat berat, katalog supplier B2B, hingga aplikasi custom.'
@@ -224,11 +232,39 @@ export function Portfolio() {
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {visibleItems.map((item, i) => (
-              <DemoCard key={item.slug} item={item} idx={i} />
-            ))}
-          </div>
+          <>
+            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {visibleItems.map((item, i) => (
+                <DemoCard key={item.slug} item={item} idx={i} />
+              ))}
+            </div>
+
+            {sector === 'all' && !normalizedQuery && (
+              <div className="mt-6 flex flex-col items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowAllDemos((prev) => !prev)}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e7c37e] bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-colors hover:bg-[#f0d195] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
+                >
+                  {showAllDemos ? 'Tampilkan 6 Demo Unggulan' : `Lihat Semua ${portfolioItems.length} Demo`}
+                </button>
+              </div>
+            )}
+
+            {isCollapsedDefault && (
+              <nav aria-label="Indeks tautan langsung 21 demo konsep" className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[11px] text-white/75">
+                <span className="font-semibold text-[#e7c37e]">Akses cepat semua {portfolioItems.length} demo: </span>
+                {portfolioItems.map((item, i) => (
+                  <span key={item.slug}>
+                    <Link to={item.previewUrl} className="underline decoration-white/25 hover:text-[#e7c37e]">
+                      {item.name}
+                    </Link>
+                    {i < portfolioItems.length - 1 ? ' · ' : ''}
+                  </span>
+                ))}
+              </nav>
+            )}
+          </>
         )}
 
         <div className="mt-7 flex flex-col gap-3 rounded-2xl border border-white/12 bg-white/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">

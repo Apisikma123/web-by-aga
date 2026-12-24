@@ -19,6 +19,7 @@ import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
 import { Reveal } from '../../components/ui/MotionPrimitives';
 import { StaticVsCustomDiagram, WorkflowProcessDiagram } from '../../components/ui/VisualDiagrams';
 import { enPricingTiers } from '../../data/en/pricing';
+import { businessGoals } from '../../data/en/goals';
 import { enServices } from '../../data/en/services';
 import { enConceptDemos, enSite, enVerifiedProjects } from '../../data/en/site';
 import { trackEvent } from '../../lib/analytics';
@@ -40,87 +41,8 @@ const trustFacts = [
   },
 ] as const;
 
-interface GoalPathway {
-  readonly id: string;
-  readonly goal: string;
-  readonly serviceName: string;
-  readonly startingPrice: string;
-  readonly problem: string;
-  readonly customerOutcome: string;
-  readonly included: string;
-  readonly exclusion: string;
-  readonly demoLabel: string;
-  readonly demoPath: string;
-  readonly inquiryService: string;
-}
-
-const goalPathways: readonly GoalPathway[] = [
-  {
-    id: 'presence',
-    goal: 'Establish a credible online presence',
-    serviceName: 'Business Launch Website',
-    startingPrice: '$350',
-    problem: 'Customers cannot quickly tell what you offer, where you operate, or how to reach you.',
-    customerOutcome: 'Visitors read your core offer on desktop or phone and send an inquiry in one tap.',
-    included: '1 focused page (up to 6 sections), responsive build, basic SEO metadata, 2 minor revision rounds.',
-    exclusion: 'Excludes multi-page sites, user logins, CMS admin panels, and online checkout.',
-    demoLabel: 'Preview Saffron & Hearth Bistro Demo',
-    demoPath: '/en/demos/restaurant-bistro',
-    inquiryService: 'business-websites',
-  },
-  {
-    id: 'growth',
-    goal: 'Explain company services & completed work',
-    serviceName: 'Business Growth Website',
-    startingPrice: '$750',
-    problem: 'A single page is too cramped to present multiple services, company background, and past projects.',
-    customerOutcome: 'Buyers review services, inspect project proof, and submit a structured project brief.',
-    included: 'Up to 5 static pages, up to 12 portfolio items, structured inquiry handoff, 3 minor revision rounds.',
-    exclusion: 'Excludes dynamic database portals, multi-user accounts, and automated booking locks.',
-    demoLabel: 'Preview Pilar Engineering Demo',
-    demoPath: '/en/demos/contractor',
-    inquiryService: 'business-websites',
-  },
-  {
-    id: 'catalog',
-    goal: 'Show searchable products & collect quote requests',
-    serviceName: 'Industrial Catalog & RFQ',
-    startingPrice: '$1,100',
-    problem: 'Buyers waste time asking for PDFs, SKU specs, and model lists over scattered messages.',
-    customerOutcome: 'Visitors filter products by category or SKU, check specifications, and build a quote list.',
-    included: 'Up to 5 pages, max 25 SKUs in 5 categories, search & filters, RFQ shortlist builder, 3 revision rounds.',
-    exclusion: 'Not an online shopping cart with live payment checkout or ERP stock synchronization.',
-    demoLabel: 'Preview Prima Industrial Supply Demo',
-    demoPath: '/en/demos/industrial-catalog',
-    inquiryService: 'industrial-product-catalogs',
-  },
-  {
-    id: 'rental',
-    goal: 'Showcase equipment fleet & rental terms',
-    serviceName: 'Equipment Rental Website',
-    startingPrice: '$1,000',
-    problem: 'Renters repeatedly ask for machine specs, minimum hire terms, and unit availability.',
-    customerOutcome: 'Customers compare equipment specs, review hire terms, and send a manual availability inquiry.',
-    included: 'Up to 5 pages, max 20 units across 4 categories, specification cards, availability inquiry flow.',
-    exclusion: 'Manual confirmation only; excludes automated live calendar locking or payment deposits.',
-    demoLabel: 'Preview Apex Heavy Fleet Demo',
-    demoPath: '/en/demos/equipment-rental',
-    inquiryService: 'equipment-rental-websites',
-  },
-  {
-    id: 'custom',
-    goal: 'Manage logins, live bookings, or custom workflows',
-    serviceName: 'Custom Business Web Application',
-    startingPrice: 'From $2,500',
-    problem: 'Static pages cannot handle staff accounts, relational databases, live slot locking, or internal ops.',
-    customerOutcome: 'Your team or customers log in to manage structured records, bookings, or orders reliably.',
-    included: 'Bounded MVP scoped in a written SOW (auth, database schema, core workflow, staging QA, code handover).',
-    exclusion: '$2,500 covers a tightly scoped MVP only; complex multi-role portals or third-party ERP integrations are quoted separately.',
-    demoLabel: 'Inspect Process & SOW Scope',
-    demoPath: '/en/process',
-    inquiryService: 'custom-business-web-applications',
-  },
-];
+interface GoalPathwayPlaceholderRemoval { _unused?: never }
+const _keep: GoalPathwayPlaceholderRemoval = {}; void _keep;
 
 const homeFaqs = [
   {
@@ -147,8 +69,8 @@ const homeFaqs = [
 
 export default function EnHomePage() {
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('commercial');
-  const [activeGoalId, setActiveGoalId] = useState<string>(goalPathways[0]!.id);
-  const activeGoal = goalPathways.find((g) => g.id === activeGoalId) ?? goalPathways[0]!;
+  const [activeGoalId, setActiveGoalId] = useState<string>(businessGoals[0]!.id);
+  const activeGoal = businessGoals.find((g) => g.id === activeGoalId) ?? businessGoals[0]!;
   const commercialProjects = enVerifiedProjects.filter((p) => p.classification === 'Commercial Client');
   const institutionalProject = enVerifiedProjects.find(
     (p) => p.classification === 'Institutional / Academic Project'
@@ -222,15 +144,26 @@ export default function EnHomePage() {
             </div>
 
             <div role="tablist" aria-label="Choose your business goal" className="mt-5 flex flex-wrap gap-2">
-              {goalPathways.map((item) => {
+              {businessGoals.map((item, idx) => {
                 const active = item.id === activeGoal.id;
                 return (
                   <button
                     key={item.id}
+                    id={`goal-tab-${item.id}`}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls={`goal-panel-${item.id}`}
                     onClick={() => setActiveGoalId(item.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'ArrowRight') {
+                        const next = businessGoals[(idx + 1) % businessGoals.length];
+                        if (next) setActiveGoalId(next.id);
+                      } else if (e.key === 'ArrowLeft') {
+                        const prev = businessGoals[(idx - 1 + businessGoals.length) % businessGoals.length];
+                        if (prev) setActiveGoalId(prev.id);
+                      }
+                    }}
                     className={`min-h-11 rounded-xl px-4 text-left text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:text-sm ${
                       active
                         ? 'bg-forest text-white'
@@ -243,8 +176,15 @@ export default function EnHomePage() {
               })}
             </div>
 
-            <div className="mt-6 grid gap-6 rounded-xl border border-line bg-mist/55 p-5 lg:grid-cols-12 lg:items-center">
-              <div className="space-y-2.5 lg:col-span-8">
+            <div
+              key={activeGoal.id}
+              id={`goal-panel-${activeGoal.id}`}
+              role="tabpanel"
+              aria-labelledby={`goal-tab-${activeGoal.id}`}
+              data-goal-id={activeGoal.id}
+              className="mt-6 grid gap-6 rounded-xl border border-line bg-mist/55 p-5 lg:grid-cols-12 lg:items-start"
+            >
+              <div className="space-y-3 lg:col-span-8">
                 <div className="flex flex-wrap items-baseline gap-3">
                   <h3 className="font-display text-xl font-bold text-ink">{activeGoal.serviceName}</h3>
                   <span className="font-display text-lg font-bold text-forest tabular-nums">
@@ -252,31 +192,43 @@ export default function EnHomePage() {
                   </span>
                 </div>
                 <p className="text-xs leading-relaxed text-ink sm:text-sm">
-                  <strong>Problem solved:</strong> {activeGoal.problem}
+                  <strong>Problem addressed:</strong> {activeGoal.problem}
                 </p>
                 <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
-                  <strong className="text-ink">What visitors can do:</strong> {activeGoal.customerOutcome}
+                  <strong className="text-ink">Solution:</strong> {activeGoal.solutionSummary} {activeGoal.customerOutcome}
                 </p>
-                <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
-                  <strong className="text-ink">Included:</strong> {activeGoal.included}
-                </p>
-                <p className="text-xs leading-relaxed text-accent">
-                  <strong>Boundary:</strong> {activeGoal.exclusion}
-                </p>
+                <div className="grid gap-4 border-t border-line pt-3 sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-forest">Included Functionality</p>
+                    <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-ink">
+                      {activeGoal.includedFeatures.map((feat) => (
+                        <li key={feat}>{feat}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-accent">Scope Boundaries</p>
+                    <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-ink-muted">
+                      {activeGoal.scopeBoundaries.map((bound) => (
+                        <li key={bound}>{bound}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
               <div className="flex flex-col gap-2.5 lg:col-span-4">
                 <Link
-                  to={`/en/inquiry?service=${activeGoal.inquiryService}`}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft sm:text-sm"
+                  to={activeGoal.ctaHref}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:text-sm"
                 >
-                  Request a Project Quote
+                  {activeGoal.ctaLabel}
                   <ArrowRight size={15} weight="bold" aria-hidden="true" />
                 </Link>
                 <Link
-                  to={activeGoal.demoPath}
-                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-forest/25 bg-white px-4 text-xs font-semibold text-forest transition-colors hover:border-forest"
+                  to={activeGoal.demoDestination}
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-forest/25 bg-white px-4 text-center text-xs font-semibold text-forest transition-colors hover:border-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
                 >
-                  {activeGoal.demoLabel}
+                  {activeGoal.demoLinkLabel}
                   <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                 </Link>
               </div>

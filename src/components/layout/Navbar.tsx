@@ -146,7 +146,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.07em] text-white/80 xl:gap-1.5 xl:text-xs">
+          <ul className="flex items-center gap-0.5 whitespace-nowrap text-[10.5px] font-semibold uppercase tracking-[0.04em] text-white/80 xl:gap-1.5 xl:text-xs xl:tracking-[0.07em]">
             {navLinks.map((l) => {
               const isActive =
                 location.pathname === '/id'
@@ -158,7 +158,7 @@ export function Navbar() {
                     to={l.to}
                     onClick={(e) => handleNavClick(l.to, e)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`inline-flex min-h-8 items-center rounded-full px-2.5 transition-colors duration-150 xl:px-3 ${
+                    className={`inline-flex min-h-8 items-center rounded-full px-2 transition-colors duration-150 xl:px-3 ${
                       isActive
                         ? 'bg-white/12 text-[#e7c37e]'
                         : 'hover:bg-white/6 hover:text-[#e7c37e]'
@@ -178,7 +178,7 @@ export function Navbar() {
             <WhatsAppLink
               message={waMessages.general}
               trackLabel="ID Navbar Konsultasi WA"
-              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-xs font-semibold text-[#071b22] shadow-soft transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 text-xs font-semibold text-[#071b22] shadow-soft transition-base hover:bg-[#e7c37e] active:scale-[0.98] xl:px-4"
             >
               <img
                 src="/icons/brands/whatsapp-dark.svg"
@@ -188,7 +188,8 @@ export function Navbar() {
                 aria-hidden="true"
                 className="size-3.5"
               />
-              Konsultasi WhatsApp
+              <span className="xl:hidden">WhatsApp</span>
+              <span className="hidden xl:inline">Konsultasi WhatsApp</span>
             </WhatsAppLink>
           </div>
           <button
