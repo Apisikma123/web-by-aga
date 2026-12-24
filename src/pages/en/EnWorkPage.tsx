@@ -24,7 +24,7 @@ export default function EnWorkPage() {
   const showConcepts = tab === 'all' || tab === 'concepts';
 
   return (
-    <div className="bg-paper text-ink">
+    <div className="overflow-x-clip bg-paper text-ink">
       <section className="border-b border-white/10 bg-[#06181e] pb-14 pt-24 text-white sm:pb-18 sm:pt-28">
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />

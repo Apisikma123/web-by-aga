@@ -81,7 +81,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: ID_OG_ALT,
     title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp540.000, Digital Lengkap Rp700.000, bayar 50/50.',
+      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp490.000, Digital Lengkap Rp700.000, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -483,7 +483,7 @@ function makeOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
+      'Penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -517,9 +517,9 @@ function makeOrganizationEntity(origin: string) {
 function makeEnglishOrganizationEntity(origin: string) {
   return {
     '@type': ['Organization', 'ProfessionalService'],
-    '@id': `${origin}/en#organization`,
+    '@id': `${origin}/#en-organization`,
     name: BRAND_NAME,
-    url: `${origin}/en`,
+    url: `${origin}/`,
     sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL],
     logo: {
       '@type': 'ImageObject',
@@ -527,7 +527,7 @@ function makeEnglishOrganizationEntity(origin: string) {
       width: 512,
       height: 512,
     },
-    image: `${origin}${OG_IMAGE_PATH}`,
+    image: `${origin}${OG_IMAGE_EN_PATH}`,
     description:
       'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia, building business websites, product catalogs, ecommerce, and custom web apps for businesses worldwide.',
     founder: {
