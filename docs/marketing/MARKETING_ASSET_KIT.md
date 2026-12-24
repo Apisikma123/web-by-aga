@@ -28,7 +28,7 @@
 ## 2. Pinned Posts — Indonesia (3 Posts · `1080×1350`)
 
 1. **Pinned 1 — Positioning & Harga Transparan**
-   - **Visual:** Split card menampilkan `og-cover.jpg` + daftar harga ringkas (`Website Mini Rp200rb`, `Profil Usaha Rp490rb`, `Katalog Produk Rp540rb`, `Digital Lengkap Rp700rb`).
+   - **Visual:** Split card menampilkan `og-cover.jpg` + daftar harga ringkas (`Website Mini Rp200rb`, `Profil Usaha Rp490rb`, `Katalog Produk Rp490rb`, `Digital Lengkap Rp700rb`).
    - **Hook:** *"Calon pelanggan cari usaha Anda di Google, tapi cuma ketemu link chat kosong?"*
    - **CTA:** Konsultasi & hitung estimasi di `web-by-aga.vercel.app/harga-pembuatan-website`
 

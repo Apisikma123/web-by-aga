@@ -62,7 +62,7 @@ export const guideArticles: readonly GuideArticle[] = [
             ['Booking WhatsApp Lite', 'Rp350.000', 'Rp195.000', 'Rp390.000', 'Klinik, bengkel, salon, cleaning service'],
             ['Profil Usaha', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'CV, PT, kontraktor, usaha jasa lokal'],
             ['Website Portofolio', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'Kontraktor interior, las, fotografer, WO'],
-            ['Katalog Produk', 'Rp500.000', 'Rp270.000', 'Rp540.000', 'Supplier B2B, grosir, produsen kerajinan'],
+            ['Katalog Produk', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'Supplier B2B, grosir, produsen kerajinan'],
             ['Kost & Rental', 'Rp450.000', 'Rp245.000', 'Rp490.000', 'Rental alat berat, armada, kost eksklusif'],
             ['Paket Digital Lengkap', 'Rp660.000', 'Rp350.000', 'Rp700.000', 'Perusahaan & bisnis butuh presentasi penuh'],
           ],
@@ -87,7 +87,7 @@ export const guideArticles: readonly GuideArticle[] = [
         heading: '3. Kenapa Paket Website Mini Rp200.000 Bisa Terjangkau Tanpa Biaya Bulanan?',
         paragraphs: [
           'Website Mini dirancang sebagai halaman ringkas 1 layar penuh untuk bisnis yang hanya perlu menampilkan profil usaha, maksimal 5 layanan utama, Pin Google Maps + QR Code, dan tombol WhatsApp langsung. Karena bersifat statis dan tidak memerlukan database atau panel login admin, website dihosting di Cloudflare Static dengan biaya sewa hosting Rp0.',
-          'Jika usaha Anda membutuhkan galeri foto proyek, filter katalog produk, atau halaman terstruktur multi-bagian, pilihan yang tepat adalah Profil Usaha Rp490.000, Katalog Produk Rp540.000, atau Paket Digital Lengkap Rp700.000.',
+          'Jika usaha Anda membutuhkan galeri foto proyek, filter katalog produk, atau halaman terstruktur multi-bagian, pilihan yang tepat adalah Profil Usaha Rp490.000, Katalog Produk Rp490.000, atau Paket Digital Lengkap Rp700.000.',
         ],
         bullets: [
           'Paket Website Mini Rp200.000 dibayar mudah dalam dua tahap (50/50): DP awal Rp100.000 sebelum pengerjaan, dan pelunasan Rp100.000 setelah selesai.',
@@ -214,16 +214,16 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Perbedaan Website Katalog Produk WhatsApp dan Toko Online E-Commerce',
     seoTitle: 'Website Katalog Produk vs Toko Online | Web by Aga',
     seoDescription:
-      'Beda Website Katalog Produk WhatsApp Rp540.000 dan toko online database untuk UMKM & supplier B2B Indonesia.',
+      'Beda Website Katalog Produk WhatsApp Rp490.000 dan toko online database untuk UMKM & supplier B2B Indonesia.',
     category: 'Katalog & Penjualan',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-18',
     readingMinutes: 5,
     directAnswer:
-      'Website Katalog Produk (Rp540.000) menampilkan foto, kategori, spesifikasi teknis, dan tombol pesan otomatis ke WhatsApp tanpa fitur pembayaran otomatis atau potongan stok database. Toko online e-commerce penuh memiliki login akun pembeli, ongkir otomatis, dan payment gateway, yang di Web by Aga masuk kategori Custom Web Application (mulai Rp1.940.000).',
+      'Website Katalog Produk (Rp490.000) menampilkan foto, kategori, spesifikasi teknis, dan tombol pesan otomatis ke WhatsApp tanpa fitur pembayaran otomatis atau potongan stok database. Toko online e-commerce penuh memiliki login akun pembeli, ongkir otomatis, dan payment gateway, yang di Web by Aga masuk kategori Custom Web Application (mulai Rp1.940.000).',
     keyTakeaways: [
       'Supplier B2B, produsen kardus/kemasan, konveksi, dan penjual produk custom lebih cocok memakai Website Katalog WhatsApp karena harga sering bergantung kuantitas (MOQ) dan negosiasi ongkir.',
-      'Paket Katalog Produk Rp540.000 mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan pesan WhatsApp berisi nama barang.',
+      'Paket Katalog Produk Rp490.000 mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan pesan WhatsApp berisi nama barang.',
       'Pelanggan bisa memilih barang dengan rapi tanpa Anda harus membayar komisi transaksi marketplace.',
     ],
     sections: [
@@ -233,7 +233,7 @@ export const guideArticles: readonly GuideArticle[] = [
           'Jika produk Anda dijual dalam jumlah grosir, memiliki varian ukuran khusus, atau ongkos kirimnya perlu dihitung terpisah seperti material teknik, furniture rotan, atau percetakan kemasan, checkout otomatis sering kali justru menghambat pembeli. Pembeli B2B lebih nyaman memilih item lalu mengirim permintaan penawaran langsung ke WhatsApp sales.',
         ],
         table: {
-          headers: ['Kebutuhan', 'Katalog Produk WhatsApp (Rp540.000)', 'Custom Web Application (Mulai Rp1.940.000)'],
+          headers: ['Kebutuhan', 'Katalog Produk WhatsApp (Rp490.000)', 'Custom Web Application (Mulai Rp1.940.000)'],
           rows: [
             ['Tampilan Kategori & Pencarian', 'Sudah termasuk (maks. 20 produk awal)', 'Sesuai spesifikasi sistem'],
             ['Alur Pemesanan', 'Rekap produk & varian ke WhatsApp', 'Database order, login admin & API backend'],
@@ -348,7 +348,7 @@ export const guideArticles: readonly GuideArticle[] = [
         bullets: [
           'Maksimal 5 layanan inti dalam format teks ringkas.',
           'Tanpa galeri foto proyek (untuk galeri proyek pilih Website Portofolio Rp490.000 atau Paket Digital Lengkap Rp700.000).',
-          'Tanpa katalog filter produk (untuk katalog pilih Paket Katalog Produk Rp540.000).',
+          'Tanpa katalog filter produk (untuk katalog pilih Paket Katalog Produk Rp490.000).',
           'Tanpa form booking atau kunci slot jadwal (pilih Booking WhatsApp Lite Rp390.000 atau Custom Web Application).',
           'Belum termasuk optimasi SEO Advanced (tersedia opsional Rp150.000).',
         ],
