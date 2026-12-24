@@ -704,7 +704,7 @@
   }
 
   @media print {
-    @page { size: A4 portrait; margin: 12mm 16mm; }
+    @page { size: A4 portrait; margin: 0; }
     html, body, .app, .preview-wrap {
       background: #ffffff !important;
       padding: 0 !important;
@@ -713,6 +713,7 @@
       overflow: visible !important;
       width: 100% !important;
     }
+    body { padding: 12mm 16mm !important; }
     .sidebar, .mobile-tabs { display: none !important; }
     .sheet {
       width: 100% !important;
@@ -821,8 +822,8 @@
     </div>
 
     <label class="check-inline">
-      <input type="checkbox" id="showDraftBanner" checked onchange="render()">
-      <span>Show DRAFT status notice</span>
+      <input type="checkbox" id="showDraftBanner" onchange="render()">
+      <span>Tampilkan label DRAFT (opsional)</span>
     </label>
 
     <div class="sec-head">2. Provider (Web by Aga) Header &amp; Footer</div>
@@ -1018,7 +1019,8 @@ Client domain registration, ongoing copywriting, or paid third-party media</text
     </div>
 
     <div class="btn-bar">
-      <button type="button" class="btn btn-primary" onclick="printAndLog()">Print / Save PDF &amp; Catat ID</button>
+      <button type="button" class="btn btn-primary" id="btnDownloadPdf" onclick="downloadPdfAndLog()">Download PDF &amp; Catat ID</button>
+      <button type="button" class="btn btn-outline" onclick="printAndLog()">Cetak / Print</button>
       <button type="button" class="btn btn-outline" onclick="exportJson()">Export Data (.json)</button>
       <button type="button" class="btn btn-outline" onclick="resetDefaults()">Reset Defaults</button>
     </div>
@@ -1293,7 +1295,83 @@ function logDocToHistory() {
   renderHistory();
 }
 
+function buildCleanFilename(s) {
+  const ref = (s.docNumber || 'WBA-DOC').replace(/[[\]]/g, '').trim();
+  const docLabels = {
+    sow: lang === 'id' ? 'Penawaran_SOW' : 'Quotation_SOW',
+    agreement: lang === 'id' ? 'Perjanjian_Layanan' : 'Service_Agreement',
+    inv_full: lang === 'id' ? 'Invoice_Penuh' : 'Full_Invoice',
+    inv_dp: lang === 'id' ? 'Invoice_DP_50' : 'Initial_Deposit_Invoice',
+    inv_final: lang === 'id' ? 'Invoice_Pelunasan_50' : 'Final_Balance_Invoice',
+    receipt: lang === 'id' ? 'Kuitansi' : 'Payment_Receipt',
+    cr: 'Change_Request',
+    handover: lang === 'id' ? 'Serah_Terima' : 'Handover_Acceptance',
+    msa: 'Complex_MSA',
+    dsow: 'Detailed_SOW',
+    dpa: 'DPA_IP_Schedule',
+  };
+  const docTag = docLabels[s.docType] || 'Document';
+  const rawBiz = (s.clientBiz || '').replace(/\[.*?\]/g, '').trim();
+  const cleanPart = (val) => val.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+  const parts = [cleanPart(ref), cleanPart(docTag)];
+  const bizSlug = cleanPart(rawBiz);
+  if (bizSlug) parts.push(bizSlug.slice(0, 32));
+  return parts.filter(Boolean).join('_') + '.pdf';
+}
+
+function loadHtml2Pdf() {
+  if (window.html2pdf) return Promise.resolve(window.html2pdf);
+  return new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js';
+    sc.async = true;
+    sc.onload = () => (window.html2pdf ? resolve(window.html2pdf) : reject(new Error('html2pdf missing')));
+    sc.onerror = () => reject(new Error('CDN load failed'));
+    document.head.appendChild(sc);
+  });
+}
+
+async function downloadPdfAndLog() {
+  const s = readState();
+  const fileName = buildCleanFilename(s);
+  document.title = fileName.replace(/\.pdf$/i, '');
+  logDocToHistory();
+  const btn = document.getElementById('btnDownloadPdf');
+  const prevText = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = lang === 'id' ? 'Membuat PDF...' : 'Generating PDF...';
+  }
+  setStatus((lang === 'id' ? 'Menyiapkan PDF: ' : 'Preparing PDF: ') + fileName);
+  try {
+    const html2pdf = await loadHtml2Pdf();
+    const sheet = document.getElementById('sheetOutput');
+    await html2pdf()
+      .set({
+        margin: [10, 12, 10, 12],
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
+      })
+      .from(sheet)
+      .save();
+    setStatus((lang === 'id' ? 'PDF berhasil diunduh: ' : 'PDF downloaded: ') + fileName);
+  } catch {
+    setStatus(lang === 'id' ? 'Offline: membuka dialog Print ke PDF dengan nama rapi.' : 'Offline fallback: opening Print dialog with clean filename.');
+    window.print();
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = prevText;
+    }
+  }
+}
+
 function printAndLog() {
+  const s = readState();
+  document.title = buildCleanFilename(s).replace(/\.pdf$/i, '');
   logDocToHistory();
   window.print();
 }
@@ -1327,7 +1405,7 @@ function renderHistory() {
   if (!box) return;
   const list = getHistory();
   if (!list.length) {
-    box.innerHTML = '<span>Belum ada ID tercatat. Klik <strong>Print / Save PDF &amp; Catat ID</strong> saat terbitkan dokumen.</span>';
+    box.innerHTML = '<span>Belum ada ID tercatat. Klik <strong>Download PDF &amp; Catat ID</strong> saat terbitkan dokumen.</span>';
     return;
   }
   box.innerHTML = `
@@ -1737,6 +1815,7 @@ function render() {
   `;
 
   document.getElementById('sheetOutput').innerHTML = html;
+  document.title = buildCleanFilename(s).replace(/\.pdf$/i, '');
 }
 
 function setStatus(msg) {
