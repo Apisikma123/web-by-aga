@@ -19,7 +19,7 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - **Booking WhatsApp Lite (Specialist):** Rp390.000 (Jasa Rp350.000 + .my.id Rp40.000). Maks. 8 layanan, form tanggal/jam menuju WhatsApp admin (bukan kunci slot database otomatis).
 - **Profil Usaha (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). 1 halaman profil perusahaan, maks. 6 layanan dasar, kontak & WhatsApp.
 - **Website Portofolio (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). Galeri maks. 12 proyek, rincian layanan, FAQ & WhatsApp.
-- **Katalog Produk (Business):** Rp540.000 (Jasa Rp500.000 + .my.id Rp40.000). Etalase maks. 20 produk, filter kategori, pencarian & order WhatsApp.
+- **Katalog Produk (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). Etalase maks. 20 produk, filter kategori, pencarian & order WhatsApp.
 - **Kost & Rental (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). Daftar maks. 20 unit/kamar/armada, tarif & cek ketersediaan via WhatsApp (tanpa kunci slot real-time).
 - **Paket Digital Lengkap (Recommended):** Rp700.000 (Jasa Rp660.000 + .my.id Rp40.000). Profil multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor (belum termasuk SEO & form booking).
 - **Custom Web Application (Specialist):** Mulai Rp1.940.000 tahun pertama (Jasa mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn). Untuk sistem database, API backend, panel admin & booking anti-nabrak.
