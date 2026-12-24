@@ -1,5 +1,7 @@
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { trackEvent } from '../../lib/analytics';
 
 type DemoBarTone = 'prima' | 'apex' | 'pilar' | 'bistro' | 'soraia';
 
@@ -53,6 +55,10 @@ const toneStyles: Record<
 
 export function EnDemoBar({ title, servicePath, serviceSlug, tone = 'prima' }: EnDemoBarProps) {
   const s = toneStyles[tone];
+
+  useEffect(() => {
+    trackEvent('demo_open', { label: title, service: serviceSlug });
+  }, [title, serviceSlug]);
 
   return (
     <div

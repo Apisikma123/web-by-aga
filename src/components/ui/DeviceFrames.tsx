@@ -17,7 +17,7 @@ export function BrowserFrame({ src, alt, className = '', eager = true }: FramePr
       <img
         src={src}
         srcSet={smSrc !== src ? `${smSrc} 560w, ${src} 1000w` : undefined}
-        sizes={smSrc !== src ? '(max-width: 767px) 260px, 44vw' : undefined}
+        sizes={smSrc !== src ? '(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 44vw' : undefined}
         alt={alt}
         width={1440}
         height={900}

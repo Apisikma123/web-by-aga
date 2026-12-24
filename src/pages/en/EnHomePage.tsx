@@ -562,18 +562,21 @@ export default function EnHomePage() {
               <Link
                 key={concept.id}
                 to={concept.demoPath}
+                onClick={() => trackEvent('demo_open', { label: concept.title, location: 'en-home-demos', service: concept.slug })}
                 className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white transition-base hover:border-forest/45"
               >
                 <div>
                   <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-mist">
                     <img
                       src={concept.image}
+                      srcSet={`${concept.image.replace('-desktop.webp', '-desktop-sm.webp')} 560w, ${concept.image} 1200w`}
+                      sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 240px"
                       alt={`${concept.title} concept demo preview`}
-                      width={640}
-                      height={400}
-                      loading="eager"
+                      width={1200}
+                      height={750}
+                      loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="p-4">

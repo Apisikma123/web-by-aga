@@ -272,6 +272,7 @@ export interface EnConceptDemoItem {
   readonly summary: string;
   readonly capabilities: readonly string[];
   readonly image: string;
+  readonly mobileImage: string;
   readonly demoPath: string;
   readonly servicePath: string;
 }
@@ -290,7 +291,8 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
       'SKU & specification lookup',
       'Multi-item RFQ brief builder',
     ],
-    image: '/images/demos/en-prima/hero-warehouse.webp',
+    image: '/images/screens/en-industrial-catalog-desktop.webp?v=1',
+    mobileImage: '/images/screens/en-industrial-catalog-mobile.webp?v=1',
     demoPath: '/en/demos/industrial-catalog',
     servicePath: '/en/services/industrial-product-catalogs',
   },
@@ -307,7 +309,8 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
       'Sample tonnage & operating specs',
       'Availability inquiry brief builder',
     ],
-    image: '/images/demos/en-apex/hero-fleet.webp',
+    image: '/images/screens/en-equipment-rental-desktop.webp?v=1',
+    mobileImage: '/images/screens/en-equipment-rental-mobile.webp?v=1',
     demoPath: '/en/demos/equipment-rental',
     servicePath: '/en/services/equipment-rental-websites',
   },
@@ -324,7 +327,8 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
       'Structured capability & project documentation layout',
       'Site survey scope brief builder',
     ],
-    image: '/images/demos/en-pilar/hero-architecture.webp',
+    image: '/images/screens/en-contractor-desktop.webp?v=1',
+    mobileImage: '/images/screens/en-contractor-mobile.webp?v=1',
     demoPath: '/en/demos/contractor',
     servicePath: '/en/services/business-websites',
   },
@@ -341,7 +345,8 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
       'Empty-by-default inquiry bag + optional sample loader',
       'Manual WhatsApp order/table brief & Copy Brief',
     ],
-    image: '/images/generated/fnb-bistro.webp',
+    image: '/images/screens/en-restaurant-bistro-desktop.webp?v=1',
+    mobileImage: '/images/screens/en-restaurant-bistro-mobile.webp?v=1',
     demoPath: '/en/demos/restaurant-bistro',
     servicePath: '/en/inquiry?service=restaurant-menu',
   },
@@ -358,7 +363,8 @@ export const enConceptDemos: readonly EnConceptDemoItem[] = [
       'Quick-view modal with size/color variants',
       'Empty-by-default inquiry bag + manual WhatsApp brief',
     ],
-    image: '/images/generated/retail-showroom.webp',
+    image: '/images/screens/en-retail-catalog-desktop.webp?v=1',
+    mobileImage: '/images/screens/en-retail-catalog-mobile.webp?v=1',
     demoPath: '/en/demos/retail-catalog',
     servicePath: '/en/inquiry?service=industrial-product-catalogs',
   },

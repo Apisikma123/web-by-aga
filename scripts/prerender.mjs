@@ -78,7 +78,7 @@ for (const route of routes) {
 
   if (siteUrl) {
     const absUrl = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
-    const absOg = `${siteUrl}/images/og-cover.jpg?v=3`;
+    const absOg = route.lang === 'en' ? `${siteUrl}/images/og-cover-en.jpg?v=1` : `${siteUrl}/images/og-cover.jpg?v=3`;
     const alternates = isNotFound ? [] : mod.getHreflangLinks(route.path);
     const hreflangTags = alternates
       .map(

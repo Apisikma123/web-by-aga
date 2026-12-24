@@ -8,6 +8,8 @@ import {
   getHreflangLinks,
   getRouteSeo,
   normalizeRoutePath,
+  OG_IMAGE_EN_PATH,
+  OG_IMAGE_PATH,
 } from './data/seo';
 import AboutPage from './pages/AboutPage';
 import GuideDetailPage from './pages/GuideDetailPage';
@@ -79,6 +81,7 @@ function SeoSync() {
     const meta = getRouteSeo(cleanPath);
     const origin = window.location.origin.startsWith('http') ? window.location.origin : DEFAULT_SITE_URL;
     const absUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
+    const absOg = `${origin}${meta.lang === 'en' ? OG_IMAGE_EN_PATH : OG_IMAGE_PATH}`;
     const isNotFound = meta.path === '/404' || meta.path === '/en/404';
 
     document.documentElement.lang = meta.lang;
@@ -88,10 +91,13 @@ function SeoSync() {
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', meta.ogLocale);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', absOg);
+    document.querySelector('meta[property="og:image:secure_url"]')?.setAttribute('content', absOg);
     document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', meta.ogImageAlt);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', absUrl);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', absOg);
 
     let canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (isNotFound) {

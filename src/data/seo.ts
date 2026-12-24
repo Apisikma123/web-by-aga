@@ -15,6 +15,7 @@ export const GOOGLE_BUSINESS_URL = 'https://share.google/isQGyGIH6n2D5ixnO';
 export const BRAND_NAME = 'Web by Aga';
 export const FOUNDER_NAME = 'Muhammad Aga Putra';
 export const OG_IMAGE_PATH = '/images/og-cover.jpg?v=3';
+export const OG_IMAGE_EN_PATH = '/images/og-cover-en.jpg?v=1';
 
 export interface SeoRouteMeta {
   readonly path: string;

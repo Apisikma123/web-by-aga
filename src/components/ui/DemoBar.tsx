@@ -2,6 +2,7 @@ import { ArrowLeft, CaretLeft, CaretRight, DeviceMobile, Monitor, X } from '@pho
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { waMessages } from '../../config/site';
+import { trackEvent } from '../../lib/analytics';
 import { IPhoneDeviceShell } from './DeviceFrames';
 import { WhatsAppLink } from './WhatsAppLink';
 
@@ -38,6 +39,10 @@ export function DemoBar({ title }: DemoBarProps) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [iphoneMode, setIphoneMode] = useState(false);
+
+  useEffect(() => {
+    trackEvent('demo_open', { label: title, location: pathname });
+  }, [pathname, title]);
 
   const isShotMode = searchParams.get('shot') === '1';
   const currentIdx = demoNav.findIndex((item) => item.path === pathname);

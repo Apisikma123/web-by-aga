@@ -348,15 +348,29 @@ export default function EnWorkPage() {
                   className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white shadow-soft"
                 >
                   <div>
-                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-mist">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-mist">
                       <img
                         src={demo.image}
-                        alt={`${demo.title} concept demonstration`}
+                        srcSet={`${demo.image.replace('-desktop.webp', '-desktop-sm.webp')} 560w, ${demo.image} 1200w`}
+                        sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 380px"
+                        alt={`${demo.title} desktop concept demonstration`}
                         width={1200}
                         height={750}
+                        loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover object-top"
                       />
+                      <div className="absolute bottom-2.5 right-2.5 w-[21%] min-w-[66px] overflow-hidden rounded-[0.75rem] border border-white/25 bg-[#090A0C] p-[2.5px] shadow-md">
+                        <img
+                          src={demo.mobileImage}
+                          alt={`${demo.title} mobile concept preview`}
+                          width={480}
+                          height={1038}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[390/844] w-full rounded-[0.6rem] object-cover object-top"
+                        />
+                      </div>
                     </div>
                     <div className="p-5">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-accent">

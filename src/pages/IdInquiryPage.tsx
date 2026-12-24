@@ -170,6 +170,7 @@ export default function IdInquiryPage() {
   const [preparedBrief, setPreparedBrief] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const briefRef = useRef<HTMLDivElement>(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     if (options.some((o) => o.value === paramPaket)) {
@@ -178,6 +179,10 @@ export default function IdInquiryPage() {
   }, [options, paramPaket]);
 
   const setField = (key: FieldKey, val: string) => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent('inquiry_form_start', { service: values.service, location: '/id/inquiry' });
+    }
     const next = { ...values, [key]: val };
     setValues(next);
     if (errors[key] || touched[key]) {
