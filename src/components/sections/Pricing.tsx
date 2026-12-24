@@ -5,7 +5,6 @@ import { portfolioItems } from '../../data/portfolio';
 import {
   costComparisonRows,
   domainHostingOptions,
-  entryPackageIds,
   formatRupiah,
   logoPolicyDetails,
   priceLabel,
@@ -36,15 +35,21 @@ type EstimatorTab = 'calc' | 'infra' | 'transparency';
 
 const demoByPackage = new Map(portfolioItems.map((item) => [item.packageId, item]));
 
-const specialistPackageIds = [
-  'PKG_MENU_DIGITAL',
-  'PKG_PORTOFOLIO',
+const businessSolutionIds = [
+  'PKG_PROFIL_USAHA',
   'PKG_KATALOG_PRODUK',
   'PKG_KOST_RENTAL',
+  'PKG_PORTOFOLIO',
+] as const;
+
+const specialistPackageIds = [
+  'PKG_MENU_DIGITAL',
   'PKG_BOOKING_LITE',
 ] as const;
 
-const primaryPackages = entryPackageIds
+const miniPackage = pricingPackages.find((p) => p.id === 'PKG_WEB_MINI');
+const completePackage = pricingPackages.find((p) => p.id === 'PKG_DIGITAL_LENGKAP');
+const businessPackages = businessSolutionIds
   .map((id) => pricingPackages.find((p) => p.id === id))
   .filter((p): p is PricingPackage => Boolean(p));
 
@@ -53,6 +58,93 @@ const specialistPackages = specialistPackageIds
   .filter((p): p is PricingPackage => Boolean(p));
 
 const customPackage = pricingPackages.find((p) => p.id === 'PKG_CUSTOM_APP');
+
+type NeedFinderId = 'entry' | 'business' | 'complete' | 'specialist' | 'custom';
+
+const businessNeedOptions: readonly {
+  readonly id: NeedFinderId;
+  readonly badge: string;
+  readonly need: string;
+  readonly recommendation: string;
+  readonly priceRange: string;
+  readonly defaultPkgId: string;
+}[] = [
+  {
+    id: 'entry',
+    badge: 'ENTRY',
+    need: 'Baru mulai online, cukup 1 halaman hemat & kontak WA',
+    recommendation: 'Website Mini',
+    priceRange: 'Rp200.000',
+    defaultPkgId: 'PKG_WEB_MINI',
+  },
+  {
+    id: 'business',
+    badge: 'BUSINESS SOLUTIONS',
+    need: 'Jelaskan jasa, etalase 20 produk, sewa unit, atau 12 proyek',
+    recommendation: 'Profil / Katalog / Rental / Portofolio',
+    priceRange: 'Rp490.000',
+    defaultPkgId: 'PKG_KATALOG_PRODUK',
+  },
+  {
+    id: 'complete',
+    badge: 'COMPLETE',
+    need: 'Tampil paling lengkap: multi-bagian, galeri, Maps/QR & Logo Pro',
+    recommendation: 'Paket Digital Lengkap',
+    priceRange: 'Rp700.000',
+    defaultPkgId: 'PKG_DIGITAL_LENGKAP',
+  },
+  {
+    id: 'specialist',
+    badge: 'SPECIALIST',
+    need: 'Khusus menu kafe QR meja atau form janji temu klinik via WA',
+    recommendation: 'Menu QR (Rp290rb) / Booking WA (Rp390rb)',
+    priceRange: 'Rp290rb–390rb',
+    defaultPkgId: 'PKG_MENU_DIGITAL',
+  },
+  {
+    id: 'custom',
+    badge: 'CUSTOM',
+    need: 'Butuh login member, database SQL, admin stok, atau sistem khusus',
+    recommendation: 'Custom Web Application',
+    priceRange: 'Mulai Rp1.940.000',
+    defaultPkgId: 'PKG_CUSTOM_APP',
+  },
+];
+
+const businessSolutionFitMeta: Record<string, { readonly tabLabel: string; readonly capLabel: string; readonly bestFor: string }> = {
+  PKG_PROFIL_USAHA: {
+    tabLabel: 'Profil Usaha',
+    capLabel: 'Maks. 6 layanan + profil',
+    bestFor: 'Jasa teknis, bengkel, konsultan, kontraktor lokal yang fokus menjelaskan layanan & wilayah kerja.',
+  },
+  PKG_KATALOG_PRODUK: {
+    tabLabel: 'Katalog Produk',
+    capLabel: 'Maks. 20 produk + filter',
+    bestFor: 'Supplier B2B, katering, grosir, packaging & retail yang butuh etalase kategori + pesan item ke WA.',
+  },
+  PKG_KOST_RENTAL: {
+    tabLabel: 'Kost & Rental',
+    capLabel: 'Maks. 20 unit / armada',
+    bestFor: 'Rental alat berat, sewa mobil, atau kost/villa yang menampilkan tarif, spesifikasi & cek unit ke WA.',
+  },
+  PKG_PORTOFOLIO: {
+    tabLabel: 'Portofolio',
+    capLabel: 'Maks. 12 proyek + galeri',
+    bestFor: 'Arsitek, interior, fotografi, wedding & kontraktor proyek yang menonjolkan bukti hasil karya.',
+  },
+};
+
+const essentialAddonIds = new Set([
+  'ADD_LOGO_SIMPLE',
+  'ADD_PIN_QR_BUNDLE',
+  'ADD_GMAPS_SETUP',
+  'ADD_FORM_BOOKING',
+  'ADD_BILINGUAL',
+  'ADD_BRANCH_PAGE',
+  'ADD_EXTRA_REV',
+  'ADD_THEME_TOGGLE',
+  'ADD_SERVER_CARE',
+]);
 
 /** Panduan faktual tiap paket utama (DP 50% dari total paket tahun pertama; selisih Digital Lengkap Rp210rb tanpa double-count). */
 const valueCueByPackage: Record<string, string> = {
@@ -279,7 +371,7 @@ function PackageCard({
             '!min-h-10 min-w-0 flex-1 !px-3.5 !text-xs font-semibold sm:!px-4',
           )}
         >
-          Konsultasi Slot Terbatas
+          Konsultasi Paket Ini
         </WhatsAppLink>
         {demo && (
           <Link
@@ -353,6 +445,8 @@ function InfraColumn({
 }
 
 export function Pricing() {
+  const [selectedNeed, setSelectedNeed] = useState<NeedFinderId>('complete');
+  const [activeBusinessId, setActiveBusinessId] = useState<string>('PKG_KATALOG_PRODUK');
   const [activeEstimatorTab, setActiveEstimatorTab] = useState<EstimatorTab>('calc');
 
   // Default minimum paket siap online: Website Mini (Rp99.000) + Maps & QR (Rp61.000) + .my.id (Rp40.000) + Cloudflare (Rp0) = Rp200.000
@@ -435,25 +529,28 @@ export function Pricing() {
     : baseWaMessage;
 
   const customBundle = customPackage ? getStandardBundle(customPackage.id) : null;
-  const cardWidthClass =
-    'w-[88%] shrink-0 snap-start sm:w-[64%] lg:w-[calc(33.333%-11px)]';
+  const activeBusinessPkg =
+    businessPackages.find((p) => p.id === activeBusinessId) ?? businessPackages[0] ?? null;
+  const activeBusinessBundle = activeBusinessPkg ? getStandardBundle(activeBusinessPkg.id) : null;
+  const activeBusinessMeta = activeBusinessPkg ? businessSolutionFitMeta[activeBusinessPkg.id] : null;
+  const activeBusinessDemo = activeBusinessPkg ? demoByPackage.get(activeBusinessPkg.id) : null;
 
   return (
     <>
-      {/* SECTION 1: 3 PILIHAN UTAMA + PERBANDINGAN + SOLUSI KHUSUS + CUSTOM */}
+      {/* SECTION 1: 5 LEVEL SOLUSI BERDASARKAN KEBUTUHAN BISNIS */}
       <section id="harga" className="section-stage overflow-x-clip border-b border-ink/12 bg-paper py-6 sm:py-8">
         <Container>
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-3.5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-                3 Pilihan Utama &amp; Solusi Disesuaikan · Kuota Mingguan Terbatas
+                5 Level Solusi Usaha · Harga Transparan Tahun Ke-1
               </p>
               <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Investasi website usaha siap online mulai Rp200.000.
+                Pilih paket sesuai tahap &amp; kebutuhan usaha Anda.
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Investasi jasa 1x bayar + <strong>.my.id Rp40.000</strong> (Thn 2+ Rp60.000/thn) &amp; Cloudflare Static{' '}
-                <strong>Rp0</strong>.
+                Jasa pembuatan 1x bayar + <strong>.my.id Rp40.000</strong> (Thn 2+ Rp60.000/thn) &amp; Cloudflare Static{' '}
+                <strong>Rp0</strong>. Skema bayar 50/50 (DP 50% di awal, 50% sebelum live).
               </p>
             </div>
 
@@ -482,37 +579,219 @@ export function Pricing() {
             </div>
           </div>
 
-          {/* 3 PILIHAN UTAMA (Mini Rp200rb · Profil Usaha Rp490rb · Digital Lengkap Rp700rb) */}
-          <SnapCarousel
-            label="Tiga paket utama Web by Aga"
-            count={primaryPackages.length}
-            className="scroll-step-rise mt-4"
-          >
-            {primaryPackages.map((pkg) => (
-              <PackageCard
-                key={pkg.id}
-                pkg={pkg}
-                featured={pkg.id === 'PKG_DIGITAL_LENGKAP'}
-                onSelectForCalculator={handleSelectForCalculator}
-                className={cardWidthClass}
-              />
-            ))}
-          </SnapCarousel>
+          {/* ALUR PEMILIHAN BERDASARKAN KEBUTUHAN BISNIS */}
+          <div className="mt-4 rounded-2xl border border-forest/16 bg-white p-4 shadow-xs">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <p className="text-xs font-bold uppercase tracking-wider text-forest">
+                Langkah 1 · Apa kebutuhan utama website usaha Anda saat ini?
+              </p>
+              <span className="text-[11px] text-ink-muted">Klik salah satu untuk menyorot paket &amp; menyinkronkan kalkulator</span>
+            </div>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+              {businessNeedOptions.map((opt) => {
+                const active = selectedNeed === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setSelectedNeed(opt.id);
+                      if (opt.id === 'business') setActiveBusinessId('PKG_KATALOG_PRODUK');
+                      handlePackageChange(opt.defaultPkgId);
+                    }}
+                    className={`flex flex-col justify-between rounded-xl border p-3 text-left transition-base ${
+                      active
+                        ? 'border-forest bg-forest text-white shadow-soft'
+                        : 'border-ink/12 bg-paper text-ink hover:border-forest/45'
+                    }`}
+                  >
+                    <div>
+                      <span
+                        className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          active ? 'bg-lime text-forest' : 'bg-mist text-forest'
+                        }`}
+                      >
+                        {opt.badge}
+                      </span>
+                      <p className={`mt-2 text-xs font-semibold leading-snug ${active ? 'text-white' : 'text-ink'}`}>
+                        {opt.need}
+                      </p>
+                    </div>
+                    <div className={`mt-2.5 border-t pt-2 text-[11px] ${active ? 'border-white/15' : 'border-ink/10'}`}>
+                      <span className={`block font-bold ${active ? 'text-lime' : 'text-forest'}`}>
+                        {opt.recommendation}
+                      </span>
+                      <span className={`tabular-nums ${active ? 'text-white/85' : 'text-ink-muted'}`}>
+                        {opt.priceRange}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          {/* PERBANDINGAN NILAI NYATA: Profil Usaha Rp490rb vs Digital Lengkap Rp700rb */}
-          <div className="mt-5 rounded-2xl border border-forest/16 bg-white p-4 text-xs text-ink sm:flex sm:items-center sm:justify-between sm:gap-6">
+          {/* BARIS 1: ENTRY (Rp200rb) · BUSINESS SOLUTIONS 4-IN-1 (Rp490rb) · COMPLETE (Rp700rb) */}
+          <div className="mt-5 grid gap-4 lg:grid-cols-12 lg:items-stretch">
+            {miniPackage && (
+              <div className="flex lg:col-span-4">
+                <PackageCard
+                  pkg={miniPackage}
+                  onSelectForCalculator={handleSelectForCalculator}
+                  className={`w-full ${selectedNeed === 'entry' ? 'ring-2 ring-forest' : ''}`}
+                />
+              </div>
+            )}
+
+            {/* BUSINESS SOLUTIONS — PEMILIH 4 JENIS USAHA (Rp490.000) */}
+            {activeBusinessPkg && activeBusinessBundle && (
+              <article
+                id="business-solutions-card"
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-soft sm:p-5 lg:col-span-4 ${
+                  selectedNeed === 'business' ? 'border-forest ring-2 ring-forest' : 'border-ink/14'
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="inline-block rounded-full bg-mist px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-forest">
+                        BUSINESS SOLUTIONS · 4 PILIHAN
+                      </span>
+                      <h3 className="font-display mt-1.5 text-lg font-bold tracking-[-0.02em] text-ink">
+                        {activeBusinessPkg.name}
+                      </h3>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-display text-2xl font-bold tracking-tight text-forest tabular-nums">
+                        {standardBundlePriceLabel(activeBusinessBundle)}
+                      </p>
+                      <span className="text-[10px] font-semibold text-ink-muted">Total siap online thn-1</span>
+                    </div>
+                  </div>
+
+                  {/* 4-Way Business Type Selector */}
+                  <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-xl bg-mist p-1.5" role="tablist" aria-label="Pilih tipe Business Solutions Rp490.000">
+                    {businessPackages.map((bp) => {
+                      const active = bp.id === activeBusinessPkg.id;
+                      const meta = businessSolutionFitMeta[bp.id];
+                      return (
+                        <button
+                          key={bp.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => {
+                            setSelectedNeed('business');
+                            setActiveBusinessId(bp.id);
+                          }}
+                          className={`min-h-9 rounded-lg px-2 py-1 text-left text-[11px] font-bold transition-base ${
+                            active
+                              ? 'bg-forest text-white shadow-xs'
+                              : 'text-ink-muted hover:bg-white hover:text-ink'
+                          }`}
+                        >
+                          <span className="block leading-tight">{meta?.tabLabel ?? bp.name}</span>
+                          <span className={`block text-[9px] font-medium ${active ? 'text-lime' : 'text-ink-muted'}`}>
+                            {meta?.capLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-3 rounded-xl border border-ink/10 bg-paper px-3 py-2.5 text-[11px]">
+                    <dl className="space-y-0.5 text-ink-muted">
+                      <div className="flex justify-between gap-2">
+                        <dt>Jasa {activeBusinessPkg.name} (1x bayar)</dt>
+                        <dd className="font-semibold text-ink tabular-nums">{priceLabel(activeBusinessPkg)}</dd>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <dt>Domain .my.id + setup · Cloudflare</dt>
+                        <dd className="font-semibold text-ink tabular-nums">Rp40.000 · Rp0</dd>
+                      </div>
+                      <div className="flex justify-between gap-2 font-semibold text-forest">
+                        <dt>DP 50% awal · Pelunasan 50%</dt>
+                        <dd className="tabular-nums">
+                          {formatRupiah(activeBusinessBundle.initialUpfrontTotal)} ·{' '}
+                          {formatRupiah(activeBusinessBundle.finalPaymentAmount)}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <dt>Perpanjangan domain + DNS (thn 2+)</dt>
+                        <dd className="font-semibold text-ink tabular-nums">Rp60.000/tahun</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <p className="mt-2.5 text-xs font-medium leading-snug text-ink">{activeBusinessPkg.benefit}</p>
+                  {activeBusinessMeta && (
+                    <p className="mt-1 text-[11px] leading-snug text-ink-muted">
+                      <strong className="text-ink">Beda solusi ini:</strong> {activeBusinessMeta.bestFor}
+                    </p>
+                  )}
+
+                  <ul className="mt-2.5 space-y-1 border-t border-ink/10 pt-2.5">
+                    {activeBusinessPkg.scope.map((item) => (
+                      <li key={item} className="flex gap-2 text-xs leading-snug text-ink">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-forest" weight="bold" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-2.5 border-t border-ink/10 pt-2 text-[11px] leading-snug text-ink-muted">
+                    <strong className="font-semibold text-ink">Batasan paket:</strong> {activeBusinessPkg.limits}
+                  </p>
+                </div>
+
+                <div className="mt-3.5 flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectForCalculator(activeBusinessPkg.id)}
+                    className={btn('forest', '!min-h-10 min-w-0 flex-1 !px-3.5 !text-xs font-semibold')}
+                  >
+                    Hitung {activeBusinessMeta?.tabLabel ?? activeBusinessPkg.name}
+                  </button>
+                  {activeBusinessDemo && (
+                    <Link
+                      to={activeBusinessDemo.demoPath}
+                      className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-full border border-forest/20 bg-paper px-3 text-xs font-semibold text-forest transition-base hover:border-forest"
+                    >
+                      Contoh
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </article>
+            )}
+
+            {completePackage && (
+              <div className="flex lg:col-span-4">
+                <PackageCard
+                  pkg={completePackage}
+                  featured
+                  onSelectForCalculator={handleSelectForCalculator}
+                  className={`w-full ${selectedNeed === 'complete' ? 'ring-2 ring-lime' : ''}`}
+                />
+              </div>
+            )}
+          </div>
+
+          {/* ALASAN UPGRADE KE COMPLETE (Rp700rb vs Rp490rb) */}
+          <div className="mt-5 rounded-2xl border border-forest/20 bg-white p-4 text-xs text-ink sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div>
               <p className="font-display text-sm font-bold text-ink">
-                Perbandingan Nilai Nyata: Profil Usaha (Rp490.000) vs Paket Digital Lengkap (Rp700.000)
+                Kenapa banyak usaha memilih naik ke Paket Digital Lengkap (Rp700.000) dibanding Rp490.000?
               </p>
               <p className="mt-1 leading-relaxed text-ink-muted">
-                Selisih <strong className="text-forest">Rp210.000</strong> bukan diskon atau gimmick: Anda mendapat{' '}
+                Tambah <strong className="text-forest">Rp210.000</strong> dari paket Rp490.000 langsung mendapat:{' '}
                 <strong>
-                  struktur multi-bagian &amp; galeri proyek, Pin Google Maps + QR Code Usaha, Logo Profesional (
-                  <del className="opacity-65">Rp200.000</del> jadi Rp0), Favicon, pratinjau share Open Graph, dan +2
-                  revisi minor gratis (total 4x vs 2x di paket Entry &amp; Medium)
+                  struktur multi-bagian + galeri hingga 15 proyek, Pin Google Maps + QR Code Usaha, upgrade Logo
+                  Profesional (<del className="opacity-65">Rp200.000</del> jadi Rp0), Favicon &amp; Open Graph WhatsApp
+                  share, serta 4x revisi minor gratis (vs 2x di paket Rp490.000)
                 </strong>
-                . <em>(Paket lain tetap mendapat Logo Simple gratis.)</em>
+                .
               </p>
             </div>
             <button
@@ -520,111 +799,198 @@ export function Pricing() {
               onClick={() => handleSelectForCalculator('PKG_DIGITAL_LENGKAP')}
               className="mt-3 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-semibold text-white transition-base hover:bg-forest-soft sm:mt-0"
             >
-              Pilih Digital Lengkap
+              Hitung Digital Lengkap
             </button>
           </div>
 
-          {/* SOLUSI KHUSUS (Paket Spesialis dalam bagian tambahan yang bisa dibuka) */}
-          <details id="solusi-khusus" className="group mt-7 border-t border-ink/12 pt-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-forest/16 bg-white px-4 py-3 text-left shadow-xs transition-base hover:border-forest/35">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">Solusi Khusus</p>
-                <h3 className="font-display text-base font-bold tracking-[-0.02em] text-ink sm:text-lg">
-                  Lihat {specialistPackages.length} paket spesialis lainnya (Menu QR, Booking WA, Portofolio, Kost &amp; Rental)
-                </h3>
-              </div>
-              <span className="shrink-0 rounded-full border border-forest/25 bg-mist px-3 py-1 text-xs font-semibold text-forest group-open:bg-forest group-open:text-white">
-                Buka / Tutup
-              </span>
-            </summary>
-
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {specialistPackages.map((sp) => {
-                const spBundle = getStandardBundle(sp.id);
-                const spDemo = demoByPackage.get(sp.id);
-                return (
-                  <article
-                    key={sp.id}
-                    className="flex flex-col justify-between rounded-xl border border-forest/14 bg-white p-3.5 shadow-xs transition-base hover:border-forest/35"
-                  >
-                    <div>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h4 className="font-display text-sm font-bold text-ink">{sp.name}</h4>
-                        <span className="font-display shrink-0 text-sm font-bold text-forest tabular-nums">
-                          {standardBundlePriceLabel(spBundle)}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[10px] text-ink-muted tabular-nums">
-                        DP 50% awal {formatRupiah(spBundle.initialUpfrontTotal)} · Lunas{' '}
-                        {formatRupiah(spBundle.finalPaymentAmount)} (Jasa {formatRupiah(sp.price)} + .my.id Rp40.000)
-                      </p>
-                      <p className="mt-2 text-[11px] leading-snug text-ink">{sp.benefit}</p>
-                      <p className="mt-1 text-[10px] leading-snug text-ink-muted">
-                        <strong>Cocok:</strong> {sp.targetNiche}
-                      </p>
-                      <p className="mt-1 text-[10px] leading-snug text-ink-muted">
-                        <strong>Batasan:</strong> {sp.limits}
-                      </p>
-                    </div>
-                    <div className="mt-3 flex items-center gap-1.5 border-t border-ink/10 pt-2.5">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectForCalculator(sp.id)}
-                        className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-mist px-2.5 text-[11px] font-semibold text-forest transition-base hover:bg-forest hover:text-white"
-                      >
-                        Hitung Paket
-                      </button>
-                      {spDemo && (
-                        <Link
-                          to={spDemo.demoPath}
-                          className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full border border-ink/14 px-2.5 text-[11px] font-semibold text-ink-muted transition-base hover:border-forest hover:text-forest"
-                        >
-                          Contoh
-                          <ArrowUpRight className="size-3" aria-hidden="true" />
-                        </Link>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </details>
-
-          {/* CUSTOM WEB APPLICATION SEPARATE QUOTATION BAND */}
-            {customPackage && customBundle && (
-              <div className="mt-3 flex flex-col gap-3 rounded-xl border border-forest/20 bg-mist/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          {/* BARIS 2: SPECIALIST (Menu QR Rp290rb & Booking WA Rp390rb) + CUSTOM (Mulai Rp1.940.000) */}
+          <div className="mt-5 grid gap-4 lg:grid-cols-12">
+            <div
+              id="solusi-khusus"
+              className={`rounded-2xl border bg-white p-4 sm:p-5 lg:col-span-7 ${
+                selectedNeed === 'specialist' ? 'border-forest ring-2 ring-forest' : 'border-ink/14'
+              }`}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/10 pb-2.5">
                 <div>
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="rounded-full bg-forest px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-lime">
-                      Custom Quotation
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
+                    SPECIALIST · SOLUSI KHUSUS
+                  </span>
+                  <h3 className="font-display text-base font-bold text-ink sm:text-lg">
+                    Untuk kebutuhan F&amp;B meja QR atau form booking klinik/jasa
+                  </h3>
+                </div>
+                <span className="text-[11px] text-ink-muted">Termasuk .my.id Rp40rb · Thn 2+ Rp60rb/thn</span>
+              </div>
+
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {specialistPackages.map((sp) => {
+                  const spBundle = getStandardBundle(sp.id);
+                  const spDemo = demoByPackage.get(sp.id);
+                  return (
+                    <article
+                      key={sp.id}
+                      className="flex flex-col justify-between rounded-xl border border-ink/12 bg-paper p-3.5"
+                    >
+                      <div>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h4 className="font-display text-sm font-bold text-ink">{sp.name}</h4>
+                          <span className="font-display shrink-0 text-base font-bold text-forest tabular-nums">
+                            {standardBundlePriceLabel(spBundle)}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[10px] text-ink-muted tabular-nums">
+                          DP 50% {formatRupiah(spBundle.initialUpfrontTotal)} · Lunas{' '}
+                          {formatRupiah(spBundle.finalPaymentAmount)} (Jasa {formatRupiah(sp.price)} + .my.id Rp40rb)
+                        </p>
+                        <p className="mt-2 text-[11px] leading-snug text-ink">{sp.benefit}</p>
+                        <p className="mt-1 text-[10px] leading-snug text-ink-muted">
+                          <strong>Batasan:</strong> {sp.limits}
+                        </p>
+                      </div>
+                      <div className="mt-3 flex items-center gap-1.5 border-t border-ink/10 pt-2.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectForCalculator(sp.id)}
+                          className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-forest px-2.5 text-[11px] font-semibold text-white transition-base hover:bg-forest-soft"
+                        >
+                          Pilih &amp; Hitung
+                        </button>
+                        {spDemo && (
+                          <Link
+                            to={spDemo.demoPath}
+                            className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full border border-ink/14 bg-white px-2.5 text-[11px] font-semibold text-ink transition-base hover:border-forest hover:text-forest"
+                          >
+                            Contoh
+                            <ArrowUpRight className="size-3" aria-hidden="true" />
+                          </Link>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            {customPackage && customBundle && (
+              <div
+                className={`flex flex-col justify-between rounded-2xl border bg-mist/85 p-4 sm:p-5 lg:col-span-5 ${
+                  selectedNeed === 'custom' ? 'border-forest ring-2 ring-forest' : 'border-forest/25'
+                }`}
+              >
+                <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="rounded-full bg-forest px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-lime">
+                      CUSTOM · SESUAI SPESIFIKASI
                     </span>
-                    <h4 className="font-display text-sm font-bold text-ink">
-                      {customPackage.name}: {standardBundlePriceLabel(customBundle)} tahun pertama
-                    </h4>
+                    <span className="font-display text-lg font-bold text-forest tabular-nums">
+                      {standardBundlePriceLabel(customBundle)} thn-1
+                    </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                    Jasa {priceLabel(customPackage)} (pembayaran milestone sesuai quotation/SOW) + Domain .my.id + pengaturan awal (Rp40.000) +
-                    wajib Server Pro cPanel terpisah (Rp400.000/thn) untuk database aktif, API backend &amp; panel
-                    admin. Menggunakan sistem quotation tertulis dan tidak disamakan dengan website statis biasa.
+                  <h3 className="font-display mt-2 text-lg font-bold text-ink">{customPackage.name}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink">
+                    Jasa {priceLabel(customPackage)} + Domain .my.id (Rp40.000) + wajib Server Pro cPanel
+                    (Rp400.000/thn). Satu-satunya solusi untuk login pengguna, database SQL, admin stok/transaksi, atau
+                    alur booking anti-bentrok.
+                  </p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
+                    <strong>Sistem pembayaran &amp; batas:</strong> Penawaran dan milestone 50/50 disusun tertulis
+                    berdasarkan spesifikasi fungsional (SOW). Penambahan modul di luar SOW dicatat melalui Change
+                    Request terpisah.
                   </p>
                 </div>
-                <div className="flex shrink-0 flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => handleSelectForCalculator(customPackage.id)}
-                    className="inline-flex min-h-9 items-center justify-center rounded-full border border-forest/25 bg-white px-3.5 text-xs font-semibold text-forest transition-base hover:border-forest"
+                    className="inline-flex min-h-10 items-center justify-center rounded-full border border-forest/25 bg-white px-4 text-xs font-semibold text-forest transition-base hover:border-forest"
                   >
                     Simulasikan Custom
                   </button>
                   <WhatsAppLink
                     message={buildCalculatorWaMessage(customBundle)}
-                    className={btn('forest', 'min-h-9 px-4 text-xs font-semibold')}
+                    className={btn('forest', 'min-h-10 flex-1 px-4 text-xs font-semibold')}
                   >
-                    Konsultasi Custom
+                    Diskusikan Spesifikasi
                   </WhatsAppLink>
                 </div>
               </div>
             )}
+          </div>
+
+          {/* MATRIKS PERBANDINGAN FITUR ANTAR LEVEL */}
+          <details className="group mt-5 rounded-2xl border border-ink/12 bg-white p-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-forest sm:text-sm">
+              <span>Bandingkan Fitur &amp; Batas Pengerjaan Seluruh 5 Level (Entry sampai Custom)</span>
+              <span className="shrink-0 rounded-full border border-forest/20 bg-mist px-3 py-1 text-[11px] font-semibold">
+                Lihat Tabel Perbandingan
+              </span>
+            </summary>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[11px] sm:text-xs">
+                <thead>
+                  <tr className="border-b border-line bg-mist text-forest">
+                    <th className="px-3 py-2.5 font-bold">Aspek</th>
+                    <th className="px-3 py-2.5 font-bold">Entry (Mini)</th>
+                    <th className="px-3 py-2.5 font-bold">Specialist</th>
+                    <th className="px-3 py-2.5 font-bold">Business Solutions</th>
+                    <th className="px-3 py-2.5 font-bold">Complete</th>
+                    <th className="px-3 py-2.5 font-bold">Custom App</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line text-ink">
+                  <tr>
+                    <td className="px-3 py-2 font-semibold">Total Thn-1 (.my.id)</td>
+                    <td className="px-3 py-2 font-bold tabular-nums">Rp200.000</td>
+                    <td className="px-3 py-2 font-bold tabular-nums">Rp290rb / Rp390rb</td>
+                    <td className="px-3 py-2 font-bold tabular-nums">Rp490.000</td>
+                    <td className="px-3 py-2 font-bold text-forest tabular-nums">Rp700.000</td>
+                    <td className="px-3 py-2 font-bold tabular-nums">Mulai Rp1.940.000</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3 py-2 font-semibold">DP 50% / Pelunasan</td>
+                    <td className="px-3 py-2 tabular-nums">Rp100rb / Rp100rb</td>
+                    <td className="px-3 py-2 tabular-nums">Rp145rb / Rp195rb</td>
+                    <td className="px-3 py-2 tabular-nums">Rp245rb / Rp245rb</td>
+                    <td className="px-3 py-2 tabular-nums">Rp350rb / Rp350rb</td>
+                    <td className="px-3 py-2">Sesuai SOW tertulis</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3 py-2 font-semibold">Kapasitas Konten</td>
+                    <td className="px-3 py-2">Maks. 5 layanan teks</td>
+                    <td className="px-3 py-2">25 menu / 8 layanan</td>
+                    <td className="px-3 py-2">6 jasa / 20 produk / 20 unit / 12 proyek</td>
+                    <td className="px-3 py-2">Multi-bagian + maks. 15 proyek</td>
+                    <td className="px-3 py-2">Database SQL dinamis</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3 py-2 font-semibold">Maps + QR &amp; Logo</td>
+                    <td className="px-3 py-2">Maps + QR, Logo Simple</td>
+                    <td className="px-3 py-2">QR Meja (Menu), Logo Simple</td>
+                    <td className="px-3 py-2">Logo Simple (Maps opsional)</td>
+                    <td className="px-3 py-2 font-semibold text-forest">Maps + QR + Logo Pro Rp0</td>
+                    <td className="px-3 py-2">Sesuai spesifikasi</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3 py-2 font-semibold">Revisi Minor &amp; Garansi</td>
+                    <td className="px-3 py-2">2x revisi · 14 hari bug</td>
+                    <td className="px-3 py-2">2x revisi · 14 hari bug</td>
+                    <td className="px-3 py-2">2x revisi · 14 hari bug</td>
+                    <td className="px-3 py-2 font-semibold text-forest">4x revisi · 14 hari bug</td>
+                    <td className="px-3 py-2">2 tahap tinjauan + SOW</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3 py-2 font-semibold">Tahun Ke-2+ (.my.id)</td>
+                    <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                    <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                    <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                    <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                    <td className="px-3 py-2">Domain + Server Pro cPanel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
 
           {/* RINGKASAN BENEFIT UMUM, LOGO & PERPANJANGAN DOMAIN */}
           <div className="mt-4 grid gap-3 lg:grid-cols-2">
@@ -834,10 +1200,12 @@ export function Pricing() {
                     <div className="border-t border-ink/10 pt-2.5">
                       <p className="text-xs font-bold text-ink">
                         4. Tambahan Opsional{' '}
-                        <span className="font-normal text-ink-muted">(tidak wajib, boleh dilewati)</span>
+                        <span className="font-normal text-ink-muted">(pilih hanya jika perlu, boleh dilewati)</span>
                       </p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {pricingAddons.map((addon) => {
+                        {pricingAddons
+                          .filter((addon) => essentialAddonIds.has(addon.id))
+                          .map((addon) => {
                           if (addon.id === 'ADD_BRANCH_PAGE') {
                             const activeBranch = branchCount > 0;
                             return (
@@ -926,6 +1294,40 @@ export function Pricing() {
                           );
                         })}
                       </div>
+
+                      <details className="mt-2 rounded-xl border border-ink/12 bg-paper px-3 py-2">
+                        <summary className="cursor-pointer text-[11px] font-bold text-forest">
+                          Tambahan Kreatif, SEO &amp; Iklan Opsional (3D, Foto Sequence, Video Reels, Google/Meta Ads)
+                        </summary>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {pricingAddons
+                            .filter((addon) => !essentialAddonIds.has(addon.id))
+                            .map((addon) => {
+                              const checked = selectedAddons.includes(addon.id);
+                              return (
+                                <label
+                                  key={addon.id}
+                                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] transition-base ${
+                                    checked
+                                      ? 'border-forest bg-forest text-white'
+                                      : 'border-ink/14 bg-white text-ink hover:border-forest'
+                                  }`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={checked}
+                                    onChange={() => toggleAddon(addon.id)}
+                                    className="size-3.5 accent-lime"
+                                  />
+                                  <span className="font-semibold">{addon.name}</span>
+                                  <span className={`tabular-nums ${checked ? 'text-lime' : 'text-ink-muted'}`}>
+                                    {addon.priceByRequest ? 'By Request' : formatRupiah(addon.price)}
+                                  </span>
+                                </label>
+                              );
+                            })}
+                        </div>
+                      </details>
                     </div>
 
                     <div className="border-t border-ink/10 pt-2.5">
@@ -1138,7 +1540,7 @@ export function Pricing() {
 
                   <div className="mt-3.5">
                     <WhatsAppLink message={waMessage} className={btn('lime', 'min-h-11 w-full text-xs font-bold')}>
-                      Konsultasi Slot Terbatas
+                      Konsultasi Estimasi via WhatsApp
                     </WhatsAppLink>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
                       Pembayaran 50/50: DP 50% di awal pengerjaan, pelunasan 50% setelah website selesai sebelum live. Termasuk{' '}

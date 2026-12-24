@@ -35,7 +35,7 @@ export default function PricingOverviewPage() {
             Harga &amp; Biaya Pembuatan Website Transparan Mulai Rp200.000.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Rincian lengkap 9 paket pembuatan website, skema pembayaran 50/50 (DP 50% di awal &amp; pelunasan 50% sebelum live), biaya domain .my.id maupun .com, pilihan hosting Cloudflare Static Rp0 atau cPanel, serta add-on opsional.
+            Disusun dalam 5 level solusi (Entry Rp200.000, Specialist Rp290rb–390rb, Business Solutions Rp490.000, Complete Rp700.000, hingga Custom mulai Rp1.940.000) dengan skema 50/50, rincian domain/hosting, serta add-on opsional.
           </p>
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Biaya Resmi Web by Aga</p>
