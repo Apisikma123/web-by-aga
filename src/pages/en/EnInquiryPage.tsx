@@ -288,7 +288,7 @@ export default function EnInquiryPage() {
   const activePrompt = servicePrompts[values.service] ?? servicePrompts.unsure!;
 
   return (
-    <div className="bg-paper text-ink">
+    <div className="overflow-x-clip bg-paper text-ink">
       <section className="border-b border-white/10 bg-[#06181e] pb-12 pt-24 text-white sm:pb-16 sm:pt-28">
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
@@ -722,11 +722,11 @@ export default function EnInquiryPage() {
                         trackLabel="EN Inquiry Sidebar Direct WA"
                         className={btn('forest', 'min-h-11 w-full justify-between px-4 text-xs font-bold')}
                       >
-                        <span className="inline-flex items-center gap-2">
-                          <ChatCircle size={16} weight="bold" aria-hidden="true" />
-                          Chat on WhatsApp Directly
+                        <span className="inline-flex min-w-0 items-center gap-2 truncate">
+                          <ChatCircle size={16} weight="bold" aria-hidden="true" className="shrink-0" />
+                          <span className="truncate">Chat on WhatsApp Directly</span>
                         </span>
-                        <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                        <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="shrink-0" />
                       </WhatsAppLink>
                     )}
                     <a
@@ -735,11 +735,11 @@ export default function EnInquiryPage() {
                       rel="noopener noreferrer"
                       className={btn('outline', 'min-h-11 w-full justify-between px-4 text-xs font-semibold')}
                     >
-                      <span className="inline-flex items-center gap-2">
-                        <InstagramLogo size={16} weight="bold" aria-hidden="true" />
-                        Instagram (@website_by_aga)
+                      <span className="inline-flex min-w-0 items-center gap-2 truncate">
+                        <InstagramLogo size={16} weight="bold" aria-hidden="true" className="shrink-0" />
+                        <span className="truncate">Instagram (@website_by_aga)</span>
                       </span>
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="shrink-0" />
                     </a>
                   </div>
                   <p className="mt-4 text-[11px] text-ink-muted">

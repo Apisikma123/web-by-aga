@@ -12,7 +12,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
   const isEn = doc.lang === 'en';
 
   return (
-    <div className="bg-paper text-ink">
+    <div className="overflow-x-clip bg-paper text-ink">
       <section
         className={`border-b border-white/10 bg-[#06181e] pb-12 text-white sm:pb-16 ${
           isEn ? 'pt-24 sm:pt-28' : 'pt-24 sm:pt-32'
@@ -106,7 +106,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="inline-flex min-h-8 items-center text-ink-muted hover:text-forest hover:underline"
+                      className="inline-flex min-h-10 items-center text-ink-muted hover:text-forest hover:underline"
                     >
                       {s.heading}
                     </a>

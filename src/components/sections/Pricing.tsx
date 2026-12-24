@@ -561,7 +561,7 @@ export function Pricing() {
                   setActiveEstimatorTab('infra');
                   scrollSmoothTo('kalkulator');
                 }}
-                className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full border border-ink/16 bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition-base hover:border-forest hover:text-forest"
+                className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-ink/16 bg-white px-4 text-xs font-semibold text-ink shadow-xs transition-base hover:border-forest hover:text-forest"
               >
                 Paket Domain & Hosting
               </button>
@@ -571,7 +571,7 @@ export function Pricing() {
                   setActiveEstimatorTab('calc');
                   scrollSmoothTo('kalkulator');
                 }}
-                className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full border border-forest/25 bg-white px-4 text-xs font-semibold text-forest shadow-xs transition-base hover:bg-forest hover:text-white"
+                className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-forest/25 bg-white px-4 text-xs font-semibold text-forest shadow-xs transition-base hover:bg-forest hover:text-white"
               >
                 <Calculator className="size-3.5" aria-hidden="true" />
                 Hitung di Kalkulator
@@ -685,7 +685,7 @@ export function Pricing() {
                             setSelectedNeed('business');
                             setActiveBusinessId(bp.id);
                           }}
-                          className={`min-h-9 rounded-lg px-2 py-1 text-left text-[11px] font-bold transition-base ${
+                          className={`min-h-11 rounded-lg px-2.5 py-1.5 text-left text-[11px] font-bold transition-base ${
                             active
                               ? 'bg-forest text-white shadow-xs'
                               : 'text-ink-muted hover:bg-white hover:text-ink'
@@ -797,7 +797,7 @@ export function Pricing() {
             <button
               type="button"
               onClick={() => handleSelectForCalculator('PKG_DIGITAL_LENGKAP')}
-              className="mt-3 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-semibold text-white transition-base hover:bg-forest-soft sm:mt-0"
+              className="mt-3 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-forest px-5 text-xs font-semibold text-white transition-base hover:bg-forest-soft sm:mt-0"
             >
               Hitung Digital Lengkap
             </button>
@@ -852,14 +852,14 @@ export function Pricing() {
                         <button
                           type="button"
                           onClick={() => handleSelectForCalculator(sp.id)}
-                          className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-forest px-2.5 text-[11px] font-semibold text-white transition-base hover:bg-forest-soft"
+                          className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-forest px-3 text-xs font-semibold text-white transition-base hover:bg-forest-soft"
                         >
                           Pilih &amp; Hitung
                         </button>
                         {spDemo && (
                           <Link
                             to={spDemo.demoPath}
-                            className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full border border-ink/14 bg-white px-2.5 text-[11px] font-semibold text-ink transition-base hover:border-forest hover:text-forest"
+                            className="inline-flex min-h-10 shrink-0 items-center gap-0.5 rounded-full border border-ink/14 bg-white px-3 text-xs font-semibold text-ink transition-base hover:border-forest hover:text-forest"
                           >
                             Contoh
                             <ArrowUpRight className="size-3" aria-hidden="true" />
@@ -1228,7 +1228,7 @@ export function Pricing() {
                                     type="button"
                                     aria-label="Kurangi cabang anak usaha"
                                     onClick={() => setBranchCount((c) => Math.max(0, c - 1))}
-                                    className={`grid size-5 place-items-center rounded border text-xs font-bold leading-none ${
+                                    className={`grid size-7 place-items-center rounded border text-xs font-bold leading-none ${
                                       activeBranch
                                         ? 'border-white/30 bg-white/15 text-white hover:bg-white/25'
                                         : 'border-ink/20 bg-white text-ink hover:border-forest'
@@ -1236,12 +1236,12 @@ export function Pricing() {
                                   >
                                     −
                                   </button>
-                                  <span className="min-w-3 text-center font-bold tabular-nums">{branchCount}</span>
+                                  <span className="min-w-4 text-center font-bold tabular-nums">{branchCount}</span>
                                   <button
                                     type="button"
                                     aria-label="Tambah cabang anak usaha"
                                     onClick={() => setBranchCount((c) => Math.min(10, c + 1))}
-                                    className={`grid size-5 place-items-center rounded border text-xs font-bold leading-none ${
+                                    className={`grid size-7 place-items-center rounded border text-xs font-bold leading-none ${
                                       activeBranch
                                         ? 'border-white/30 bg-white/15 text-white hover:bg-white/25'
                                         : 'border-ink/20 bg-white text-ink hover:border-forest'

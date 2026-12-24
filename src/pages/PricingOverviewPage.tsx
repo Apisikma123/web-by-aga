@@ -24,7 +24,7 @@ export default function PricingOverviewPage() {
   const meta = getRouteSeo('/harga-pembuatan-website');
 
   return (
-    <div className="bg-paper text-ink">
+    <div className="overflow-x-clip bg-paper text-ink">
       <section className="border-b border-white/10 bg-[#06181e] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
@@ -67,7 +67,42 @@ export default function PricingOverviewPage() {
             Semua paket statis menggunakan Domain .my.id Rp40.000 tahun ke-1 dan Cloudflare Static Rp0 sebagai konfigurasi standar.
           </p>
 
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-white">
+          <div className="mt-5 space-y-3 md:hidden">
+            {pricingPackages.map((pkg) => {
+              const bundle = getStandardBundle(pkg.id);
+              return (
+                <article key={pkg.id} className="rounded-2xl border border-line bg-white p-4 shadow-xs">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-accent">{pkg.tierLabel}</span>
+                      <h3 className="font-display text-base font-bold text-ink">{pkg.name}</h3>
+                    </div>
+                    <span className="font-display text-base font-bold tabular-nums text-forest">
+                      {standardBundlePriceLabel(bundle)}
+                    </span>
+                  </div>
+                  <dl className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-xl bg-mist px-3 py-2 text-[11px]">
+                    <div>
+                      <dt className="text-ink-muted">Jasa (1x)</dt>
+                      <dd className="font-semibold tabular-nums text-ink">{priceLabel(pkg)}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-ink-muted">DP 50% Awal</dt>
+                      <dd className="font-semibold tabular-nums text-forest">
+                        {pkg.startingFrom ? '50% kesepakatan' : formatRupiah(bundle.initialUpfrontTotal)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-2 text-xs leading-relaxed text-ink">{pkg.benefit}</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
+                    <strong>Batasan:</strong> {pkg.limits}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 hidden overflow-x-auto rounded-2xl border border-line bg-white md:block">
             <table className="w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-line bg-mist text-forest">
@@ -118,7 +153,24 @@ export default function PricingOverviewPage() {
             <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
               Memahami pemisahan antara jasa pembuatan, sewa domain/hosting tahunan, dan biaya bulanan agar UMKM terhindar dari tagihan berulang yang tidak perlu.
             </p>
-            <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+            <div className="mt-4 space-y-3 md:hidden">
+              <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
+                <p className="font-bold text-ink">1. Sekali Bayar (Jasa)</p>
+                <p className="mt-1 font-semibold text-forest tabular-nums">Rp99.000 - Rp660.000 (Custom mulai Rp1.500.000)</p>
+                <p className="mt-1 text-ink-muted">DP 50% di awal, pelunasan 50% sebelum live. Source code diserahkan setelah lunas.</p>
+              </div>
+              <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
+                <p className="font-bold text-ink">2. Tahunan (Domain &amp; Server)</p>
+                <p className="mt-1 font-semibold text-forest tabular-nums">.my.id Rp40.000 thn-1 (Rp60.000/thn thn-2+) · Cloudflare Rp0</p>
+                <p className="mt-1 text-ink-muted">Domain milik usaha Anda. Server Pro cPanel Rp400.000/thn hanya wajib untuk Custom App.</p>
+              </div>
+              <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
+                <p className="font-bold text-ink">3. Bulanan (Opsional Saja)</p>
+                <p className="mt-1 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite Rp100.000/bln; Iklan Rp600.000/bln)</p>
+                <p className="mt-1 text-ink-muted">Tidak wajib berlangganan setelah live; 8 paket statis aktif tanpa iuran bulanan.</p>
+              </div>
+            </div>
+            <div className="mt-4 hidden overflow-x-auto rounded-xl border border-line md:block">
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-line bg-paper text-forest">
