@@ -1,7 +1,19 @@
-import { ArrowUpRight, Check, ShieldCheck } from '@phosphor-icons/react';
+import {
+  ArrowUpRight,
+  Check,
+  Code,
+  Compass,
+  Globe,
+  Handshake,
+  Layout,
+  Receipt,
+  ShieldCheck,
+  WhatsappLogo,
+} from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { siteConfig, waMessages } from '../config/site';
@@ -20,9 +32,10 @@ export default function AboutPage() {
       <section className="border-b border-white/10 bg-[#06181e] pb-12 pt-24 text-white sm:pb-16 sm:pt-32">
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-            Tentang Web by Aga
-          </p>
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
+            <Compass className="size-4 shrink-0" weight="duotone" aria-hidden="true" />
+            <span>Tentang Web by Aga</span>
+          </div>
           <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
             Studio Web Independen untuk Berbagai Jenis Usaha oleh {siteConfig.owner}.
           </h1>
@@ -51,24 +64,42 @@ export default function AboutPage() {
       <section className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Prinsip Kerja &amp; Jangkauan Layanan Indonesia
-            </h2>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={Handshake} tone="petrol" size="sm" />
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Prinsip Kerja &amp; Jangkauan Layanan Indonesia
+              </h2>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               Saya mengerjakan proyek langsung dari diskusi awal hingga website aktif, dengan rincian pekerjaan dan biaya yang disepakati tertulis sebelumnya. Studio ini melayani klien di seluruh Indonesia secara jarak jauh, termasuk proyek aktif di Medan, DKI Jakarta, dan Semarang:
             </p>
             <ul className="mt-5 space-y-3">
               {[
-                'Dikerjakan langsung oleh Muhammad Aga Putra dari diskusi kebutuhan hingga serah terima file website.',
-                'Harga jasa, domain, hosting, dan batasan tiap paket tertulis terbuka sebelum pembayaran DP 50%.',
-                'Tidak menjanjikan klaim palsu seperti jaminan kenaikan omzet pasti, cabang fiktif, atau jaminan peringkat #1 Google.',
-                'Demo konsep (21 rute Indonesia + 5 rute English) selalu dipisahkan dengan jelas dari proyek klien aktif yang memiliki domain nyata.',
-              ].map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
-                  <ShieldCheck className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
-                  <span>{point}</span>
-                </li>
-              ))}
+                {
+                  icon: Handshake,
+                  text: 'Dikerjakan langsung oleh Muhammad Aga Putra dari diskusi kebutuhan hingga serah terima file website.',
+                },
+                {
+                  icon: Receipt,
+                  text: 'Harga jasa, domain, hosting, dan batasan tiap paket tertulis terbuka sebelum pembayaran DP 50%.',
+                },
+                {
+                  icon: ShieldCheck,
+                  text: 'Tidak menjanjikan klaim palsu seperti jaminan kenaikan omzet pasti, cabang fiktif, atau jaminan peringkat #1 Google.',
+                },
+                {
+                  icon: Layout,
+                  text: 'Demo konsep (21 rute Indonesia + 5 rute English) selalu dipisahkan dengan jelas dari proyek klien aktif yang memiliki domain nyata.',
+                },
+              ].map((point) => {
+                const PointIcon = point.icon;
+                return (
+                  <li key={point.text} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+                    <PointIcon className="mt-0.5 size-4 shrink-0 text-forest" weight="duotone" aria-hidden="true" />
+                    <span>{point.text}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -86,7 +117,10 @@ export default function AboutPage() {
               />
             </div>
             <div className="rounded-2xl border border-forest/20 bg-mist p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">Profil Developer</p>
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+                <Code className="size-4" weight="duotone" aria-hidden="true" />
+                Profil Developer
+              </p>
               <h3 className="font-display mt-1.5 text-xl font-bold text-ink">{siteConfig.owner}</h3>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
                 Software engineer dan pengembang web yang menangani website profil usaha, katalog produk, sistem reservasi, hingga aplikasi web untuk berbagai jenis bisnis di Indonesia.
@@ -106,6 +140,7 @@ export default function AboutPage() {
                   trackLabel="About Page WA"
                   className={btn('outline', 'min-h-11 w-full bg-white text-xs font-bold')}
                 >
+                  <WhatsappLogo className="size-4 shrink-0 text-forest" weight="fill" aria-hidden="true" />
                   Diskusikan Proyek via WhatsApp
                 </WhatsAppLink>
               </div>
@@ -116,9 +151,12 @@ export default function AboutPage() {
 
       <section className="border-b border-line bg-mist py-10 sm:py-14">
         <Container>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Studi Kasus Proyek Klien Aktif Terverifikasi
-          </h2>
+          <div className="flex items-center gap-3">
+            <Icon3DBadge icon={Globe} tone="champagne" size="sm" />
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Studi Kasus Proyek Klien Aktif Terverifikasi
+            </h2>
+          </div>
           <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
             Hanya menampilkan proyek klien nyata yang berstatus publik dengan tautan aktif dan dapat diverifikasi langsung.
           </p>

@@ -1,9 +1,27 @@
-import { ArrowRight, Prohibit, CheckCircle, Info, Plus } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  Browsers,
+  CheckCircle,
+  Code,
+  Coins,
+  Globe,
+  Handshake,
+  Info,
+  Package,
+  Plus,
+  Prohibit,
+  ShieldCheck,
+  Truck,
+} from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { StaticVsCustomDiagram } from '../../components/ui/VisualDiagrams';
+
+const tierIcons = [Browsers, Globe, Package, Truck, Code];
+const separationIcons = [Code, Globe, Coins, Plus, ShieldCheck, Handshake];
 import {
   enAddonQuotationScopeNote,
   enPricingAddons,
@@ -46,7 +64,9 @@ export default function EnPricingPage() {
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {enPricingTiers.map((tier) => (
+            {enPricingTiers.map((tier, idx) => {
+              const TierIcon = tierIcons[idx % tierIcons.length] ?? Browsers;
+              return (
               <article
                 key={tier.id}
                 className="flex flex-col justify-between rounded-2xl border border-ink/14 bg-white p-6 shadow-soft"
@@ -59,9 +79,16 @@ export default function EnPricingPage() {
                     <span className="text-xs font-bold text-accent">{tier.priceStatus}</span>
                   </div>
 
-                  <p className="font-display mt-4 text-4xl font-bold tracking-tight text-forest">
-                    {tier.startingPrice}
-                  </p>
+                  <div className="mt-4 flex items-center gap-3">
+                    <Icon3DBadge
+                      icon={TierIcon}
+                      tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
+                      size="sm"
+                    />
+                    <p className="font-display text-4xl font-bold tracking-tight text-forest">
+                      {tier.startingPrice}
+                    </p>
+                  </div>
                   <h2 className="font-display mt-1 text-xl font-bold text-ink">{tier.name}</h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{tier.summary}</p>
                   <p className="mt-3 border-t border-line pt-3 text-xs font-semibold text-forest">
@@ -108,7 +135,8 @@ export default function EnPricingPage() {
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -199,12 +227,20 @@ export default function EnPricingPage() {
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {enPricingCostSeparation.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-line bg-white p-6">
-                <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{item.detail}</p>
-              </article>
-            ))}
+            {enPricingCostSeparation.map((item, idx) => {
+              const SepIcon = separationIcons[idx % separationIcons.length] ?? Code;
+              return (
+                <article key={item.title} className="rounded-2xl border border-line bg-white p-6">
+                  <Icon3DBadge
+                    icon={SepIcon}
+                    tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
+                    size="sm"
+                  />
+                  <h3 className="font-display mt-3.5 text-lg font-bold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{item.detail}</p>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>

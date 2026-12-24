@@ -1,17 +1,40 @@
-import { ArrowRight, ArrowUpRight, CheckCircle, Globe, ShieldCheck } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle,
+  Code,
+  Compass,
+  Globe,
+  Handshake,
+  Layout,
+  ShieldCheck,
+} from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { btn } from '../../components/ui/button';
 import { enSite, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
 const standards = [
-  'Direct communication with Muhammad Aga Putra from scoping through handover, without account managers or layers of middlemen.',
-  'Clear separation between commercial client projects, institutional software, and internal concept demonstrations.',
-  'No fabricated testimonials, no invented office branches, and no unsupported search ranking guarantees.',
-  'Architecture matched to real needs: lightweight static sites when appropriate, database-backed web apps when workflows require them.',
+  {
+    icon: Handshake,
+    text: 'Direct communication with Muhammad Aga Putra from scoping through handover, without account managers or layers of middlemen.',
+  },
+  {
+    icon: Layout,
+    text: 'Clear separation between commercial client projects, institutional software, and internal concept demonstrations.',
+  },
+  {
+    icon: ShieldCheck,
+    text: 'No fabricated testimonials, no invented office branches, and no unsupported search ranking guarantees.',
+  },
+  {
+    icon: Code,
+    text: 'Architecture matched to real needs: lightweight static sites when appropriate, database-backed web apps when workflows require them.',
+  },
 ] as const;
 
 export default function EnAboutPage() {
@@ -22,9 +45,10 @@ export default function EnAboutPage() {
       <section className="border-b border-white/10 bg-[#06181e] pb-14 pt-24 text-white sm:pb-18 sm:pt-28">
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            About Web by Aga
-          </p>
+          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
+            <Compass size={16} weight="duotone" aria-hidden="true" />
+            <span>About Web by Aga</span>
+          </div>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
             Global web development built around real business goals.
           </h1>
@@ -37,19 +61,25 @@ export default function EnAboutPage() {
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Why work directly with one developer
-            </h2>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={Handshake} tone="petrol" size="sm" />
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Why work directly with one developer
+              </h2>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
               Many businesses run into bloated agency retainers or vague templates that fail to explain what they actually offer. I focus on plain information architecture, dependable mobile performance, and clear written scope agreed directly between client and developer.
             </p>
             <ul className="mt-6 space-y-3.5">
-              {standards.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
-                  <ShieldCheck size={18} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
-                  <span>{point}</span>
-                </li>
-              ))}
+              {standards.map((point) => {
+                const PointIcon = point.icon;
+                return (
+                  <li key={point.text} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+                    <PointIcon size={18} weight="duotone" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                    <span>{point.text}</span>
+                  </li>
+                );
+              })}
             </ul>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/en/process" className={btn('forest', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
@@ -127,9 +157,12 @@ export default function EnAboutPage() {
         <Container>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                Verified Live Projects
-              </h2>
+              <div className="flex items-center gap-3">
+                <Icon3DBadge icon={Globe} tone="champagne" size="sm" />
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                  Verified Live Projects
+                </h2>
+              </div>
               <p className="mt-2 text-sm text-ink-muted">
                 Active public domains delivered by {enSite.developer}, separated from internal concept demonstrations.
               </p>

@@ -1,10 +1,24 @@
 import { useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, Prohibit, CheckCircle, Plus } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Buildings,
+  CheckCircle,
+  CurrencyDollar,
+  Globe,
+  Plus,
+  Prohibit,
+  Storefront,
+} from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { btn } from '../../components/ui/button';
+
+const sectorCardIcons = [Buildings, Storefront, Briefcase, Globe];
 import { enServices, getEnServiceBySlug } from '../../data/en/services';
 import { enWaMessages } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -98,17 +112,25 @@ export default function EnServiceDetailPage() {
             Who This Service Is For &amp; Problems Addressed
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {service.idealSectors.map((sector) => (
-              <article
-                key={sector.name}
-                className="rounded-2xl border border-line bg-white p-5 shadow-soft"
-              >
-                <h3 className="font-display text-base font-bold text-ink">{sector.name}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                  {sector.detail}
-                </p>
-              </article>
-            ))}
+            {service.idealSectors.map((sector, idx) => {
+              const SectorIcon = sectorCardIcons[idx % sectorCardIcons.length] ?? Buildings;
+              return (
+                <article
+                  key={sector.name}
+                  className="rounded-2xl border border-line bg-white p-5 shadow-soft"
+                >
+                  <Icon3DBadge
+                    icon={SectorIcon}
+                    tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
+                    size="sm"
+                  />
+                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{sector.name}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                    {sector.detail}
+                  </p>
+                </article>
+              );
+            })}
           </div>
 
           <div className="mt-8 rounded-2xl border border-line bg-mist p-6">
@@ -129,9 +151,12 @@ export default function EnServiceDetailPage() {
       <section className="border-b border-line bg-mist py-14 sm:py-18">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-forest/15 bg-white p-6 lg:col-span-6">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              What You Receive (Deliverables)
-            </h2>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={CheckCircle} tone="petrol" size="sm" />
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+                What You Receive (Deliverables)
+              </h2>
+            </div>
             <ul className="mt-5 space-y-3">
               {service.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
@@ -143,9 +168,12 @@ export default function EnServiceDetailPage() {
           </div>
 
           <div className="rounded-2xl border border-line bg-white p-6 lg:col-span-6">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              What Is Excluded (Scope Boundaries)
-            </h2>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={Prohibit} tone="champagne" size="sm" />
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+                What Is Excluded (Scope Boundaries)
+              </h2>
+            </div>
             <ul className="mt-5 space-y-3">
               {service.exclusions.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted">
@@ -162,7 +190,8 @@ export default function EnServiceDetailPage() {
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-forest/20 bg-mist p-6 lg:col-span-7">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+              <CurrencyDollar size={15} weight="duotone" aria-hidden="true" />
               Introductory Scope &amp; Starting Estimate
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink">

@@ -1,12 +1,45 @@
-import { ArrowRight, ArrowUpRight, CheckCircle, ShieldWarning } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Browsers,
+  CheckCircle,
+  Code,
+  Factory,
+  ForkKnife,
+  Globe,
+  HardHat,
+  Layout,
+  Package,
+  Scissors,
+  ShieldWarning,
+  ShoppingBag,
+  Storefront,
+  Truck,
+} from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { enServices } from '../../data/en/services';
 import { enCustomerJourneys } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
+
+const trackIcons = [Browsers, Package, Truck, HardHat, Code];
+const scenarioIcons = [
+  ForkKnife,
+  ShoppingBag,
+  Scissors,
+  Briefcase,
+  HardHat,
+  Factory,
+  Truck,
+  Storefront,
+  Globe,
+  Code,
+];
 
 export default function EnServicesPage() {
   const meta = getRouteSeo('/en/services');
@@ -32,12 +65,17 @@ export default function EnServicesPage() {
       <section className="border-b border-line bg-mist py-14 sm:py-18">
         <Container>
           <div className="max-w-3xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-              10 Solution Categories by Business Need
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Potential project types matched to written scope
-            </h2>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={Layout} tone="petrol" size="sm" />
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                  10 Solution Categories by Business Need
+                </p>
+                <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                  Potential project types matched to written scope
+                </h2>
+              </div>
+            </div>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               These categories show the types of websites I scope and build. Complex features such as live booking locks or online checkout are quoted separately rather than squeezed into entry static packages.
             </p>
@@ -97,9 +135,16 @@ export default function EnServicesPage() {
                 </div>
 
                 <div className={`lg:col-span-7 ${reversed ? 'lg:order-1' : ''}`}>
-                  <span className="font-mono text-xs font-bold text-accent">
-                    Track {service.number}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <Icon3DBadge
+                      icon={trackIcons[index % trackIcons.length] ?? Browsers}
+                      tone={index % 2 === 0 ? 'petrol' : 'champagne'}
+                      size="sm"
+                    />
+                    <span className="font-mono text-xs font-bold text-accent">
+                      Track {service.number}
+                    </span>
+                  </div>
                   <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
                     {service.title}
                   </h2>
@@ -154,14 +199,23 @@ export default function EnServicesPage() {
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {enCustomerJourneys.map((journey) => (
+            {enCustomerJourneys.map((journey, idx) => {
+              const ScenarioIcon = scenarioIcons[idx % scenarioIcons.length] ?? Briefcase;
+              return (
               <article
                 key={journey.number}
                 className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-xs"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-accent">Scenario {journey.number}</span>
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-accent">
+                      <Icon3DBadge
+                        icon={ScenarioIcon}
+                        tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
+                        size="sm"
+                      />
+                      Scenario {journey.number}
+                    </span>
                     <span className="rounded-full bg-mist px-3 py-1 text-[11px] font-bold text-forest">
                       {journey.startingPrice}
                     </span>
@@ -204,7 +258,8 @@ export default function EnServicesPage() {
                   )}
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </section>

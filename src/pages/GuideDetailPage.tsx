@@ -1,8 +1,17 @@
-import { ArrowUpRight, Check } from '@phosphor-icons/react';
+import {
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  ClipboardText,
+  Clock,
+  Lightbulb,
+  WhatsappLogo,
+} from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { siteConfig } from '../config/site';
@@ -39,9 +48,15 @@ export default function GuideDetailPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#e7c37e]">
-            <span>{guide.category}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen className="size-3.5" weight="duotone" aria-hidden="true" />
+              {guide.category}
+            </span>
             <span className="text-white/50">·</span>
-            <span className="text-white/75">{guide.readingMinutes} menit baca</span>
+            <span className="inline-flex items-center gap-1 text-white/75">
+              <Clock className="size-3.5" weight="bold" aria-hidden="true" />
+              {guide.readingMinutes} menit baca
+            </span>
             <span className="text-white/50">·</span>
             <span className="text-white/75">Diperbarui {guide.updatedAt}</span>
           </div>
@@ -62,7 +77,10 @@ export default function GuideDetailPage() {
           </p>
 
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Jawaban Singkat</p>
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">
+              <Lightbulb className="size-3.5" weight="duotone" aria-hidden="true" />
+              Jawaban Singkat
+            </p>
             <p className="mt-1.5 text-sm leading-relaxed text-white/90">{guide.directAnswer}</p>
           </div>
         </Container>
@@ -72,7 +90,10 @@ export default function GuideDetailPage() {
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="min-w-0 space-y-8 lg:col-span-8">
             <div className="rounded-2xl border border-line bg-mist p-5">
-              <h2 className="font-display text-base font-bold text-ink sm:text-lg">Poin Penting</h2>
+              <div className="flex items-center gap-2.5">
+                <Icon3DBadge icon={ClipboardText} tone="petrol" size="sm" />
+                <h2 className="font-display text-base font-bold text-ink sm:text-lg">Poin Penting</h2>
+              </div>
               <ul className="mt-3 space-y-2">
                 {guide.keyTakeaways.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
@@ -165,6 +186,7 @@ export default function GuideDetailPage() {
                 trackLabel={`Guide Sidebar: ${guide.slug}`}
                 className={btn('lime', 'mt-4 min-h-11 w-full text-xs font-bold')}
               >
+                <WhatsappLogo className="size-4 shrink-0" weight="fill" aria-hidden="true" />
                 Diskusikan Proyek
               </WhatsAppLink>
               <Link

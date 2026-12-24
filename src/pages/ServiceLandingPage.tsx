@@ -1,9 +1,26 @@
-import { ArrowUpRight, Check, Plus } from '@phosphor-icons/react';
+import {
+  ArrowUpRight,
+  Briefcase,
+  Check,
+  Clock,
+  Code,
+  Coins,
+  Compass,
+  Devices,
+  Plus,
+  Receipt,
+  ShieldCheck,
+  Storefront,
+  WhatsappLogo,
+} from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
+
+const idealForIcons = [Storefront, Briefcase, Compass, Devices];
 import { btn } from '../components/ui/button';
 import { siteConfig } from '../config/site';
 import { portfolioItems, realProjects } from '../data/portfolio';
@@ -55,6 +72,7 @@ export default function ServiceLandingPage() {
               trackLabel={`Service Hero: ${spec.navLabel}`}
               className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}
             >
+              <WhatsappLogo className="size-4 shrink-0" weight="fill" aria-hidden="true" />
               Diskusikan Proyek
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </WhatsAppLink>
@@ -75,12 +93,20 @@ export default function ServiceLandingPage() {
             Cocok untuk Jenis Usaha Berikut
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {spec.idealFor.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-line bg-white p-5 shadow-xs">
-                <h3 className="font-display text-base font-bold text-ink">{item.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
-              </article>
-            ))}
+            {spec.idealFor.map((item, idx) => {
+              const IdealIcon = idealForIcons[idx % idealForIcons.length] ?? Storefront;
+              return (
+                <article key={item.title} className="rounded-2xl border border-line bg-white p-5 shadow-xs">
+                  <Icon3DBadge
+                    icon={IdealIcon}
+                    tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
+                    size="sm"
+                  />
+                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -89,13 +115,16 @@ export default function ServiceLandingPage() {
       <section className="border-b border-line bg-mist py-10 sm:py-14">
         <Container>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                Pilihan Paket &amp; Rincian Biaya Transparan
-              </h2>
-              <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-                Sudah termasuk Domain .my.id tahun ke-1 (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application.
-              </p>
+            <div className="flex items-start gap-3">
+              <Icon3DBadge icon={Receipt} tone="petrol" size="sm" className="mt-0.5 hidden sm:inline-flex" />
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                  Pilihan Paket &amp; Rincian Biaya Transparan
+                </h2>
+                <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
+                  Sudah termasuk Domain .my.id tahun ke-1 (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application.
+                </p>
+              </div>
             </div>
             <Link
               to="/harga-pembuatan-website"
@@ -160,25 +189,37 @@ export default function ServiceLandingPage() {
             </h2>
             <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <p className="font-bold text-forest">Pembayaran 2 Tahap (50/50)</p>
+                <p className="inline-flex items-center gap-1.5 font-bold text-forest">
+                  <Coins className="size-4 shrink-0" weight="duotone" aria-hidden="true" />
+                  Pembayaran 2 Tahap (50/50)
+                </p>
                 <p className="mt-1 text-ink-muted">
                   DP 50% di awal setelah lingkup disepakati tertulis; pelunasan 50% setelah website selesai sebelum publikasi.
                 </p>
               </div>
               <div>
-                <p className="font-bold text-forest">Biaya Tahun Ke-2+</p>
+                <p className="inline-flex items-center gap-1.5 font-bold text-forest">
+                  <Clock className="size-4 shrink-0" weight="duotone" aria-hidden="true" />
+                  Biaya Tahun Ke-2+
+                </p>
                 <p className="mt-1 text-ink-muted">
                   Hanya perpanjangan domain (.my.id + DNS Rp60.000/tahun; .com estimasi Rp280.000/tahun). Cloudflare Static Rp0.
                 </p>
               </div>
               <div>
-                <p className="font-bold text-forest">Tanpa Bulanan Wajib</p>
+                <p className="inline-flex items-center gap-1.5 font-bold text-forest">
+                  <ShieldCheck className="size-4 shrink-0" weight="duotone" aria-hidden="true" />
+                  Tanpa Bulanan Wajib
+                </p>
                 <p className="mt-1 text-ink-muted">
                   Tidak ada kewajiban langganan bulanan. Website Care Lite Rp100.000/bln atau SEO Advanced Rp150.000 hanya opsional.
                 </p>
               </div>
               <div>
-                <p className="font-bold text-forest">Hak Milik &amp; Garansi 14 Hari</p>
+                <p className="inline-flex items-center gap-1.5 font-bold text-forest">
+                  <Code className="size-4 shrink-0" weight="duotone" aria-hidden="true" />
+                  Hak Milik &amp; Garansi 14 Hari
+                </p>
                 <p className="mt-1 text-ink-muted">
                   Domain atas nama usaha Anda, file website / source code diserahkan saat lunas, dan garansi bug 14 hari.
                 </p>
