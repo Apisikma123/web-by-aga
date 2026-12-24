@@ -1,7 +1,6 @@
 import {
   ArrowUpRight,
   BookOpen,
-  ChatCircle,
   Clock,
   Coins,
   Compass,
@@ -15,7 +14,6 @@ import {
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
-import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { waMessages } from '../config/site';
@@ -56,21 +54,17 @@ export default function GuidesIndexPage() {
                 className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-soft transition-base hover:border-forest/40"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <Icon3DBadge
-                      icon={GuideIcon}
-                      tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
-                      size="sm"
-                    />
-                    <div className="flex flex-col items-end gap-0.5 text-right text-[11px] font-bold uppercase tracking-wider text-accent">
-                      <span>{article.category}</span>
-                      <span className="inline-flex items-center gap-1 font-medium normal-case tracking-normal text-ink-muted">
-                        <Clock className="size-3.5" weight="bold" aria-hidden="true" />
-                        {article.readingMinutes} menit baca
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-accent">
+                    <span className="inline-flex items-center gap-1.5">
+                      <GuideIcon className="size-4 text-forest" weight="duotone" aria-hidden="true" />
+                      {article.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-medium normal-case tracking-normal text-ink-muted">
+                      <Clock className="size-3.5" weight="bold" aria-hidden="true" />
+                      {article.readingMinutes} menit baca
+                    </span>
                   </div>
-                  <h2 className="font-display mt-3.5 text-lg font-bold leading-snug text-ink">
+                  <h2 className="font-display mt-2.5 text-lg font-bold leading-snug text-ink">
                     <Link to={`/panduan/${article.slug}`} className="hover:text-forest">
                       {article.title}
                     </Link>
@@ -98,16 +92,13 @@ export default function GuidesIndexPage() {
 
       <section className="bg-mist py-10 sm:py-12">
         <Container className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/15 bg-white p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="flex items-start gap-4">
-            <Icon3DBadge icon={ChatCircle} tone="petrol" size="md" className="hidden sm:inline-flex" />
-            <div>
-              <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
-                Sudah Menemukan Konsep yang Cocok untuk Usaha Anda?
-              </h2>
-              <p className="mt-1 text-xs text-ink-muted sm:text-sm">
-                Konsultasi awal gratis bersama Muhammad Aga Putra tanpa komitmen wajib.
-              </p>
-            </div>
+          <div>
+            <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
+              Sudah Menemukan Konsep yang Cocok untuk Usaha Anda?
+            </h2>
+            <p className="mt-1 text-xs text-ink-muted sm:text-sm">
+              Konsultasi awal gratis bersama Muhammad Aga Putra tanpa komitmen wajib.
+            </p>
           </div>
           <WhatsAppLink
             message={waMessages.general}

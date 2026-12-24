@@ -8,7 +8,6 @@ import {
   Compass,
   Devices,
   Plus,
-  Receipt,
   ShieldCheck,
   Storefront,
   WhatsappLogo,
@@ -17,7 +16,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
-import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 
 const idealForIcons = [Storefront, Briefcase, Compass, Devices];
@@ -97,12 +95,10 @@ export default function ServiceLandingPage() {
               const IdealIcon = idealForIcons[idx % idealForIcons.length] ?? Storefront;
               return (
                 <article key={item.title} className="rounded-2xl border border-line bg-white p-5 shadow-xs">
-                  <Icon3DBadge
-                    icon={IdealIcon}
-                    tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
-                    size="sm"
-                  />
-                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{item.title}</h3>
+                  <h3 className="font-display flex items-center gap-2 text-base font-bold text-ink">
+                    <IdealIcon className="size-4.5 shrink-0 text-forest" weight="duotone" aria-hidden="true" />
+                    <span>{item.title}</span>
+                  </h3>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
                 </article>
               );
@@ -115,16 +111,13 @@ export default function ServiceLandingPage() {
       <section className="border-b border-line bg-mist py-10 sm:py-14">
         <Container>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex items-start gap-3">
-              <Icon3DBadge icon={Receipt} tone="petrol" size="sm" className="mt-0.5 hidden sm:inline-flex" />
-              <div>
-                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                  Pilihan Paket &amp; Rincian Biaya Transparan
-                </h2>
-                <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-                  Sudah termasuk Domain .my.id tahun ke-1 (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application.
-                </p>
-              </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Pilihan Paket &amp; Rincian Biaya Transparan
+              </h2>
+              <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
+                Sudah termasuk Domain .my.id tahun ke-1 (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application.
+              </p>
             </div>
             <Link
               to="/harga-pembuatan-website"

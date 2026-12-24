@@ -1,10 +1,9 @@
-import { ArrowUpRight, Check, Coins, Globe, Plus } from '@phosphor-icons/react';
+import { ArrowUpRight, Check, Plus } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { AddOns } from '../components/sections/AddOns';
 import { Pricing } from '../components/sections/Pricing';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
-import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { pricingFaqs } from '../data/content';
@@ -207,12 +206,9 @@ export default function PricingOverviewPage() {
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="flex items-center gap-3">
-                <Icon3DBadge icon={Globe} tone="petrol" size="sm" />
-                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                  Biaya Domain &amp; Hosting (Tahun Ke-1 vs Perpanjangan)
-                </h2>
-              </div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+                Biaya Domain &amp; Hosting (Tahun Ke-1 vs Perpanjangan)
+              </h2>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
@@ -253,12 +249,9 @@ export default function PricingOverviewPage() {
           </div>
 
           <div className="min-w-0 lg:col-span-6">
-            <div className="flex items-center gap-3">
-              <Icon3DBadge icon={Coins} tone="champagne" size="sm" />
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                Daftar Layanan Tambahan (Add-On Opsional)
-              </h2>
-            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Daftar Layanan Tambahan (Add-On Opsional)
+            </h2>
             <p className="mt-1.5 text-xs text-ink-muted">
               Hanya ditambahkan jika usaha Anda membutuhkannya. Fitur yang sudah masuk di paket tidak dijual ulang.
             </p>

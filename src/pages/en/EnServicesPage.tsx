@@ -9,7 +9,6 @@ import {
   ForkKnife,
   Globe,
   HardHat,
-  Layout,
   Package,
   Scissors,
   ShieldWarning,
@@ -22,7 +21,6 @@ import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
-import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { enServices } from '../../data/en/services';
 import { enCustomerJourneys } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -65,17 +63,12 @@ export default function EnServicesPage() {
       <section className="border-b border-line bg-mist py-14 sm:py-18">
         <Container>
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3">
-              <Icon3DBadge icon={Layout} tone="petrol" size="sm" />
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                  10 Solution Categories by Business Need
-                </p>
-                <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                  Potential project types matched to written scope
-                </h2>
-              </div>
-            </div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+              10 Solution Categories by Business Need
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Potential project types matched to written scope
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               These categories show the types of websites I scope and build. Complex features such as live booking locks or online checkout are quoted separately rather than squeezed into entry static packages.
             </p>
@@ -135,16 +128,15 @@ export default function EnServicesPage() {
                 </div>
 
                 <div className={`lg:col-span-7 ${reversed ? 'lg:order-1' : ''}`}>
-                  <div className="flex items-center gap-3">
-                    <Icon3DBadge
-                      icon={trackIcons[index % trackIcons.length] ?? Browsers}
-                      tone={index % 2 === 0 ? 'petrol' : 'champagne'}
-                      size="sm"
-                    />
-                    <span className="font-mono text-xs font-bold text-accent">
-                      Track {service.number}
-                    </span>
-                  </div>
+                  {(() => {
+                    const TrackIcon = trackIcons[index % trackIcons.length] ?? Browsers;
+                    return (
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-accent">
+                        <TrackIcon size={16} weight="duotone" className="text-forest" aria-hidden="true" />
+                        Track {service.number}
+                      </span>
+                    );
+                  })()}
                   <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
                     {service.title}
                   </h2>
@@ -208,12 +200,8 @@ export default function EnServicesPage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-accent">
-                      <Icon3DBadge
-                        icon={ScenarioIcon}
-                        tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
-                        size="sm"
-                      />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-accent">
+                      <ScenarioIcon size={16} weight="duotone" className="text-forest" aria-hidden="true" />
                       Scenario {journey.number}
                     </span>
                     <span className="rounded-full bg-mist px-3 py-1 text-[11px] font-bold text-forest">

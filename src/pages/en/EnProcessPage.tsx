@@ -4,7 +4,6 @@ import {
   ClipboardText,
   FileText,
   Globe,
-  Handshake,
   Plus,
   Prohibit,
   ShieldCheck,
@@ -13,7 +12,6 @@ import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
-import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { HandoverOwnershipDiagram, StaticVsCustomDiagram } from '../../components/ui/VisualDiagrams';
 import {
   enAgreementWalkthrough,
@@ -138,12 +136,9 @@ export default function EnProcessPage() {
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="flex items-center gap-3">
-              <Icon3DBadge icon={Handshake} tone="petrol" size="sm" />
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                Client Agreement Process
-              </h2>
-            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Client Agreement Process
+            </h2>
             <p className="mt-2 text-sm text-ink-muted">
               No online payment gateway or instant click-through contract booking is active on this website. Written project documents are reviewed and agreed per project:
             </p>
@@ -162,12 +157,9 @@ export default function EnProcessPage() {
 
           <div className="lg:col-span-6">
             <div className="rounded-2xl border border-forest/20 bg-white p-6 shadow-soft">
-              <div className="flex items-center gap-3">
-                <Icon3DBadge icon={ShieldCheck} tone="champagne" size="sm" />
-                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                  {enWarrantyPolicy.window}
-                </h2>
-              </div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+                {enWarrantyPolicy.window}
+              </h2>
               <p className="mt-2 text-sm text-ink-muted">
                 Every completed project includes a 14-day post-launch bug-fix window starting at final handover, strictly bounded as follows:
               </p>

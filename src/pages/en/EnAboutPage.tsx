@@ -13,7 +13,6 @@ import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
-import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { btn } from '../../components/ui/button';
 import { enSite, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -61,12 +60,9 @@ export default function EnAboutPage() {
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <Icon3DBadge icon={Handshake} tone="petrol" size="sm" />
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                Why work directly with one developer
-              </h2>
-            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Why work directly with one developer
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
               Many businesses run into bloated agency retainers or vague templates that fail to explain what they actually offer. I focus on plain information architecture, dependable mobile performance, and clear written scope agreed directly between client and developer.
             </p>
@@ -157,12 +153,9 @@ export default function EnAboutPage() {
         <Container>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-3">
-                <Icon3DBadge icon={Globe} tone="champagne" size="sm" />
-                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                  Verified Live Projects
-                </h2>
-              </div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Verified Live Projects
+              </h2>
               <p className="mt-2 text-sm text-ink-muted">
                 Active public domains delivered by {enSite.developer}, separated from internal concept demonstrations.
               </p>

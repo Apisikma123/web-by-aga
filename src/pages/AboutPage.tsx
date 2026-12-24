@@ -3,7 +3,6 @@ import {
   Check,
   Code,
   Compass,
-  Globe,
   Handshake,
   Layout,
   Receipt,
@@ -13,7 +12,6 @@ import {
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
-import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { siteConfig, waMessages } from '../config/site';
@@ -64,12 +62,9 @@ export default function AboutPage() {
       <section className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <Icon3DBadge icon={Handshake} tone="petrol" size="sm" />
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                Prinsip Kerja &amp; Jangkauan Layanan Indonesia
-              </h2>
-            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Prinsip Kerja &amp; Jangkauan Layanan Indonesia
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               Saya mengerjakan proyek langsung dari diskusi awal hingga website aktif, dengan rincian pekerjaan dan biaya yang disepakati tertulis sebelumnya. Studio ini melayani klien di seluruh Indonesia secara jarak jauh, termasuk proyek aktif di Medan, DKI Jakarta, dan Semarang:
             </p>
@@ -151,12 +146,9 @@ export default function AboutPage() {
 
       <section className="border-b border-line bg-mist py-10 sm:py-14">
         <Container>
-          <div className="flex items-center gap-3">
-            <Icon3DBadge icon={Globe} tone="champagne" size="sm" />
-            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Studi Kasus Proyek Klien Aktif Terverifikasi
-            </h2>
-          </div>
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Studi Kasus Proyek Klien Aktif Terverifikasi
+          </h2>
           <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
             Hanya menampilkan proyek klien nyata yang berstatus publik dengan tautan aktif dan dapat diverifikasi langsung.
           </p>

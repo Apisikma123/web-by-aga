@@ -15,7 +15,6 @@ import { Link, useParams } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
-import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { btn } from '../../components/ui/button';
 
 const sectorCardIcons = [Buildings, Storefront, Briefcase, Globe];
@@ -119,12 +118,10 @@ export default function EnServiceDetailPage() {
                   key={sector.name}
                   className="rounded-2xl border border-line bg-white p-5 shadow-soft"
                 >
-                  <Icon3DBadge
-                    icon={SectorIcon}
-                    tone={idx % 2 === 0 ? 'petrol' : 'champagne'}
-                    size="sm"
-                  />
-                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{sector.name}</h3>
+                  <h3 className="font-display flex items-center gap-2 text-base font-bold text-ink">
+                    <SectorIcon size={18} weight="duotone" className="shrink-0 text-forest" aria-hidden="true" />
+                    <span>{sector.name}</span>
+                  </h3>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
                     {sector.detail}
                   </p>
@@ -151,12 +148,9 @@ export default function EnServiceDetailPage() {
       <section className="border-b border-line bg-mist py-14 sm:py-18">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-forest/15 bg-white p-6 lg:col-span-6">
-            <div className="flex items-center gap-3">
-              <Icon3DBadge icon={CheckCircle} tone="petrol" size="sm" />
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                What You Receive (Deliverables)
-              </h2>
-            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              What You Receive (Deliverables)
+            </h2>
             <ul className="mt-5 space-y-3">
               {service.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
@@ -168,12 +162,9 @@ export default function EnServiceDetailPage() {
           </div>
 
           <div className="rounded-2xl border border-line bg-white p-6 lg:col-span-6">
-            <div className="flex items-center gap-3">
-              <Icon3DBadge icon={Prohibit} tone="champagne" size="sm" />
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                What Is Excluded (Scope Boundaries)
-              </h2>
-            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              What Is Excluded (Scope Boundaries)
+            </h2>
             <ul className="mt-5 space-y-3">
               {service.exclusions.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted">
