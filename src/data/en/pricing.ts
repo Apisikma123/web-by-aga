@@ -202,8 +202,8 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     name: 'GA4 + Google Search Console Setup',
     priceLabel: '$100',
     unitOrCap: 'one-time setup',
-    summary: 'Wires your Google Analytics 4 tag, XML sitemap verification in Search Console, and key CTA event triggers.',
-    guardrail: 'Activated only with Client-owned property IDs and instructions; analytics remain optional.',
+    summary: 'Wires your Google Analytics 4 tag, XML sitemap submission in Search Console, and key CTA event triggers.',
+    guardrail: 'Activated only with Client-owned property IDs and instructions; analytics remain optional and do not guarantee search indexation or rankings.',
   },
   {
     id: 'us-second-language',

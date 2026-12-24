@@ -40,7 +40,7 @@ export default function PricingOverviewPage() {
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Biaya Resmi Web by Aga</p>
             <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-              Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia Profil Usaha Rp490.000, Katalog Produk Rp490.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000. Skema pembayaran 50/50 (DP 50% di awal dari total paket tahun pertama, 50% saat selesai sebelum live), perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
+              Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia Profil Usaha Rp490.000, Katalog Produk Rp540.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000. Skema pembayaran 50/50 (DP 50% di awal dari total paket tahun pertama, 50% saat selesai sebelum live), perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
             </p>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -204,25 +204,83 @@ export default function PricingOverviewPage() {
               Hanya ditambahkan jika usaha Anda membutuhkannya. Fitur yang sudah masuk di paket tidak dijual ulang.
             </p>
             <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white px-4">
-              {pricingAddons.map((a) => (
-                <div key={a.id} className="py-3">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-xs font-bold text-ink sm:text-sm">{a.name}</span>
-                    <span className="shrink-0 text-xs font-bold tabular-nums text-forest">
-                      {a.priceByRequest
-                        ? 'By Request'
-                        : a.price === 0
-                          ? 'Gratis'
-                          : `${formatRupiah(a.price)} (${a.billing})`}
-                    </span>
+              {pricingAddons
+                .filter(
+                  (a) =>
+                    ![
+                      'ADD_PHOTO_SEQUENCE',
+                      'ADD_OBJECT_3D',
+                      'ADD_GOOGLE_ADS',
+                      'ADD_META_ADS',
+                      'ADD_VIDEO_STORY_1',
+                      'ADD_VIDEO_STORY_3',
+                      'ADD_VIDEO_STORY_5',
+                      'ADD_VIDEO_STORY_10',
+                      'ADD_ADS_MGMT',
+                    ].includes(a.id)
+                )
+                .map((a) => (
+                  <div key={a.id} className="py-3">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-xs font-bold text-ink sm:text-sm">{a.name}</span>
+                      <span className="shrink-0 text-xs font-bold tabular-nums text-forest">
+                        {a.priceByRequest
+                          ? 'By Request'
+                          : a.price === 0
+                            ? 'Gratis'
+                            : `${formatRupiah(a.price)} (${a.billing})`}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.description}</p>
+                    {a.note && (
+                      <p className="mt-1 text-[11px] leading-relaxed text-forest/90">{a.note}</p>
+                    )}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.description}</p>
-                  {a.note && (
-                    <p className="mt-1 text-[11px] leading-relaxed text-forest/90">{a.note}</p>
-                  )}
-                </div>
-              ))}
+                ))}
             </div>
+
+            <details className="group mt-4 rounded-2xl border border-line bg-white px-4 py-3">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-forest sm:text-sm">
+                <span>Layanan Tambahan Kreatif &amp; Iklan (3D, Foto Sequence, Video Reels, Google/Meta Ads)</span>
+                <span className="shrink-0 rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-ink">
+                  Buka / Tutup
+                </span>
+              </summary>
+              <div className="mt-3 divide-y divide-line border-t border-line pt-2">
+                {pricingAddons
+                  .filter((a) =>
+                    [
+                      'ADD_PHOTO_SEQUENCE',
+                      'ADD_OBJECT_3D',
+                      'ADD_GOOGLE_ADS',
+                      'ADD_META_ADS',
+                      'ADD_VIDEO_STORY_1',
+                      'ADD_VIDEO_STORY_3',
+                      'ADD_VIDEO_STORY_5',
+                      'ADD_VIDEO_STORY_10',
+                      'ADD_ADS_MGMT',
+                    ].includes(a.id)
+                  )
+                  .map((a) => (
+                    <div key={a.id} className="py-3">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-xs font-bold text-ink sm:text-sm">{a.name}</span>
+                        <span className="shrink-0 text-xs font-bold tabular-nums text-forest">
+                          {a.priceByRequest
+                            ? 'By Request'
+                            : a.price === 0
+                              ? 'Gratis'
+                              : `${formatRupiah(a.price)} (${a.billing})`}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.description}</p>
+                      {a.note && (
+                        <p className="mt-1 text-[11px] leading-relaxed text-forest/90">{a.note}</p>
+                      )}
+                    </div>
+                  ))}
+              </div>
+            </details>
           </div>
           </div>
         </Container>

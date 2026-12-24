@@ -524,19 +524,21 @@ export function Pricing() {
             </button>
           </div>
 
-          {/* SOLUSI KHUSUS (5 Paket Spesialis Terpisah, bobot visual ringan) */}
-          <div id="solusi-khusus" className="mt-7 border-t border-ink/12 pt-5">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          {/* SOLUSI KHUSUS (Paket Spesialis dalam bagian tambahan yang bisa dibuka) */}
+          <details id="solusi-khusus" className="group mt-7 border-t border-ink/12 pt-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-forest/16 bg-white px-4 py-3 text-left shadow-xs transition-base hover:border-forest/35">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">Solusi Khusus</p>
-                <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-ink sm:text-xl">
-                  Paket spesialis sesuai jenis usaha (sudah termasuk .my.id Rp40.000 &amp; Cloudflare Rp0)
+                <h3 className="font-display text-base font-bold tracking-[-0.02em] text-ink sm:text-lg">
+                  Lihat {specialistPackages.length} paket spesialis lainnya (Menu QR, Booking WA, Portofolio, Kost &amp; Rental)
                 </h3>
               </div>
-              <span className="text-xs text-ink-muted">DP 50% dari total paket tahun pertama</span>
-            </div>
+              <span className="shrink-0 rounded-full border border-forest/25 bg-mist px-3 py-1 text-xs font-semibold text-forest group-open:bg-forest group-open:text-white">
+                Buka / Tutup
+              </span>
+            </summary>
 
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {specialistPackages.map((sp) => {
                 const spBundle = getStandardBundle(sp.id);
                 const spDemo = demoByPackage.get(sp.id);
@@ -586,8 +588,9 @@ export function Pricing() {
                 );
               })}
             </div>
+          </details>
 
-            {/* CUSTOM WEB APPLICATION SEPARATE QUOTATION BAND */}
+          {/* CUSTOM WEB APPLICATION SEPARATE QUOTATION BAND */}
             {customPackage && customBundle && (
               <div className="mt-3 flex flex-col gap-3 rounded-xl border border-forest/20 bg-mist/70 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -622,7 +625,6 @@ export function Pricing() {
                 </div>
               </div>
             )}
-          </div>
 
           {/* RINGKASAN BENEFIT UMUM, LOGO & PERPANJANGAN DOMAIN */}
           <div className="mt-4 grid gap-3 lg:grid-cols-2">

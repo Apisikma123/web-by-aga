@@ -97,7 +97,7 @@ const websiteSolutions = [
     name: 'Website Katalog Produk',
     problem: 'Kirim katalog masih pakai PDF berat.',
     desc: 'Etalase kategori, spek SKU, dan tombol permintaan harga (RFQ) ke WA.',
-    pkgHint: 'BUSINESS · Katalog Produk (Rp490.000 Thn-1)',
+    pkgHint: 'BUSINESS · Katalog Produk (Rp540.000 Thn-1)',
     to: '/jasa-website-katalog-produk',
   },
   {

@@ -128,32 +128,40 @@ export default function EnPricingPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {enPricingAddons.map((addon) => (
-              <article
-                key={addon.id}
-                className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-5 sm:p-6"
-              >
-                <div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-lg font-bold text-ink">{addon.name}</h3>
-                    <div className="text-right">
-                      <span className="font-display text-lg font-bold tabular-nums text-forest">
-                        {addon.priceLabel}
-                      </span>
-                      <span className="ml-1.5 text-xs font-medium text-ink-muted">
-                        ({addon.unitOrCap})
-                      </span>
+          <details className="mt-8 rounded-2xl border border-line bg-paper p-5 sm:p-6">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-base font-bold text-ink sm:text-lg">
+              <span>View Optional Add-Ons &amp; Extensions ({enPricingAddons.length} items)</span>
+              <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-forest">
+                Expand / Collapse
+              </span>
+            </summary>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {enPricingAddons.map((addon) => (
+                <article
+                  key={addon.id}
+                  className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 sm:p-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-lg font-bold text-ink">{addon.name}</h3>
+                      <div className="text-right">
+                        <span className="font-display text-lg font-bold tabular-nums text-forest">
+                          {addon.priceLabel}
+                        </span>
+                        <span className="ml-1.5 text-xs font-medium text-ink-muted">
+                          ({addon.unitOrCap})
+                        </span>
+                      </div>
                     </div>
+                    <p className="mt-2 text-xs leading-relaxed text-ink sm:text-sm">{addon.summary}</p>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-ink sm:text-sm">{addon.summary}</p>
-                </div>
-                <p className="mt-3 border-t border-line pt-2.5 text-xs leading-relaxed text-ink-muted">
-                  <strong className="text-ink">Scope boundary:</strong> {addon.guardrail}
-                </p>
-              </article>
-            ))}
-          </div>
+                  <p className="mt-3 border-t border-line pt-2.5 text-xs leading-relaxed text-ink-muted">
+                    <strong className="text-ink">Scope boundary:</strong> {addon.guardrail}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </details>
 
           <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/20 bg-mist p-5 sm:flex-row sm:items-center">
             <div className="max-w-3xl space-y-1.5 text-xs leading-relaxed text-ink sm:text-sm">

@@ -1,51 +1,43 @@
 export const enProcessWorkflow = [
   {
     step: '01',
-    title: 'Send a Project Inquiry Through WhatsApp',
+    title: 'Consultation',
     summary:
-      'Complete the Project Brief Builder or contact Web by Aga via WhatsApp with your business details, target service, and goals.',
+      'Share your business details, goals, and existing links through the brief builder or WhatsApp.',
     detail:
-      'Web development engagements are not instant online bookings. Your WhatsApp inquiry opens the scoping conversation cleanly before any price or schedule commitment.',
+      'Your inquiry opens a direct scoping conversation with Muhammad Aga Putra—no automated booking or obligation yet.',
   },
   {
     step: '02',
-    title: 'Scope & Material Review',
+    title: 'Quote & Written Agreement',
     summary:
-      'I inspect your existing links, page/SKU/fleet requirements, and client-supplied content to recommend the cleanest fit.',
+      'Receive a written scope summary, fixed or custom quotation, exclusions, and revision limits.',
     detail:
-      'I verify whether a fixed-scope static website ($350 to $1,100) fits cleanly or whether authentication, relational databases, and custom logic require a custom application quote.',
+      'We confirm exact deliverables (static package $350–$1,100 or custom application quote) in writing before kickoff.',
   },
   {
     step: '03',
-    title: 'Written Quotation & SOW',
+    title: '50% Deposit',
     summary:
-      'You receive a formal written quotation and Statement of Work detailing deliverables, exclusions, revision limits, and milestones.',
+      'Work begins once both sides approve the written scope and the initial 50% deposit is confirmed.',
     detail:
-      'Every project is quoted in writing based on verified scope boundaries. No hidden recurring studio retainers or verbal-only promises.',
+      'Online card checkout is not offered on this site; milestone invoices are settled manually as agreed.',
   },
   {
     step: '04',
-    title: 'Agreement & Initial Payment',
+    title: 'Build & Preview',
     summary:
-      'Once both parties agree on the written scope and agreement terms, initial milestone payment is settled manually per the invoice.',
+      'I build your responsive website directly and share a private staging link for desktop and mobile review.',
     detail:
-      'Online card checkout is not offered on this website. Work starts only after written approval and verified initial milestone payment.',
+      'Test every section, form, and WhatsApp flow and send feedback within your included minor revision rounds.',
   },
   {
     step: '05',
-    title: 'Development & Staging Review',
+    title: 'Final Payment & Handover',
     summary:
-      'Your site or application is built directly by Muhammad Aga Putra and deployed to a private staging link for structured inspection.',
+      'After preview approval and the remaining 50% payment, your site goes live on your domain with source handover.',
     detail:
-      'You test desktop and mobile views and consolidate feedback into included minor revision rounds within the agreed SOW scope.',
-  },
-  {
-    step: '06',
-    title: 'Final Payment, Launch & Handover',
-    summary:
-      'Upon staging sign-off and verified final milestone payment, the website launches on your client-owned domain with full source code handover.',
-    detail:
-      'You receive the complete repository/build assets, handover notes, and a bounded 14-day post-launch bug-fix window for agreed scope defects.',
+      'Includes complete build/source assets, handover notes, and a 14-day post-launch bug-fix warranty for agreed scope.',
   },
 ] as const;
 

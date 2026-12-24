@@ -144,11 +144,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Katalog Produk',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 450000,
+    price: 500000,
     group: 'sell',
     targetNiche: 'Supplier, distributor, packaging, kardus custom, konveksi, dan toko B2B',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
+      'Total siap online Rp540.000 (jasa Rp500.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp270.000, lunas Rp270.000.',
     benefit:
       'Etalase produk lengkap dengan pencarian produk, filter kategori, serta tombol WhatsApp dengan pesan otomatis berisi nama barang.',
     scope: [
@@ -557,7 +557,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     billing: 'sekali bayar',
     badge: 'Tier Tinggi · Full Setup',
     description:
-      'Optimasi SEO tingkat lanjut: riset kata kunci layanan & kota target, arsitektur heading H1–H3 & semantic HTML, Rich Schema Markup JSON-LD (LocalBusiness & Service), optimasi Core Web Vitals, XML Sitemap, canonical tag, dan full indexing Google Search Console.',
+      'Optimasi SEO tingkat lanjut: riset kata kunci layanan & kota target, arsitektur heading H1–H3 & semantic HTML, Rich Schema Markup JSON-LD (LocalBusiness & Service), optimasi Core Web Vitals, canonical tag, serta pengiriman XML sitemap dan permintaan indexing ke Google Search Console.',
     note: 'Tersedia sebagai toping terpisah Rp150.000 untuk semua paket (semua paket utama belum termasuk SEO). Fondasi SEO teknis tingkat lanjut tanpa klaim jaminan peringkat tertentu.',
   },
   {

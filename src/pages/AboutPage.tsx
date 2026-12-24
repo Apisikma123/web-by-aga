@@ -249,7 +249,7 @@ export default function AboutPage() {
               <a href="https://web-by-aga.vercel.app/" className="font-semibold text-forest underline decoration-forest/35">
                 web-by-aga.vercel.app
               </a>
-              ) menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk Website Mini, Profil Usaha Rp490.000, Katalog Produk Rp490.000, hingga Digital Lengkap Rp700.000 (serta Custom Web Application mulai Rp1.940.000). Sementara{' '}
+              ) menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk Website Mini, Profil Usaha Rp490.000, Katalog Produk Rp540.000, hingga Digital Lengkap Rp700.000 (serta Custom Web Application mulai Rp1.940.000). Sementara{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
@@ -278,7 +278,7 @@ export default function AboutPage() {
           <div>
             <h2 className="font-display text-2xl font-bold text-white">Ingin Melihat Pilihan Paket Layanan?</h2>
             <p className="mt-1 text-xs text-white/80 sm:text-sm">
-              Bandingkan paket Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp490.000, hingga Digital Lengkap Rp700.000.
+              Bandingkan paket Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp540.000, hingga Digital Lengkap Rp700.000.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

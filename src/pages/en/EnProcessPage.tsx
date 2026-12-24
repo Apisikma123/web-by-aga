@@ -33,15 +33,15 @@ export default function EnProcessPage() {
         </Container>
       </section>
 
-      {/* 6-STEP VISUAL TIMELINE FROM INQUIRY TO HANDOVER */}
+      {/* 5-STEP VISUAL TIMELINE FROM CONSULTATION TO HANDOVER */}
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container>
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Visual Project Timeline: Inquiry to Handover
+              Simple 5-Step Project Workflow
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
-              Every project progresses sequentially through written gates so scope, timing, and ownership stay clear for both sides.
+              Clear direct workflow with Muhammad Aga Putra—from first WhatsApp chat to domain launch.
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export default function EnProcessPage() {
               <li key={item.step} className="relative pl-14">
                 <span
                   className={`absolute left-0 top-1 grid size-10 place-items-center rounded-full border-2 font-mono text-xs font-bold shadow-xs ${
-                    idx === 0 || idx === 5
+                    idx === 0 || idx === 4
                       ? 'border-forest bg-forest text-[#e7c37e]'
                       : 'border-forest/35 bg-paper text-forest'
                   }`}
@@ -63,15 +63,13 @@ export default function EnProcessPage() {
                     <span className="font-mono text-[11px] font-semibold text-accent">
                       {idx === 0
                         ? 'Starting Point'
-                        : idx === 2
-                          ? 'Written Scope Gate'
-                          : idx === 3
-                            ? 'Kickoff Gate (50% Deposit)'
-                            : idx === 4
+                        : idx === 1
+                          ? 'Written Scope'
+                          : idx === 2
+                            ? 'Kickoff (50% Deposit)'
+                            : idx === 3
                               ? 'Staging Review'
-                              : idx === 5
-                                ? 'Final 50% · Live & 14-Day Warranty'
-                                : 'Alignment'}
+                              : 'Final 50% · Live & 14-Day Warranty'}
                     </span>
                   </div>
                   <p className="mt-1.5 text-sm font-semibold text-forest">{item.summary}</p>

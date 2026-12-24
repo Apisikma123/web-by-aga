@@ -47,53 +47,33 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     sections: [
       {
         id: 'website-use-boundary',
-        heading: '1. Website Use & Non-Binding Inquiries',
+        heading: '1. Public Website & Non-Binding Inquiries',
         paragraphs: [
-          'https://web-by-aga.vercel.app presents Web by Aga service overviews, portfolio references, starting prices, and a local brief builder across businesses worldwide.',
-          'Browsing this site, viewing pricing pages (/en/pricing), testing interactive demos, or preparing and sending an inquiry via WhatsApp (/en/inquiry) is informational only and does not form a binding development contract, invoice, or reserved schedule.',
-          'Actual paid engagements — including payment schedules, revisions, cancellation/refund terms, acceptance, and warranty — are governed strictly by a separate written Quotation & Scope or Project Service Agreement agreed by authorized adult parties prior to kickoff (outlined on /en/process).',
-        ],
-      },
-      {
-        id: 'acceptable-use',
-        heading: '2. Permitted & Prohibited Website Usage',
-        paragraphs: [
-          'Visitors may inspect service documentation, calculate estimates, preview interactive demonstrations, and prepare honest project briefs.',
-        ],
-        bullets: [
-          'You may not scrape, clone for commercial resale, frame misleadingly, reverse-engineer private brand assets, impersonate other businesses in inquiries, or send automated spam/malicious traffic.',
+          'https://web-by-aga.vercel.app showcases Web by Aga services, portfolio work, starting prices, and a local brief builder. Browsing this site, testing interactive demos, or sending a WhatsApp brief (/en/inquiry) is informational only and does not create a paid contract or reserved schedule.',
+          'Paid projects—including exact deliverables, 50/50 milestone payments, revisions, 14-day bug fixes, and handover—are agreed separately in writing before work starts (outlined on /en/process).',
         ],
       },
       {
         id: 'demos-and-portfolio',
-        heading: '3. Concept Demonstrations & Portfolio References',
+        heading: '2. Concept Demos & Real Projects',
         paragraphs: [
-          'Interactive Concept Demonstrations (/en/demos/*, /demo/*, and AgaOps Portal) use synthetic sample data solely to illustrate layout, filtering, and WhatsApp inquiry flows. They are never client case studies or live commerce tools.',
-          'Commercial project references (PT. Waja Mulia Indah, Fastclean Cleaning Service, Pratama Tehnik Service) and institutional academic work (Wilmar Buku at donasi-buku.wbi.ac.id) describe factual build scope without claiming client endorsements or business performance outcomes.',
+          'Interactive concept demos (/en/demos/*, /demo/*, and AgaOps Portal) use sample data only to demonstrate layout and WhatsApp inquiry flows. They are not live client systems.',
+          'Real commercial client projects (PT. Waja Mulia Indah, Fastclean Cleaning Service, Pratama Tehnik Service) and the institutional project (Wilmar Buku at donasi-buku.wbi.ac.id) reflect actual build scope without claiming guaranteed business results.',
         ],
       },
       {
-        id: 'published-ip',
-        heading: '4. Intellectual Property of Published Site Content',
+        id: 'published-ip-links',
+        heading: '3. Content Ownership & External Links',
         paragraphs: [
-          'Website copy, brand marks, visual layout, and studio code published on this domain belong to Web by Aga unless otherwise attributed.',
-          'Third-party open-source software libraries, icon sets, and web fonts used to build and operate this website remain subject to their respective upstream licenses. Client domain names and trademarks shown as portfolio references remain the property of their respective owners.',
-        ],
-      },
-      {
-        id: 'external-links',
-        heading: '5. External Links & Third-Party Services',
-        paragraphs: [
-          'This website links to external third-party platforms including WhatsApp (Meta Platforms), Instagram, Google Business Profile, GitHub, and live client domains.',
-          'External websites, domain registrars, Cloudflare Pages, and Vercel hosting operate under their own independent terms and availability outside Web by Aga’s operational control.',
+          'Original site copy, brand visuals, and studio layout belong to Web by Aga. Third-party open-source packages, icons, and fonts remain under their respective licenses, and client trademarks belong to their respective owners.',
+          'External links (WhatsApp, Instagram, Google Business Profile, GitHub, Vercel, Cloudflare, and client sites) operate under each provider’s own terms.',
         ],
       },
       {
         id: 'disclaimers-liability',
-        heading: '6. Informational Disclaimers & Liability Boundaries (Subject to Mandatory Law)',
+        heading: '4. Disclaimers & Liability',
         paragraphs: [
-          'Website content is provided on an "as available" informational basis. Web by Aga makes no promise of guaranteed Google #1 rankings, visitor traffic volume, lead counts, or revenue growth.',
-          'Nothing in these Website Terms excludes or limits liability for fraud, willful misconduct, gross negligence, or consumer/data rights that cannot legally be excluded under applicable mandatory law. Subject thereto, Web by Aga is not liable for indirect or consequential damages arising from general informational browsing or external third-party outages.',
+          'Site information is provided as-is without guarantees of Google rankings, traffic, or sales. Nothing here limits rights or liability that cannot be excluded under applicable law.',
         ],
       },
     ],
@@ -115,61 +95,44 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     lang: 'en',
     eyebrow: 'Privacy Notice · Actual Data Practices',
     title: 'Privacy Notice',
-    lead: 'Factual disclosure covering (1) Web by Aga website & inquiry data, (2) project materials supplied by clients, and (3) end-user data collected by websites built for clients.',
-    scopeBadge: 'FACTUAL PRIVACY DISCLOSURE · AS OF 2026-12-24.',
+    lead: 'How this static website handles visitor inquiries, browser storage, WhatsApp handoff, hosting logs, and client project materials.',
+    scopeBadge: 'ACTUAL DATA PRACTICES · STATIC SITE.',
     scopeNotice:
-      'This Privacy Notice describes how this static website actually handles visitor and inquiry information. It is an informational disclosure for website visitors rather than a click-through project contract.',
+      'This notice describes how this website works today. Custom web applications with user logins or databases are covered separately in written project agreements.',
     meta: {
-      version: 'Public Site v2.1',
+      version: 'Public Site v2.2',
       lastReviewed: '2026-12-24',
-      operator: 'Web by Aga — Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia',
+      operator: 'Web by Aga — Independent Web Studio by Muhammad Aga Putra (Indonesia)',
       contactChannelLabel: 'Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga)',
     },
     sections: [
       {
-        id: 'three-data-contexts',
-        heading: '1. Context 1: Data Handled on Web by Aga Inquiries',
+        id: 'inquiry-and-browser-data',
+        heading: '1. Inquiry Form & Local Browser Processing',
         paragraphs: [
-          'The international brief builder (/en/inquiry) requests only practical scoping details so Web by Aga can review project fit and reply with a quote:',
+          'The brief builder (/en/inquiry) runs locally in your browser. There is no server email endpoint or contact database on this site.',
         ],
         bullets: [
-          'Required Fields: Name, Country (time-zone and currency scoping), Service Category, and Project Description.',
-          'Optional Fields: Business Name, Work Email, Budget, and Expected Timeline (omitted unless entered).',
-          'Concept Demo Forms (/en/demos/*): Sample inputs stay locally in browser memory to format preview WhatsApp messages.',
+          'Required Fields: Name, Country, Service Category, and Project Description.',
+          'Optional Fields: Business Name, Work Email, Budget, and Expected Timeline.',
+          'WhatsApp Handoff: Clicking "Continue to WhatsApp" formats your text into wa.me/6285169084136 so you review and send it manually. Once sent, WhatsApp / Meta processes the message under its own policy.',
+          'Browser Storage & Analytics: Optional UTM campaign tags are held only in sessionStorage without cookies or PII, and /demo/custom-app stores temporary demo data in localStorage. Google Analytics 4 is NOT active on live builds unless VITE_GA_MEASUREMENT_ID is set at build time.',
         ],
       },
       {
-        id: 'whatsapp-flow',
-        heading: '2. Browser-to-WhatsApp Flow, Hosting Logs & Analytics',
+        id: 'hosting-and-client-materials',
+        heading: '2. Hosting Logs & Client Project Materials',
         paragraphs: [
-          'There is no /api/inquiry email server endpoint, no contact database on this static website, and no automated background transmission of form inputs. Text stays in ephemeral React browser state and clears on refresh.',
-          'Clicking "Continue to WhatsApp" encodes your brief (up to 1,950 URL-safe characters) into https://wa.me/6285169084136?text=... and opens WhatsApp so you review and manually press Send. Once sent, correspondence is processed by WhatsApp (Meta Platforms) under Meta Terms and Privacy Policy.',
-          'Static host Vercel Inc. processes standard HTTP connection metadata (such as IP address, user-agent, URL, and timestamp) as part of hosting delivery and platform security. Non-PII campaign UTM parameters (if present in the URL) are kept only in browser sessionStorage without cookies. Optional Google Analytics 4 support (src/lib/analytics.ts) is currently NOT active on live builds unless VITE_GA_MEASUREMENT_ID is configured at build time (with anonymize_ip enabled and no inquiry form PII). No ad-retargeting pixels are installed. Within this site, only the interactive demo /demo/custom-app stores temporary sample records locally in browser localStorage.',
-        ],
-      },
-      {
-        id: 'client-project-materials',
-        heading: '3. Context 2: Project Materials & Credentials Supplied by Clients',
-        paragraphs: [
-          'Client copy, product spreadsheets, imagery, brand assets, and temporary registrar or hosting access shared during a project are kept confidential and used strictly to deliver the agreed work.',
-          'Temporary developer staging or hosting access is requested only when needed to configure or deploy a project, and clients are advised to revoke or rotate temporary credentials after project handover.',
-        ],
-      },
-      {
-        id: 'client-website-end-users',
-        heading: '4. Context 3: End-User Data on Websites Built for Clients',
-        paragraphs: [
-          'When Web by Aga builds a website, booking flow, ecommerce store, or custom web application for a client, that client acts as the primary controller responsible for end-user personal data collected through its site.',
-          'Before launching forms, accounts, ecommerce, healthcare/wellness, or financial features, clients remain responsible for lawful privacy notices, user consents where required, field minimization, retention limits, security controls, third-party processors, data-rights responses, and confirming in writing whether a Data Processing Agreement (DPA) is needed before any live personal data is accessed.',
+          'Hosting provider Vercel processes standard HTTP connection metadata (such as IP address, browser agent, URL, and timestamp) for site delivery and security.',
+          'Files, text, and temporary registrar/hosting credentials shared by clients during a project are used solely to complete the agreed build and clients are advised to revoke temporary credentials after handover.',
         ],
       },
       {
         id: 'retention-rights',
-        heading: '5. Retention, Security, Cross-Border Handling & Requests',
+        heading: '3. Retention & Data Requests',
         paragraphs: [
-          'Because Web by Aga operates remotely from Indonesia using third-party infrastructure (such as Vercel and WhatsApp/Meta), HTTPS traffic and messages may cross international borders under those providers’ respective terms and Indonesian Law No. 27/2022 (UU PDP) principles.',
-          'This static website does not run an automated CRM database or fixed-day cleanup pipeline. Inquiry correspondence stays within WhatsApp unless deleted manually or upon request, while accepted project agreements and billing records are retained as needed for active support and lawful recordkeeping. Verifiable repository safeguards include static zero-database hosting, HTTP security headers configured in vercel.json, and keeping secrets out of public client source code.',
-          'To request access, correction, or deletion of inquiry correspondence sent directly to Web by Aga, reach out via official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga). Note that copies processed inside external platforms such as WhatsApp/Meta remain subject to those platforms’ own account controls.',
+          'Web by Aga never sells contact details. Because there is no CRM database on this site, inquiry messages stay inside WhatsApp until deleted manually or upon request. Custom applications built for clients with end-user accounts or databases are governed by separate written project documentation.',
+          'To request access, correction, or deletion of inquiry correspondence sent to Web by Aga, contact official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga).',
         ],
       },
     ],
@@ -204,50 +167,33 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     sections: [
       {
         id: 'penggunaan-situs-id',
-        heading: '1. Penggunaan Situs & Sifat Non-Ikatan Konsultasi',
+        heading: '1. Penggunaan Situs & Konsultasi Non-Ikatan',
         paragraphs: [
-          'Situs https://web-by-aga.vercel.app menyajikan informasi layanan Web by Aga, daftar harga (/harga-pembuatan-website), kalkulator simulasi, form ringkasan proyek (/id/inquiry), serta contoh demo konsep.',
-          'Membuka halaman situs, menghitung estimasi di kalkulator, atau mengirim pesan WhatsApp bersifat informasi awal dan belum membentuk kontrak kerja mengikat, tagihan resmi, ataupun pemesanan jadwal otomatis.',
-          'Proyek berbayar — termasuk rincian paket, batas revisi, skema bayar 50/50, pembatalan, serah terima kode sumber, dan garansi bug 14 hari — diatur terpisah dalam dokumen Penawaran & Ruang Lingkup / Perjanjian Layanan Proyek tertulis yang disetujui sebelum pengerjaan.',
-        ],
-      },
-      {
-        id: 'larangan-penyalahgunaan-id',
-        heading: '2. Penggunaan yang Diperbolehkan & Dilarang',
-        paragraphs: [
-          'Pengunjung diperbolehkan mempelajari informasi layanan, mencoba simulasi kalkulator/demo, dan menyusun ringkasan kebutuhan usaha secara jujur.',
-        ],
-        bullets: [
-          'Dilarang menyalin massal kode/aset merek situs ini untuk dijual ulang sebagai karya sendiri, mengirim data palsu/spam otomatis, atau menyalahgunakan identitas pihak lain saat menghubungi studio.',
+          'Situs https://web-by-aga.vercel.app menampilkan informasi layanan, daftar harga (/harga-pembuatan-website), kalkulator simulasi, form ringkasan proyek (/id/inquiry), dan demo konsep. Membuka situs, menghitung estimasi, atau mengirim pesan WhatsApp bersifat informasi awal—bukan kontrak kerja mengikat maupun pemesanan jadwal otomatis.',
+          'Pengerjaan proyek berbayar—termasuk rincian fitur, skema bayar 50/50, revisi, garansi bug 14 hari, dan serah terima kode—disepakati terpisah secara tertulis sebelum pekerjaan dimulai.',
         ],
       },
       {
         id: 'demo-dan-portofolio-id',
-        heading: '3. Pemisahan Proyek Klien Nyata & 21 Demo Konsep',
+        heading: '2. Pemisahan Proyek Klien Nyata & 21 Demo Konsep',
         paragraphs: [
-          'Seluruh 21 halaman /demo/* (termasuk Katering Nusantara dan AgaOps Portal) serta 5 demo berbahasa Inggris (/en/demos/*) adalah simulasi data contoh untuk memperlihatkan alur antarmuka semata, bukan proyek klien berbayar maupun sistem transaksi aktif.',
-          'Proyek klien aktif berdomain resmi (Fastclean Cleaning Service, Pratama Tehnik Service, PT. Waja Mulia Indah) serta proyek institusi/PKL (Wilmar Buku di donasi-buku.wbi.ac.id) ditampilkan faktual sesuai cakupan teknis tanpa mengklaim testimoni komersial maupun jaminan omzet.',
+          'Seluruh 21 halaman /demo/* (termasuk Katering Nusantara dan AgaOps Portal) serta 5 demo bahasa Inggris (/en/demos/*) memakai data contoh untuk menunjukkan alur tampilan dan pemesanan ke WhatsApp, bukan sistem transaksi klien aktif.',
+          'Proyek klien aktif (Fastclean Cleaning Service, Pratama Tehnik Service, PT. Waja Mulia Indah) serta proyek institusi/PKL (Wilmar Buku di donasi-buku.wbi.ac.id) ditampilkan sesuai cakupan pekerjaan tanpa klaim jaminan penjualan atau peringkat Google #1.',
         ],
       },
       {
-        id: 'haki-situs-id',
-        heading: '4. Hak Kekayaan Intelektual Konten Situs',
+        id: 'haki-dan-tautan-id',
+        heading: '3. Konten Situs & Tautan Pihak Ketiga',
         paragraphs: [
-          'Teks asli, rancangan tata letak, dan identitas merek Web by Aga di situs ini merupakan hak Web by Aga. Komponen perangkat lunak sumber terbuka, ikon, dan font web pihak ketiga tetap tunduk pada lisensi upstream masing-masing, sedangkan nama domain dan merek klien tetap menjadi milik pemiliknya masing-masing.',
+          'Teks, tata letak, dan identitas Web by Aga di situs ini merupakan materi milik pengelola situs. Paket sumber terbuka, ikon, dan font web mengikuti lisensi masing-masing, sedangkan merek klien tetap milik pemiliknya.',
+          'Tautan eksternal menuju WhatsApp, Instagram, Google Profil Bisnis, Vercel, Cloudflare, dan domain klien mengikuti syarat dan ketersediaan masing-masing layanan.',
         ],
       },
       {
-        id: 'tautan-pihak-luar-id',
-        heading: '5. Tautan Eksternal & Layanan Pihak Ketiga',
+        id: 'penyangkalan-hukum-id',
+        heading: '4. Batasan Tanggung Jawab',
         paragraphs: [
-          'Situs ini menyediakan tautan menuju layanan luar seperti WhatsApp (Meta Platforms), Instagram, Google Profil Bisnis, GitHub, dan situs klien yang tunduk pada kebijakan serta ketersediaan penyedia masing-masing (termasuk hosting Vercel/Cloudflare) di luar kendali Web by Aga.',
-        ],
-      },
-      {
-        id: 'penyangkalan-dan-hukum-id',
-        heading: '6. Batasan Tanggung Jawab (Tunduk Hukum Wajib Indonesia)',
-        paragraphs: [
-          'Informasi di situs disajikan apa adanya tanpa jaminan peringkat #1 Google, jumlah pengunjung, maupun kenaikan omzet. Ketentuan ini tidak menghilangkan tanggung jawab hukum atas penipuan, kesengajaan, kelalaian berat, atau hak konsumen yang dilindungi peraturan perundang-undangan Republik Indonesia.',
+          'Informasi situs disajikan apa adanya tanpa jaminan peringkat #1 Google, jumlah pengunjung, atau kenaikan omzet, serta tetap tunduk pada ketentuan hukum wajib yang berlaku di Indonesia.',
         ],
       },
     ],
@@ -269,53 +215,43 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     lang: 'id',
     eyebrow: 'Pemberitahuan Privasi · Praktik Data Aktual',
     title: 'Pemberitahuan Privasi',
-    lead: 'Penjelasan faktual mengenai (1) data pengunjung situs & form konsultasi Web by Aga, (2) materi proyek dari klien, dan (3) data pelanggan akhir pada website milik klien.',
-    scopeBadge: 'KETERBUKAAN PRIVASI AKTUAL · PER 2026-12-24.',
+    lead: 'Penjelasan ringkas mengenai data yang diproses di situs ini, form konsultasi WhatsApp, log hosting, serta materi proyek klien.',
+    scopeBadge: 'PRAKTIK DATA AKTUAL · SITUS STATIS.',
     scopeNotice:
-      'Pemberitahuan ini menjelaskan cara situs statis ini menangani data pengunjung dan ringkasan konsultasi secara faktual — bukan kontrak proyek klik-setuju.',
+      'Pemberitahuan ini menjelaskan cara situs statis ini bekerja saat ini. Pengelolaan data pengguna pada aplikasi custom berdatabase diatur terpisah dalam dokumentasi proyek custom.',
     meta: {
-      version: 'Situs Publik v2.1',
+      version: 'Situs Publik v2.2',
       lastReviewed: '2026-12-24',
-      operator: 'Web by Aga — Studio Web Independen dikelola oleh Muhammad Aga Putra, Indonesia',
+      operator: 'Web by Aga — Studio Freelance oleh Muhammad Aga Putra, Indonesia',
       contactChannelLabel: 'WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga)',
     },
     sections: [
       {
         id: 'data-dikumpulkan-id',
-        heading: '1. Konteks 1: Data yang Ditangani di Situs Web by Aga',
+        heading: '1. Data Konsultasi, Browser & Handoff WhatsApp',
         paragraphs: [
-          'Halaman Indonesia (/id, /id/inquiry, /harga-pembuatan-website, /jasa-*) bersifat statis tanpa database pendaftaran akun maupun pengiriman email server otomatis.',
+          'Halaman Indonesia (/id, /id/inquiry, /harga-pembuatan-website, /jasa-*) berjalan statis tanpa database akun maupun pengiriman email server otomatis.',
         ],
         bullets: [
-          'Form Ringkasan Proyek (/id/inquiry): Mengumpulkan Nama, Email, Kota/Wilayah, Paket/Kebutuhan, dan Cerita Usaha secara wajib untuk menyusun brief, serta Nama Usaha, Anggaran, dan Target Waktu secara opsional hanya di memori browser sementara.',
-          'Kalkulator Paket & Add-On (/id, /harga-pembuatan-website): Pilihan dihitung lokal di browser Anda untuk estimasi biaya.',
-          'Tautan Konsultasi WhatsApp: Menekan Lanjutkan ke WhatsApp membuka https://wa.me/6285169084136?text=... agar Anda memeriksa lalu menekan Kirim secara manual. Percakapan terkirim diproses di WhatsApp / Meta Platforms.',
-          'Demo Custom App (/demo/custom-app) & Atribusi UTM: Hanya demo AgaOps (/demo/custom-app) yang memakai localStorage browser untuk data contoh, dan parameter UTM kampanye (jika ada, tanpa PII/cookie) disimpan di sessionStorage browser.',
-          'Log Infrastruktur & Status GA4: Penyedia hosting Vercel memproses metadata koneksi HTTP standar (seperti alamat IP, browser, URL, dan waktu) untuk pengiriman situs dan keamanan infrastruktur. Google Analytics 4 saat ini BELUM aktif di build produksi karena VITE_GA_MEASUREMENT_ID belum disetel; tanpa konfigurasi tersebut, skrip pelacakan GA4 tidak dimuat.',
+          'Form Ringkasan Proyek (/id/inquiry): Data wajib meliputi Nama, Email, Kota/Wilayah, Paket/Kebutuhan, dan Cerita Usaha; data opsional meliputi Nama Usaha, Anggaran, dan Target Waktu. Semua diproses lokal di browser.',
+          'Handoff WhatsApp Manual: Menekan Lanjutkan ke WhatsApp membuka wa.me/6285169084136 agar Anda memeriksa dan menekan Kirim sendiri. Pesan terkirim diproses oleh WhatsApp / Meta Platforms.',
+          'Penyimpanan Browser & Status GA4: Parameter UTM (bila ada di URL, tanpa cookie/PII) disimpan sementara di sessionStorage; hanya demo /demo/custom-app yang menyimpan data contoh di localStorage. Google Analytics 4 saat ini BELUM aktif di build live karena VITE_GA_MEASUREMENT_ID belum disetel.',
         ],
       },
       {
-        id: 'data-materi-klien-id',
-        heading: '2. Konteks 2: Data & Materi Proyek dari Klien Selama Pengerjaan',
+        id: 'log-dan-materi-klien-id',
+        heading: '2. Log Hosting & Materi Proyek dari Klien',
         paragraphs: [
-          'Materi profil usaha, daftar produk, foto, logo, serta akses sementara domain/hosting yang dikirimkan klien digunakan terbatas untuk menyelesaikan proyek sesuai kesepakatan tertulis.',
-          'Akses teknis sementara hanya diminta bila diperlukan selama penyiapan situs, dan klien disarankan mencabut atau mengganti kredensial sementara tersebut setelah serah terima selesai.',
-        ],
-      },
-      {
-        id: 'data-pelanggan-klien-id',
-        heading: '3. Konteks 3: Data Pribadi pada Website yang Dibangun untuk Klien',
-        paragraphs: [
-          'Untuk website bisnis, reservasi, toko online, atau aplikasi custom yang dibangun bagi klien, klien bertindak sebagai pihak utama penanggung jawab atas data pribadi pengunjung dan pelanggannya sendiri.',
-          'Sebelum menayangkan formulir, akun pengguna, e-commerce, layanan kesehatan/kebugaran, atau transaksi keuangan, klien wajib menyiapkan pemberitahuan privasi, dasar persetujuan sah bila diperlukan, keamanan, batas penyimpanan, mekanisme permintaan data pengguna, pengelolaan layanan pihak ketiga, serta respons insiden. Penilaian DPA atau privasi tambahan diperlukan bila memproses data live pengguna akhir.',
+          'Penyedia hosting Vercel memproses metadata koneksi HTTP standar (alamat IP, browser, URL, waktu) untuk pengiriman situs dan keamanan infrastruktur.',
+          'Materi profil usaha, foto, daftar produk, dan akses sementara domain/hosting yang dikirim klien dipakai terbatas untuk menyelesaikan proyek dan disarankan untuk dicabut/diganti setelah serah terima.',
         ],
       },
       {
         id: 'retensi-dan-hak-id',
-        heading: '4. Penyimpanan, Keamanan & Permintaan Data',
+        heading: '3. Penyimpanan & Permintaan Penghapusan Data',
         paragraphs: [
-          'Saya tidak menjual atau menyewakan kontak calon klien. Situs statis ini tidak menjalankan database CRM atau jadwal penghapusan otomatis; riwayat chat konsultasi tetap berada di platform WhatsApp kecuali dihapus atas permintaan, sementara arsip proyek yang disepakati disimpan selama diperlukan untuk dukungan dan pencatatan sah.',
-          'Pengiriman HTTPS melalui infrastruktur pihak ketiga (seperti Vercel dan WhatsApp/Meta) dapat melibatkan pemrosesan lintas batas sesuai kebijakan penyedia tersebut dan prinsip UU PDP No. 27/2022. Untuk permintaan akses, koreksi, atau penghapusan data korespondensi, hubungi WhatsApp resmi (wa.me/6285169084136) atau Instagram @website_by_aga.',
+          'Web by Aga tidak menjual atau menyewakan kontak pengunjung. Karena tidak ada database CRM di situs ini, riwayat chat konsultasi berada di WhatsApp kecuali dihapus atas permintaan. Untuk proyek aplikasi custom yang mengumpulkan data pengguna akhir, ketentuannya diatur terpisah dalam dokumentasi proyek custom.',
+          'Untuk permintaan akses, perbaikan, atau penghapusan data korespondensi, hubungi WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga).',
         ],
       },
     ],

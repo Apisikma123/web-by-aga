@@ -55,7 +55,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
                 </div>
                 <div>
                   <span className="block font-bold text-forest">
-                    {isEn ? 'Operator & Authority' : 'Pengelola & Otoritas'}
+                    {isEn ? 'Developer & Studio' : 'Pengembang & Studio'}
                   </span>
                   <span>{doc.meta.operator}</span>
                 </div>
