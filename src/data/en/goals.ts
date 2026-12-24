@@ -51,11 +51,11 @@ export const businessGoals: readonly BusinessGoalOption[] = [
     serviceName: 'Business Growth Website',
     startingPrice: '$750',
     problem:
-      'A single page is too narrow to explain multiple company services, capabilities, and completed project proof.',
+      'A single one-page site forces multiple service lines, company credentials, and completed project evidence into one crowded scroll, leaving B2B or high-value buyers without dedicated proof pages.',
     solutionSummary:
-      'A structured multi-page static website designed to present your company profile, service lines, and past work clearly.',
+      'Choose Business Growth ($750) when you need separate static routes for each core service, detailed company background, and up to twelve completed project case entries so prospects can evaluate capability depth before inquiring.',
     customerOutcome:
-      'Buyers evaluate capabilities across dedicated pages, inspect completed projects, and submit a structured quote inquiry.',
+      'Buyers navigate directly to the service they need, review up to twelve completed projects, and submit a structured quote inquiry.',
     includedFeatures: [
       'Maximum five static pages/routes',
       'Company profile and structured service breakdown',

@@ -72,7 +72,7 @@ export function Footer() {
             ))}
             <li>
               <Link to="/id#contoh" className={linkClass}>
-                20 Demo Konsep Usaha
+                21 Demo Konsep Usaha
               </Link>
             </li>
           </ul>

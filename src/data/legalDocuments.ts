@@ -223,9 +223,9 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
       },
       {
         id: 'demo-dan-portofolio-id',
-        heading: '3. Pemisahan Proyek Klien Nyata & 20 Demo Konsep',
+        heading: '3. Pemisahan Proyek Klien Nyata & 21 Demo Konsep',
         paragraphs: [
-          'Seluruh 20 halaman /demo/* (termasuk AgaOps Portal) adalah simulasi data contoh untuk memperlihatkan alur antarmuka semata, bukan proyek klien berbayar maupun sistem transaksi aktif.',
+          'Seluruh 21 halaman /demo/* (termasuk Katering Nusantara dan AgaOps Portal) serta 5 demo berbahasa Inggris (/en/demos/*) adalah simulasi data contoh untuk memperlihatkan alur antarmuka semata, bukan proyek klien berbayar maupun sistem transaksi aktif.',
           'Proyek klien aktif berdomain resmi (Fastclean Cleaning Service, Pratama Tehnik Service, PT. Waja Mulia Indah) serta proyek institusi/PKL (Wilmar Buku di donasi-buku.wbi.ac.id) ditampilkan faktual sesuai cakupan teknis tanpa mengklaim testimoni komersial maupun jaminan omzet.',
         ],
       },

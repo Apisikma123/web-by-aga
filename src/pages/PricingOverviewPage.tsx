@@ -40,7 +40,7 @@ export default function PricingOverviewPage() {
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Biaya Resmi Web by Aga</p>
             <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-              Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia Profil Usaha Rp490.000, Katalog Produk Rp490.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000. Skema pembayaran 50/50 (DP 50% di awal dari total paket tahun pertama, 50% saat selesai sebelum live), perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
+              Web by Aga menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (tanpa fitur SEO). Tersedia Profil Usaha Rp490.000, Katalog Produk Rp540.000, Paket Digital Lengkap Rp700.000, serta Custom Web Application mulai Rp1.940.000. Skema pembayaran 50/50 (DP 50% di awal dari total paket tahun pertama, 50% saat selesai sebelum live), perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
             </p>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">

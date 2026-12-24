@@ -144,11 +144,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Katalog Produk',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 450000,
+    price: 500000,
     group: 'sell',
     targetNiche: 'Supplier, distributor, packaging, kardus custom, konveksi, dan toko B2B',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
+      'Total siap online Rp540.000 (jasa Rp500.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp270.000, lunas Rp270.000.',
     benefit:
       'Etalase produk lengkap dengan pencarian produk, filter kategori, serta tombol WhatsApp dengan pesan otomatis berisi nama barang.',
     scope: [

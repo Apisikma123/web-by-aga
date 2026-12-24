@@ -31,7 +31,7 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa investasi membuat website?',
-    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha, Portofolio, Katalog Produk & Kost/Rental Rp490.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
+    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha, Portofolio & Kost/Rental Rp490.000, Katalog Produk Rp540.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
   },
   {
     q: 'Bagaimana skema pembayaran DP 50% / pelunasan 50%?',
@@ -43,7 +43,7 @@ export const faqs = [
   },
   {
     q: 'Apakah tersedia contoh website?',
-    a: 'Ya. Di halaman utama tersedia 20 demo konsep interaktif untuk berbagai bidang usaha (kontraktor, jasa teknis, supplier industri, cargo, rental alat berat, katalog, klinik, hingga UMKM) serta daftar proyek klien nyata yang aktif.',
+    a: 'Ya. Di halaman utama tersedia 21 demo konsep interaktif untuk berbagai bidang usaha (kontraktor, jasa teknis, katering, supplier industri, cargo, rental alat berat, katalog, klinik, hingga UMKM) serta daftar proyek klien nyata yang aktif.',
   },
   {
     q: 'Bagaimana jika saya sudah memiliki logo sendiri?',
@@ -102,7 +102,7 @@ export const pricingFaqs = [
   },
   {
     q: 'Berapa harga website katalog produk di Web by Aga?',
-    a: 'Paket Katalog Produk total Rp490.000 siap online tahun pertama (jasa Rp450.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, skema 50/50: DP Rp245.000, lunas Rp245.000). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp490.000).',
+    a: 'Paket Katalog Produk total Rp540.000 siap online tahun pertama (jasa Rp500.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, skema 50/50: DP Rp270.000, lunas Rp270.000). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp490.000).',
   },
   {
     q: 'Apakah Web by Aga memiliki layanan custom web application?',
