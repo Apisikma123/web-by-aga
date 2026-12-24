@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { waMessages } from '../config/site';
@@ -92,13 +93,16 @@ export default function GuidesIndexPage() {
 
       <section className="bg-mist py-10 sm:py-12">
         <Container className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/15 bg-white p-6 sm:flex-row sm:items-center sm:p-8">
-          <div>
-            <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
-              Sudah Menemukan Konsep yang Cocok untuk Usaha Anda?
-            </h2>
-            <p className="mt-1 text-xs text-ink-muted sm:text-sm">
-              Konsultasi awal gratis bersama Muhammad Aga Putra tanpa komitmen wajib.
-            </p>
+          <div className="flex items-start gap-4">
+            <Icon3DBadge icon={BookOpen} tone="champagne" size="md" className="hidden sm:inline-flex" />
+            <div>
+              <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
+                Sudah Menemukan Konsep yang Cocok untuk Usaha Anda?
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted sm:text-sm">
+                Konsultasi awal gratis bersama Muhammad Aga Putra tanpa komitmen wajib.
+              </p>
+            </div>
           </div>
           <WhatsAppLink
             message={waMessages.general}

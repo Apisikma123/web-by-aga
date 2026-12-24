@@ -2,6 +2,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  ClipboardText,
   Clock,
   Lightbulb,
   WhatsappLogo,
@@ -10,6 +11,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { siteConfig } from '../config/site';
@@ -88,7 +90,10 @@ export default function GuideDetailPage() {
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="min-w-0 space-y-8 lg:col-span-8">
             <div className="rounded-2xl border border-line bg-mist p-5">
-              <h2 className="font-display text-base font-bold text-ink sm:text-lg">Poin Penting</h2>
+              <div className="flex items-center gap-3">
+                <Icon3DBadge icon={ClipboardText} tone="petrol" size="sm" />
+                <h2 className="font-display text-base font-bold text-ink sm:text-lg">Poin Penting</h2>
+              </div>
               <ul className="mt-3 space-y-2">
                 {guide.keyTakeaways.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-xs leading-relaxed text-ink sm:text-sm">
@@ -172,6 +177,7 @@ export default function GuideDetailPage() {
 
           <aside className="min-w-0 space-y-5 lg:col-span-4">
             <div className="rounded-2xl bg-forest p-6 text-white">
+              <Icon3DBadge icon={WhatsappLogo} tone="champagne" size="sm" className="mb-3" />
               <h2 className="font-display text-lg font-bold text-white">Konsultasikan Website Bisnis Anda</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
                 Paket siap online mulai Rp200.000 dengan jasa sekali bayar dan tombol WhatsApp langsung.

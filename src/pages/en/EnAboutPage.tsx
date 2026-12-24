@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { btn } from '../../components/ui/button';
 import { enSite, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -102,11 +103,15 @@ export default function EnAboutPage() {
               />
             </div>
             <div className="rounded-2xl border border-forest/18 bg-mist p-6">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-accent">
-                <Globe size={16} weight="bold" aria-hidden="true" />
-                Independent Web Developer
+              <div className="flex items-center gap-3">
+                <Icon3DBadge icon={Globe} tone="champagne" size="sm" />
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-accent">
+                    Independent Web Developer
+                  </p>
+                  <h3 className="font-display mt-0.5 text-2xl font-bold text-ink">{enSite.developer}</h3>
+                </div>
               </div>
-              <h3 className="font-display mt-2 text-2xl font-bold text-ink">{enSite.developer}</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                 I build React, TypeScript, Next.js, and Laravel web systems directly from scoping through launch for commercial companies, service operators, and academic institutions.
               </p>

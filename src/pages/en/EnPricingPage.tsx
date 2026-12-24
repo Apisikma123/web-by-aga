@@ -17,6 +17,7 @@ import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { StaticVsCustomDiagram } from '../../components/ui/VisualDiagrams';
 
 const tierIcons = [Browsers, Globe, Package, Truck, Code];
@@ -151,7 +152,10 @@ export default function EnPricingPage() {
 
           <details className="mt-8 rounded-2xl border border-line bg-paper p-5 sm:p-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-base font-bold text-ink sm:text-lg">
-              <span>View Optional Add-Ons &amp; Extensions ({enPricingAddons.length} items)</span>
+              <span className="inline-flex items-center gap-3">
+                <Icon3DBadge icon={Plus} tone="petrol" size="sm" />
+                <span>View Optional Add-Ons &amp; Extensions ({enPricingAddons.length} items)</span>
+              </span>
               <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-forest">
                 Expand / Collapse
               </span>

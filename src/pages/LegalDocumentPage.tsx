@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, FileText, Info, LockKey, ShieldCheck } from '
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { btn } from '../components/ui/button';
 import { legalDocuments, type LegalDocKey } from '../data/legalDocuments';
 import { getRouteSeo } from '../data/seo';
@@ -51,20 +52,27 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
         <Container className="grid gap-10 lg:grid-cols-12">
           <article className="min-w-0 space-y-6 lg:col-span-8">
             <div className="min-w-0 rounded-2xl border border-line bg-mist p-5 text-xs leading-relaxed text-ink [overflow-wrap:anywhere]">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <span className="block font-bold text-forest">
-                    {isEn ? 'Document Version' : 'Versi Dokumen'}
-                  </span>
-                  <span>
-                    {doc.meta.version} · {isEn ? 'Last technical review' : 'Tinjauan teknis'}: {doc.meta.lastReviewed}
-                  </span>
-                </div>
-                <div>
-                  <span className="block font-bold text-forest">
-                    {isEn ? 'Developer & Studio' : 'Pengembang & Studio'}
-                  </span>
-                  <span>{doc.meta.operator}</span>
+              <div className="flex flex-wrap items-start gap-3">
+                <Icon3DBadge
+                  icon={docKey.includes('privacy') ? LockKey : ShieldCheck}
+                  tone="ivory"
+                  size="sm"
+                />
+                <div className="grid flex-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <span className="block font-bold text-forest">
+                      {isEn ? 'Document Version' : 'Versi Dokumen'}
+                    </span>
+                    <span>
+                      {doc.meta.version} · {isEn ? 'Last technical review' : 'Tinjauan teknis'}: {doc.meta.lastReviewed}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block font-bold text-forest">
+                      {isEn ? 'Developer & Studio' : 'Pengembang & Studio'}
+                    </span>
+                    <span>{doc.meta.operator}</span>
+                  </div>
                 </div>
               </div>
               <p className="mt-3 border-t border-line pt-3">

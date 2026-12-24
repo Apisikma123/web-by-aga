@@ -9,12 +9,14 @@ import {
   Globe,
   Plus,
   Prohibit,
+  SlidersHorizontal,
   Storefront,
 } from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { btn } from '../../components/ui/button';
 
 const sectorCardIcons = [Buildings, Storefront, Briefcase, Globe];
@@ -181,13 +183,17 @@ export default function EnServiceDetailPage() {
       <section className="border-b border-line bg-paper py-14 sm:py-18">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-2xl border border-forest/20 bg-mist p-6 lg:col-span-7">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              <CurrencyDollar size={15} weight="duotone" aria-hidden="true" />
-              Introductory Scope &amp; Starting Estimate
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink">
-              {service.startingPriceBadge}
-            </h2>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={CurrencyDollar} tone="champagne" size="sm" />
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+                  Introductory Scope &amp; Starting Estimate
+                </p>
+                <h2 className="font-display mt-0.5 text-2xl font-bold tracking-[-0.02em] text-ink">
+                  {service.startingPriceBadge}
+                </h2>
+              </div>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-ink">{service.startingPriceDetail}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
@@ -207,8 +213,11 @@ export default function EnServiceDetailPage() {
           </div>
 
           <div className="rounded-2xl border border-line bg-white p-6 lg:col-span-5">
-            <h2 className="font-display text-xl font-bold text-ink">If Your Scope Grows</h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{service.scopeGrowthRule}</p>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={SlidersHorizontal} tone="petrol" size="sm" />
+              <h2 className="font-display text-xl font-bold text-ink">If Your Scope Grows</h2>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{service.scopeGrowthRule}</p>
           </div>
         </Container>
       </section>

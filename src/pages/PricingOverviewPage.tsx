@@ -1,9 +1,10 @@
-import { ArrowUpRight, Check, Plus } from '@phosphor-icons/react';
+import { ArrowUpRight, Check, Globe, Plus } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { AddOns } from '../components/sections/AddOns';
 import { Pricing } from '../components/sections/Pricing';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { pricingFaqs } from '../data/content';
@@ -229,7 +230,10 @@ export default function PricingOverviewPage() {
             </div>
 
             <div className="mt-4 space-y-2 rounded-2xl border border-line bg-white p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">Opsi Ekstensi Domain</p>
+              <div className="flex items-center gap-2.5 pb-1">
+                <Icon3DBadge icon={Globe} tone="ivory" size="sm" />
+                <p className="text-xs font-bold uppercase tracking-wider text-accent">Opsi Ekstensi Domain</p>
+              </div>
               {domainHostingOptions.domains.map((d) => (
                 <div key={d.id} className="flex items-baseline justify-between gap-3 border-b border-line pb-2 text-xs last:border-b-0 last:pb-0">
                   <div>

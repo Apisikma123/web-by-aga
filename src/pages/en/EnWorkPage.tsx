@@ -5,6 +5,7 @@ import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { BrowserFrame, PhoneFrame } from '../../components/ui/DeviceFrames';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { CONCEPT_DEMO_LABEL, enConceptDemos, enDemoRoadmap, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 
@@ -76,13 +77,17 @@ export default function EnWorkPage() {
       {showCommercial && (
         <section className="border-b border-line bg-paper py-14 sm:py-18">
           <Container>
-            <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <Buildings size={16} weight="bold" aria-hidden="true" />
-              Commercial Client Projects (Verified Live Domains)
+            <div className="flex items-center gap-3.5">
+              <Icon3DBadge icon={Buildings} tone="petrol" size="sm" />
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-accent">
+                  Commercial Client Projects (Verified Live Domains)
+                </p>
+                <h2 className="font-display mt-0.5 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                  Production websites delivered for commercial businesses
+                </h2>
+              </div>
             </div>
-            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-              Production websites delivered for commercial businesses
-            </h2>
 
             <div className="mt-8 space-y-8">
               {commercialProjects.map((proj) => {

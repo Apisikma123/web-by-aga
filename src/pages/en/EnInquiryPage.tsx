@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { WarningCircle, ArrowRight, ArrowUpRight, Check, CheckCircle, Copy, Info, InstagramLogo, ChatCircle } from '@phosphor-icons/react';
+import { WarningCircle, ArrowRight, ArrowUpRight, Check, CheckCircle, ClipboardText, Copy, Info, InstagramLogo, ChatCircle } from '@phosphor-icons/react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { btn } from '../../components/ui/button';
 import { buildWhatsAppUrl, hasWhatsAppConfigured } from '../../config/site';
@@ -312,9 +313,9 @@ export default function EnInquiryPage() {
               noValidate
               className="rounded-2xl border border-ink/14 bg-white p-6 shadow-soft sm:p-8"
             >
-              <div className="flex items-start gap-3 rounded-xl border border-forest/20 bg-mist p-4 text-xs leading-relaxed text-ink">
-                <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
-                <p>
+              <div className="flex items-start gap-3.5 rounded-xl border border-forest/20 bg-mist p-4 text-xs leading-relaxed text-ink">
+                <Icon3DBadge icon={ClipboardText} tone="petrol" size="sm" />
+                <p className="pt-0.5">
                   <strong>How This Works:</strong> Your brief is formatted locally inside your browser without storing form data or sending it to any server. Clicking <strong>Continue to WhatsApp</strong> opens WhatsApp so you can review and send it directly.
                 </p>
               </div>

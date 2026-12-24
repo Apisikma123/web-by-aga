@@ -1,8 +1,9 @@
-import { ArrowRight, ArrowUpRight, InstagramLogo } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, InstagramLogo, WhatsappLogo } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { hasWhatsAppConfigured } from '../../config/site';
 import { enSite, enWaMessages } from '../../data/en/site';
 import { Container } from '../ui/Container';
+import { Icon3DBadge } from '../ui/Icon3DBadge';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
 
@@ -29,6 +30,7 @@ export function EnContactBand({
       <Container>
         <div className="grid gap-8 rounded-2xl border border-forest/15 bg-forest p-6 text-white sm:p-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
+            <Icon3DBadge icon={WhatsappLogo} tone="champagne" size="md" className="mb-4" />
             <h2 className="font-display text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-4xl">
               {heading}
             </h2>

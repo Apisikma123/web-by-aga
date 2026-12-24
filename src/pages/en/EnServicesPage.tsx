@@ -21,6 +21,7 @@ import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
+import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { enServices } from '../../data/en/services';
 import { enCustomerJourneys } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -78,9 +79,9 @@ export default function EnServicesPage() {
             <EnSolutionGrid cardTone="paper" />
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-forest/20 bg-white p-4 text-xs leading-relaxed text-ink">
-            <ShieldWarning size={18} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-            <p>
+          <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-forest/20 bg-white p-4 text-xs leading-relaxed text-ink">
+            <Icon3DBadge icon={ShieldWarning} tone="champagne" size="sm" />
+            <p className="pt-0.5">
               <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW. Read the public{' '}
               <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
                 Website Terms of Use

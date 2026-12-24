@@ -13,22 +13,22 @@ interface Icon3DBadgeProps {
 
 const toneClasses: Record<BadgeTone, string> = {
   petrol:
-    'bg-gradient-to-br from-[#16596A] via-[#0E3F4C] to-[#07242C] text-[#E7C37E] border-white/18 shadow-[2px_6px_12px_-3px_rgba(6,24,30,0.34),6px_14px_24px_-10px_rgba(10,52,63,0.38),inset_1px_1px_1px_rgba(255,255,255,0.36),inset_-1px_-2px_4px_rgba(4,16,20,0.48)]',
+    'bg-gradient-to-b from-[#175D6E] via-[#0F4350] to-[#082932] text-[#E7C37E] border-t border-x border-[#2B7A8D]/45 border-b-[3px] border-b-[#04181F] shadow-[0_6px_14px_-4px_rgba(6,24,30,0.42),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_2px_rgba(0,0,0,0.35)]',
   champagne:
-    'bg-gradient-to-br from-[#F3D79B] via-[#E7C37E] to-[#B98635] text-[#0A252E] border-white/40 shadow-[2px_6px_12px_-3px_rgba(141,88,24,0.28),6px_14px_24px_-10px_rgba(141,88,24,0.32),inset_1px_1px_1px_rgba(255,255,255,0.72),inset_-1px_-2px_4px_rgba(110,68,16,0.32)]',
+    'bg-gradient-to-b from-[#F5DC9F] via-[#E5BE74] to-[#C2903A] text-[#0A252E] border-t border-x border-[#FFF0C7]/75 border-b-[3px] border-b-[#8B611B] shadow-[0_6px_14px_-4px_rgba(120,76,18,0.32),inset_0_1px_0_rgba(255,255,255,0.68),inset_0_-1px_2px_rgba(110,68,16,0.28)]',
   ivory:
-    'bg-gradient-to-br from-white via-[#F5F7F8] to-[#DCE5E7] text-[#0A343F] border-white/80 shadow-[2px_5px_10px_-3px_rgba(11,30,36,0.14),6px_12px_22px_-10px_rgba(10,52,63,0.18),inset_1px_1px_1px_rgba(255,255,255,0.95),inset_-1px_-2px_4px_rgba(11,30,36,0.1)]',
+    'bg-gradient-to-b from-[#FFFFFF] via-[#F4F6F6] to-[#DDE5E6] text-[#0A343F] border-t border-x border-white border-b-[3px] border-b-[#B6C3C6] shadow-[0_5px_12px_-4px_rgba(11,30,36,0.18),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(11,30,36,0.08)]',
   obsidian:
-    'bg-gradient-to-br from-[#2B3038] via-[#17191E] to-[#0B0C0E] text-[#FAF9F6] border-white/15 shadow-[2px_6px_12px_-3px_rgba(0,0,0,0.42),6px_14px_24px_-10px_rgba(0,0,0,0.45),inset_1px_1px_1px_rgba(255,255,255,0.26),inset_-1px_-2px_4px_rgba(0,0,0,0.6)]',
+    'bg-gradient-to-b from-[#2F353E] via-[#1C2026] to-[#0E1014] text-[#FAF9F6] border-t border-x border-white/20 border-b-[3px] border-b-[#050608] shadow-[0_6px_14px_-4px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1px_2px_rgba(0,0,0,0.5)]',
 };
 
 const sizeClasses: Record<BadgeSize, { box: string; icon: number }> = {
   sm: { box: 'size-10 rounded-xl', icon: 20 },
   md: { box: 'size-12 rounded-2xl', icon: 24 },
-  lg: { box: 'size-14 rounded-[18px]', icon: 26 },
+  lg: { box: 'size-14 rounded-[18px]', icon: 28 },
 };
 
-/** Tactile icon badge powered by @phosphor-icons/react. */
+/** Tactile 3D studio plaque badge powered by @phosphor-icons/react. */
 export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', className = '' }: Icon3DBadgeProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -43,8 +43,8 @@ export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', classNam
 
   const onLeave = () => {
     if (!ref.current) return;
-    ref.current.style.setProperty('--ix', '20%');
-    ref.current.style.setProperty('--iy', '15%');
+    ref.current.style.setProperty('--ix', '24%');
+    ref.current.style.setProperty('--iy', '16%');
   };
 
   const sz = sizeClasses[size];
@@ -55,16 +55,20 @@ export function Icon3DBadge({ icon: Icon, tone = 'petrol', size = 'md', classNam
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       aria-hidden="true"
-      className={`group/icon3d relative inline-grid shrink-0 place-items-center overflow-hidden border backdrop-blur-md transition-transform duration-300 ease-out hover:-translate-y-0.5 ${sz.box} ${toneClasses[tone]} ${className}`}
+      className={`group/icon3d relative inline-grid shrink-0 place-items-center overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0.5 ${sz.box} ${toneClasses[tone]} ${className}`}
     >
       <span
         style={{
           background:
-            'radial-gradient(circle at var(--ix, 20%) var(--iy, 15%), rgba(255,255,255,0.42), transparent 60%)',
+            'radial-gradient(circle at var(--ix, 24%) var(--iy, 16%), rgba(255,255,255,0.34), transparent 58%)',
         }}
-        className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-300 group-hover/icon3d:opacity-100"
+        className="pointer-events-none absolute inset-0 opacity-65 transition-opacity duration-200 group-hover/icon3d:opacity-95"
       />
-      <Icon size={sz.icon} weight="bold" className="relative z-10 drop-shadow-[1px_2px_2px_rgba(0,0,0,0.18)]" />
+      <Icon
+        size={sz.icon}
+        weight="duotone"
+        className="relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.22)]"
+      />
     </div>
   );
 }

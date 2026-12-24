@@ -12,6 +12,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { siteConfig, waMessages } from '../config/site';
@@ -112,11 +113,15 @@ export default function AboutPage() {
               />
             </div>
             <div className="rounded-2xl border border-forest/20 bg-mist p-6">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
-                <Code className="size-4" weight="duotone" aria-hidden="true" />
-                Profil Developer
-              </p>
-              <h3 className="font-display mt-1.5 text-xl font-bold text-ink">{siteConfig.owner}</h3>
+              <div className="flex items-center gap-3">
+                <Icon3DBadge icon={Code} tone="champagne" size="sm" />
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-accent">
+                    Profil Developer
+                  </p>
+                  <h3 className="font-display mt-0.5 text-xl font-bold text-ink">{siteConfig.owner}</h3>
+                </div>
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
                 Software engineer dan pengembang web yang menangani website profil usaha, katalog produk, sistem reservasi, hingga aplikasi web untuk berbagai jenis bisnis di Indonesia.
               </p>

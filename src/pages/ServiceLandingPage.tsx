@@ -8,6 +8,7 @@ import {
   Compass,
   Devices,
   Plus,
+  Receipt,
   ShieldCheck,
   Storefront,
   WhatsappLogo,
@@ -16,6 +17,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
+import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 
 const idealForIcons = [Storefront, Briefcase, Compass, Devices];
@@ -177,9 +179,12 @@ export default function ServiceLandingPage() {
             })}
           </div>
           <div className="mt-6 rounded-2xl border border-line bg-white p-5">
-            <h2 className="font-display text-lg font-bold text-ink">
-              Ringkasan Ketentuan Biaya, Perpanjangan &amp; Kepemilikan Website
-            </h2>
+            <div className="flex items-center gap-3">
+              <Icon3DBadge icon={Receipt} tone="petrol" size="sm" />
+              <h2 className="font-display text-lg font-bold text-ink">
+                Ringkasan Ketentuan Biaya, Perpanjangan &amp; Kepemilikan Website
+              </h2>
+            </div>
             <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <p className="inline-flex items-center gap-1.5 font-bold text-forest">
