@@ -178,16 +178,11 @@ export function Home() {
     <div className="bg-paper text-ink">
       {/* 1. CLEAR INDONESIAN HERO */}
       <Hero
-        eyebrow="Web by Aga · Studio Web Independen · Muhammad Aga Putra"
+        eyebrow="Web by Aga · Muhammad Aga Putra"
         titleLead="Website yang membuat usaha Anda"
         titleAccent="lebih mudah dipahami dan dihubungi."
-        subtitle="Saya Muhammad Aga Putra. Saya membantu pemilik usaha menampilkan profil, layanan, produk, dan informasi kontak melalui website yang dirancang sesuai kebutuhan usaha. Anda berkomunikasi langsung dengan saya, dari pembahasan awal hingga serah terima website."
+        subtitle="Ditangani langsung oleh pengembang dari diskusi awal sampai online. Paket siap pakai mulai Rp200.000 dengan skema 50/50."
         primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
-        highlights={[
-          'Dikerjakan langsung oleh pengembang',
-          'Paket siap online mulai Rp200.000',
-          'Skema bayar 50/50 · Cloudflare Rp0',
-        ]}
       />
 
       {/* 2. STUDIO DIFFERENTIATORS & DIRECT BENEFITS */}
