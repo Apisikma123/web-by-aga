@@ -6,6 +6,7 @@ import { Container } from '../../components/ui/Container';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { btn } from '../../components/ui/button';
 import { buildWhatsAppUrl, hasWhatsAppConfigured } from '../../config/site';
+import { enPricingAddons } from '../../data/en/pricing';
 import { enSite } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 import { trackEvent } from '../../lib/analytics';
@@ -16,6 +17,7 @@ interface InquiryValues {
   email: string;
   country: string;
   service: string;
+  selectedAddons: readonly string[];
   description: string;
   budget: string;
   timeline: string;
@@ -124,16 +126,14 @@ export default function EnInquiryPage() {
   const meta = getRouteSeo('/en/inquiry');
   const [searchParams] = useSearchParams();
   const initialServiceParam = searchParams.get('service') ?? '';
-  const matchedService = serviceOptions.some((o) => o.value === initialServiceParam)
-    ? initialServiceParam
-    : 'business-websites';
 
   const [values, setValues] = useState<Omit<InquiryValues, 'honeypot'>>({
     name: '',
     businessName: '',
     email: '',
     country: '',
-    service: matchedService,
+    service: 'business-websites',
+    selectedAddons: [],
     description: '',
     budget: '',
     timeline: '',
@@ -159,9 +159,17 @@ export default function EnInquiryPage() {
 
   const fullValues = (v: Omit<InquiryValues, 'honeypot'>): InquiryValues => ({ ...v, honeypot: '' });
 
-  const setField = (key: keyof Omit<InquiryValues, 'honeypot'>, val: string) => {
+  const setField = (key: keyof Omit<InquiryValues, 'honeypot' | 'selectedAddons'>, val: string) => {
     markFormStart();
-    const nextValues = { ...values, [key]: val };
+    const isCatalogRfqSelected = val === 'industrial-product-catalogs';
+    const nextValues = {
+      ...values,
+      [key]: val,
+      selectedAddons:
+        key === 'service' && isCatalogRfqSelected
+          ? values.selectedAddons.filter((id) => id !== 'us-advanced-form')
+          : values.selectedAddons,
+    };
     setValues(nextValues);
     if (errors[key] || touched[key]) {
       const msg = validateField(key, fullValues(nextValues));
@@ -174,7 +182,17 @@ export default function EnInquiryPage() {
     }
   };
 
-  const handleBlur = (key: keyof Omit<InquiryValues, 'honeypot'>) => {
+  const toggleAddon = (addonId: string) => {
+    markFormStart();
+    setValues((prev) => ({
+      ...prev,
+      selectedAddons: prev.selectedAddons.includes(addonId)
+        ? prev.selectedAddons.filter((id) => id !== addonId)
+        : [...prev.selectedAddons, addonId],
+    }));
+  };
+
+  const handleBlur = (key: keyof Omit<InquiryValues, 'honeypot' | 'selectedAddons'>) => {
     setTouched((prev) => ({ ...prev, [key]: true }));
     const msg = validateField(key, fullValues(values));
     setErrors((prev) => {
@@ -185,7 +203,7 @@ export default function EnInquiryPage() {
     });
   };
 
-  const isFieldValid = (key: keyof Omit<InquiryValues, 'honeypot'>): boolean =>
+  const isFieldValid = (key: keyof Omit<InquiryValues, 'honeypot' | 'selectedAddons'>): boolean =>
     Boolean(
       touched[key] &&
         !errors[key] &&
@@ -196,6 +214,9 @@ export default function EnInquiryPage() {
   const buildBriefText = (v: Omit<InquiryValues, 'honeypot'>): string => {
     const serviceLabel =
       serviceOptions.find((o) => o.value === v.service)?.label ?? v.service;
+    const chosenAddonLabels = enPricingAddons
+      .filter((a) => v.selectedAddons.includes(a.id))
+      .map((a) => `${a.name} (${a.priceLabel}, ${a.unitOrCap})`);
     const lines = [
       'PROJECT INQUIRY BRIEF: WEB BY AGA',
       '----------------------------------------',
@@ -205,6 +226,9 @@ export default function EnInquiryPage() {
     if (v.email.trim()) lines.push(`Work Email: ${v.email.trim()}`);
     lines.push(`Country: ${v.country.trim()}`);
     lines.push(`Selected Service: ${serviceLabel}`);
+    if (chosenAddonLabels.length > 0) {
+      lines.push(`Optional Add-Ons: ${chosenAddonLabels.join('; ')}`);
+    }
     if (v.budget.trim()) lines.push(`Budget: ${v.budget.trim()}`);
     if (v.timeline) lines.push(`Expected Timeline: ${v.timeline}`);
     lines.push('', 'Project Description:', v.description.trim());
@@ -449,6 +473,53 @@ export default function EnInquiryPage() {
                     {errors.service}
                   </p>
                 )}
+              </div>
+
+              <div className="mt-5">
+                <p className="block text-xs font-bold text-ink">
+                  Optional Add-Ons <span className="font-normal text-ink-muted">(Optional, select any you would like quoted)</span>
+                </p>
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {enPricingAddons.map((addon) => {
+                    const includedInService =
+                      addon.id === 'us-advanced-form' && values.service === 'industrial-product-catalogs';
+                    const checked = !includedInService && values.selectedAddons.includes(addon.id);
+                    return (
+                      <label
+                        key={addon.id}
+                        className={`flex min-h-11 items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs transition-base ${
+                          includedInService
+                            ? 'cursor-default border-forest/30 bg-mist/70 text-ink opacity-85'
+                            : checked
+                              ? 'cursor-pointer border-forest bg-forest text-white'
+                              : 'cursor-pointer border-line bg-paper text-ink hover:border-forest'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={includedInService}
+                          onChange={() => !includedInService && toggleAddon(addon.id)}
+                          className="mt-0.5 size-4 shrink-0 accent-lime"
+                        />
+                        <span className="min-w-0 leading-snug">
+                          <span className="block font-bold">{addon.name}</span>
+                          <span className={`block text-[11px] tabular-nums ${checked ? 'text-lime' : 'text-ink-muted'}`}>
+                            {includedInService
+                              ? 'Included in Industrial Catalog & RFQ'
+                              : `${addon.priceLabel} (${addon.unitOrCap})`}
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+                {values.selectedAddons.includes('us-extra-page') &&
+                  (values.service === 'landing-campaign' || values.service === 'business-websites') && (
+                    <p className="mt-2 rounded-xl border border-forest/20 bg-mist px-3.5 py-2 text-xs leading-relaxed text-ink">
+                      <strong>Package comparison:</strong> If your scope reaches 5 total pages, Business Growth ($750, max 5 pages) costs less than Business Launch ($350) + 4 Additional Standard Pages ($850 total).
+                    </p>
+                  )}
               </div>
 
               <div className="mt-5">

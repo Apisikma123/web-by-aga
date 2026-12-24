@@ -132,6 +132,103 @@ export const enPricingTiers: readonly EnPricingTier[] = [
   },
 ];
 
+export interface EnPricingAddon {
+  readonly id: string;
+  readonly name: string;
+  readonly priceLabel: string;
+  readonly unitOrCap: string;
+  readonly summary: string;
+  readonly guardrail: string;
+}
+
+export const enPricingAddons: readonly EnPricingAddon[] = [
+  {
+    id: 'us-extra-page',
+    name: 'Additional Standard Page',
+    priceLabel: '$125',
+    unitOrCap: 'per page',
+    summary: 'Adds a responsive static page following the established layout and navigation structure.',
+    guardrail:
+      'If total need reaches 5 pages, compare Business Growth ($750, max 5 pages) vs Business Launch + 4 pages ($850). Excludes custom auth/admin portals.',
+  },
+  {
+    id: 'us-catalog-entry',
+    name: 'Additional Catalog / Rental Entry',
+    priceLabel: '$10',
+    unitOrCap: 'per item',
+    summary: 'Formats and adds extra catalog SKUs or rental units from your structured CSV beyond included tier caps.',
+    guardrail:
+      'Never resold inside initial 25 SKUs (Industrial Catalog) or 20 units (Equipment Rental). Self-service database CMS or ERP sync requires Custom Web App.',
+  },
+  {
+    id: 'us-advanced-form',
+    name: 'Advanced Inquiry / Quote Form',
+    priceLabel: 'from $150',
+    unitOrCap: 'one-time setup',
+    summary:
+      'Conditional service/product fields, validation masks, itemized quantity summaries, and structured WhatsApp/copy brief output (beyond a basic name/contact/message CTA).',
+    guardrail:
+      'Already included inside Industrial Catalog & RFQ ($1,100) and never sold twice there. Database-stored submissions or booking locks require Custom Web App.',
+  },
+  {
+    id: 'us-booking-embed',
+    name: 'Booking Platform Integration',
+    priceLabel: 'from $200',
+    unitOrCap: 'external tool connection',
+    summary: 'Connects an external client-owned scheduling platform (e.g., Calendly or Cal.com) into your website flow.',
+    guardrail:
+      'Connects external Client-billed schedulers only (distinct from standard contact inquiry CTAs); custom DB anti-double-booking logic requires Custom Web App ($2,500+).',
+  },
+  {
+    id: 'us-gbp-setup',
+    name: 'Google Business Profile Setup',
+    priceLabel: '$125',
+    unitOrCap: 'per location',
+    summary: 'Configures categories, service areas, hours, descriptions, and listing structure for one location.',
+    guardrail:
+      'Not included in base website tiers. Verification stays subject to Google policies with no ranking guarantees.',
+  },
+  {
+    id: 'us-local-seo',
+    name: 'Local SEO Enhancement',
+    priceLabel: 'from $250',
+    unitOrCap: 'maximum 5 pages',
+    summary: 'Local keyword mapping, service-area metadata, internal local linking, and tuned Schema.org LocalBusiness markup.',
+    guardrail:
+      'Extends baseline OG/meta tags (never double-sold with basic page setup) up to max 5 static pages; excludes monthly campaigns or ranking guarantees.',
+  },
+  {
+    id: 'us-ga4-gsc',
+    name: 'GA4 + Google Search Console Setup',
+    priceLabel: '$100',
+    unitOrCap: 'one-time setup',
+    summary: 'Wires your Google Analytics 4 tag, XML sitemap verification in Search Console, and key CTA event triggers.',
+    guardrail: 'Activated only with Client-owned property IDs and instructions; analytics remain optional.',
+  },
+  {
+    id: 'us-second-language',
+    name: 'Second Language Setup',
+    priceLabel: 'from $250',
+    unitOrCap: 'maximum 5 pages',
+    summary: 'Implements a bilingual UI toggle and localized static routes with reciprocal hreflang metadata.',
+    guardrail: 'Requires Client-supplied verified translations; copywriting or human translation work is quoted separately.',
+  },
+] as const;
+
+export const enAddonQuotationScopeNote =
+  'Copywriting, generic custom integrations, extra revision rounds, email relay setup, advertising management, scroll animation, and interactive 3D are not flat add-ons and are quoted separately according to written scope.';
+
+/**
+ * Prepared separate support option — intentionally NOT published or imported into public UI pages.
+ */
+export const enUnpublishedSupportOption = {
+  id: 'us-content-update-support',
+  name: 'Content Update Support',
+  priceLabel: '$49/month',
+  published: false,
+  note: 'Separate optional support retainer prepared for private client follow-up; excluded from public showcase.',
+} as const;
+
 export const enPricingCostSeparation = [
   {
     title: 'Included Work',
@@ -139,9 +236,9 @@ export const enPricingCostSeparation = [
       'UI engineering, desktop/tablet/mobile QA, core SEO meta tags, staging preview, included revision rounds, and full source code handover within agreed limits.',
   },
   {
-    title: 'Optional Work & Add-Ons',
+    title: 'Optional Add-Ons',
     detail:
-      'Extra pages/sections, extra batches of SKUs/rental units, second-language UI setups (with client-provided translations), transactional email relay wiring, or optional monthly light care.',
+      'Scoped enhancements listed under Optional Add-Ons above (extra pages, catalog/rental entries, advanced forms, external booking embed, GBP, local SEO, GA4/GSC, second language).',
   },
   {
     title: 'Hosting & Domain Costs',
@@ -151,17 +248,17 @@ export const enPricingCostSeparation = [
   {
     title: 'Third-Party Costs',
     detail:
-      'Paid commercial fonts, licensed photography, paid transactional email plans, SaaS APIs, and cross-border bank/transfer fees are separate from engineering build fees.',
+      'Paid commercial fonts, licensed photography, external booking platform fees, and cross-border bank/transfer fees are separate from engineering build fees.',
   },
   {
-    title: 'Additional Revisions',
+    title: 'Additional Revisions & Authoring',
     detail:
-      'Extra consolidated minor revision rounds beyond included allowances (2 on Launch, 3 on Growth/Catalog/Rental) are quoted cleanly per round in writing.',
+      'Extra consolidated revision rounds beyond included allowances (2 on Launch, 3 on Growth/Catalog/Rental), copywriting, or translation authoring are handled via written quotation.',
   },
   {
     title: 'Out-of-Scope Requests',
     detail:
-      'Requests outside the agreed package (e.g., ERP sync, live calendar locking, or extra sections added later) are quoted separately in writing before work starts.',
+      'Generic API integrations, advertising management, animation/3D builds, email relay infrastructure, or database booking locks require a separate quote or Custom SOW.',
   },
 ] as const;
 

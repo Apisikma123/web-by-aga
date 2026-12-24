@@ -144,7 +144,7 @@ export default function PricingOverviewPage() {
                   <tr>
                     <td className="px-4 py-3 font-bold text-ink">Bulanan (Opsional Saja)</td>
                     <td className="px-4 py-3 text-ink-muted">Monitoring status web &amp; update teks/foto berkala (Website Care Lite)</td>
-                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite By Request; Iklan Rp600.000/bln)</td>
+                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite Rp100.000/bln; Iklan Rp600.000/bln)</td>
                     <td className="px-4 py-3 text-ink-muted">Tidak wajib berlangganan setelah website live; 8 paket statis aktif tanpa iuran bulanan.</td>
                   </tr>
                 </tbody>
@@ -217,6 +217,9 @@ export default function PricingOverviewPage() {
                     </span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.description}</p>
+                  {a.note && (
+                    <p className="mt-1 text-[11px] leading-relaxed text-forest/90">{a.note}</p>
+                  )}
                 </div>
               ))}
             </div>

@@ -1283,7 +1283,7 @@ export function Pricing() {
               <div className="rounded-xl border border-line bg-paper p-3">
                 <p className="font-bold text-ink">3. Nol Bulanan Wajib</p>
                 <p className="mt-1 text-ink-muted">
-                  Tidak ada langganan bulanan wajib untuk 8 paket statis. Website Care Lite tersedia opsional (By Request).
+                  Tidak ada langganan bulanan wajib untuk 8 paket statis. Website Care Lite opsional Rp100.000/bln.
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-paper p-3">

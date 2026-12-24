@@ -5,6 +5,8 @@ import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { StaticVsCustomDiagram } from '../../components/ui/VisualDiagrams';
 import {
+  enAddonQuotationScopeNote,
+  enPricingAddons,
   enPricingComparison,
   enPricingCostSeparation,
   enPricingFaqs,
@@ -105,6 +107,71 @@ export default function EnPricingPage() {
                 </div>
               </article>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* FINAL OPTIONAL US ADD-ONS (SCOPED, NO CUSTOM-APP DISGUISE) */}
+      <section className="border-b border-line bg-white py-14 sm:py-18">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-forest">
+              Optional Add-Ons
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Optional Add-Ons Within Clear Scope Boundaries
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              Add only what your website actually needs. These items extend fixed-scope packages cleanly without duplicating included features or disguising database-backed software needs as simple add-ons.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {enPricingAddons.map((addon) => (
+              <article
+                key={addon.id}
+                className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-5 sm:p-6"
+              >
+                <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-lg font-bold text-ink">{addon.name}</h3>
+                    <div className="text-right">
+                      <span className="font-display text-lg font-bold tabular-nums text-forest">
+                        {addon.priceLabel}
+                      </span>
+                      <span className="ml-1.5 text-xs font-medium text-ink-muted">
+                        ({addon.unitOrCap})
+                      </span>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-ink sm:text-sm">{addon.summary}</p>
+                </div>
+                <p className="mt-3 border-t border-line pt-2.5 text-xs leading-relaxed text-ink-muted">
+                  <strong className="text-ink">Scope boundary:</strong> {addon.guardrail}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/20 bg-mist p-5 sm:flex-row sm:items-center">
+            <div className="max-w-3xl space-y-1.5 text-xs leading-relaxed text-ink sm:text-sm">
+              <p>
+                <strong>5-Page Package Comparison:</strong> If your project needs 5 pages, compare <strong>Business Growth ($750, max 5 pages)</strong> directly against Business Launch ($350) + 4 additional pages ($850 total).
+              </p>
+              <p>
+                <strong>Custom-Scoped Requests:</strong> {enAddonQuotationScopeNote}
+              </p>
+            </div>
+            <Link
+              to="/en/inquiry"
+              onClick={() =>
+                trackEvent('pricing_cta_click', { label: 'EN Add-Ons Inquiry CTA', service: 'business-websites' })
+              }
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+            >
+              Include Add-Ons in Brief
+              <ArrowRight size={14} weight="bold" aria-hidden="true" />
+            </Link>
           </div>
         </Container>
       </section>

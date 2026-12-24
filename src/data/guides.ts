@@ -79,7 +79,7 @@ export const guideArticles: readonly GuideArticle[] = [
             ['Jasa Pembuatan Website', 'Sekali Bayar (Skema 50/50)', 'Rp99.000 (Mini) hingga Rp660.000 (Digital Lengkap); Custom mulai Rp1.500.000'],
             ['Domain (.my.id / .com)', 'Tahunan (Milik Usaha Anda)', '.my.id Rp40.000 thn-1, perpanjangan + DNS Rp60.000/thn; .com Rp250.000 thn-1'],
             ['Hosting Statis vs cPanel', 'Rp0 Statis / Tahunan cPanel', 'Cloudflare Static Rp0 (8 paket); Server Pro cPanel Rp400.000/thn khusus Custom App'],
-            ['Maintenance Bulanan', 'Opsional (Tidak Wajib)', 'Website Care Lite tersedia By Request hanya jika Anda ingin tim membantu update rutin'],
+            ['Maintenance Bulanan', 'Opsional (Tidak Wajib)', 'Website Care Lite Rp100.000/bln hanya jika Anda ingin tim membantu update rutin'],
           ],
         },
       },
@@ -521,7 +521,7 @@ export const guideArticles: readonly GuideArticle[] = [
     updatedAt: '2026-12-18',
     readingMinutes: 5,
     directAnswer:
-      'Sebelum pengerjaan dimulai di Web by Aga, pemilik usaha tidak perlu menyiapkan naskah sempurna: cukup kirim nama usaha, daftar 3-5 layanan/produk utama, nomor WhatsApp aktif, lokasi atau wilayah kerja, dan foto asli seadanya dari HP. Setelah jadi dan lunas, seluruh source code diserahkan kepada klien, sehingga perubahan konten kecil bisa diedit mandiri, via Revisi Ekstra (Rp30.000 per putaran maks. 3 poin), atau lewat Website Care Lite (By Request) tanpa kewajiban langganan.',
+      'Sebelum pengerjaan dimulai di Web by Aga, pemilik usaha tidak perlu menyiapkan naskah sempurna: cukup kirim nama usaha, daftar 3-5 layanan/produk utama, nomor WhatsApp aktif, lokasi atau wilayah kerja, dan foto asli seadanya dari HP. Setelah jadi dan lunas, seluruh source code diserahkan kepada klien, sehingga perubahan konten kecil bisa diedit mandiri, via Revisi Ekstra (Rp30.000 per putaran maks. 3 poin), atau lewat Website Care Lite (Rp100.000/bulan) tanpa kewajiban langganan.',
     keyTakeaways: [
       'Materi awal dikirim lewat WhatsApp berupa poin ringkas; susunan kalimat halaman dirapikan oleh developer.',
       'Revisi minor gratis diberikan 2 putaran pada paket dasar/khusus dan 4 putaran pada Paket Digital Lengkap sebelum serah terima.',
@@ -553,7 +553,7 @@ export const guideArticles: readonly GuideArticle[] = [
           rows: [
             ['Kelola Mandiri dari Source Code', 'Rp0 (file diserahkan penuh saat lunas)', 'Pemilik atau admin internal yang terbiasa mengedit teks/gambar sendiri'],
             ['Revisi Ekstra Sesekali', 'Rp30.000 per putaran (maks. 3 poin minor)', 'Ubah harga, tambah promo musiman, atau ganti foto beberapa bulan sekali'],
-            ['Website Care Lite (Opsional)', 'By Request (tanpa kontrak wajib)', 'Usaha yang rutin mengganti konten/promo setiap bulan tanpa ingin mengurus file'],
+            ['Website Care Lite (Opsional)', 'Rp100.000 / bulan (tanpa kontrak wajib)', 'Usaha yang rutin mengganti konten/promo setiap bulan tanpa ingin mengurus file'],
           ],
         },
       },
