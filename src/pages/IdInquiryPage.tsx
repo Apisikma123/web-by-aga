@@ -472,13 +472,11 @@ export default function IdInquiryPage() {
                   )}
                 </div>
                 <div id="id-desc-helper" className="mt-1.5 rounded-xl border border-line bg-mist px-3.5 py-2.5 text-[11px] leading-relaxed text-ink-muted">
-                  <p className="font-semibold text-ink">Panduan singkat (tanpa istilah teknis):</p>
+                  <p className="font-semibold text-ink">Cukup tulis 3 hal singkat (tanpa istilah teknis):</p>
                   <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                    <li>Jenis usaha apa yang Anda jalankan?</li>
-                    <li>Apa tujuan utama website yang ingin dicapai?</li>
-                    <li>Info, layanan, atau produk apa saja yang perlu tampil?</li>
-                    <li>Pengunjung diharapkan bisa melakukan apa?</li>
-                    <li>Sudah punya website atau contoh referensi sebelumnya?</li>
+                    <li>Jenis usaha dan layanan/produk utama Anda.</li>
+                    <li>Hal yang ingin pengunjung lakukan (misal chat WA, lihat menu/katalog, atau cek lokasi).</li>
+                    <li>Tautan Instagram/website lama jika sudah ada.</li>
                   </ul>
                   <p className="mt-1.5 border-t border-line pt-1.5 text-forest">{activeOpt.tip}</p>
                 </div>
@@ -535,11 +533,14 @@ export default function IdInquiryPage() {
                       </option>
                     ))}
                   </select>
+                  <p className="mt-1 text-[11px] text-ink-muted">
+                    Jadwal pengerjaan pasti disepakati tertulis setelah materi usaha lengkap dan DP 50% terverifikasi.
+                  </p>
                 </div>
               </div>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
-                <strong>Catatan Sebelum Melanjutkan:</strong> Mengisi form ini hanya menyusun pesan WhatsApp untuk konsultasi awal. Ini <strong>bukan</strong> kontrak, tagihan, atau jadwal kerja otomatis. DP 50% baru diminta setelah ruang lingkup, total harga, dan jadwal disepakati tertulis. Lihat{' '}
+                <strong>Catatan Sebelum Melanjutkan:</strong> Form ini hanya menyusun ringkasan pesan secara lokal di browser (tidak disimpan ke database). Ini <strong>bukan</strong> kontrak, tagihan, atau jadwal kerja otomatis. Gunakan <strong>Salin Ringkasan</strong> jika ingin menempelkan pesan ke WhatsApp atau Instagram DM secara manual. DP 50% baru diminta setelah ruang lingkup, total harga, dan jadwal disepakati tertulis. Lihat{' '}
                 <Link to="/id/privacy" className="font-semibold text-forest underline hover:text-accent">
                   Kebijakan Privasi (Draf)
                 </Link>{' '}

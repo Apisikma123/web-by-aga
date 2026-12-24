@@ -286,7 +286,7 @@ export default function IndustrialCatalog() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari kode SKU atau nama produk..."
                 aria-label="Cari produk industri"
-                className="w-full rounded-md border border-[#CBD5E1] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none focus:border-[#1D4ED8]"
+                className="w-full rounded-md border border-[#CBD5E1] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#64748B] focus-visible:border-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/35"
               />
             </div>
           </div>

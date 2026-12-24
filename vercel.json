@@ -6,6 +6,11 @@
       "source": "/en",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/jasa-website-medan",
+      "destination": "/jasa-website-umkm",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -1,4 +1,4 @@
-import { ArrowLeft, Monitor, DeviceMobile, X } from '@phosphor-icons/react';
+import { ArrowLeft, CaretLeft, CaretRight, DeviceMobile, Monitor, X } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { waMessages } from '../../config/site';
@@ -6,6 +6,8 @@ import { IPhoneDeviceShell } from './DeviceFrames';
 import { WhatsAppLink } from './WhatsAppLink';
 
 const demoNav = [
+  { label: 'Katering · Nusantara', path: '/demo/catering' },
+  { label: 'Menu QR · Kopi', path: '/demo/menu-qr' },
   { label: 'Kargo & Logistik', path: '/demo/cargo' },
   { label: 'Rental Alat Berat', path: '/demo/alat-berat' },
   { label: 'Katalog Teknik B2B', path: '/demo/industrial-catalog' },
@@ -16,7 +18,6 @@ const demoNav = [
   { label: 'Pet Care · Paw', path: '/demo/petcare' },
   { label: 'Cetak & Jahit', path: '/demo/percetakan' },
   { label: 'Mini · Florist', path: '/demo/mini' },
-  { label: 'Menu QR · Kopi', path: '/demo/menu-qr' },
   { label: 'Kontraktor', path: '/demo/contractor' },
   { label: 'Klinik Gigi', path: '/demo/booking' },
   { label: 'Katalog · Rotan', path: '/demo/catalog' },
@@ -39,6 +40,9 @@ export function DemoBar({ title }: DemoBarProps) {
   const [iphoneMode, setIphoneMode] = useState(false);
 
   const isShotMode = searchParams.get('shot') === '1';
+  const currentIdx = demoNav.findIndex((item) => item.path === pathname);
+  const prevDemo = demoNav[currentIdx >= 0 ? (currentIdx - 1 + demoNav.length) % demoNav.length : demoNav.length - 1] ?? demoNav[0];
+  const nextDemo = demoNav[currentIdx >= 0 ? (currentIdx + 1) % demoNav.length : 0] ?? demoNav[0];
 
   useEffect(() => {
     if (!isShotMode) return;
@@ -64,7 +68,7 @@ export function DemoBar({ title }: DemoBarProps) {
     };
   }, [iphoneMode]);
 
-  if (searchParams.get('shot') === '1') {
+  if (isShotMode) {
     return null;
   }
 
@@ -72,52 +76,66 @@ export function DemoBar({ title }: DemoBarProps) {
     <>
       <aside
         aria-label="Navigasi konsep demo"
-        className="sticky top-0 z-50 border-b border-white/12 bg-[#06181e]/88 pt-[env(safe-area-inset-top)] text-xs text-white backdrop-blur-xl backdrop-saturate-150 sm:text-sm"
+        className="sticky top-0 z-50 border-b border-white/12 bg-[#06181e]/95 pt-[env(safe-area-inset-top)] text-xs text-white backdrop-blur-md sm:text-sm"
       >
         <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-2.5 sm:gap-3 sm:px-8">
           <Link
             to="/id#contoh"
-            className="inline-flex min-h-9 shrink-0 items-center gap-1 text-xs font-medium text-white/85 transition-base hover:text-[#e7c37e] sm:gap-1.5 sm:text-sm"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md px-1 text-xs font-medium text-white/90 transition-colors hover:text-[#e7c37e] focus-visible:outline-2 focus-visible:outline-[#e7c37e] sm:gap-1.5 sm:text-sm"
           >
             <ArrowLeft className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Kembali ke Web by Aga</span>
+            <span className="hidden sm:inline">Semua 21 Demo</span>
             <span className="sm:hidden">Kembali</span>
           </Link>
 
-          <nav
-            aria-label="Pindah demo jenis usaha"
-            className="no-scrollbar hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto xl:flex"
-          >
-            {demoNav.map((item) => {
-              const active = pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  aria-current={active ? 'page' : undefined}
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-base ${
-                    active ? 'bg-white/15 text-[#e7c37e]' : 'text-white/70 hover:bg-white/8 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
+            <Link
+              to={prevDemo.path}
+              aria-label={`Demo sebelumnya: ${prevDemo.label}`}
+              title={`Sebelumnya: ${prevDemo.label}`}
+              className="hidden size-8 shrink-0 items-center justify-center rounded-md border border-white/18 bg-white/6 text-white/85 transition-colors hover:border-[#e7c37e] hover:text-[#e7c37e] focus-visible:outline-2 focus-visible:outline-[#e7c37e] sm:inline-flex"
+            >
+              <CaretLeft size={14} weight="bold" aria-hidden="true" />
+            </Link>
 
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:flex-initial sm:gap-2 xl:shrink-0">
-            {/* Desktop / iPhone Live Preview Toggle (md+) */}
+            <label htmlFor="demo-switcher" className="sr-only">
+              Pilih demo usaha ({demoNav.length} demo konsep)
+            </label>
+            <select
+              id="demo-switcher"
+              value={pathname}
+              onChange={(e) => navigate(e.target.value)}
+              className="h-8 w-full min-w-0 max-w-[165px] truncate rounded-lg border border-white/22 bg-[#0a252e] px-2.5 text-[11px] font-medium text-white focus-visible:border-[#e7c37e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e7c37e]/45 sm:max-w-[230px] sm:text-xs"
+            >
+              {demoNav.map((item, idx) => (
+                <option key={item.path} value={item.path}>
+                  {String(idx + 1).padStart(2, '0')}. {item.label}
+                </option>
+              ))}
+            </select>
+
+            <Link
+              to={nextDemo.path}
+              aria-label={`Demo berikutnya: ${nextDemo.label}`}
+              title={`Berikutnya: ${nextDemo.label}`}
+              className="hidden size-8 shrink-0 items-center justify-center rounded-md border border-white/18 bg-white/6 text-white/85 transition-colors hover:border-[#e7c37e] hover:text-[#e7c37e] focus-visible:outline-2 focus-visible:outline-[#e7c37e] sm:inline-flex"
+            >
+              <CaretRight size={14} weight="bold" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
             <div
               role="group"
               aria-label="Mode tampilan layar"
-              className="hidden items-center rounded-full border border-white/15 bg-white/8 p-0.5 md:inline-flex"
+              className="hidden items-center rounded-lg border border-white/15 bg-white/8 p-0.5 md:inline-flex"
             >
               <button
                 type="button"
                 onClick={() => setIphoneMode(false)}
                 aria-pressed={!iphoneMode}
                 title="Tampilan Desktop"
-                className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-base ${
+                className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#e7c37e] ${
                   !iphoneMode ? 'bg-white text-[#06181e]' : 'text-white/75 hover:text-white'
                 }`}
               >
@@ -128,36 +146,20 @@ export function DemoBar({ title }: DemoBarProps) {
                 type="button"
                 onClick={() => setIphoneMode(true)}
                 aria-pressed={iphoneMode}
-                title="Pratinjau iPhone 16 Pro (390px)"
-                className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-base ${
+                title="Pratinjau HP (390px)"
+                className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#e7c37e] ${
                   iphoneMode ? 'bg-[#e7c37e] text-[#06181e]' : 'text-white/75 hover:text-white'
                 }`}
               >
                 <DeviceMobile className="size-3.5" aria-hidden="true" />
-                <span>iPhone</span>
+                <span>HP</span>
               </button>
             </div>
-
-            <label htmlFor="demo-switcher" className="sr-only">
-              Pilih demo usaha
-            </label>
-            <select
-              id="demo-switcher"
-              value={pathname}
-              onChange={(e) => navigate(e.target.value)}
-              className="h-8 w-full min-w-0 max-w-[140px] truncate rounded-full border border-white/20 bg-[#0a252e] px-2 text-[11px] font-medium text-white sm:max-w-[175px] sm:px-2.5 sm:text-xs xl:hidden"
-            >
-              {demoNav.map((item) => (
-                <option key={item.path} value={item.path}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
 
             <WhatsAppLink
               previewOnEmpty
               message={waMessages.demo(title)}
-              className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap rounded-full bg-lime px-2.5 text-[11px] font-semibold text-navy transition-base hover:bg-[#f0d195] sm:min-h-9 sm:px-3.5 sm:text-xs"
+              className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap rounded-lg bg-[#e7c37e] px-2.5 text-[11px] font-semibold text-[#06181e] transition-colors hover:bg-[#f0d195] focus-visible:outline-2 focus-visible:outline-white sm:min-h-9 sm:px-3.5 sm:text-xs"
             >
               <span className="hidden sm:inline">Pesan Konsep Serupa</span>
               <span className="sm:hidden">Pesan</span>
@@ -167,7 +169,7 @@ export function DemoBar({ title }: DemoBarProps) {
         <div className="border-t border-white/10 bg-[#041217]/95 px-2.5 py-1.5 text-[11px] text-white/80 sm:px-8">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
             <p className="leading-snug">
-              <strong className="text-[#e7c37e]">Demo Konsep Ilustrasi:</strong> Nama usaha, layanan, dan angka tarif di halaman contoh ini bersifat simulasi (bukan daftar harga paket Web by Aga).
+              <strong className="text-[#e7c37e]">Demo Konsep · Data Contoh:</strong> Nama usaha, layanan, dan angka tarif di halaman ini bersifat simulasi (bukan paket Web by Aga).
             </p>
             <div className="flex shrink-0 items-center gap-3 font-semibold text-[#e7c37e]">
               <Link to="/harga-pembuatan-website" className="underline decoration-[#e7c37e]/45 hover:text-white">
@@ -181,21 +183,20 @@ export function DemoBar({ title }: DemoBarProps) {
         </div>
       </aside>
 
-      {/* Interactive iPhone 16 Pro Preview Stage (works across all 11 demo routes) */}
       {iphoneMode && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Pratinjau iPhone untuk ${title}`}
+          aria-label={`Pratinjau HP untuk ${title}`}
           className="fixed inset-x-0 bottom-0 top-12 z-40 flex flex-col items-center overflow-y-auto bg-[#071419]/92 px-4 py-6 backdrop-blur-xl"
         >
           <div className="my-auto flex w-full flex-col items-center">
             <div className="mb-3 flex w-full max-w-[390px] items-center justify-between gap-2 text-xs text-white/80">
-              <span className="truncate font-semibold text-white">Pratinjau Interaktif iPhone (390 x 844)</span>
+              <span className="truncate font-semibold text-white">Pratinjau Interaktif HP (390 x 844)</span>
               <button
                 type="button"
                 onClick={() => setIphoneMode(false)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-[#e7c37e]"
               >
                 <X className="size-3.5" aria-hidden="true" />
                 Tutup
@@ -205,7 +206,7 @@ export function DemoBar({ title }: DemoBarProps) {
             <IPhoneDeviceShell>
               <iframe
                 src={`${pathname}?shot=1`}
-                title={`Simulasi iPhone ${title}`}
+                title={`Simulasi HP ${title}`}
                 className="h-full w-full border-0 bg-white"
               />
             </IPhoneDeviceShell>

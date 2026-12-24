@@ -36,7 +36,7 @@ export default function EnPricingPage() {
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Simple Written Agreement:</strong> Projects start after I review your brief and we agree on scope, with zero automatic card checkout or surprise retainers. Standard packages cover clear limits ($350 to $1,100), while custom web apps (from $2,500) are quoted around your workflow.
+              <strong>Starting Prices &amp; Manual Milestone Billing:</strong> Listed USD figures ($350 to $1,100) are starting prices for fixed-scope static packages, and From $2,500 is the minimum for a bounded custom MVP defined in a written SOW. This website does not run automatic card checkout; final scope, payment milestones, accepted transfer methods, and applicable third-party fees are confirmed in writing before kickoff.
             </p>
           </div>
         </Container>
@@ -80,9 +80,11 @@ export default function EnPricingPage() {
                     </ul>
                   </div>
 
-                  <div className="mt-4 border-t border-line pt-3">
-                    <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">Exclusions &amp; Limits</p>
-                    <ul className="mt-2 space-y-1.5 text-xs text-ink-muted">
+                  <details className="mt-4 border-t border-line pt-3">
+                    <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-ink-muted hover:text-forest">
+                      Exclusions &amp; Scope Limits ({tier.boundaries.length})
+                    </summary>
+                    <ul className="mt-2.5 space-y-1.5 text-xs text-ink-muted">
                       {tier.boundaries.map((b) => (
                         <li key={b} className="flex items-start gap-2">
                           <Prohibit size={14} weight="bold" className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
@@ -90,7 +92,7 @@ export default function EnPricingPage() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </details>
                 </div>
 
                 <div className="mt-6 border-t border-line pt-4">

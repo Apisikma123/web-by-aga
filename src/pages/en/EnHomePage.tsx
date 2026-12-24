@@ -28,17 +28,99 @@ type PortfolioTab = 'commercial' | 'institutional' | 'concepts';
 const trustFacts = [
   {
     icon: Code,
-    text: `Direct communication with ${enSite.developer}`,
+    text: `Direct work with ${enSite.developer} · Indonesia (UTC+7), async remote delivery worldwide`,
   },
   {
     icon: Compass,
-    text: 'Written scope and fixed starting prices agreed before work begins',
+    text: 'Written scope, USD starting prices, and manual milestone billing (no instant checkout)',
   },
   {
     icon: ShieldCheck,
-    text: 'Full domain ownership and clean source code handover',
+    text: 'Client-owned domain, full source code handover, and 14-day scope bug-fix window',
   },
 ] as const;
+
+interface GoalPathway {
+  readonly id: string;
+  readonly goal: string;
+  readonly serviceName: string;
+  readonly startingPrice: string;
+  readonly problem: string;
+  readonly customerOutcome: string;
+  readonly included: string;
+  readonly exclusion: string;
+  readonly demoLabel: string;
+  readonly demoPath: string;
+  readonly inquiryService: string;
+}
+
+const goalPathways: readonly GoalPathway[] = [
+  {
+    id: 'presence',
+    goal: 'Establish a credible online presence',
+    serviceName: 'Business Launch Website',
+    startingPrice: '$350',
+    problem: 'Customers cannot quickly tell what you offer, where you operate, or how to reach you.',
+    customerOutcome: 'Visitors read your core offer on desktop or phone and send an inquiry in one tap.',
+    included: '1 focused page (up to 6 sections), responsive build, basic SEO metadata, 2 minor revision rounds.',
+    exclusion: 'Excludes multi-page sites, user logins, CMS admin panels, and online checkout.',
+    demoLabel: 'Preview Saffron & Hearth Bistro Demo',
+    demoPath: '/en/demos/restaurant-bistro',
+    inquiryService: 'business-websites',
+  },
+  {
+    id: 'growth',
+    goal: 'Explain company services & completed work',
+    serviceName: 'Business Growth Website',
+    startingPrice: '$750',
+    problem: 'A single page is too cramped to present multiple services, company background, and past projects.',
+    customerOutcome: 'Buyers review services, inspect project proof, and submit a structured project brief.',
+    included: 'Up to 5 static pages, up to 12 portfolio items, structured inquiry handoff, 3 minor revision rounds.',
+    exclusion: 'Excludes dynamic database portals, multi-user accounts, and automated booking locks.',
+    demoLabel: 'Preview Pilar Engineering Demo',
+    demoPath: '/en/demos/contractor',
+    inquiryService: 'business-websites',
+  },
+  {
+    id: 'catalog',
+    goal: 'Show searchable products & collect quote requests',
+    serviceName: 'Industrial Catalog & RFQ',
+    startingPrice: '$1,100',
+    problem: 'Buyers waste time asking for PDFs, SKU specs, and model lists over scattered messages.',
+    customerOutcome: 'Visitors filter products by category or SKU, check specifications, and build a quote list.',
+    included: 'Up to 5 pages, max 25 SKUs in 5 categories, search & filters, RFQ shortlist builder, 3 revision rounds.',
+    exclusion: 'Not an online shopping cart with live payment checkout or ERP stock synchronization.',
+    demoLabel: 'Preview Prima Industrial Supply Demo',
+    demoPath: '/en/demos/industrial-catalog',
+    inquiryService: 'industrial-product-catalogs',
+  },
+  {
+    id: 'rental',
+    goal: 'Showcase equipment fleet & rental terms',
+    serviceName: 'Equipment Rental Website',
+    startingPrice: '$1,000',
+    problem: 'Renters repeatedly ask for machine specs, minimum hire terms, and unit availability.',
+    customerOutcome: 'Customers compare equipment specs, review hire terms, and send a manual availability inquiry.',
+    included: 'Up to 5 pages, max 20 units across 4 categories, specification cards, availability inquiry flow.',
+    exclusion: 'Manual confirmation only; excludes automated live calendar locking or payment deposits.',
+    demoLabel: 'Preview Apex Heavy Fleet Demo',
+    demoPath: '/en/demos/equipment-rental',
+    inquiryService: 'equipment-rental-websites',
+  },
+  {
+    id: 'custom',
+    goal: 'Manage logins, live bookings, or custom workflows',
+    serviceName: 'Custom Business Web Application',
+    startingPrice: 'From $2,500',
+    problem: 'Static pages cannot handle staff accounts, relational databases, live slot locking, or internal ops.',
+    customerOutcome: 'Your team or customers log in to manage structured records, bookings, or orders reliably.',
+    included: 'Bounded MVP scoped in a written SOW (auth, database schema, core workflow, staging QA, code handover).',
+    exclusion: '$2,500 covers a tightly scoped MVP only; complex multi-role portals or third-party ERP integrations are quoted separately.',
+    demoLabel: 'Inspect Process & SOW Scope',
+    demoPath: '/en/process',
+    inquiryService: 'custom-business-web-applications',
+  },
+];
 
 const homeFaqs = [
   {
@@ -65,6 +147,8 @@ const homeFaqs = [
 
 export default function EnHomePage() {
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('commercial');
+  const [activeGoalId, setActiveGoalId] = useState<string>(goalPathways[0]!.id);
+  const activeGoal = goalPathways.find((g) => g.id === activeGoalId) ?? goalPathways[0]!;
   const commercialProjects = enVerifiedProjects.filter((p) => p.classification === 'Commercial Client');
   const institutionalProject = enVerifiedProjects.find(
     (p) => p.classification === 'Institutional / Academic Project'
@@ -79,18 +163,18 @@ export default function EnHomePage() {
     <div className="bg-paper text-ink">
       {/* 1. HERO & DIRECT VALUE PROPOSITION */}
       <Hero
-        eyebrow="Web by Aga · Independent Web Studio"
+        eyebrow="Web by Aga · Independent Web Studio · Indonesia (UTC+7) · Worldwide"
         titleLead="A website that makes your business"
-        titleAccent="easier to understand."
+        titleAccent="easier to understand, trust, and contact."
         subtitle={enSite.subheadline}
-        primaryCta={{ label: 'Request a Project Quote', to: '/en/inquiry' }}
+        primaryCta={{ label: 'Explore Solutions', to: '/#solutions' }}
         secondaryCta={
           <Link
-            to="/en/work"
-            onClick={() => trackEvent('primary_cta_click', { label: 'View Selected Work', location: 'en-hero' })}
+            to="/en/inquiry"
+            onClick={() => trackEvent('primary_cta_click', { label: 'Request a Project Quote', location: 'en-hero' })}
             className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-[#82c9d6]/45 bg-[#071e26]/85 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/75 hover:bg-[#0c2d38] active:scale-[0.98]"
           >
-            View Selected Work
+            Request a Project Quote
           </Link>
         }
       />
@@ -98,25 +182,107 @@ export default function EnHomePage() {
       {/* 2. SHORT FACTUAL TRUST STRIP */}
       <section className="border-b border-line bg-mist py-6">
         <Container>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {trustFacts.map((fact) => {
-              const Icon = fact.icon;
-              return (
-                <li key={fact.text} className="flex items-center gap-3 text-xs font-semibold text-ink sm:text-sm">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-forest text-[#e7c37e]">
-                    <Icon size={20} weight="bold" aria-hidden="true" />
-                  </span>
-                  <span>{fact.text}</span>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <ul className="grid flex-1 gap-4 md:grid-cols-3">
+              {trustFacts.map((fact) => {
+                const Icon = fact.icon;
+                return (
+                  <li key={fact.text} className="flex items-center gap-3 text-xs font-semibold text-ink sm:text-sm">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-forest text-[#e7c37e]">
+                      <Icon size={20} weight="bold" aria-hidden="true" />
+                    </span>
+                    <span>{fact.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link
+              to="/en/work"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
+            >
+              View Verified Work
+              <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+            </Link>
+          </div>
         </Container>
       </section>
 
-      {/* 3. BUSINESS SOLUTION FAMILIES (ASYMMETRIC EDITORIAL LAYOUT MATCHING REF 02) */}
-      <section className="border-b border-line bg-paper py-14 sm:py-20">
+      {/* 3. PROBLEM-BASED SOLUTION DISCOVERY & 10 CATEGORIES */}
+      <section id="solutions" className="border-b border-line bg-paper py-14 sm:py-20">
         <Container>
+          {/* Plain-English Business Goal Finder (No Technical Jargon Needed) */}
+          <div className="mb-14 rounded-2xl border border-forest/18 bg-white p-5 shadow-soft sm:p-7">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Start from what your business needs, not technical jargon
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                Pick the goal closest to your situation to see the matching website track, starting USD price, included scope, and clear boundaries.
+              </p>
+            </div>
+
+            <div role="tablist" aria-label="Choose your business goal" className="mt-5 flex flex-wrap gap-2">
+              {goalPathways.map((item) => {
+                const active = item.id === activeGoal.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveGoalId(item.id)}
+                    className={`min-h-11 rounded-xl px-4 text-left text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:text-sm ${
+                      active
+                        ? 'bg-forest text-white'
+                        : 'border border-line bg-mist/60 text-ink hover:border-forest'
+                    }`}
+                  >
+                    {item.goal}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 grid gap-6 rounded-xl border border-line bg-mist/55 p-5 lg:grid-cols-12 lg:items-center">
+              <div className="space-y-2.5 lg:col-span-8">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <h3 className="font-display text-xl font-bold text-ink">{activeGoal.serviceName}</h3>
+                  <span className="font-display text-lg font-bold text-forest tabular-nums">
+                    {activeGoal.startingPrice}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-ink sm:text-sm">
+                  <strong>Problem solved:</strong> {activeGoal.problem}
+                </p>
+                <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  <strong className="text-ink">What visitors can do:</strong> {activeGoal.customerOutcome}
+                </p>
+                <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  <strong className="text-ink">Included:</strong> {activeGoal.included}
+                </p>
+                <p className="text-xs leading-relaxed text-accent">
+                  <strong>Boundary:</strong> {activeGoal.exclusion}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2.5 lg:col-span-4">
+                <Link
+                  to={`/en/inquiry?service=${activeGoal.inquiryService}`}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft sm:text-sm"
+                >
+                  Request a Project Quote
+                  <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                </Link>
+                <Link
+                  to={activeGoal.demoPath}
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-forest/25 bg-white px-4 text-xs font-semibold text-forest transition-colors hover:border-forest"
+                >
+                  {activeGoal.demoLabel}
+                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:sticky lg:top-24 lg:col-span-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
@@ -593,7 +759,7 @@ export default function EnHomePage() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted sm:text-sm">
-            <p>Written scope and 50% / 50% payment milestones confirmed before any work begins.</p>
+            <p>USD figures are starting prices. Final scope, manual milestone schedule, and accepted transfer methods are confirmed in writing before kickoff (no instant checkout).</p>
             <Link
               to="/en/pricing"
               className="inline-flex items-center gap-1 font-bold text-forest underline decoration-forest/35 hover:text-accent"

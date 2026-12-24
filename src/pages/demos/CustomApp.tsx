@@ -444,7 +444,7 @@ export default function CustomAppDemo() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari kode atau klien..."
-              className="min-h-9 w-full rounded-full border border-[#E6E8EC] bg-[#F8F9FB] pl-8 pr-3 text-xs text-[#16171A] placeholder:text-[#9CA3AF] focus:border-[#16171A] focus:bg-white focus:outline-none sm:w-52"
+              className="min-h-9 w-full rounded-full border border-[#E6E8EC] bg-[#F8F9FB] pl-8 pr-3 text-xs text-[#16171A] placeholder:text-[#9CA3AF] focus:border-[#16171A] focus:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16171A]/30 sm:w-52"
             />
           </div>
 
@@ -1694,7 +1694,7 @@ export default function CustomAppDemo() {
                   value={client}
                   onChange={(e) => setClient(e.target.value)}
                   placeholder="Contoh: Kopi Senja Bandung"
-                  className="mt-1 min-h-10 w-full rounded-xl border border-[#E2E5EA] bg-[#F9FAFB] px-3.5 text-sm text-[#16171A] focus:border-[#16171A] focus:bg-white focus:outline-none"
+                  className="mt-1 min-h-10 w-full rounded-xl border border-[#E2E5EA] bg-[#F9FAFB] px-3.5 text-sm text-[#16171A] focus:border-[#16171A] focus:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16171A]/30"
                 />
               </div>
 
@@ -1709,7 +1709,7 @@ export default function CustomAppDemo() {
                   value={item}
                   onChange={(e) => setItem(e.target.value)}
                   placeholder="Contoh: Sirup Gula Aren 20 liter"
-                  className="mt-1 min-h-10 w-full rounded-xl border border-[#E2E5EA] bg-[#F9FAFB] px-3.5 text-sm text-[#16171A] focus:border-[#16171A] focus:bg-white focus:outline-none"
+                  className="mt-1 min-h-10 w-full rounded-xl border border-[#E2E5EA] bg-[#F9FAFB] px-3.5 text-sm text-[#16171A] focus:border-[#16171A] focus:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16171A]/30"
                 />
               </div>
 

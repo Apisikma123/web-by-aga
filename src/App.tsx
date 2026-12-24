@@ -46,6 +46,7 @@ const demos = {
   percetakan: lazy(() => import('./pages/demos/Percetakan')),
   mini: lazy(() => import('./pages/demos/Mini')),
   'menu-qr': lazy(() => import('./pages/demos/MenuQr')),
+  catering: lazy(() => import('./pages/demos/Catering')),
   interior: lazy(() => import('./pages/demos/Interior')),
   photography: lazy(() => import('./pages/demos/Photography')),
   wedding: lazy(() => import('./pages/demos/Wedding')),

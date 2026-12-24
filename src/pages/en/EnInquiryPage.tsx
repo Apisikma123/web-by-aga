@@ -599,11 +599,14 @@ export default function EnInquiryPage() {
                         </option>
                       ))}
                   </select>
+                  <p className="mt-1 text-[11px] text-ink-muted">
+                    Exact schedules are confirmed in writing after scope review and material readiness.
+                  </p>
                 </div>
               </div>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
-                <strong>Before You Continue:</strong> You enter only project scoping details so I can evaluate deliverables and issue a written quote. Clicking <strong>Continue to WhatsApp</strong> prepares a brief inside WhatsApp for you to review and send yourself; preparing or sending an inquiry is <strong>not</strong> a signed agreement, invoice, or confirmed booking. See the{' '}
+                <strong>Before You Continue:</strong> This form prepares your project brief locally in your browser without storing data in a website database or charging payment. Clicking <strong>Continue to WhatsApp</strong> opens your draft in WhatsApp so you can review and send it manually; sending an inquiry is <strong>not</strong> a binding contract, invoice, or reserved slot. Use <strong>Copy Project Brief</strong> if you want to paste the text into another messaging channel. See the{' '}
                 <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
                   Privacy Notice (Draft)
                 </Link>{' '}

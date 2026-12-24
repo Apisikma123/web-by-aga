@@ -344,7 +344,7 @@ export default function AlatBerat() {
                   id="ab-unit"
                   value={selectedUnit}
                   onChange={(e) => setSelectedUnit(e.target.value)}
-                  className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white outline-none focus:border-[#EAB308]"
+                  className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white focus-visible:border-[#EAB308] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]/45"
                 >
                   {units.map((u) => (
                     <option key={u.id} value={u.name}>{u.name}</option>
@@ -360,7 +360,7 @@ export default function AlatBerat() {
                     type="text"
                     value={projectCity}
                     onChange={(e) => setProjectCity(e.target.value)}
-                    className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white outline-none focus:border-[#EAB308]"
+                    className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white focus-visible:border-[#EAB308] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]/45"
                   />
                 </div>
                 <div>
@@ -370,7 +370,7 @@ export default function AlatBerat() {
                     type="text"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
-                    className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white outline-none focus:border-[#EAB308]"
+                    className="mt-2 w-full border border-white/20 bg-[#121315] px-3.5 py-3 text-sm text-white focus-visible:border-[#EAB308] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]/45"
                   />
                 </div>
               </div>

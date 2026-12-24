@@ -373,7 +373,7 @@ export default function Cargo() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Contoh: PT Maju Jaya"
-                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none focus:border-[#F97316]"
+                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus-visible:border-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/45"
                   />
                 </div>
                 <div>
@@ -383,7 +383,7 @@ export default function Cargo() {
                     type="text"
                     value={weightEst}
                     onChange={(e) => setWeightEst(e.target.value)}
-                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none focus:border-[#F97316]"
+                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus-visible:border-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/45"
                   />
                 </div>
                 <div>
@@ -393,7 +393,7 @@ export default function Cargo() {
                     type="text"
                     value={origin}
                     onChange={(e) => setOrigin(e.target.value)}
-                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none focus:border-[#F97316]"
+                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus-visible:border-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/45"
                   />
                 </div>
                 <div>
@@ -403,7 +403,7 @@ export default function Cargo() {
                     type="text"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none focus:border-[#F97316]"
+                    className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus-visible:border-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/45"
                   />
                 </div>
               </div>
@@ -414,7 +414,7 @@ export default function Cargo() {
                   id="cargo-kind"
                   value={cargoKind}
                   onChange={(e) => setCargoKind(e.target.value)}
-                  className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#F97316]"
+                  className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white focus-visible:border-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/45"
                 >
                   {cargoTypes.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -430,7 +430,7 @@ export default function Cargo() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Misal: perlu forklift bongkar di lokasi atau pengemasan palet"
-                  className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 outline-none focus:border-[#F97316]"
+                  className="mt-1.5 w-full rounded-sm border border-white/20 bg-[#09131F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus-visible:border-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/45"
                 />
               </div>
 

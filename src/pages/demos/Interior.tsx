@@ -438,15 +438,15 @@ export default function Interior() {
                 </div>
                 <dl className="mt-6 grid gap-4 border-t border-[#182924]/10 pt-5 text-sm sm:grid-cols-3">
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-[#4C5E57]">Finishing</dt>
+                    <dt className="text-xs font-semibold text-[#4C5E57]">Finishing</dt>
                     <dd className="mt-1.5 font-medium">{currentMat.finish}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-[#4C5E57]">Perawatan</dt>
+                    <dt className="text-xs font-semibold text-[#4C5E57]">Perawatan</dt>
                     <dd className="mt-1.5 font-medium">{currentMat.care}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-[#4C5E57]">Rekomendasi</dt>
+                    <dt className="text-xs font-semibold text-[#4C5E57]">Rekomendasi</dt>
                     <dd className="mt-1.5 font-medium">{currentMat.bestFor}</dd>
                   </div>
                 </dl>
@@ -467,7 +467,7 @@ export default function Interior() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#4C5E57]">Kategori Ruang</p>
+                <p className="text-xs font-semibold text-[#4C5E57]">Kategori Ruang</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {(Object.keys(designRates) as DesignScope[]).map((scope) => (
                     <button
@@ -509,7 +509,7 @@ export default function Interior() {
             </div>
 
             <div className="border border-[#182924]/12 bg-[#F4F6F4] p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#4C5E57]">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#4C5E57]">
                 <Calculator className="size-4 text-[#182924]" aria-hidden="true" />
                 <span>Estimasi Indikatif Desain</span>
               </div>
@@ -553,11 +553,11 @@ export default function Interior() {
               </p>
               <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 text-sm">
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.08em] text-[#C8D8D1]">Wilayah Layanan</dt>
+                  <dt className="text-xs font-medium text-[#C8D8D1]">Wilayah Layanan</dt>
                   <dd className="mt-1 font-medium">Jabodetabek, Bandung, Bali</dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.08em] text-[#C8D8D1]">Jam Studio</dt>
+                  <dt className="text-xs font-medium text-[#C8D8D1]">Jam Studio</dt>
                   <dd className="mt-1 font-medium">Senin - Sabtu, 09.00 - 17.00</dd>
                 </div>
               </dl>
@@ -690,7 +690,7 @@ export default function Interior() {
               </button>
             </div>
             <div className="space-y-4 p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4C5E57]">
+              <p className="text-xs font-semibold text-[#4C5E57]">
                 {selectedProject.category} / {selectedProject.location}
               </p>
               <h3 id="modal-project-title" className="text-2xl font-semibold">

@@ -39,6 +39,7 @@ import Interior from './pages/demos/Interior';
 import Laundry from './pages/demos/Laundry';
 import Lengkap from './pages/demos/Lengkap';
 import MenuQr from './pages/demos/MenuQr';
+import Catering from './pages/demos/Catering';
 import Mini from './pages/demos/Mini';
 import Percetakan from './pages/demos/Percetakan';
 import PetCare from './pages/demos/PetCare';
@@ -102,6 +103,7 @@ export function render(url: string): string {
             <Route path="demo/percetakan" element={<Percetakan />} />
             <Route path="demo/mini" element={<Mini />} />
             <Route path="demo/menu-qr" element={<MenuQr />} />
+            <Route path="demo/catering" element={<Catering />} />
             <Route path="demo/interior" element={<Interior />} />
             <Route path="demo/photography" element={<Photography />} />
             <Route path="demo/wedding" element={<Wedding />} />

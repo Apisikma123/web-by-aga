@@ -1,10 +1,11 @@
 import { ArrowUpRight, Buildings, Check, Code, Compass, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck } from '@phosphor-icons/react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
 import { Hero } from '../components/sections/Hero';
+import { Portfolio } from '../components/sections/Portfolio';
 import { Process } from '../components/sections/Process';
 import { RealProjects } from '../components/sections/RealProjects';
-import { BrowserFrame, PhoneFrame } from '../components/ui/DeviceFrames';
 import { Container } from '../components/ui/Container';
 import { Reveal } from '../components/ui/MotionPrimitives';
 import { StaticVsCustomDiagram } from '../components/ui/VisualDiagrams';
@@ -12,7 +13,6 @@ import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { waMessages } from '../config/site';
 import { faqs } from '../data/content';
-import { portfolioItems } from '../data/portfolio';
 import { formatRupiah, pricingPackages } from '../data/pricing';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
 
@@ -77,30 +77,6 @@ const coreSolutions = [
   },
 ] as const;
 
-const featuredEnSectorDemos = [
-  {
-    title: 'Saffron & Hearth Bistro',
-    category: 'Kuliner & Menu Restoran',
-    badge: 'Demo Konsep · Bahasa Inggris',
-    summary: 'Contoh menu digital berfoto dengan filter kategori, catatan diet, pilihan Dine-In/Takeaway, dan kirim pesanan ke WhatsApp.',
-    image: '/images/generated/fnb-bistro-sm.webp',
-    to: '/en/demos/restaurant-bistro',
-  },
-  {
-    title: 'Soraia Artisan Goods',
-    category: 'Retail & Fashion',
-    badge: 'Demo Konsep · Bahasa Inggris',
-    summary: 'Contoh etalase lookbook produk retail, pencarian SKU, pilih varian ukuran/warna, dan rekap pesan manual via WhatsApp.',
-    image: '/images/generated/retail-showroom-sm.webp',
-    to: '/en/demos/retail-catalog',
-  },
-] as const;
-
-const relevantDemoSlugs = ['industrial-catalog', 'contractor', 'cargo'] as const;
-const curatedDemos = relevantDemoSlugs
-  .map((slug) => portfolioItems.find((item) => item.slug === slug))
-  .filter((item): item is NonNullable<typeof item> => Boolean(item));
-
 const corePackageIds = [
   'PKG_WEB_MINI',
   'PKG_PROFIL_USAHA',
@@ -132,7 +108,72 @@ const paymentSummaryCards = [
 
 const conciseHomeFaqs = faqs.slice(0, 5);
 
+const idPackageGuides = [
+  {
+    id: 'mini',
+    need: 'Baru mulai tampil online & tombol WhatsApp',
+    pkgId: 'PKG_WEB_MINI',
+    pkgName: 'Website Mini',
+    price: 'Rp200.000',
+    dp: 'DP 50% Rp100.000',
+    summary: '1 halaman ringkas (maks. 5 layanan teks), tombol WA langsung, Pin Google Maps + QR Code, dan domain .my.id tahun pertama.',
+    limit: 'Tanpa galeri proyek, katalog filter, form booking, atau SEO lanjutan.',
+    demoTo: '/demo/mini',
+    demoLabel: 'Lihat Demo Mini',
+  },
+  {
+    id: 'profil',
+    need: 'Jelaskan jasa, wilayah kerja & cara hubungi',
+    pkgId: 'PKG_PROFIL_USAHA',
+    pkgName: 'Profil Usaha',
+    price: 'Rp490.000',
+    dp: 'DP 50% Rp245.000',
+    summary: 'Halaman profil usaha rapi untuk menjelaskan maks. 6 layanan utama, area layanan, keunggulan kerja, dan tombol WA.',
+    limit: 'Cocok untuk jasa teknis, bengkel, konsultan, dan usaha jasa lokal (tanpa login/database).',
+    demoTo: '/demo/servis',
+    demoLabel: 'Lihat Demo Jasa Teknis',
+  },
+  {
+    id: 'katalog',
+    need: 'Pamerkan daftar produk / paket katering',
+    pkgId: 'PKG_KATALOG_PRODUK',
+    pkgName: 'Katalog Produk',
+    price: 'Rp540.000',
+    dp: 'DP 50% Rp270.000',
+    summary: 'Etalase hingga 20 produk atau paket dengan foto, filter kategori, dan pesan langsung per item ke WhatsApp.',
+    limit: 'Bukan keranjang checkout pembayaran otomatis atau sinkronisasi stok gudang.',
+    demoTo: '/demo/catering',
+    demoLabel: 'Lihat Demo Katering',
+  },
+  {
+    id: 'lengkap',
+    need: 'Tampil lengkap + galeri proyek + Maps + QR',
+    pkgId: 'PKG_DIGITAL_LENGKAP',
+    pkgName: 'Paket Digital Lengkap',
+    price: 'Rp700.000',
+    dp: 'DP 50% Rp350.000',
+    summary: 'Struktur multi-bagian, maks. 15 proyek, Pin Maps + QR Code, Favicon/OG share, Logo Profesional Rp0, dan 4x revisi minor.',
+    limit: 'Belum termasuk SEO Advanced (+Rp150.000) atau Form Booking WA (+Rp100.000).',
+    demoTo: '/demo/lengkap',
+    demoLabel: 'Lihat Demo Digital Lengkap',
+  },
+  {
+    id: 'custom',
+    need: 'Butuh login, database, atau booking anti-nabrak',
+    pkgId: 'PKG_CUSTOM_APP',
+    pkgName: 'Custom Web Application',
+    price: 'Mulai Rp1.940.000 Thn-1',
+    dp: 'Sesuai SOW tertulis',
+    summary: 'Aplikasi web dengan login staf/pelanggan, database SQL, dan alur khusus (sudah termasuk Server Pro cPanel Rp400.000/thn + .my.id).',
+    limit: 'Wajib diskusi kebutuhan dan rincian tertulis (SOW) sebelum penawaran final.',
+    demoTo: '/demo/custom-app',
+    demoLabel: 'Lihat Demo Aplikasi Custom',
+  },
+] as const;
+
 export function Home() {
+  const [selectedGuideId, setSelectedGuideId] = useState<string>(idPackageGuides[0].id);
+  const activeGuide = idPackageGuides.find((g) => g.id === selectedGuideId) ?? idPackageGuides[0];
   return (
     <div className="bg-paper text-ink">
       {/* 1. CLEAR INDONESIAN HERO */}
@@ -233,109 +274,8 @@ export function Home() {
         </Container>
       </section>
 
-      {/* 4. THREE RELEVANT DEMO PREVIEWS */}
-      <section id="contoh" className="border-b border-white/10 bg-[#071920] py-12 text-white sm:py-16">
-        <Container>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
-                Demo Konsep Interaktif
-              </p>
-              <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-4xl">
-                Contoh struktur halaman siap coba sesuai sektor usaha.
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
-                Ketiga contoh di bawah adalah <strong>Demo Konsep · Contoh Data</strong> yang dibuat internal studio untuk memperlihatkan tampilan di HP &amp; desktop, bukan hasil klien berbayar.
-              </p>
-            </div>
-            <Link
-              to="/jasa-website-umkm"
-              className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/40 hover:text-white sm:text-sm"
-            >
-              Lihat detail paket &amp; contoh UMKM
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            {curatedDemos.map((demo) => (
-              <article
-                key={demo.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/14 bg-[#0a252e]/85 p-5"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span className="rounded-full border border-[#e7c37e]/40 px-2.5 py-0.5 font-bold uppercase tracking-wider text-[#e7c37e]">
-                      {demo.status}
-                    </span>
-                    <span className="text-white/75">{demo.category}</span>
-                  </div>
-                  <h3 className="font-display mt-3 text-xl font-bold text-white">{demo.name}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/80">{demo.summary}</p>
-                </div>
-
-                <div className="relative mx-auto my-5 w-full max-w-[300px] pb-3">
-                  <div className="w-[82%]">
-                    <BrowserFrame src={demo.desktopImage} alt={`Tampilan desktop demo ${demo.brand}`} />
-                  </div>
-                  <div className="absolute bottom-1 right-0 w-[23%]">
-                    <PhoneFrame src={demo.mobileImage} alt={`Tampilan mobile demo ${demo.brand}`} />
-                  </div>
-                </div>
-
-                <Link
-                  to={demo.previewUrl}
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#e7c37e]"
-                >
-                  Buka Demo Interaktif
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-8 border-t border-white/12 pt-6">
-            <p className="text-xs font-semibold text-white/80">
-              Contoh tambahan untuk usaha F&amp;B Restoran &amp; Retail Fashion (antarmuka berbahasa Inggris):
-            </p>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {featuredEnSectorDemos.map((demo) => (
-                <article
-                  key={demo.to}
-                  className="flex flex-col gap-4 rounded-2xl border border-white/14 bg-[#0a252e]/75 p-4 sm:flex-row sm:items-center"
-                >
-                  <img
-                    src={demo.image}
-                    alt={`${demo.title} (${demo.badge})`}
-                    width={320}
-                    height={200}
-                    loading="eager"
-                    decoding="async"
-                    className="aspect-[16/10] w-full rounded-xl object-cover sm:w-40 sm:shrink-0"
-                  />
-                  <div className="flex flex-1 flex-col justify-between">
-                    <div>
-                      <span className="inline-flex rounded-full border border-[#e7c37e]/45 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#e7c37e]">
-                        {demo.badge}
-                      </span>
-                      <h3 className="font-display mt-1.5 text-lg font-bold text-white">{demo.title}</h3>
-                      <p className="text-[11px] font-medium text-white/75">{demo.category}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-white/80">{demo.summary}</p>
-                    </div>
-                    <Link
-                      to={demo.to}
-                      className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white"
-                    >
-                      Buka Demo (Bahasa Inggris)
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* 4. COMPLETE 21-DEMO INTERACTIVE SHOWCASE */}
+      <Portfolio />
 
       {/* 5. SELECTED REAL CLIENT PROJECTS */}
       <RealProjects />
@@ -362,6 +302,64 @@ export function Home() {
               Lihat 9 Paket &amp; Kalkulator
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
+          </div>
+
+          {/* Problem-oriented recommendation helper for non-technical UMKM owners */}
+          <div className="mt-7 rounded-2xl border border-forest/18 bg-white p-5 shadow-soft sm:p-6">
+            <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
+              Bingung pilih paket? Mulai dari kebutuhan usaha Anda
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Tidak perlu paham istilah teknis. Pilih kondisi usaha yang paling dekat di bawah untuk melihat paket rekomendasi dan estimasi DP 50%.
+            </p>
+            <div role="tablist" aria-label="Pilih kebutuhan usaha" className="mt-4 flex flex-wrap gap-2">
+              {idPackageGuides.map((g) => {
+                const active = g.id === activeGuide.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedGuideId(g.id)}
+                    className={`min-h-10 rounded-xl px-3.5 text-left text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${
+                      active ? 'bg-forest text-white' : 'border border-line bg-mist/70 text-ink hover:border-forest'
+                    }`}
+                  >
+                    {g.need}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-4 grid gap-4 rounded-xl border border-line bg-mist/55 p-4 lg:grid-cols-12 lg:items-center">
+              <div className="space-y-1.5 lg:col-span-8">
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <p className="font-display text-lg font-bold text-ink">{activeGuide.pkgName}</p>
+                  <span className="font-display text-base font-bold text-forest tabular-nums">{activeGuide.price}</span>
+                  <span className="text-xs font-medium text-ink-muted">({activeGuide.dp})</span>
+                </div>
+                <p className="text-xs leading-relaxed text-ink sm:text-sm">{activeGuide.summary}</p>
+                <p className="text-xs text-accent">
+                  <strong>Batasan:</strong> {activeGuide.limit}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row lg:col-span-4 lg:flex-col">
+                <Link
+                  to={`/id/inquiry?paket=${activeGuide.pkgId}`}
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft"
+                >
+                  Tanya Paket Ini
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to={activeGuide.demoTo}
+                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-forest/25 bg-white px-4 text-xs font-semibold text-forest transition-colors hover:border-forest"
+                >
+                  {activeGuide.demoLabel}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
