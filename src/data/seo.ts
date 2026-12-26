@@ -1,6 +1,8 @@
 import { faqs, pricingFaqs } from './content';
+import { enPricingFaqs, enPricingTiers } from './en/pricing';
+import { enTrustFaqs } from './en/process';
 import { enServices, getEnServiceByPath } from './en/services';
-import { enConceptDemos } from './en/site';
+import { enConceptDemos, enHomeFaqs } from './en/site';
 import { guideArticles, getGuideBySlug } from './guides';
 import { getHreflangLinks, isEnglishPath, normalizePathname, type SiteLocale } from './i18n';
 import { portfolioItems } from './portfolio';
@@ -149,7 +151,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: ID_OG_ALT,
     title: 'Ketentuan Penggunaan Situs | Web by Aga',
     description:
-      'Ketentuan penggunaan situs web-by-aga.vercel.app: status demo konsep, hak cipta konten publikasi, kalkulator penawaran, tautan eksternal, dan konsultasi non-mengikat.',
+      'Ketentuan penggunaan situs web-by-aga.vercel.app: status demo konsep, hak cipta konten, kalkulator harga, layanan Web Care, dan konsultasi non-mengikat.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
@@ -166,7 +168,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: ID_OG_ALT,
     title: 'Pemberitahuan Privasi | Web by Aga',
     description:
-      'Pemberitahuan privasi faktual di Web by Aga: penyusunan brief lokal di browser, pengalihan manual ke WhatsApp, log hosting Vercel, status GA4, dan permintaan data.',
+      'Pemberitahuan privasi Web by Aga: penyusunan ringkasan proyek lokal di browser, pengalihan manual ke WhatsApp, log hosting Vercel, dan permintaan data.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
@@ -203,9 +205,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Web by Aga | Independent Web Developer Studio by Muhammad Aga Putra',
+    title: 'Web by Aga | Business & Small Business Website Studio',
     description:
-      'Independent web development studio operated by Muhammad Aga Putra in Indonesia. Clear websites, catalogs, and custom web apps for businesses worldwide across industries.',
+      'Independent web development studio by Muhammad Aga Putra in Indonesia. Business websites, small business sites, catalogs & custom web apps ($350+ USD).',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -287,7 +289,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: EN_OG_ALT,
     title: 'Website Terms of Use | Web by Aga',
     description:
-      'Terms governing public use of web-by-aga.vercel.app: interactive concept demos, published website intellectual property, external links, and non-binding inquiries.',
+      'Website terms of use for web-by-aga.vercel.app covering concept demos, intellectual property, pricing calculators, and non-binding inquiries.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
@@ -304,7 +306,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: EN_OG_ALT,
     title: 'Privacy Notice | Web by Aga',
     description:
-      'Factual privacy notice explaining actual data handling on Web by Aga: browser-only brief preparation, manual WhatsApp handoff, hosting logs, GA4 status, and data requests.',
+      'Privacy notice explaining factual data handling on Web by Aga: browser-only brief preparation, manual WhatsApp handoff, Vercel logs, and GA4 status.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.4',
     ogType: 'website',
@@ -340,7 +342,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: EN_OG_ALT,
     title: 'About Web by Aga | Global Web Development Studio',
     description:
-      'About Web by Aga by Muhammad Aga Putra: a global independent web development studio building business websites, catalogs, ecommerce, and custom web apps remotely from Indonesia.',
+      'About Web by Aga by Muhammad Aga Putra: an independent web studio in Indonesia building business websites, product catalogs & web apps worldwide.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.8',
     ogType: 'website',
@@ -355,9 +357,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Global Web Development Services & Solution Categories | Web by Aga',
+    title: 'Website Development Services & Solutions | Web by Aga',
     description:
-      'Ten business web solution categories from landing pages, corporate sites, catalogs, portfolios, booking, and ecommerce to specialized B2B/industrial and custom web applications.',
+      'Explore 10 business web development categories from small business landing pages and corporate sites to B2B product catalogs and custom web applications.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -474,7 +476,7 @@ function makeOrganizationEntity(origin: string) {
     name: BRAND_NAME,
     alternateName: 'Web by Aga Indonesia',
     url: `${origin}/id`,
-    sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL],
+    sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL, PORTFOLIO_URL],
     logo: {
       '@type': 'ImageObject',
       url: `${origin}/web-by-aga-icon.png`,
@@ -491,11 +493,33 @@ function makeOrganizationEntity(origin: string) {
       url: PORTFOLIO_URL,
       sameAs: ['https://github.com/Apisikma123'],
       worksFor: { '@id': `${origin}/#organization` },
+      knowsAbout: [
+        'Jasa Pembuatan Website',
+        'Website UMKM',
+        'Website Company Profile',
+        'Website Katalog Produk',
+        'Aplikasi Web Custom',
+        'React',
+        'TypeScript',
+      ],
     },
-    areaServed: {
-      '@type': 'Country',
-      name: 'Indonesia',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      url: 'https://wa.me/6285169084136',
+      availableLanguage: ['Indonesian', 'English'],
     },
+    areaServed: [
+      { '@type': 'Country', name: 'Indonesia' },
+      { '@type': 'City', name: 'Medan' },
+    ],
+    knowsAbout: [
+      'Jasa Pembuatan Website UMKM',
+      'Jasa Website Company Profile',
+      'Website Katalog Produk WhatsApp',
+      'Landing Page Bisnis',
+      'Aplikasi Web Custom',
+    ],
     priceRange: 'Rp200.000 - Rp1.940.000',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -517,10 +541,10 @@ function makeOrganizationEntity(origin: string) {
 function makeEnglishOrganizationEntity(origin: string) {
   return {
     '@type': ['Organization', 'ProfessionalService'],
-    '@id': `${origin}/en#organization`,
+    '@id': `${origin}/#organization`,
     name: BRAND_NAME,
     url: `${origin}/`,
-    sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL],
+    sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL, PORTFOLIO_URL],
     logo: {
       '@type': 'ImageObject',
       url: `${origin}/web-by-aga-icon.png`,
@@ -529,14 +553,54 @@ function makeEnglishOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_EN_PATH}`,
     description:
-      'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia, building business websites, product catalogs, ecommerce, and custom web apps for businesses worldwide.',
+      'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia, building business websites, product catalogs, and custom web apps for businesses worldwide.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
       name: FOUNDER_NAME,
       url: PORTFOLIO_URL,
       sameAs: ['https://github.com/Apisikma123'],
-      worksFor: { '@id': `${origin}/en#organization` },
+      worksFor: { '@id': `${origin}/#organization` },
+      knowsAbout: [
+        'Web Development',
+        'Business Websites',
+        'Small Business Website Design',
+        'Product Catalog Websites',
+        'Custom Web Applications',
+        'React',
+        'TypeScript',
+      ],
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      url: 'https://wa.me/6285169084136',
+      availableLanguage: ['English', 'Indonesian'],
+    },
+    areaServed: [
+      { '@type': 'Place', name: 'Worldwide' },
+      { '@type': 'Country', name: 'Indonesia' },
+    ],
+    knowsAbout: [
+      'Small Business Website Development',
+      'Company Website Design',
+      'Industrial Product Catalog Websites',
+      'Equipment Rental Websites',
+      'Custom Business Web Applications',
+    ],
+    priceRange: '$350 - $2,500+',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Global Web Development Starting Packages (USD)',
+      itemListElement: enPricingTiers.map((tier) => {
+        const numericPrice = tier.startingPrice.replace(/[^0-9]/g, '');
+        return {
+          '@type': 'Offer',
+          name: tier.name,
+          description: tier.summary,
+          ...(numericPrice ? { price: numericPrice, priceCurrency: 'USD' } : {}),
+        };
+      }),
     },
   };
 }
@@ -569,8 +633,8 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       name: BRAND_NAME,
       inLanguage: 'en',
       description:
-        'Global Web Development Studio building websites, product catalogs, ecommerce, and custom web applications around business objectives worldwide.',
-      publisher: { '@id': `${cleanOrigin}/en#organization` },
+        'Global Web Development Studio building websites, product catalogs, and custom web applications around business objectives worldwide.',
+      publisher: { '@id': `${cleanOrigin}/#organization` },
     },
     makeEnglishOrganizationEntity(cleanOrigin),
   ];
@@ -584,7 +648,16 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       description: meta.description,
       inLanguage: 'en',
       isPartOf: { '@id': `${cleanOrigin}/en#website` },
-      about: { '@id': `${cleanOrigin}/en#organization` },
+      about: { '@id': `${cleanOrigin}/#organization` },
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: enHomeFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     });
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   }
@@ -598,7 +671,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       description: meta.description,
       inLanguage: 'en',
       isPartOf: { '@id': `${cleanOrigin}/en#website` },
-      mainEntity: { '@id': `${cleanOrigin}/en#organization` },
+      mainEntity: { '@id': `${cleanOrigin}/#organization` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     });
     graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
@@ -625,6 +698,18 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     });
     graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
+    if (cleanPath === '/en/pricing' || cleanPath === '/en/process') {
+      const faqList = cleanPath === '/en/pricing' ? enPricingFaqs : enTrustFaqs;
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: faqList.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      });
+    }
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   }
 
@@ -646,7 +731,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       '@id': `${pageUrl}#service`,
       name: enService.schemaName,
       description: enService.seoDescription,
-      provider: { '@id': `${cleanOrigin}/en#organization` },
+      provider: { '@id': `${cleanOrigin}/#organization` },
       url: pageUrl,
     });
     graph.push({

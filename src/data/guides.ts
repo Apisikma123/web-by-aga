@@ -214,7 +214,7 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Perbedaan Website Katalog Produk WhatsApp dan Toko Online E-Commerce',
     seoTitle: 'Website Katalog Produk vs Toko Online | Web by Aga',
     seoDescription:
-      'Beda Website Katalog Produk WhatsApp Rp490.000 dan toko online database untuk UMKM & supplier B2B Indonesia.',
+      'Beda Website Katalog Produk WhatsApp Rp490.000 (maks. 20 produk, filter & WhatsApp) vs toko online database untuk UMKM & supplier B2B Indonesia.',
     category: 'Katalog & Penjualan',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-18',
@@ -264,7 +264,7 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Penjelasan Transparan Biaya Domain, Hosting, dan Perpanjangan Website Tahun Kedua',
     seoTitle: 'Biaya Domain, Hosting & Perpanjangan Tahun Ke-2 | Web by Aga',
     seoDescription:
-      'Beda domain .my.id vs .com, Cloudflare Static Rp0 vs cPanel, dan biaya perpanjangan website tahun ke-2 di Web by Aga.',
+      'Beda domain .my.id (Rp40.000 thn-1, renewal Rp60.000/thn), .com (Rp250.000), Cloudflare Static Rp0 vs cPanel untuk website bisnis Indonesia.',
     category: 'Domain & Hosting',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-18',
@@ -362,7 +362,7 @@ export const guideArticles: readonly GuideArticle[] = [
   {
     slug: 'company-profile-kontraktor-b2b',
     title: 'Checklist Website Company Profile untuk Kontraktor, Supplier & Bisnis B2B',
-    seoTitle: 'Checklist Website Company Profile Kontraktor & B2B | Web by Aga',
+    seoTitle: 'Checklist Company Profile Kontraktor & B2B | Web by Aga',
     seoDescription:
       'Elemen wajib website company profile untuk kontraktor, bengkel fabrikasi, supplier industri, dan perusahaan jasa B2B agar dipercaya tim procurement.',
     category: 'B2B & Company Profile',
@@ -410,7 +410,7 @@ export const guideArticles: readonly GuideArticle[] = [
     title: 'Cara Memilih Jasa Pembuatan Website UMKM yang Transparan untuk Kepercayaan Bisnis',
     seoTitle: 'Cara Memilih Jasa Pembuatan Website UMKM Aman | Web by Aga',
     seoDescription:
-      'Panduan cek jasa website UMKM aman: kepemilikan domain, serah terima source code, skema DP, biaya tahunan, dan karya nyata.',
+      'Panduan cek jasa website UMKM aman: kepemilikan domain atas nama usaha, serah terima source code, skema DP 50/50, biaya tahunan, dan karya nyata.',
     category: 'Panduan Pemilik Bisnis',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-18',
@@ -461,7 +461,7 @@ export const guideArticles: readonly GuideArticle[] = [
   {
     slug: 'perbedaan-landing-page-vs-company-profile',
     title: 'Perbedaan Landing Page vs Company Profile & Kapan Memperbaiki Website Lama Usaha',
-    seoTitle: 'Landing Page vs Company Profile & Solusi Web Lama | Web by Aga',
+    seoTitle: 'Landing Page vs Company Profile & Web Lama | Web by Aga',
     seoDescription:
       'Pahami beda Landing Page dan Company Profile untuk bisnis Indonesia, serta kapan memperbaiki atau mengganti website lama yang lambat.',
     category: 'Strategi & Solusi',

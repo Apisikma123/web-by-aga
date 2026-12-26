@@ -108,6 +108,10 @@ export const servicePages: readonly ServicePageSpec[] = [
         q: 'Apakah website bisa langsung masuk halaman 1 Google?',
         a: 'Tidak ada jasa yang dapat menjamin peringkat #1 Google secara pasti. Semua paket dasar berfokus pada struktur informasi yang rapi dan siap diakses; bila membutuhkan riset keyword dan setup SEO teknis lanjutan, tersedia add-on SEO Advanced Rp150.000.',
       },
+      {
+        q: 'Apakah Web by Aga melayani jasa website di Medan maupun luar kota?',
+        a: 'Ya. Pengerjaan dikelola langsung oleh Muhammad Aga Putra di Medan, Sumatera Utara dan melayani UMKM serta perusahaan di seluruh Indonesia (Jabodetabek, Bandung, Surabaya, Semarang, Yogyakarta, Makassar, Balikpapan, dll.) secara remote via WhatsApp tanpa perlu pertemuan fisik.',
+      },
     ],
     waMessage: waMessages.pricing,
   },

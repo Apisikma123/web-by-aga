@@ -539,3 +539,26 @@ export const enDemoRoadmap: readonly EnDemoRoadmapItem[] = [
     status: 'Market-Demand Backlog',
   },
 ];
+
+export const enHomeFaqs = [
+  {
+    q: 'Why work directly with one developer instead of a multi-layer agency?',
+    a: 'You speak directly with me from planning through final source code handover. There are no account managers, recurring studio retainers, or hidden layers of outsourcing.',
+  },
+  {
+    q: 'Are the listed USD figures final quotes for unlimited pages?',
+    a: 'No. The USD amounts shown here ($350 to From $2,500) are starting prices with defined page, SKU, equipment unit, and revision limits. Every project gets a written scope quote before you pay a deposit.',
+  },
+  {
+    q: 'Which industries and countries do you work with?',
+    a: 'I work remotely from Indonesia with businesses worldwide across industries and sizes, including solo owners, retail shops, restaurants, hospitality venues, consultants, contractors, suppliers, and teams needing custom web software.',
+  },
+  {
+    q: 'Do you build both simple business websites and custom web applications?',
+    a: 'Yes. Profiles, landing pages, menus, portfolios, product catalogs, and rental showcases run on fast static hosting without mandatory monthly fees. Logins, live booking locks, ecommerce checkouts, and SQL databases are scoped separately under Custom Business Web Applications.',
+  },
+  {
+    q: 'Who owns the domain name and source code once launched?',
+    a: 'Your business registers and owns its domain directly. Upon final balance settlement, I transfer the complete source repository and handover notes straight to you.',
+  },
+] as const;

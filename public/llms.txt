@@ -23,18 +23,36 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - **Kost & Rental (Business):** Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000). Daftar maks. 20 unit/kamar/armada, tarif & cek ketersediaan via WhatsApp (tanpa kunci slot real-time).
 - **Paket Digital Lengkap (Recommended):** Rp700.000 (Jasa Rp660.000 + .my.id Rp40.000). Profil multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor (belum termasuk SEO & form booking).
 - **Custom Web Application (Specialist):** Mulai Rp1.940.000 tahun pertama (Jasa mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn). Untuk sistem database, API backend, panel admin & booking anti-nabrak.
-- **Perpanjangan Domain .my.id + DNS (Tahun Ke-2 dst):** Rp60.000/tahun.
-- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Update Eceran Rp30.000/putaran, Website Care Lite Rp85.000/bln, Care Plus Rp150.000/bln.
+- **Perpanjangan Domain .my.id + DNS (Tahun Ke-2 dst):** Rp60.000/tahun (opsi `.com` Rp250.000 thn-1 / est. renewal Rp280.000/thn).
+- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Update Eceran Rp30.000/putaran, Website Care Lite Rp85.000/bln (6 poin/bln), Care Plus Rp150.000/bln (15 poin + 1 banner/bln).
 
-## Halaman Resmi Utama
-- Beranda Internasional (EN): https://web-by-aga.vercel.app/
-- Beranda & Kalkulator Harga (ID): https://web-by-aga.vercel.app/id
-- Jasa Website UMKM: https://web-by-aga.vercel.app/jasa-website-umkm
+## International Starting Packages (USD — Global Market)
+- **Business Launch Website:** From $350 (1 landing page max 6 sections, core hierarchy, contact CTA, technical SEO baseline, 2 minor revisions).
+- **Business Growth Website:** From $750 (max 5 static pages, up to 12 portfolio projects, Schema.org & Open Graph, 3 minor revisions, source handover).
+- **Equipment Rental Website:** From $1,000 (max 20 units across 4 categories, spec cards, terms & WhatsApp inquiry flow).
+- **Industrial Catalog & RFQ:** From $1,100 (max 25 SKUs across 5 categories, search/filter, spec sheets & RFQ brief builder).
+- **Custom Business Web Application:** From $2,500 (scoped via written Functional Specification & SOW; auth, relational SQL DB, live booking/workflow logic).
+
+## Halaman Resmi Utama (Indonesia & International)
+- Beranda Internasional (EN / USD): https://web-by-aga.vercel.app/
+- Layanan Global (EN): https://web-by-aga.vercel.app/en/services
+- Business Websites (EN): https://web-by-aga.vercel.app/en/services/business-websites
+- Industrial Product Catalogs (EN): https://web-by-aga.vercel.app/en/services/industrial-product-catalogs
+- Equipment Rental Websites (EN): https://web-by-aga.vercel.app/en/services/equipment-rental-websites
+- Custom Business Web Apps (EN): https://web-by-aga.vercel.app/en/services/custom-business-web-applications
+- USD Pricing & Scope (EN): https://web-by-aga.vercel.app/en/pricing
+- Verified Work & Case Studies (EN): https://web-by-aga.vercel.app/en/work
+- Process & Handover Terms (EN): https://web-by-aga.vercel.app/en/process
+- About Global Studio (EN): https://web-by-aga.vercel.app/en/about
+- Project Brief Builder (EN): https://web-by-aga.vercel.app/en/inquiry
+- Beranda & Kalkulator Harga (ID / IDR): https://web-by-aga.vercel.app/id
+- Jasa Website UMKM (Medan & Seluruh Indonesia): https://web-by-aga.vercel.app/jasa-website-umkm
 - Jasa Website Company Profile: https://web-by-aga.vercel.app/jasa-website-company-profile
 - Jasa Website Katalog Produk: https://web-by-aga.vercel.app/jasa-website-katalog-produk
 - Jasa Landing Page Bisnis: https://web-by-aga.vercel.app/jasa-landing-page
 - Daftar Harga Pembuatan Website: https://web-by-aga.vercel.app/harga-pembuatan-website
 - Tentang Web by Aga: https://web-by-aga.vercel.app/tentang
+- Form Konsultasi & Brief (ID): https://web-by-aga.vercel.app/id/inquiry
 - Panduan Website UMKM (Indeks): https://web-by-aga.vercel.app/panduan
 - Panduan Biaya Pembuatan Website UMKM: https://web-by-aga.vercel.app/panduan/biaya-pembuatan-website-umkm
 - Rincian Website Mini Rp200.000: https://web-by-aga.vercel.app/panduan/website-mini-200rb
@@ -45,7 +63,7 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Checklist Company Profile Kontraktor & B2B: https://web-by-aga.vercel.app/panduan/company-profile-kontraktor-b2b
 - Cara Memilih Jasa Pembuatan Website Aman: https://web-by-aga.vercel.app/panduan/cara-memilih-jasa-website
 - Landing Page vs Company Profile & Website Lama: https://web-by-aga.vercel.app/panduan/perbedaan-landing-page-vs-company-profile
-- Persiapan Materi, Alur Revisi & Update Konten: https://web-by-aga.vercel.app/panduan/persiapan-materi-revisi-update-website
+- Persiapan Materi, Revisi & Update Konten: https://web-by-aga.vercel.app/panduan/persiapan-materi-revisi-update-website
 - Kenapa Website Belum Menghasilkan Pelanggan: https://web-by-aga.vercel.app/panduan/kenapa-website-belum-menghasilkan-pelanggan
 - Kapan Bisnis Butuh Aplikasi Web Custom: https://web-by-aga.vercel.app/panduan/kapan-bisnis-butuh-aplikasi-web-custom
 
@@ -53,4 +71,5 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Fastclean Cleaning Service (Klien Komersial, Semarang): https://fastclean.my.id/
 - Pratama Tehnik Service (Klien Komersial, Jakarta): https://www.pratama-tehnik.com/
 - PT. Waja Mulia Indah (Klien Komersial, Medan): https://www.wajamedan.com/
+- Wilmar Buku (Portal Institusi / PKL Politeknik Wilmar Bisnis Indonesia, Deli Serdang): https://wilmar-buku.vercel.app/
 - **Demo Konsep (Simulasi Data Contoh, Bukan Proyek Klien Berbayar):** 21 demo konsep Indonesia (`/demo/*`, termasuk `/demo/catering`) dan 5 demo konsep internasional (`/en/demos/*`) terpisah dari daftar proyek klien nyata di atas.

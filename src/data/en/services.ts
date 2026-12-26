@@ -59,9 +59,9 @@ export const enServices: readonly EnServiceSpec[] = [
       label: 'Launch Interactive Contractor Demo',
       to: '/en/demos/contractor',
     },
-    seoTitle: 'Business Websites for Companies & Service Brands Worldwide | Web by Aga',
+    seoTitle: 'Small Business & Company Website Development | Web by Aga',
     seoDescription:
-      'Focused single-page ($350 Launch) and multi-page ($750 Growth) websites for solo owners, startups, SMEs, cafes, clinics, and companies across industries.',
+      'Single-page ($350 Launch) and multi-page ($750 Growth) websites for solo owners, startups, SMEs, cafes, clinics & service brands worldwide.',
     schemaName: 'Business Website Development',
     summary:
       'Company profiles, solo business sites, and multi-page company websites built around what you offer, for businesses across all industries.',
@@ -178,9 +178,9 @@ export const enServices: readonly EnServiceSpec[] = [
       label: 'Launch Interactive Industrial Catalog Demo',
       to: '/en/demos/industrial-catalog',
     },
-    seoTitle: 'Industrial Product Catalog Websites for B2B Suppliers | Web by Aga',
+    seoTitle: 'Industrial Product Catalog Website Development | Web by Aga',
     seoDescription:
-      'Searchable B2B product catalog websites for industrial suppliers and distributors ($1,100 starting tier: max 25 SKUs, 5 categories, technical specs, and RFQ brief builder).',
+      'Searchable B2B product catalog websites for suppliers and distributors ($1,100 starting tier: max 25 SKUs, specs, category filters & RFQ inquiry flow).',
     schemaName: 'Industrial Product Catalog Web Development',
     summary:
       'Searchable digital catalogs replacing heavy PDFs with structured SKU specs, category filters, and direct RFQ inquiry flows.',
@@ -298,7 +298,7 @@ export const enServices: readonly EnServiceSpec[] = [
     },
     seoTitle: 'Equipment Rental & Fleet Website Development | Web by Aga',
     seoDescription:
-      'Websites for heavy equipment rental and fleet operators ($1,000 starting tier: max 20 units, 4 categories, spec cards, rental terms, and availability inquiry brief).',
+      'Websites for heavy equipment rental and fleet operators ($1,000 starting tier: max 20 units, spec cards, rental terms & availability inquiry brief).',
     schemaName: 'Equipment Rental Website Development',
     summary:
       'Fleet and machinery showcase sites presenting unit capacities, operating specs, rental terms, and fast availability checks.',
