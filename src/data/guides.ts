@@ -77,7 +77,7 @@ export const guideArticles: readonly GuideArticle[] = [
           headers: ['Kategori Biaya', 'Status di Web by Aga', 'Rincian Nominal'],
           rows: [
             ['Jasa Pembuatan Website', 'Sekali Bayar (Skema 50/50)', 'Rp99.000 (Mini) hingga Rp660.000 (Digital Lengkap); Custom mulai Rp1.500.000'],
-            ['Domain (.my.id / .com)', 'Tahunan (Milik Usaha Anda)', '.my.id Rp40.000 thn-1, perpanjangan + DNS Rp60.000/thn; .com Rp250.000 thn-1'],
+            ['Domain (.my.id / .com)', 'Tahunan (Milik Usaha Anda)', '.my.id Rp40.000 thn-1, perpanjangan + DNS Rp60.000/thn; .com Rp200.000 thn-1'],
             ['Hosting Statis vs cPanel', 'Rp0 Statis / Tahunan cPanel', 'Cloudflare Static Rp0 (8 paket); Server Pro cPanel Rp400.000/thn khusus Custom App'],
             ['Maintenance Bulanan', 'Opsional (Tidak Wajib)', 'Website Care Lite Rp85.000/bln (6 poin) atau Care Plus Rp150.000/bln (15 poin + 1 banner)'],
           ],
@@ -287,7 +287,7 @@ export const guideArticles: readonly GuideArticle[] = [
           headers: ['Opsi Domain', 'Tahun Pertama', 'Estimasi Tahun Ke-2+', 'Keterangan'],
           rows: [
             ['.my.id + pengaturan awal', 'Rp40.000', 'Rp60.000/tahun', 'Termasuk pengelolaan DNS & pengingat masa aktif'],
-            ['.com', 'Rp250.000', 'Rp280.000/tahun', 'Ekstensi komersial umum tanpa syarat dokumen'],
+            ['.com', 'Rp200.000', 'Rp250.000/tahun', 'Ekstensi komersial umum tanpa syarat dokumen'],
             ['.id', 'Rp270.000', 'Rp300.000/tahun', 'Identitas resmi Indonesia singkat'],
             ['.co.id', 'Rp330.000', 'Rp350.000/tahun', 'Khusus badan usaha PT/CV berdokumen resmi'],
           ],

@@ -176,7 +176,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Apakah bisa memakai domain .co.id atau .com untuk PT/CV?',
-        a: 'Bisa. Anda dapat memilih domain .com (Rp250.000/thn), .id (Rp270.000/thn), atau .co.id (Rp330.000/thn, memerlukan dokumen badan usaha resmi) di kalkulator maupun saat konsultasi awal.',
+        a: 'Bisa. Anda dapat memilih domain .com (Rp200.000/thn), .id (Rp270.000/thn), atau .co.id (Rp330.000/thn, memerlukan dokumen badan usaha resmi) di kalkulator maupun saat konsultasi awal.',
       },
       {
         q: 'Bagaimana jika perusahaan memiliki lebih dari satu divisi atau cabang?',

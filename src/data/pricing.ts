@@ -283,12 +283,12 @@ export const domainHostingOptions = {
     {
       id: 'DOM_COM',
       name: 'Domain .com',
-      price: 250000,
-      renewalPrice: 280000,
+      price: 200000,
+      renewalPrice: 250000,
       billing: 'per tahun',
       badge: 'Paling Masuk Akal untuk Bisnis',
       description:
-        'Ekstensi komersial paling familier; lebih hemat dari .id & .co.id (estimasi perpanjangan thn ke-2 Rp280.000).',
+        'Ekstensi komersial paling familier; lebih hemat dari .id & .co.id. Sudah termasuk registrasi, pengaturan DNS, SSL & pengingat perpanjangan (estimasi perpanjangan thn ke-2 Rp250.000).',
     },
     {
       id: 'DOM_ID',

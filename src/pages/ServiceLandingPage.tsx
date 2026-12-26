@@ -201,7 +201,7 @@ export default function ServiceLandingPage() {
                   Biaya Tahun Ke-2+
                 </p>
                 <p className="mt-1 text-ink-muted">
-                  Hanya perpanjangan domain (.my.id + DNS Rp60.000/tahun; .com estimasi Rp280.000/tahun). Cloudflare Static Rp0.
+                  Hanya perpanjangan domain (.my.id + DNS Rp60.000/tahun; .com estimasi Rp250.000/tahun). Cloudflare Static Rp0.
                 </p>
               </div>
               <div>
