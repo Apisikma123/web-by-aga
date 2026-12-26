@@ -61,7 +61,7 @@ export const enServices: readonly EnServiceSpec[] = [
     },
     seoTitle: 'Small Business & Company Website Development | Web by Aga',
     seoDescription:
-      'Single-page ($350 Launch) and multi-page ($750 Growth) websites for solo owners, startups, SMEs, cafes, clinics & service brands worldwide.',
+      'Single-page ($350 Launch) and multi-page ($750 Growth) websites for small businesses, startups, cafes, clinics & service brands (remote USD).',
     schemaName: 'Business Website Development',
     summary:
       'Company profiles, solo business sites, and multi-page company websites built around what you offer, for businesses across all industries.',

@@ -50,10 +50,10 @@ export default function EnAboutPage() {
             <span>About Web by Aga</span>
           </div>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Global web development built around real business goals.
+            Business websites built around clear customer communication.
           </h1>
           <p className="mt-4 max-w-[64ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Web by Aga is an independent web development studio operated by {enSite.developer}, based in Indonesia. I work directly with business owners worldwide across industries and sizes, from solo operators, retail, hospitality, professional services, and ecommerce brands to specialized B2B and custom web projects.
+            Web by Aga is an independent web development studio operated by {enSite.developer} from Indonesia. I collaborate remotely via written briefs with solo operators, small businesses, service companies, suppliers, and teams needing custom web projects.
           </p>
         </Container>
       </section>
@@ -118,11 +118,11 @@ export default function EnAboutPage() {
               <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-xs">
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-ink-muted">Operating Base</dt>
-                  <dd className="text-right font-semibold text-ink">Indonesia (Remote Global Delivery)</dd>
+                  <dd className="text-right font-semibold text-ink">Indonesia (Remote Async, UTC+7)</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="font-semibold text-ink-muted">Market Scope</dt>
-                  <dd className="text-right font-semibold text-ink">Businesses Worldwide · All Industries</dd>
+                  <dt className="font-semibold text-ink-muted">Project Focus</dt>
+                  <dd className="text-right font-semibold text-ink">Business Sites, Catalogs &amp; Web Apps</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-ink-muted">Official Languages</dt>

@@ -109,8 +109,8 @@ export const servicePages: readonly ServicePageSpec[] = [
         a: 'Tidak ada jasa yang dapat menjamin peringkat #1 Google secara pasti. Semua paket dasar berfokus pada struktur informasi yang rapi dan siap diakses; bila membutuhkan riset keyword dan setup SEO teknis lanjutan, tersedia add-on SEO Advanced Rp150.000.',
       },
       {
-        q: 'Apakah Web by Aga melayani jasa website di Medan maupun luar kota?',
-        a: 'Ya. Pengerjaan dikelola langsung oleh Muhammad Aga Putra di Medan, Sumatera Utara dan melayani UMKM serta perusahaan di seluruh Indonesia (Jabodetabek, Bandung, Surabaya, Semarang, Yogyakarta, Makassar, Balikpapan, dll.) secara remote via WhatsApp tanpa perlu pertemuan fisik.',
+        q: 'Apakah Web by Aga melayani seluruh wilayah Indonesia?',
+        a: 'Ya. Seluruh pengerjaan dilakukan secara jarak jauh (remote) dengan komunikasi langsung lewat WhatsApp dan tautan pratinjau untuk UMKM maupun perusahaan di seluruh wilayah Indonesia tanpa perlu tatap muka.',
       },
     ],
     waMessage: waMessages.pricing,
@@ -162,7 +162,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       'Opsi Bahasa Bilingual Indonesia-Inggris (Rp200.000) untuk kebutuhan B2B',
     ],
     demoSlugs: ['lengkap', 'contractor', 'cargo', 'interior'],
-    clientProjectIds: ['waja-mulia-indah', 'wilmarbuku'],
+    clientProjectIds: ['waja-mulia-indah', 'bkj', 'wilmarbuku'],
     relatedLinks: [
       { label: 'Checklist Company Profile Kontraktor & B2B', to: '/panduan/company-profile-kontraktor-b2b' },
       { label: 'Beda Landing Page vs Company Profile & Website Lama', to: '/panduan/perbedaan-landing-page-vs-company-profile' },

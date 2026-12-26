@@ -11,7 +11,7 @@ export const enSite = {
   googleBusinessUrl: siteConfig.googleBusinessUrl,
   portfolioUrl: siteConfig.portfolioUrl,
   githubUrl: 'https://github.com/Apisikma123',
-  baseLocation: 'Indonesia (remote delivery for businesses worldwide)',
+  baseLocation: 'Indonesia (remote async collaboration, UTC+7)',
 } as const;
 
 export interface EnSolutionCategory {
@@ -23,7 +23,7 @@ export interface EnSolutionCategory {
 }
 
 /**
- * Broad 10-category global solution architecture organized by business need rather than a single industry.
+ * Broad 10-category solution architecture organized by business need rather than a single industry.
  * Complex features (live booking, online payments, accounts, ecommerce, healthcare, financial/sensitive data)
  * require additional technical, security, privacy, and legal assessment before quoting.
  */
@@ -226,6 +226,37 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
     mobileImage: '/images/projects/pratama-tehnik-mobile.webp',
     liveUrl: 'https://www.pratama-tehnik.com/',
     domainLabel: 'pratama-tehnik.com',
+  },
+  {
+    id: 'bkj',
+    title: 'BKJ Group (PT Bintang Kepri Jaya)',
+    classification: 'Commercial Client',
+    sector: 'Maritime Logistics, Shipping Agency & Stevedoring',
+    location: 'Riau Islands, Indonesia',
+    clientNeed:
+      'A unified corporate web portal and CMS for a maritime logistics group to manage company profiles, subsidiary directories, service divisions, and bilingual updates.',
+    purpose:
+      'Present corporate maritime, ship agency, and stevedoring capabilities across parent and subsidiary divisions cleanly.',
+    challenge:
+      'Managing multiple subsidiary profiles, corporate news, media galleries, and Indonesian/English content centrally without fragmented static files.',
+    workCompleted:
+      'I built a database-backed corporate portal and custom admin CMS using Laravel 13, MySQL, Tailwind CSS, Alpine.js, and Spatie Media Library with ID/EN localization.',
+    technicalConsideration:
+      'Selected Laravel MVC and role-based access control so internal teams can update subsidiary profiles, services, and corporate articles independently.',
+    outcome:
+      'Active live corporate website at bkjgrup.com presenting group logistics and maritime services.',
+    displayPermissionNote:
+      'Verified live domain link; technical build reference only without invented traffic or financial metrics.',
+    stack: ['Laravel 13', 'Tailwind CSS', 'Alpine.js', 'MySQL', 'Spatie Media'],
+    deliverables: [
+      'Corporate portal & subsidiary directory management',
+      'Role-based CMS for services, gallery & news',
+      'Indonesian & English bilingual presentation',
+    ],
+    image: '/images/projects/bkj.webp',
+    mobileImage: '/images/projects/bkj-mobile.webp',
+    liveUrl: 'https://bkjgrup.com/',
+    domainLabel: 'bkjgrup.com',
   },
   {
     id: 'wilmarbuku',
@@ -550,8 +581,8 @@ export const enHomeFaqs = [
     a: 'No. The USD amounts shown here ($350 to From $2,500) are starting prices with defined page, SKU, equipment unit, and revision limits. Every project gets a written scope quote before you pay a deposit.',
   },
   {
-    q: 'Which industries and countries do you work with?',
-    a: 'I work remotely from Indonesia with businesses worldwide across industries and sizes, including solo owners, retail shops, restaurants, hospitality venues, consultants, contractors, suppliers, and teams needing custom web software.',
+    q: 'Which industries and project types do you work with?',
+    a: 'I work remotely from Indonesia (UTC+7) via async written briefs with small businesses, retail shops, restaurants, consultants, contractors, suppliers, and teams looking for scope-bounded websites or custom web software.',
   },
   {
     q: 'Do you build both simple business websites and custom web applications?',

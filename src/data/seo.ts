@@ -38,7 +38,7 @@ const DEMO_ROBOTS = 'noindex, follow';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ID_OG_ALT = 'Web by Aga: Jasa Pembuatan Website UMKM & Bisnis Indonesia';
-const EN_OG_ALT = 'Web by Aga: Global Web Development Studio for Businesses Across All Industries';
+const EN_OG_ALT = 'Web by Aga: Independent Business Website Studio';
 
 const homeMeta: SeoRouteMeta = {
   path: '/id',
@@ -207,7 +207,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: EN_OG_ALT,
     title: 'Web by Aga | Business & Small Business Website Studio',
     description:
-      'Independent web development studio by Muhammad Aga Putra in Indonesia. Business websites, small business sites, catalogs & custom web apps ($350+ USD).',
+      'Independent web studio operated by Muhammad Aga Putra in Indonesia. Business websites, small business sites, catalogs & custom web apps ($350+ USD, remote).',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -340,9 +340,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'About Web by Aga | Global Web Development Studio',
+    title: 'About Web by Aga | Independent Web Development Studio',
     description:
-      'About Web by Aga by Muhammad Aga Putra: an independent web studio in Indonesia building business websites, product catalogs & web apps worldwide.',
+      'About Web by Aga by Muhammad Aga Putra: an independent web studio in Indonesia building business websites, product catalogs & custom web apps remotely.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.8',
     ogType: 'website',
@@ -357,9 +357,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     lang: 'en',
     ogLocale: 'en_US',
     ogImageAlt: EN_OG_ALT,
-    title: 'Website Development Services & Solutions | Web by Aga',
+    title: 'Business Website Development Services & Solutions | Web by Aga',
     description:
-      'Explore 10 business web development categories from small business landing pages and corporate sites to B2B product catalogs and custom web applications.',
+      'Ten structured web solution categories from small business landing pages and company websites to B2B product catalogs and custom web applications.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -509,10 +509,7 @@ function makeOrganizationEntity(origin: string) {
       url: 'https://wa.me/6285169084136',
       availableLanguage: ['Indonesian', 'English'],
     },
-    areaServed: [
-      { '@type': 'Country', name: 'Indonesia' },
-      { '@type': 'City', name: 'Medan' },
-    ],
+    areaServed: [{ '@type': 'Country', name: 'Indonesia' }],
     knowsAbout: [
       'Jasa Pembuatan Website UMKM',
       'Jasa Website Company Profile',
@@ -553,7 +550,7 @@ function makeEnglishOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_EN_PATH}`,
     description:
-      'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia, building business websites, product catalogs, and custom web apps for businesses worldwide.',
+      'Independent Web Studio operated by Muhammad Aga Putra in Indonesia, building business websites, product catalogs, and custom web apps for remote English and USD inquiries (UTC+7).',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -577,10 +574,7 @@ function makeEnglishOrganizationEntity(origin: string) {
       url: 'https://wa.me/6285169084136',
       availableLanguage: ['English', 'Indonesian'],
     },
-    areaServed: [
-      { '@type': 'Place', name: 'Worldwide' },
-      { '@type': 'Country', name: 'Indonesia' },
-    ],
+    areaServed: [{ '@type': 'Country', name: 'Indonesia' }],
     knowsAbout: [
       'Small Business Website Development',
       'Company Website Design',
@@ -591,7 +585,7 @@ function makeEnglishOrganizationEntity(origin: string) {
     priceRange: '$350 - $2,500+',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Global Web Development Starting Packages (USD)',
+      name: 'Business Website Starting Packages (USD)',
       itemListElement: enPricingTiers.map((tier) => {
         const numericPrice = tier.startingPrice.replace(/[^0-9]/g, '');
         return {
@@ -633,7 +627,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       name: BRAND_NAME,
       inLanguage: 'en',
       description:
-        'Global Web Development Studio building websites, product catalogs, and custom web applications around business objectives worldwide.',
+        'Independent Web Studio building business websites, product catalogs, and custom web applications from Indonesia with clear written scope.',
       publisher: { '@id': `${cleanOrigin}/#organization` },
     },
     makeEnglishOrganizationEntity(cleanOrigin),

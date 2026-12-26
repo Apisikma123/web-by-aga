@@ -659,6 +659,36 @@ export const realProjects: readonly RealProject[] = [
     liveUrl: 'https://www.wajamedan.com/',
   },
   {
+    id: 'bkj',
+    title: 'BKJ Group (PT Bintang Kepri Jaya)',
+    category: 'Website Bisnis',
+    projectType: 'CLIENT_PROJECT',
+    publicationStatus: 'PUBLIC',
+    status: 'Proyek Klien',
+    location: 'Kepulauan Riau',
+    businessContext: 'Logistik maritim, keagenan kapal, dan jasa bongkar muat (PT Bintang Kepri Jaya).',
+    initialNeed:
+      'Membangun portal perusahaan terpadu beserta CMS untuk mengelola profil induk, anak usaha, layanan maritim, dan publikasi berita korporat.',
+    challenge:
+      'Perusahaan grup dengan beberapa anak usaha dan layanan logistik maritim membutuhkan pembaruan konten layanan, galeri, serta dukungan bilingual Indonesia–Inggris secara terpusat.',
+    solution:
+      'Membangun portal korporat dan CMS berbasis Laravel 13, MySQL, Tailwind CSS, serta Alpine.js untuk mengelola halaman profil, anak usaha, blog/berita, dan lokalisasi ID/EN.',
+    technicalConsideration:
+      'Memakai arsitektur Laravel MVC dengan Spatie Media Library dan pengaturan akses admin agar tim operasional dapat memperbarui profil layanan dan anak usaha dengan rapi.',
+    outcome:
+      'Website resmi aktif di bkjgrup.com untuk menampilkan informasi grup usaha, layanan logistik/maritim, dan kontak perusahaan.',
+    techStack: ['Laravel 13', 'Tailwind CSS', 'Alpine.js', 'MySQL', 'Spatie Media'],
+    summary:
+      'Portal korporat dan CMS terpusat untuk grup usaha logistik maritim, keagenan kapal, dan bongkar muat PT Bintang Kepri Jaya beserta profil anak usaha dan dukungan ID/EN.',
+    features: [
+      'Portal korporat grup & profil anak usaha',
+      'CMS admin untuk layanan, galeri & artikel berita',
+      'Dukungan bilingual ID/EN & kontak langsung',
+    ],
+    image: '/images/projects/bkj.webp',
+    liveUrl: 'https://bkjgrup.com/',
+  },
+  {
     id: 'wilmarbuku',
     title: 'Wilmar Buku',
     category: 'Sistem & Portal',
@@ -680,17 +710,6 @@ export const realProjects: readonly RealProject[] = [
     liveUrl: 'https://donasi-buku.wbi.ac.id/',
   },
   // Proyek internal & belum terverifikasi tetap tercatat internal agar tidak dipublikasikan sebagai karya klien tanpa izin/URL publik.
-  {
-    id: 'bkj',
-    title: 'BKJ Group Indonesia',
-    category: 'Website Bisnis',
-    projectType: 'INTERNAL_PROJECT',
-    publicationStatus: 'INTERNAL_ONLY',
-    status: 'Proyek Internal',
-    summary: 'Portal korporat dan informasi operasional maritim serta logistik untuk PT Batam Kepri Jaya.',
-    features: ['Portal informasi internal'],
-    image: '/images/projects/bkj.webp',
-  },
   {
     id: 'inventaris-wilmar',
     title: 'WBI Inventaris',

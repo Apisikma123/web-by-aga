@@ -67,7 +67,7 @@ export default function AboutPage() {
               Prinsip Kerja &amp; Jangkauan Layanan Indonesia
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              Saya mengerjakan proyek langsung dari diskusi awal hingga website aktif, dengan rincian pekerjaan dan biaya yang disepakati tertulis sebelumnya. Studio ini melayani klien di seluruh Indonesia secara jarak jauh, termasuk proyek aktif di Medan, DKI Jakarta, dan Semarang:
+              Saya mengerjakan proyek langsung dari diskusi awal hingga website aktif, dengan rincian pekerjaan dan biaya yang disepakati tertulis sebelumnya. Studio ini melayani pemilik usaha di seluruh Indonesia secara jarak jauh dengan komunikasi langsung:
             </p>
             <ul className="mt-5 space-y-3">
               {[
@@ -262,7 +262,7 @@ export default function AboutPage() {
               </p>
             </article>
             <article className="rounded-2xl border border-line bg-mist p-5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-accent">Supplier &amp; Industri B2B (Medan)</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-accent">Supplier &amp; Industri B2B</p>
               <h3 className="font-display mt-1.5 text-lg font-bold text-ink">Katalog Spesifikasi &amp; Kredibilitas Domain</h3>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                 Pada PT. Waja Mulia Indah, tim pengadaan dan kontraktor membutuhkan profil badan usaha, katalog material yang rapi, serta domain resmi .com untuk memverifikasi keabsahan vendor sebelum mengajukan permintaan harga.

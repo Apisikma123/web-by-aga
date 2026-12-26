@@ -373,7 +373,7 @@ export const guideArticles: readonly GuideArticle[] = [
       'Website company profile yang efektif untuk kontraktor dan supplier B2B harus memuat identitas badan usaha yang jelas, cakupan spesialisasi pekerjaan, dokumentasi proyek nyata atau spesifikasi material, area layanan, serta jalur kontak WhatsApp PIC dan email bisnis yang cepat merespons permintaan penawaran (RFQ).',
     keyTakeaways: [
       'Pembeli B2B dan bagian pengadaan mengecek kredibilitas vendor di Google sebelum mengundang presentasi atau meminta penawaran harga.',
-      'Pelajaran dari proyek klien PT. Waja Mulia Indah (supplier baja Medan) dan Pratama Tehnik Service (Jakarta): spesifikasi material dan daftar jasa yang tertata memperjelas kecocokan vendor.',
+      'Pelajaran dari proyek klien PT. Waja Mulia Indah (supplier baja B2B) dan Pratama Tehnik Service: spesifikasi material dan daftar jasa yang tertata memperjelas kecocokan vendor.',
       'Hindari klaim palsu seperti sertifikat ISO fiktif atau testimoni rekayasa; tampilkan foto kerja asli dan lingkup layanan aktual.',
     ],
     sections: [
@@ -441,7 +441,7 @@ export const guideArticles: readonly GuideArticle[] = [
         heading: '2. Standar Transparansi yang Diterapkan di Web by Aga',
         paragraphs: [
           'Di Web by Aga, ruang lingkup proyek, daftar paket, rincian biaya domain, dan estimasi waktu pengerjaan disepakati tertulis sebelum DP 50% dibayar. Semua proyek mendapat garansi perbaikan bug teknis 14 hari kalender dan serah terima source code penuh setelah pelunasan.',
-          'Anda juga dapat memeriksa langsung proyek klien aktif seperti Fastclean Cleaning Service (Semarang), Pratama Tehnik Service (Jakarta), PT. Waja Mulia Indah (Medan), maupun portal Wilmar Buku sebelum mengambil keputusan.',
+          'Anda juga dapat memeriksa langsung proyek klien aktif seperti Fastclean Cleaning Service, Pratama Tehnik Service, PT. Waja Mulia Indah, BKJ Group, maupun portal Wilmar Buku sebelum mengambil keputusan.',
         ],
       },
       {
@@ -473,7 +473,7 @@ export const guideArticles: readonly GuideArticle[] = [
     keyTakeaways: [
       'Landing Page meminimalkan menu bercabang agar pengunjung iklan atau media sosial langsung mengambil satu tindakan ke WhatsApp.',
       'Company Profile memberi gambaran menyeluruh tentang siapa pengelola usaha, layanan apa yang ditangani, serta contoh proyek nyata.',
-      'Pada perbaikan website lama seperti kasus PT. Waja Mulia Indah di Medan, merapikan codebase yang ada dan mengompresi gambar ke WebP bisa jauh lebih hemat daripada mengganti sistem dari nol tanpa alasan.',
+      'Pada perbaikan website lama seperti kasus PT. Waja Mulia Indah, merapikan codebase yang ada dan mengompresi gambar ke WebP bisa jauh lebih hemat daripada mengganti sistem dari nol tanpa alasan.',
       'Bila website lama terkunci di vendor lama tanpa akses domain atau berjalan di hosting lambat berbiaya tinggi, pemindahan ke arsitektur statis Cloudflare Static Rp0 sering lebih sehat secara jangka panjang.',
     ],
     sections: [
@@ -494,7 +494,7 @@ export const guideArticles: readonly GuideArticle[] = [
       {
         heading: '2. Website Lama Lambat atau Ditinggal Vendor: Perbaiki atau Buat Ulang?',
         paragraphs: [
-          'Tidak semua website lama harus langsung dibuang. Pada penanganan PT. Waja Mulia Indah di Medan, kendala utamanya adalah pengerjaan vendor sebelumnya berhenti dan aset gambar masih berat. Langkah pertama yang diambil di Web by Aga adalah mengecek kepemilikan domain serta akses source code lebih dulu.',
+          'Tidak semua website lama harus langsung dibuang. Pada penanganan PT. Waja Mulia Indah, kendala utamanya adalah pengerjaan vendor sebelumnya berhenti dan aset gambar masih berat. Langkah pertama yang diambil di Web by Aga adalah mengecek kepemilikan domain serta akses source code lebih dulu.',
         ],
         bullets: [
           'Perbaiki aset dan struktur yang ada bila kode lama masih bersih, domain dipegang penuh oleh pemilik usaha, dan hanya perlu pembaruan katalog atau kompresi gambar.',

@@ -6,7 +6,7 @@ export interface RouteLocalePair {
 }
 
 export interface HreflangLink {
-  readonly hrefLang: 'id-ID' | 'en' | 'x-default';
+  readonly hrefLang: 'id' | 'en' | 'x-default';
   readonly path: string;
 }
 
@@ -86,7 +86,7 @@ export function getHreflangLinks(pathname: string): readonly HreflangLink[] {
   const pair = RECIPROCAL_ROUTE_PAIRS.find((p) => p.idPath === clean || p.enPath === clean);
   if (pair) {
     return [
-      { hrefLang: 'id-ID', path: pair.idPath },
+      { hrefLang: 'id', path: pair.idPath },
       { hrefLang: 'en', path: pair.enPath },
       { hrefLang: 'x-default', path: pair.enPath },
     ];
@@ -99,5 +99,5 @@ export function getHreflangLinks(pathname: string): readonly HreflangLink[] {
     ];
   }
 
-  return [{ hrefLang: 'id-ID', path: clean }];
+  return [{ hrefLang: 'id', path: clean }];
 }

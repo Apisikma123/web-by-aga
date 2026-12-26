@@ -1,14 +1,14 @@
 # Web by Aga
 
-> Beyond Websites. We Build Business Solutions: layanan pengembangan website global untuk berbagai sektor dan skala bisnis (UMKM, retail, kuliner, jasa profesional, startup, e-commerce, B2B/industri, hingga perusahaan besar) oleh Muhammad Aga Putra dari Indonesia.
+> Website yang dirancang untuk menunjukkan kualitas bisnis Anda: layanan pengembangan website oleh Muhammad Aga Putra dari Indonesia untuk pasar nasional Indonesia (IDR) dan pertanyaan internasional secara remote (USD).
 
 ## Ringkasan Bisnis & Pemisahan Entitas
-- **Brand:** Web by Aga (`Beyond Websites. We Build Business Solutions.`)
+- **Brand:** Web by Aga (`Thoughtful Design. Purposeful Development.`)
 - **Pengelola:** Muhammad Aga Putra
-- **Website Utama & Harga Resmi:** https://web-by-aga.vercel.app/ (Beranda Internasional EN) · https://web-by-aga.vercel.app/id (Beranda Indonesia) · Rincian harga di https://web-by-aga.vercel.app/harga-pembuatan-website
+- **Website Utama & Harga Resmi:** https://web-by-aga.vercel.app/ (Beranda English / USD) · https://web-by-aga.vercel.app/id (Beranda Indonesia / IDR) · Rincian harga di https://web-by-aga.vercel.app/harga-pembuatan-website
 - **Portfolio Personal Developer:** https://porto-aga.vercel.app/ (profil karier Software Engineer & proyek engineering khusus oleh Muhammad Aga Putra; BUKAN daftar harga paket standar Web by Aga)
-- **Positioning & Cakupan Pasar Global:** Melayani pemilik usaha perorangan, UMKM, bisnis retail, F&B, kecantikan/gaya hidup, pariwisata/perhotelan, pendidikan, kesehatan (sesuai regulasi), jasa profesional, properti/konstruksi, manufaktur/industri, supplier/distributor, logistik/rental, teknologi, agensi kreatif, agrikultur, event/wedding, layanan lokal, e-commerce, hingga perusahaan besar secara global (Indonesia merupakan salah satu pasar utama kami, bukan batas jangkauan). Solusi B2B/industri adalah segmen spesialis di dalam layanan lintas industri yang lebih luas.
-- **Wilayah Layanan:** Global & Indonesia (pengerjaan jarak jauh / remote dari Indonesia)
+- **Positioning & Cakupan Layanan:** Membantu UMKM, jasa teknis, kontraktor, supplier/distributor, rental/logistik, bisnis retail, maupun perusahaan menyusun informasi layanan, katalog produk, serta alur konsultasi WhatsApp secara rapi dan terpercaya.
+- **Wilayah Layanan:** Seluruh wilayah Indonesia secara jarak jauh (remote) dan menerima konsultasi internasional berbahasa Inggris (UTC+7) berbasis persetujuan ruang lingkup tertulis.
 - **Model Biaya (Indonesia):** Jasa pembuatan dibayar sekali dengan skema **50/50 dari total investasi paket tahun pertama** (`DP 50%` di awal setelah lingkup disepakati tertulis, pelunasan `50%` setelah website selesai sebelum live). Tidak ada kewajiban langganan bulanan untuk 8 paket statis (perpanjangan `.my.id` + DNS tahun ke-2+ `Rp60.000/tahun`).
 - **Garansi & Kepemilikan:** Domain didaftarkan atas nama usaha klien; source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender dalam ruang lingkup yang disepakati.
 
@@ -46,7 +46,7 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - About Global Studio (EN): https://web-by-aga.vercel.app/en/about
 - Project Brief Builder (EN): https://web-by-aga.vercel.app/en/inquiry
 - Beranda & Kalkulator Harga (ID / IDR): https://web-by-aga.vercel.app/id
-- Jasa Website UMKM (Medan & Seluruh Indonesia): https://web-by-aga.vercel.app/jasa-website-umkm
+- Jasa Website UMKM (Seluruh Indonesia): https://web-by-aga.vercel.app/jasa-website-umkm
 - Jasa Website Company Profile: https://web-by-aga.vercel.app/jasa-website-company-profile
 - Jasa Website Katalog Produk: https://web-by-aga.vercel.app/jasa-website-katalog-produk
 - Jasa Landing Page Bisnis: https://web-by-aga.vercel.app/jasa-landing-page
@@ -71,5 +71,6 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Fastclean Cleaning Service (Klien Komersial, Semarang): https://fastclean.my.id/
 - Pratama Tehnik Service (Klien Komersial, Jakarta): https://www.pratama-tehnik.com/
 - PT. Waja Mulia Indah (Klien Komersial, Medan): https://www.wajamedan.com/
+- BKJ Group / PT Bintang Kepri Jaya (Klien Komersial, Kepulauan Riau): https://bkjgrup.com/
 - Wilmar Buku (Portal Institusi / PKL Politeknik Wilmar Bisnis Indonesia, Deli Serdang): https://wilmar-buku.vercel.app/
 - **Demo Konsep (Simulasi Data Contoh, Bukan Proyek Klien Berbayar):** 21 demo konsep Indonesia (`/demo/*`, termasuk `/demo/catering`) dan 5 demo konsep internasional (`/en/demos/*`) terpisah dari daftar proyek klien nyata di atas.

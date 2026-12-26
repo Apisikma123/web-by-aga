@@ -29,7 +29,7 @@ type PortfolioTab = 'commercial' | 'institutional' | 'concepts';
 const trustFacts = [
   {
     icon: Code,
-    text: `Direct work with ${enSite.developer} · Indonesia (UTC+7), async remote delivery worldwide`,
+    text: `Direct work with ${enSite.developer} · Indonesia (UTC+7), async remote collaboration`,
   },
   {
     icon: Compass,
@@ -62,7 +62,7 @@ export default function EnHomePage() {
     <div className="bg-paper text-ink">
       {/* 1. HERO & DIRECT VALUE PROPOSITION */}
       <Hero
-        eyebrow="Web by Aga · Independent Web Studio · Indonesia (UTC+7) · Worldwide"
+        eyebrow="Web by Aga · Independent Web Studio · Indonesia (UTC+7)"
         titleLead="A website that makes your business"
         titleAccent="easier to understand, trust, and contact."
         subtitle={enSite.subheadline}

@@ -194,7 +194,9 @@ export function RealProjects() {
               <span>Proyek Komersial Nyata ({commercialProjects.length})</span>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:gap-7">
-              {commercialProjects.map((item, idx) => renderCard(item, idx === 0, false))}
+              {commercialProjects.map((item, idx) =>
+                renderCard(item, commercialProjects.length % 2 === 1 && idx === 0, false)
+              )}
             </div>
           </div>
         )}

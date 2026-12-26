@@ -214,7 +214,7 @@ export default function EnProcessPage() {
           <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { q: 'Who provides the service?', a: 'Web by Aga, an independent studio led directly by Muhammad Aga Putra in Indonesia (UTC+7). No anonymous outsourcing.' },
-              { q: 'Which businesses can be served?', a: 'Solo owners, startups, SMEs, F&B, retail, beauty, consultants, contractors, suppliers, rentals, ecommerce, and enterprises worldwide.' },
+              { q: 'Which businesses can be served?', a: 'Solo owners, startups, SMBs, F&B, retail, consultants, contractors, suppliers, and rental operators via remote collaboration, subject to written scope fit.' },
               { q: 'What website can I get?', a: 'Static business sites, menus, retail/B2B catalogs, rental directories, portfolios, or custom database web apps scoped in writing.' },
               { q: 'What does it cost?', a: 'Introductory USD starting tiers: $350 Launch, $750 Growth, $1,000 Rental, $1,100 Catalog & RFQ, or Custom Apps from $2,500.' },
               { q: 'What is included and excluded?', a: 'Each SOW lists exact page, SKU, unit, and revision caps. Excluded items (live DB lock, payment gateways, ERP sync) require a separate quote.' },

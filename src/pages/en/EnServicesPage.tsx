@@ -49,7 +49,7 @@ export default function EnServicesPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            Global Web Development Services
+            Business Web Development Services
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
             Web solutions structured around your business goals, across any industry.
@@ -60,7 +60,7 @@ export default function EnServicesPage() {
         </Container>
       </section>
 
-      {/* 10 GLOBAL SOLUTION CATEGORIES */}
+      {/* 10 SOLUTION CATEGORIES */}
       <section className="border-b border-line bg-mist py-14 sm:py-18">
         <Container>
           <div className="max-w-3xl">
