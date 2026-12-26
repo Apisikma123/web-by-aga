@@ -22,6 +22,7 @@ const addonIconMap: Record<string, PhosphorIcon> = {
   ADD_GOOGLE_ADS: TrendUp,
   ADD_META_ADS: Megaphone,
   ADD_SERVER_CARE: ShieldCheck,
+  ADD_SERVER_CARE_PLUS: ShieldCheck,
   ADD_ADS_MGMT: ChartBar,
 };
 

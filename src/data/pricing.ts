@@ -412,7 +412,10 @@ export const costComparisonRows = [
     component: 'Server Pro cPanel (Custom App / Email)',
     payment: 'Rp400.000/tahun terpisah, dibayar penuh sebelum aktivasi server',
   },
-  { component: 'Website Care Lite', payment: 'Opsional Rp100.000/bulan (tidak wajib berlangganan)' },
+  {
+    component: 'Update Eceran / Website Care',
+    payment: 'Opsional: Eceran Rp30.000/putaran · Care Lite Rp85.000/bln · Care Plus Rp150.000/bln',
+  },
 ] as const;
 
 export const logoPolicyDetails = [
@@ -476,13 +479,14 @@ export const pricingAddons: readonly PricingAddon[] = [
   },
   {
     id: 'ADD_REVISI_EKSTRA',
-    name: 'Revisi Minor Ekstra',
+    name: 'Update Eceran / Revisi Ekstra',
     category: 'features',
     price: 30000,
     billing: 'per putaran',
+    badge: 'Tanpa Langganan',
     description:
-      'Tambahan revisi minor di luar kuota gratis paket (2x disesuaikan; 4x di Paket Digital Lengkap), maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran.',
-    note: 'Dihitung per 1 putaran perubahan ringan; tidak termasuk tambah halaman, rombak tata letak, atau penambahan fitur baru.',
+      'Untuk perubahan mendadak yang jarang dilakukan di luar kuota gratis paket: maksimal 3 poin ubahan ringan (ganti teks, harga, atau foto) pada desain yang sudah ada. Estimasi pengerjaan 2–3 hari kerja.',
+    note: 'Dihitung per 1 putaran perubahan ringan; bukan tambah halaman baru, fitur khusus, atau rombak tata letak (redesign).',
   },
   {
     id: 'ADD_FORM_BOOKING',
@@ -628,11 +632,23 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_SERVER_CARE',
     name: 'Website Care Lite',
     category: 'care',
-    price: 100000,
+    price: 85000,
     billing: 'per bulan',
+    badge: 'Paling Populer',
     description:
-      'Pemeriksaan status website, pengecekan tautan WhatsApp, pengecekan SSL berkala, serta maksimal 2 pembaruan teks/foto ringan per bulan.',
-    note: 'Bukan layanan pengembangan fitur tanpa batas atau redesign total; tidak wajib berlangganan.',
+      'Pengecekan rutin status website, keamanan SSL, dan fungsi tombol WhatsApp, plus kuota 6 poin update konten per bulan (ganti foto produk, ubah harga, ganti nomor WA, atau teks promo) dengan optimasi foto HP otomatis. Estimasi pengerjaan maks. 1x24 jam kerja.',
+    note: 'Mencakup pergantian isi pada desain yang sudah ada (bukan revisi tanpa batas, tambah halaman, atau redesign layout); opsional tanpa kontrak wajib.',
+  },
+  {
+    id: 'ADD_SERVER_CARE_PLUS',
+    name: 'Website Care Plus',
+    category: 'care',
+    price: 150000,
+    billing: 'per bulan',
+    badge: 'Bisnis Aktif Promo',
+    description:
+      'Semua fitur Website Care Lite ditambah kuota 15 poin update konten per bulan, gratis pembuatan 1 banner promo sederhana/bulan, serta prioritas pengerjaan di hari yang sama.',
+    note: 'Cocok untuk bisnis aktif promo & katalog rutin. Berlaku untuk update isi pada desain aktif; tambah halaman/fitur/redesign dihitung proyek terpisah.',
   },
   {
     id: 'ADD_ADS_MGMT',
@@ -651,7 +667,7 @@ export const pricingPolicies = [
   'Skema pembayaran 50/50: DP 50% dari total investasi tahun pertama dibayar di awal setelah kebutuhan, ruang lingkup, harga & jadwal disepakati tertulis, lalu pelunasan 50% setelah website selesai sebelum live.',
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
   'Logo Simple gratis untuk paket esensial & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
-  'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Revisi Minor Ekstra: Rp30.000 per putaran.',
+  'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Update Eceran / Revisi Ekstra: Rp30.000 per putaran (2–3 hari kerja).',
   'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp100.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
   'Untuk klien dengan 2–3 anak usaha/cabang: dapat memakai 1 website grup + add-on Halaman Cabang/Anak Usaha (Rp250.000 per divisi tambahan), atau membuat website terpisah sesuai paket tiap usaha (subdomain di 1 domain utama gratis konfigurasi DNS di Cloudflare).',
   'Setelah pelunasan selesai, source code/file website diserahkan lengkap dengan garansi perbaikan bug teknis 14 hari kalender. Perpanjangan domain + pengelolaan DNS mulai tahun ke-2 adalah Rp60.000/tahun.',

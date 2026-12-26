@@ -196,6 +196,19 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
           'Informasi situs disajikan apa adanya tanpa jaminan peringkat #1 Google, jumlah pengunjung, atau kenaikan omzet, serta tetap tunduk pada ketentuan hukum wajib yang berlaku di Indonesia.',
         ],
       },
+      {
+        id: 'sk-website-care-id',
+        heading: '5. Syarat & Ketentuan (SK) Kelola Konten & Website Care',
+        paragraphs: [
+          'Layanan pemeliharaan dan pembaruan konten pasca-website live bersifat opsional (tidak wajib berlangganan) dan tersedia dalam tiga opsi resmi: Update Eceran (Rp30.000/putaran, maks. 3 poin ubahan ringan, estimasi 2–3 hari kerja), Website Care Lite (Rp85.000/bulan, cek status web/SSL/tombol WA, kuota 6 poin update/bulan + optimasi foto HP, estimasi maks. 1x24 jam kerja), dan Website Care Plus (Rp150.000/bulan, semua fitur Lite + kuota 15 poin update/bulan + 1 banner promo sederhana/bulan + prioritas hari yang sama).',
+        ],
+        bullets: [
+          'Update Konten vs Redesign: Paket Care dan Update Eceran hanya mencakup pergantian isi (teks, harga, foto, nomor kontak, atau promo) pada desain yang sudah ada. Penambahan halaman baru, pembuatan fitur khusus, atau perombakan tata letak (layout) dihitung sebagai proyek/add-on terpisah.',
+          'Kuota Update Bulanan: Kuota poin (6 poin pada Care Lite, 15 poin pada Care Plus) berlaku per bulan berjalan, tidak terakumulasi ke bulan berikutnya, dan tidak berarti revisi tanpa batas.',
+          'Pengajuan Bahan Rapi: Klien mengirimkan (a) bagian yang ingin diubah, (b) teks atau harga baru, dan (c) foto baru dalam satu pesan agar penggunaan kuota poin tetap efisien.',
+          'Tanpa Kontrak Mengikat: Klien bebas berhenti berlangganan sebelum periode bulan berikutnya atau beralih ke Update Eceran Rp30.000 kapan saja bila kebutuhan update jarang.',
+        ],
+      },
     ],
     relatedLinks: [
       { label: 'Pemberitahuan Privasi (/id/privacy)', to: '/id/privacy' },

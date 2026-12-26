@@ -167,7 +167,7 @@ export default function PricingOverviewPage() {
               </div>
               <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
                 <p className="font-bold text-ink">3. Bulanan (Opsional Saja)</p>
-                <p className="mt-1 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite Rp100.000/bln; Iklan Rp600.000/bln)</p>
+                <p className="mt-1 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite Rp85.000/bln; Care Plus Rp150.000/bln)</p>
                 <p className="mt-1 text-ink-muted">Tidak wajib berlangganan setelah live; 8 paket statis aktif tanpa iuran bulanan.</p>
               </div>
             </div>
@@ -196,8 +196,8 @@ export default function PricingOverviewPage() {
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-bold text-ink">Bulanan (Opsional Saja)</td>
-                    <td className="px-4 py-3 text-ink-muted">Monitoring status web &amp; update teks/foto berkala (Website Care Lite)</td>
-                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite Rp100.000/bln; Iklan Rp600.000/bln)</td>
+                    <td className="px-4 py-3 text-ink-muted">Monitoring status web, SSL, WA &amp; kuota update konten (Care Lite / Care Plus)</td>
+                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp0 wajib (Care Lite Rp85.000/bln; Care Plus Rp150.000/bln)</td>
                     <td className="px-4 py-3 text-ink-muted">Tidak wajib berlangganan setelah website live; 8 paket statis aktif tanpa iuran bulanan.</td>
                   </tr>
                 </tbody>

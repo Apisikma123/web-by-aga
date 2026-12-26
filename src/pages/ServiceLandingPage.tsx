@@ -210,7 +210,7 @@ export default function ServiceLandingPage() {
                   Tanpa Bulanan Wajib
                 </p>
                 <p className="mt-1 text-ink-muted">
-                  Tidak ada kewajiban langganan bulanan. Website Care Lite Rp100.000/bln atau SEO Advanced Rp150.000 hanya opsional.
+                  Tidak ada kewajiban langganan bulanan. Update Eceran Rp30.000/putaran, Website Care Lite Rp85.000/bln, atau Care Plus Rp150.000/bln hanya opsional.
                 </p>
               </div>
               <div>
