@@ -1,6 +1,5 @@
 import { ArrowUpRight, Check, Globe, Plus } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import { AddOns } from '../components/sections/AddOns';
 import { Pricing } from '../components/sections/Pricing';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
@@ -13,13 +12,22 @@ import {
   costComparisonRows,
   domainHostingOptions,
   formatRupiah,
-  priceLabel,
   pricingAddons,
-  pricingPackages,
   pricingPolicies,
 } from '../data/pricing';
 import { getRouteSeo } from '../data/seo';
-import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
+
+const creativeAddonIds = new Set([
+  'ADD_SCROLL_SEQUENCE',
+  'ADD_INTERACTIVE_3D',
+  'ADD_GOOGLE_ADS',
+  'ADD_META_ADS',
+  'ADD_VIDEO_STORY_1',
+  'ADD_VIDEO_STORY_3',
+  'ADD_VIDEO_STORY_5',
+  'ADD_VIDEO_STORY_10',
+  'ADD_ADS_MGMT',
+]);
 
 export default function PricingOverviewPage() {
   const meta = getRouteSeo('/harga-pembuatan-website');
@@ -36,7 +44,7 @@ export default function PricingOverviewPage() {
             Harga &amp; Biaya Pembuatan Website Transparan Mulai Rp200.000.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Disusun dalam 5 level solusi (Entry Rp200.000, Specialist Rp290rb–390rb, Business Solutions Rp490.000, Complete Rp700.000, hingga Custom mulai Rp1.940.000) dengan skema 50/50, rincian domain/hosting, serta add-on opsional.
+            Fokus pada 4 paket utama UMKM Indonesia (Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Produk Rp490.000, dan Paket Digital Lengkap Rp700.000) dengan skema 50/50, opsi paket khusus, serta kalkulator transparan.
           </p>
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Biaya Resmi Web by Aga</p>
@@ -59,91 +67,7 @@ export default function PricingOverviewPage() {
         </Container>
       </section>
 
-      <section className="border-b border-line bg-paper py-10 sm:py-14">
-        <Container>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Tabel Lengkap 9 Paket Pembuatan Website
-          </h2>
-          <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-            Semua paket statis menggunakan Domain .my.id Rp40.000 tahun ke-1 dan Cloudflare Static Rp0 sebagai konfigurasi standar.
-          </p>
-
-          <div className="mt-5 space-y-3 md:hidden">
-            {pricingPackages.map((pkg) => {
-              const bundle = getStandardBundle(pkg.id);
-              return (
-                <article key={pkg.id} className="rounded-2xl border border-line bg-white p-4 shadow-xs">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-accent">{pkg.tierLabel}</span>
-                      <h3 className="font-display text-base font-bold text-ink">{pkg.name}</h3>
-                    </div>
-                    <span className="font-display text-base font-bold tabular-nums text-forest">
-                      {standardBundlePriceLabel(bundle)}
-                    </span>
-                  </div>
-                  <dl className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-xl bg-mist px-3 py-2 text-[11px]">
-                    <div>
-                      <dt className="text-ink-muted">Jasa (1x)</dt>
-                      <dd className="font-semibold tabular-nums text-ink">{priceLabel(pkg)}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-ink-muted">DP 50% Awal</dt>
-                      <dd className="font-semibold tabular-nums text-forest">
-                        {pkg.startingFrom ? '50% kesepakatan' : formatRupiah(bundle.initialUpfrontTotal)}
-                      </dd>
-                    </div>
-                  </dl>
-                  <p className="mt-2 text-xs leading-relaxed text-ink">{pkg.benefit}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
-                    <strong>Batasan:</strong> {pkg.limits}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="mt-5 hidden overflow-x-auto rounded-2xl border border-line bg-white md:block">
-            <table className="w-full border-collapse text-left text-xs sm:text-sm">
-              <thead>
-                <tr className="border-b border-line bg-mist text-forest">
-                  <th className="px-4 py-3 font-bold">Paket</th>
-                  <th className="px-4 py-3 font-bold">Harga Jasa (1x)</th>
-                  <th className="px-4 py-3 font-bold">DP 50% Awal</th>
-                  <th className="px-4 py-3 font-bold">Total Siap Online Thn-1</th>
-                  <th className="px-4 py-3 font-bold">Cakupan Utama &amp; Batasan</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {pricingPackages.map((pkg) => {
-                  const bundle = getStandardBundle(pkg.id);
-                  return (
-                    <tr key={pkg.id} className="align-top">
-                      <td className="px-4 py-3 font-bold text-ink">
-                        <span className="block">{pkg.name}</span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-accent">{pkg.tierLabel}</span>
-                      </td>
-                      <td className="px-4 py-3 font-semibold tabular-nums text-ink">{priceLabel(pkg)}</td>
-                      <td className="px-4 py-3 tabular-nums text-ink-muted">
-                        {pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(bundle.initialUpfrontTotal)}
-                      </td>
-                      <td className="px-4 py-3 font-bold tabular-nums text-forest">
-                        {standardBundlePriceLabel(bundle)}
-                      </td>
-                      <td className="px-4 py-3 text-xs leading-relaxed text-ink-muted">
-                        <p className="text-ink">{pkg.benefit}</p>
-                        <p className="mt-1">
-                          <strong>Batasan:</strong> {pkg.limits}
-                        </p>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </Container>
-      </section>
+      <Pricing />
 
       <section className="border-b border-line bg-mist py-10 sm:py-14">
         <Container className="space-y-8">
@@ -261,20 +185,7 @@ export default function PricingOverviewPage() {
             </p>
             <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white px-4">
               {pricingAddons
-                .filter(
-                  (a) =>
-                    ![
-                      'ADD_PHOTO_SEQUENCE',
-                      'ADD_OBJECT_3D',
-                      'ADD_GOOGLE_ADS',
-                      'ADD_META_ADS',
-                      'ADD_VIDEO_STORY_1',
-                      'ADD_VIDEO_STORY_3',
-                      'ADD_VIDEO_STORY_5',
-                      'ADD_VIDEO_STORY_10',
-                      'ADD_ADS_MGMT',
-                    ].includes(a.id)
-                )
+                .filter((a) => !creativeAddonIds.has(a.id))
                 .map((a) => (
                   <div key={a.id} className="py-3">
                     <div className="flex items-baseline justify-between gap-3">
@@ -304,19 +215,7 @@ export default function PricingOverviewPage() {
               </summary>
               <div className="mt-3 divide-y divide-line border-t border-line pt-2">
                 {pricingAddons
-                  .filter((a) =>
-                    [
-                      'ADD_PHOTO_SEQUENCE',
-                      'ADD_OBJECT_3D',
-                      'ADD_GOOGLE_ADS',
-                      'ADD_META_ADS',
-                      'ADD_VIDEO_STORY_1',
-                      'ADD_VIDEO_STORY_3',
-                      'ADD_VIDEO_STORY_5',
-                      'ADD_VIDEO_STORY_10',
-                      'ADD_ADS_MGMT',
-                    ].includes(a.id)
-                  )
+                  .filter((a) => creativeAddonIds.has(a.id))
                   .map((a) => (
                     <div key={a.id} className="py-3">
                       <div className="flex items-baseline justify-between gap-3">
@@ -443,9 +342,6 @@ export default function PricingOverviewPage() {
           </div>
         </Container>
       </section>
-
-      <Pricing />
-      <AddOns />
     </div>
   );
 }

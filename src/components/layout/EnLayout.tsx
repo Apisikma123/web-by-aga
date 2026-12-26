@@ -115,8 +115,8 @@ export function EnLayout() {
               </ul>
             </nav>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#79c2cf]/15 pt-4">
-              <span className="text-xs font-semibold text-white/75">Language / Bahasa</span>
+            <div className="mt-4 space-y-2 border-t border-[#79c2cf]/15 pt-4">
+              <span className="block text-xs font-semibold text-white/75">Market &amp; Currency (Separate Offers)</span>
               <LanguageSwitcher dark onSwitch={menu.close} />
             </div>
 
@@ -264,7 +264,7 @@ export function EnLayout() {
               </li>
               <li>
                 <Link to="/id" hrefLang="id-ID" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  Indonesian Website (ID)
+                  Indonesia — Paket UMKM (IDR)
                 </Link>
               </li>
             </ul>

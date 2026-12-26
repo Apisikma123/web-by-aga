@@ -2,6 +2,7 @@ import {
   domainHostingOptions,
   formatRupiah,
   paymentTerms,
+  pricingAddons,
   pricingPackages,
   pricingPolicies,
   revisionTerms,
@@ -10,6 +11,9 @@ import {
 const custom = pricingPackages.find((p) => p.startingFrom);
 const myIdDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_MY_ID');
 const comDomain = domainHostingOptions.domains.find((d) => d.id === 'DOM_COM');
+const formBookingAddon = pricingAddons.find((a) => a.id === 'ADD_FORM_BOOKING');
+const careLiteAddon = pricingAddons.find((a) => a.id === 'ADD_SERVER_CARE');
+const carePlusAddon = pricingAddons.find((a) => a.id === 'ADD_SERVER_CARE_PLUS');
 
 export const processSteps = [
   {
@@ -87,7 +91,7 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa meminta fitur tambahan?',
-    a: 'Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (Rp100.000), Halaman Cabang / Anak Usaha (Rp250.000/divisi), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), Update Eceran (Rp30.000/putaran), Website Care Lite (Rp85.000/bln), atau Website Care Plus (Rp150.000/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.',
+    a: `Bisa. Anda dapat memilih layanan tambahan opsional seperti SEO Advanced (Rp150.000), Form Booking WhatsApp (${formatRupiah(formBookingAddon?.price ?? 200000)}), Halaman Cabang / Anak Usaha (Rp250.000/divisi), Efek Foto Sequence (Rp850.000), Objek 3D Interaktif (Rp1.200.000), Pin Maps + QR Code (Rp61.000), Google Business Profile Setup (Rp150.000), Dark/Light Mode (Rp79.000), Bilingual (Rp200.000), Update Eceran (Rp30.000/putaran), Website Care Lite (${formatRupiah(careLiteAddon?.price ?? 85000)}/bln), atau Website Care Plus (${formatRupiah(carePlusAddon?.price ?? 150000)}/bln). Fitur yang sudah termasuk paket utama tidak dijual dua kali, dan seluruh paket belum termasuk SEO.`,
   },
   {
     q: 'Bagaimana jika saya punya 2 atau 3 anak usaha sekaligus?',
@@ -118,7 +122,7 @@ export const pricingFaqs = [
   },
   {
     q: 'Apakah pembuatan website di Web by Aga ada investasi bulanan wajib atau perpanjangan?',
-    a: `Tidak ada investasi bulanan wajib untuk 8 paket statis karena menggunakan Cloudflare Static Rp0/bln. Investasi rutin tahun ke-2 adalah perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000/tahun (atau .com estimasi Rp250.000/tahun). Semua paket mencakup serah terima source code/file website setelah pelunasan dan garansi bug ${paymentTerms.initialWarrantyDays} hari. Add-on seperti SEO Advanced (Rp150.000), Update Eceran (Rp30.000/putaran), Website Care Lite (Rp85.000/bln), atau Website Care Plus (Rp150.000/bln) bersifat opsional.`,
+    a: `Tidak ada investasi bulanan wajib untuk 8 paket statis karena menggunakan Cloudflare Static Rp0/bln. Investasi rutin tahun ke-2 adalah perpanjangan domain dan manajemen DNS, misalnya .my.id Rp60.000/tahun (atau .com estimasi ${formatRupiah(comDomain?.renewalPrice ?? 280000)}/tahun). Semua paket mencakup serah terima source code/file website setelah pelunasan dan garansi bug ${paymentTerms.initialWarrantyDays} hari. Add-on seperti SEO Advanced (Rp150.000), Update Eceran (Rp30.000/putaran), Website Care Lite (${formatRupiah(careLiteAddon?.price ?? 85000)}/bln), atau Website Care Plus (${formatRupiah(carePlusAddon?.price ?? 150000)}/bln) bersifat opsional.`,
   },
   {
     q: 'Apa perbedaan Web by Aga dan portfolio Muhammad Aga Putra (porto-aga.vercel.app)?',

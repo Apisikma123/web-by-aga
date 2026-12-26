@@ -448,18 +448,6 @@ export default function EnWorkPage() {
                   </div>
                 ))}
               </div>
-              <div className="mt-6 flex flex-col gap-3 rounded-xl border border-forest/20 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
-                  <strong className="text-ink">21 Additional Indonesian Concept Demos:</strong> Preview Catering, Laundry, Clinic, Salon, Workshop, Interior, Wedding, and Logistics demos live in Bahasa Indonesia.
-                </p>
-                <Link
-                  to="/id#contoh"
-                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-forest px-4 text-xs font-semibold text-white transition-colors hover:bg-forest-soft"
-                >
-                  Browse All 21 Demos (ID)
-                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
-                </Link>
-              </div>
             </div>
           </Container>
         </section>

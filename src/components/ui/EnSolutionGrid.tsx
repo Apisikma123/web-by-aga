@@ -155,7 +155,10 @@ export function EnSolutionGrid({ cardTone = 'paper' }: { readonly cardTone?: 'pa
                             {cat.number}. {cat.name}
                           </h4>
                         </div>
-                        <p className={`text-[11px] leading-relaxed ${isPetrol ? 'text-white/75' : 'text-ink-muted'}`}>
+                        <p className={`text-[11px] leading-relaxed ${isPetrol ? 'text-white/85' : 'text-ink-muted'}`}>
+                          {cat.fits}
+                        </p>
+                        <p className={`text-[11px] font-semibold ${isPetrol ? 'text-[#e7c37e]' : 'text-forest'}`}>
                           {cat.scopeTrack}
                         </p>
                       </div>
@@ -228,7 +231,8 @@ export function EnSolutionGrid({ cardTone = 'paper' }: { readonly cardTone?: 'pa
                         <p className="text-xs font-bold text-ink">
                           {cat.number}. {cat.name}
                         </p>
-                        <p className="text-[11px] text-ink-muted">{cat.scopeTrack}</p>
+                        <p className="mt-0.5 text-[11px] leading-relaxed text-ink-muted">{cat.fits}</p>
+                        <p className="mt-0.5 text-[11px] font-semibold text-forest">{cat.scopeTrack}</p>
                       </div>
                     </div>
                   );

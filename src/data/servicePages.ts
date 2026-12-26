@@ -152,7 +152,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     ],
     deliverables: [
       'Struktur informasi perusahaan yang jelas (profil, keunggulan, layanan, kontak)',
-      'Dukungan domain bisnis .com (Rp250rb/thn), .id (Rp270rb/thn), .co.id (Rp330rb/thn), atau .my.id (Rp40rb thn-1)',
+      'Dukungan domain bisnis .com (Rp250rb thn-1, perpanjangan Rp280rb/thn), .id (Rp270rb/thn), .co.id (Rp330rb/thn), atau .my.id (Rp40rb thn-1)',
       'Dikerjakan langsung oleh Muhammad Aga Putra tanpa perantara agensi berlapis',
       'Opsi add-on Halaman Cabang / Anak Usaha Rp250.000 per divisi tambahan',
       'Opsi Bahasa Bilingual Indonesia-Inggris (Rp200.000) untuk kebutuhan B2B',
@@ -168,7 +168,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     faqs: [
       {
         q: 'Berapa biaya pembuatan website company profile di Web by Aga?',
-        a: 'Paket Profil Usaha 1 halaman mulai Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000) dan Paket Digital Lengkap mulai Rp700.000 tahun pertama (jasa Rp660.000 + .my.id Rp40.000). Jika memilih domain .com, biaya domain menjadi Rp250.000/tahun.',
+        a: 'Paket Profil Usaha 1 halaman mulai Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000) dan Paket Digital Lengkap mulai Rp700.000 tahun pertama (jasa Rp660.000 + .my.id Rp40.000). Jika memilih domain .com, biaya domain tahun pertama Rp250.000 (estimasi perpanjangan Rp280.000/tahun).',
       },
       {
         q: 'Bagaimana jika perusahaan sudah punya website lama yang lambat atau terhenti dari pengembang sebelumnya?',
@@ -176,7 +176,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Apakah bisa memakai domain .co.id atau .com untuk PT/CV?',
-        a: 'Bisa. Anda dapat memilih domain .com (Rp200.000/thn), .id (Rp270.000/thn), atau .co.id (Rp330.000/thn, memerlukan dokumen badan usaha resmi) di kalkulator maupun saat konsultasi awal.',
+        a: 'Bisa. Anda dapat memilih domain .com (Rp250.000/thn), .id (Rp270.000/thn), atau .co.id (Rp330.000/thn, memerlukan dokumen badan usaha resmi) di kalkulator maupun saat konsultasi awal.',
       },
       {
         q: 'Bagaimana jika perusahaan memiliki lebih dari satu divisi atau cabang?',

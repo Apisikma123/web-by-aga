@@ -33,8 +33,8 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-md border border-current/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider opacity-90">
-                {item.status}
+              <span className="inline-flex items-center rounded-md border border-current/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider opacity-95">
+                DEMO KONSEP
               </span>
               <span className="text-[11px] font-medium opacity-80">{item.category}</span>
             </div>
@@ -123,7 +123,11 @@ export function Portfolio() {
                 Semua demo konsep website untuk berbagai bidang usaha.
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-white/78 sm:text-sm">
-                Tersedia <strong>{portfolioItems.length} Demo Konsep</strong> lintas bidang usaha (6 unggulan ditampilkan lebih dulu agar nyaman di ponsel, klik <strong>Lihat Semua {portfolioItems.length} Demo</strong> atau gunakan filter &amp; pencarian). Proyek klien nyata ditampilkan terpisah di bagian <strong>Proyek Klien Aktif</strong>.
+                Tersedia <strong>{portfolioItems.length} Demo Konsep</strong> dengan data contoh (6 unggulan ditampilkan lebih dulu, klik <strong>Lihat Semua {portfolioItems.length} Demo</strong> atau gunakan filter). Seluruh demo terpisah dari{' '}
+                <a href="#proyek" className="font-semibold text-[#e7c37e] underline hover:text-white">
+                  Proyek Klien Nyata
+                </a>{' '}
+                di atas.
               </p>
             </div>
 
@@ -267,45 +271,11 @@ export function Portfolio() {
           </>
         )}
 
-        <div className="mt-7 flex flex-col gap-3 rounded-2xl border border-white/12 bg-white/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#e7c37e]">
-              Demo Konsep Versi Bahasa Inggris (5 Sektor)
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-white/80">
-              Untuk referensi versi bahasa Inggris (Restoran Bistro, Retail Fashion, Katalog Industri, Rental Alat Berat, dan Kontraktor), buka halaman portofolio internasional.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              to="/en/demos/restaurant-bistro"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/25 px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#e7c37e] hover:text-[#e7c37e]"
-            >
-              Demo Restoran (EN)
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/en/demos/retail-catalog"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/25 px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#e7c37e] hover:text-[#e7c37e]"
-            >
-              Demo Retail (EN)
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/en/work"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-white/10 px-3.5 text-xs font-semibold text-[#e7c37e] transition-colors hover:bg-white/15"
-            >
-              Semua Demo EN
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-
         <p
           data-testid="demo-scope-disclaimer"
-          className="mt-4 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-white/70"
+          className="mt-6 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-white/70"
         >
-          Seluruh {portfolioItems.length} demo merupakan contoh konsep dan kemampuan pengembangan Web by Aga. Struktur, warna, teks, dan fitur disesuaikan dengan bidang usaha Anda sesuai cakupan paket tertulis.
+          Seluruh {portfolioItems.length} demo merupakan contoh konsep (DEMO KONSEP) dengan data simulasi, bukan proyek klien berbayar. Struktur, warna, teks, dan fitur disesuaikan dengan bidang usaha Anda sesuai cakupan paket tertulis.
         </p>
       </Container>
     </section>

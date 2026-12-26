@@ -126,13 +126,11 @@ function validateField(key: FieldKey, v: IdInquiryValues): string | undefined {
       return v.email.trim().length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())
         ? 'Masukkan alamat email yang valid atau kosongkan kolom ini.'
         : undefined;
-    case 'city':
-      return v.city.trim().length < 2 ? 'Masukkan kota atau wilayah usaha Anda.' : undefined;
     case 'service':
       return !v.service ? 'Pilih layanan atau paket yang paling mendekati.' : undefined;
     case 'description':
-      return v.description.trim().length < 20
-        ? 'Ceritakan kebutuhan usaha Anda minimal 20 karakter.'
+      return v.description.trim().length < 10
+        ? 'Ceritakan kebutuhan usaha Anda minimal 10 karakter.'
         : undefined;
     default:
       return undefined;
@@ -141,7 +139,7 @@ function validateField(key: FieldKey, v: IdInquiryValues): string | undefined {
 
 function validateAll(v: IdInquiryValues): FieldErrors {
   const errs: FieldErrors = {};
-  const requiredKeys: readonly FieldKey[] = ['name', 'email', 'city', 'service', 'description'];
+  const requiredKeys: readonly FieldKey[] = ['name', 'email', 'service', 'description'];
   for (const k of requiredKeys) {
     const msg = validateField(k, v);
     if (msg) errs[k] = msg;
@@ -213,24 +211,22 @@ export default function IdInquiryPage() {
 
   const buildBrief = (v: IdInquiryValues): string => {
     const svcLabel = options.find((o) => o.value === v.service)?.label ?? v.service;
+    const identity = [v.name.trim(), v.businessName.trim(), v.city.trim()].filter(Boolean).join(' · ');
     const lines = [
-      'RINGKASAN KEBUTUHAN WEBSITE: WEB BY AGA',
-      '----------------------------------------',
-      `Nama: ${v.name.trim()}`,
+      `Halo Aga, saya ${identity}.`,
+      `Saya ingin konsultasi ${svcLabel}.`,
+      '',
+      `Kebutuhan usaha: ${v.description.trim()}`,
     ];
-    if (v.businessName.trim()) lines.push(`Nama Usaha: ${v.businessName.trim()}`);
+    if (v.budget.trim()) lines.push(`Perkiraan anggaran: ${v.budget.trim()}`);
+    if (v.timeline) lines.push(`Target waktu: ${v.timeline}`);
     if (v.email.trim()) lines.push(`Email: ${v.email.trim()}`);
-    lines.push(`Kota/Wilayah: ${v.city.trim()}`);
-    lines.push(`Paket/Kebutuhan: ${svcLabel}`);
-    if (v.budget.trim()) lines.push(`Perkiraan Anggaran: ${v.budget.trim()}`);
-    if (v.timeline) lines.push(`Target Waktu: ${v.timeline}`);
-    lines.push('', 'Cerita Kebutuhan Usaha:', v.description.trim());
     return lines.join('\n');
   };
 
   const validateAndPrepare = (): string | null => {
     const nextErrors = validateAll(values);
-    setTouched({ name: true, email: true, city: true, service: true, description: true });
+    setTouched({ name: true, email: true, service: true, description: true });
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setPreparedBrief(null);
@@ -284,14 +280,26 @@ export default function IdInquiryPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            Penyusun Ringkasan Proyek WhatsApp
+            Konsultasi WhatsApp &amp; Penyusun Ringkasan Opsional
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Siapkan ringkasan usaha Anda, lalu lanjutkan ke WhatsApp.
+            Langsung chat WhatsApp, atau susun ringkasan singkat dulu.
           </h1>
           <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Isi pertanyaan singkat dengan bahasa sehari-hari (tanpa istilah teknis) agar kami bisa menyarankan paket yang paling sesuai dan menyiapkan rincian biaya tertulis lewat WhatsApp resmi Web by Aga.
+            Untuk cara tercepat, Anda bisa langsung klik WhatsApp tanpa mengisi formulir. Jika ingin merapikan kebutuhan usaha lebih dulu, isi kolom singkat di bawah (Project Brief Builder opsional).
           </p>
+          {waReady && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              <WhatsAppLink
+                message="Halo Aga, saya ingin konsultasi pembuatan website untuk usaha saya."
+                trackLabel="ID Inquiry Hero Direct WA"
+                className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}
+              >
+                <img src="/icons/brands/whatsapp-dark.svg" alt="" width={18} height={18} aria-hidden="true" className="size-4.5" />
+                Chat WhatsApp Langsung (Tanpa Form)
+              </WhatsAppLink>
+            </div>
+          )}
         </Container>
       </section>
 
@@ -393,35 +401,17 @@ export default function IdInquiryPage() {
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="id-inq-city" className="block text-xs font-bold text-ink">
-                      Kota / Wilayah Usaha <span className="text-accent">*</span>
-                    </label>
-                    {isFieldValid('city') && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
-                        <CheckCircle className="size-3.5" aria-hidden="true" /> OK
-                      </span>
-                    )}
-                  </div>
+                  <label htmlFor="id-inq-city" className="block text-xs font-bold text-ink">
+                    Kota / Wilayah Usaha <span className="font-normal text-ink-muted">(Opsional)</span>
+                  </label>
                   <input
                     id="id-inq-city"
                     type="text"
-                    required
                     value={values.city}
                     onChange={(e) => setField('city', e.target.value)}
-                    onBlur={() => handleBlur('city')}
-                    aria-invalid={Boolean(errors.city)}
-                    aria-describedby={errors.city ? 'id-err-city' : undefined}
                     placeholder="Contoh: Bandung, Surabaya, Bekasi"
-                    className={`mt-1.5 min-h-11 w-full rounded-xl border bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
-                      errors.city ? 'border-[#9f1239]' : 'border-line'
-                    }`}
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
                   />
-                  {errors.city && (
-                    <p id="id-err-city" className="mt-1 text-xs font-semibold text-[#9f1239]">
-                      {errors.city}
-                    </p>
-                  )}
                 </div>
 
                 <div>

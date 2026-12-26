@@ -2,7 +2,6 @@ import {
   ArrowRight,
   CheckCircle,
   ClipboardText,
-  FileText,
   Globe,
   Handshake,
   Plus,
@@ -104,30 +103,30 @@ export default function EnProcessPage() {
           <article className="rounded-2xl border border-line bg-white p-6">
             <Globe size={22} weight="bold" className="text-forest" aria-hidden="true" />
             <h2 className="font-display mt-4 text-lg font-bold text-ink">
-              Remote Collaboration &amp; Feedback
+              Timeline &amp; Remote Collaboration
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Operating remotely from Indonesia (UTC+7), communication prioritizes structured written briefs and staging preview URLs so international teams can review at their convenience without mandatory daily calls.
+              Delivery schedules are confirmed in writing before kickoff based on your selected scope and when required materials arrive. Operating from Indonesia (UTC+7), communication uses written briefs and staging links so teams review async without mandatory calls.
             </p>
           </article>
 
           <article className="rounded-2xl border border-line bg-white p-6">
-            <FileText size={22} weight="bold" className="text-forest" aria-hidden="true" />
+            <ClipboardText size={22} weight="bold" className="text-forest" aria-hidden="true" />
             <h2 className="font-display mt-4 text-lg font-bold text-ink">
-              Revisions &amp; Scope Changes
+              Client Inputs &amp; Material Support
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Each fixed-scope build includes consolidated minor revision rounds during staging review. Features, pages, or integrations outside the written SOW are estimated transparently as a separate Change Request before execution.
+              You provide your business overview, service or SKU list, contact details, and authentic photos/logo. If copy is only in rough bullet points or notes, I structure it cleanly into readable sections during build—no polished brochure required upfront.
             </p>
           </article>
 
           <article className="rounded-2xl border border-line bg-white p-6">
             <ShieldCheck size={22} weight="bold" className="text-forest" aria-hidden="true" />
             <h2 className="font-display mt-4 text-lg font-bold text-ink">
-              Ownership &amp; Handover
+              Revisions, Ownership &amp; Handover
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Your domain stays registered under your business account. Upon final milestone settlement, the complete source code repository, build files, and handover checklist are transferred to you with zero vendor lock-in.
+              Fixed-scope builds include bundled minor revision rounds (2 on Launch, 3 on Growth/Catalog/Rental). Your domain stays under your business account, and upon final settlement you receive the full source code with zero vendor lock-in.
             </p>
           </article>
           </div>

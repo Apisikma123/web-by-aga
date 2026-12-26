@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { btn } from '../ui/button';
@@ -14,23 +15,31 @@ export function FinalCta() {
             Siap merapikan informasi usaha Anda ke dalam website resmi?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Ceritakan bidang usaha Anda melalui WhatsApp. Anda berkomunikasi langsung dengan saya untuk menentukan paket yang paling sesuai.
+            Ceritakan bidang usaha Anda langsung melalui WhatsApp (tanpa formulir rumit). Jika ingin menyiapkan catatan singkat lebih dulu, tersedia Project Brief Builder opsional.
           </p>
-          <WhatsAppLink
-            message={waMessages.general}
-            trackLabel="ID Final CTA Konsultasi WhatsApp"
-            className={btn('lime', 'mt-8 min-h-12 px-8 text-sm font-bold sm:text-base')}
-          >
-            <img
-              src="/icons/brands/whatsapp-dark.svg"
-              alt=""
-              width={20}
-              height={20}
-              aria-hidden="true"
-              className="size-5"
-            />
-            Konsultasi via WhatsApp
-          </WhatsAppLink>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <WhatsAppLink
+              message={waMessages.general}
+              trackLabel="ID Final CTA Konsultasi WhatsApp"
+              className={btn('lime', 'min-h-12 px-8 text-sm font-bold sm:text-base')}
+            >
+              <img
+                src="/icons/brands/whatsapp-dark.svg"
+                alt=""
+                width={20}
+                height={20}
+                aria-hidden="true"
+                className="size-5"
+              />
+              Konsultasi via WhatsApp
+            </WhatsAppLink>
+            <Link
+              to="/id/inquiry"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/28 px-6 text-xs font-semibold text-white transition-base hover:border-lime hover:text-lime sm:text-sm"
+            >
+              atau Susun Project Brief (Opsional)
+            </Link>
+          </div>
         </div>
       </div>
     </section>

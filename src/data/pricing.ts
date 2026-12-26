@@ -283,12 +283,12 @@ export const domainHostingOptions = {
     {
       id: 'DOM_COM',
       name: 'Domain .com',
-      price: 200000,
-      renewalPrice: 250000,
+      price: 250000,
+      renewalPrice: 280000,
       billing: 'per tahun',
       badge: 'Paling Masuk Akal untuk Bisnis',
       description:
-        'Ekstensi komersial paling familier; lebih hemat dari .id & .co.id. Sudah termasuk registrasi, pengaturan DNS, SSL & pengingat perpanjangan (estimasi perpanjangan thn ke-2 Rp250.000).',
+        'Ekstensi komersial paling familier; lebih hemat dari .id & .co.id. Sudah termasuk registrasi, pengaturan DNS, SSL & pengingat perpanjangan (estimasi perpanjangan thn ke-2 Rp280.000).',
     },
     {
       id: 'DOM_ID',
@@ -396,7 +396,7 @@ export const domainHostingOptions = {
       billing: 'per tahun',
       saving: 150000,
       description:
-        'Potongan bundling tahun pertama Rp150.000 dari estimasi satuan Rp850.000 untuk kebutuhan resource cloud prioritas & cPanel.',
+        'Potongan bundling tahun pertama Rp150.000 dari estimasi satuan Rp850.000 (.com Rp250.000 + Server Max Rp600.000) untuk kebutuhan resource cloud prioritas & cPanel.',
     },
   ] as readonly DomainHostingItem[],
 } as const;
@@ -492,7 +492,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_FORM_BOOKING',
     name: 'Form Booking WhatsApp',
     category: 'features',
-    price: 100000,
+    price: 200000,
     billing: 'sekali bayar',
     badge: 'Fitur Interaktif',
     description:
@@ -668,7 +668,7 @@ export const pricingPolicies = [
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
   'Logo Simple gratis untuk paket esensial & khusus; Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Paket Digital Lengkap.',
   'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Profil Usaha, dan 5 paket khusus (+ Custom awal); 4 putaran khusus Paket Digital Lengkap — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Update Eceran / Revisi Ekstra: Rp30.000 per putaran (2–3 hari kerja).',
-  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp100.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
+  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Booking WhatsApp Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, atau SEO Advanced Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
   'Untuk klien dengan 2–3 anak usaha/cabang: dapat memakai 1 website grup + add-on Halaman Cabang/Anak Usaha (Rp250.000 per divisi tambahan), atau membuat website terpisah sesuai paket tiap usaha (subdomain di 1 domain utama gratis konfigurasi DNS di Cloudflare).',
   'Setelah pelunasan selesai, source code/file website diserahkan lengkap dengan garansi perbaikan bug teknis 14 hari kalender. Perpanjangan domain + pengelolaan DNS mulai tahun ke-2 adalah Rp60.000/tahun.',
 ] as const;

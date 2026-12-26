@@ -24,7 +24,7 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - **Paket Digital Lengkap (Recommended):** Rp700.000 (Jasa Rp660.000 + .my.id Rp40.000). Profil multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor (belum termasuk SEO & form booking).
 - **Custom Web Application (Specialist):** Mulai Rp1.940.000 tahun pertama (Jasa mulai Rp1.500.000 + .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn). Untuk sistem database, API backend, panel admin & booking anti-nabrak.
 - **Perpanjangan Domain .my.id + DNS (Tahun Ke-2 dst):** Rp60.000/tahun.
-- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp100.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Website Care Lite (By Request), Video Animasi Storytelling (By Request).
+- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Update Eceran Rp30.000/putaran, Website Care Lite Rp85.000/bln, Care Plus Rp150.000/bln.
 
 ## Halaman Resmi Utama
 - Beranda Internasional (EN): https://web-by-aga.vercel.app/

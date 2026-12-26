@@ -1,12 +1,15 @@
-import { CheckCircle, ChatText, PaintBrush, RocketLaunch, type Icon as PhosphorIcon } from '@phosphor-icons/react';
+import { CheckCircle, ChatText, Coins, FileText, PaintBrush, RocketLaunch, type Icon as PhosphorIcon } from '@phosphor-icons/react';
 import { useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
 import { useCallback, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { processSteps, terms } from '../../data/content';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
 
 const stepIcons: readonly PhosphorIcon[] = [
   ChatText,
+  FileText,
+  Coins,
   PaintBrush,
   RocketLaunch,
 ];
@@ -27,7 +30,7 @@ export function Process() {
     const clamped = Math.min(1, Math.max(0, progress));
     fillEl.style.transform = `scaleY(${clamped})`;
     if (miniBarRef.current) {
-      miniBarRef.current.style.transform = `scaleX(${Math.max(0.33, clamped)})`;
+      miniBarRef.current.style.transform = `scaleX(${Math.max(0.2, clamped)})`;
     }
     const reachedCount = Math.min(total, Math.max(1, Math.round(clamped * (total - 1)) + 1));
     if (counterRef.current) {
@@ -67,24 +70,53 @@ export function Process() {
               Alur Pengerjaan Website
             </p>
             <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
-              Pendekatan kerja 3 tahap dari riset hingga serah terima.
+              Alur pengerjaan 5 tahap dari konsultasi hingga serah terima.
             </h2>
 
             <div className="mt-4 flex items-center justify-between text-xs font-semibold text-lime tabular-nums">
-              <span ref={counterRef}>Tahap 01 dari 03</span>
+              <span ref={counterRef}>Tahap 01 dari 05</span>
               <span className="text-white/60">Gulir untuk mengikuti alur</span>
             </div>
             <div className="mt-2 h-[2px] w-full overflow-hidden bg-white/15" aria-hidden="true">
               <div
                 ref={miniBarRef}
                 className="h-full w-full origin-left bg-lime will-change-transform"
-                style={{ transform: 'scaleX(0.33)' }}
+                style={{ transform: 'scaleX(0.2)' }}
               />
             </div>
 
-            <div className="mt-6 border-t border-white/15 pt-5">
-              <h3 className="font-display text-sm font-bold text-lime">Ketentuan Pembayaran, Revisi & Serah Terima</h3>
-              <ul className="mt-3 space-y-2.5">
+            <div className="mt-6 rounded-2xl border border-white/15 bg-white/[0.05] p-4 space-y-3">
+              <div>
+                <h3 className="font-display text-sm font-bold text-lime">Estimasi Waktu &amp; Ketentuan Jadwal</h3>
+                <p className="mt-1 text-xs leading-relaxed text-white/85">
+                  Jadwal pengerjaan website disepakati tertulis sebelum DP 50% dibayar, menyesuaikan paket yang dipilih serta kelengkapan materi dari Anda. Untuk perubahan isi setelah live: Update Eceran est. <strong>2–3 hari kerja</strong>, Care Lite <strong>maks. 1x24 jam kerja</strong>, dan Care Plus <strong>prioritas hari yang sama</strong>.
+                </p>
+              </div>
+              <div className="border-t border-white/12 pt-3">
+                <h3 className="font-display text-sm font-bold text-lime">Materi yang Perlu Anda Siapkan</h3>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-white/85">
+                  <li>Nama usaha, kota/area layanan, dan nomor WhatsApp aktif.</li>
+                  <li>Daftar layanan atau produk beserta harga/keterangan singkat.</li>
+                  <li>Foto asli usaha/produk dari HP dan logo (jika sudah punya).</li>
+                </ul>
+              </div>
+              <div className="border-t border-white/12 pt-3">
+                <h3 className="font-display text-sm font-bold text-lime">Belum Punya Materi Lengkap?</h3>
+                <p className="mt-1 text-xs leading-relaxed text-white/85">
+                  Tidak harus menyiapkan naskah sempurna: kirim poin singkat lewat WhatsApp agar susunan kalimat dirapikan, foto HP dioptimasi, dan file logo sederhana dirapikan ke PNG transparan gratis selama memungkinkan.{' '}
+                  <Link to="/panduan/persiapan-materi-revisi-update-website" className="font-semibold text-lime underline hover:text-white">
+                    Baca panduan persiapan materi
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <details className="mt-5 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
+              <summary className="cursor-pointer font-display text-sm font-bold text-lime">
+                Ketentuan Pembayaran, Revisi &amp; Serah Terima
+              </summary>
+              <ul className="mt-3 space-y-2.5 border-t border-white/12 pt-3">
                 {terms.map((t) => (
                   <li key={t} className="flex gap-2.5 text-xs leading-relaxed text-white/85">
                     <CheckCircle className="mt-0.5 size-4 shrink-0 text-lime" weight="bold" aria-hidden="true" />
@@ -92,10 +124,10 @@ export function Process() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           </div>
 
-          {/* Kolom Kanan: Timeline Arsitektural 6 Langkah + Garis Progres Emas */}
+          {/* Kolom Kanan: Timeline 5 Langkah */}
           <ol ref={listRef} className="relative pl-11 sm:pl-14 lg:col-span-7">
             <div
               aria-hidden="true"

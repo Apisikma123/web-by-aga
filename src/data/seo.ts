@@ -399,7 +399,7 @@ const demoRoutes: readonly SeoRouteMeta[] = portfolioItems.map((item) => ({
   sitemapPriority: null,
   ogType: 'website',
   breadcrumbs: [
-    { name: 'Beranda', path: '/' },
+    { name: 'Beranda', path: '/id' },
     { name: `Demo ${item.brand}`, path: item.demoPath },
   ],
 }));
@@ -415,7 +415,7 @@ export const notFoundMeta: SeoRouteMeta = {
   robots: NOINDEX_ROBOTS,
   sitemapPriority: null,
   ogType: 'website',
-  breadcrumbs: [{ name: 'Beranda', path: '/' }],
+  breadcrumbs: [{ name: 'Beranda', path: '/id' }],
 };
 
 export const enNotFoundMeta: SeoRouteMeta = {
@@ -429,7 +429,7 @@ export const enNotFoundMeta: SeoRouteMeta = {
   robots: NOINDEX_ROBOTS,
   sitemapPriority: null,
   ogType: 'website',
-  breadcrumbs: [{ name: 'Home', path: '/en' }],
+  breadcrumbs: [{ name: 'Home', path: '/' }],
 };
 
 export const prerenderRoutes: readonly SeoRouteMeta[] = [
@@ -473,7 +473,7 @@ function makeOrganizationEntity(origin: string) {
     '@id': `${origin}/#organization`,
     name: BRAND_NAME,
     alternateName: 'Web by Aga Indonesia',
-    url: `${origin}/`,
+    url: `${origin}/id`,
     sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL],
     logo: {
       '@type': 'ImageObject',
@@ -517,7 +517,7 @@ function makeOrganizationEntity(origin: string) {
 function makeEnglishOrganizationEntity(origin: string) {
   return {
     '@type': ['Organization', 'ProfessionalService'],
-    '@id': `${origin}/#en-organization`,
+    '@id': `${origin}/en#organization`,
     name: BRAND_NAME,
     url: `${origin}/`,
     sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL],
@@ -565,7 +565,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     {
       '@type': 'WebSite',
       '@id': `${cleanOrigin}/en#website`,
-      url: `${cleanOrigin}/en`,
+      url: `${cleanOrigin}/`,
       name: BRAND_NAME,
       inLanguage: 'en',
       description:
@@ -708,7 +708,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
     {
       '@type': 'WebSite',
       '@id': `${cleanOrigin}/#website`,
-      url: `${cleanOrigin}/`,
+      url: `${cleanOrigin}/id`,
       name: BRAND_NAME,
       inLanguage: 'id-ID',
       description:

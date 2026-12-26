@@ -19,23 +19,23 @@ import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
 const directBenefits = [
   {
     icon: ChatText,
-    title: 'Komunikasi Langsung dengan Pengembang',
-    detail: 'Anda berkomunikasi langsung dengan saya sejak pembahasan awal, pembuatan website, hingga serah terima selesai.',
+    title: 'Admin Capek Jawab Pertanyaan Berulang',
+    detail: 'Daftar layanan, area kerja, dan cara pesan dirangkum rapi di 1 tautan sebelum calon pelanggan chat WhatsApp.',
   },
   {
     icon: ShieldCheck,
-    title: 'Lingkup & Biaya Disepakati Tertulis',
-    detail: 'Semua daftar halaman, batas produk/unit, revisi, dan harga paket dijelaskan sejak awal sebelum proyek berjalan.',
+    title: 'Takut Biaya Bulanan Tersembunyi',
+    detail: 'Semua paket statis pakai Cloudflare Static Rp0 dengan skema 50/50 & rincian harga disepakati tertulis.',
   },
   {
     icon: Stack,
-    title: 'Informasi Usaha Tersusun Rapi',
-    detail: 'Calon pelanggan dapat memahami layanan, produk, wilayah kerja, dan cara menghubungi usaha Anda dalam satu tautan.',
+    title: 'Katalog PDF Berat atau Info Tercecer',
+    detail: 'Ganti brosur PDF berat atau tautan bio seadanya dengan halaman produk & proyek yang nyaman dibuka di HP.',
   },
   {
     icon: Code,
-    title: 'Domain & Source Code Diserahkan Penuh',
-    detail: 'Setelah pelunasan selesai, domain terdaftar untuk usaha Anda dan file website diserahkan beserta garansi bug 14 hari.',
+    title: 'Komunikasi Langsung & Aset Milik Anda',
+    detail: 'Dikerjakan langsung oleh developer dari awal hingga domain & source code diserahkan penuh (garansi bug 14 hari).',
   },
 ] as const;
 
@@ -153,7 +153,7 @@ const idPackageGuides = [
     price: 'Rp700.000',
     dp: 'DP 50% Rp350.000',
     summary: 'Struktur multi-bagian, maks. 15 proyek, Pin Maps + QR Code, Favicon/OG share, Logo Profesional Rp0, dan 4x revisi minor.',
-    limit: 'Belum termasuk SEO Advanced (+Rp150.000) atau Form Booking WA (+Rp100.000).',
+    limit: 'Belum termasuk SEO Advanced (+Rp150.000) atau Form Booking WA (+Rp200.000).',
     demoTo: '/demo/lengkap',
     demoLabel: 'Lihat Demo Digital Lengkap',
   },
@@ -185,15 +185,15 @@ export function Home() {
         primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
       />
 
-      {/* 2. STUDIO DIFFERENTIATORS & DIRECT BENEFITS */}
+      {/* 2. MASALAH BISNIS & SOLUSI WEB BY AGA */}
       <section id="kendala" className="border-b border-line bg-mist py-12 sm:py-16">
         <Container>
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              Keunggulan Bekerja Langsung dengan Pengembang
+              Masalah Bisnis &amp; Solusi Web by Aga
             </p>
             <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-              Informasi usaha tersusun jelas dengan rincian kerja yang terbuka.
+              Kenapa usaha perlu website yang jelas, bukan sekadar brosur online.
             </h2>
           </div>
 
@@ -269,11 +269,9 @@ export function Home() {
         </Container>
       </section>
 
-      {/* 4. COMPLETE 21-DEMO INTERACTIVE SHOWCASE */}
-      <Portfolio />
-
-      {/* 5. SELECTED REAL CLIENT PROJECTS */}
+      {/* 4. BUKTI PEKERJAAN NYATA (DIPRIORITASKAN) & DEMO KONSEP */}
       <RealProjects />
+      <Portfolio />
 
       {/* 6. PACKAGE PRICE OVERVIEW (PRESERVING SINGLE SOURCE OF TRUTH) */}
       <section id="harga" className="border-b border-line bg-mist py-12 sm:py-16">
@@ -339,20 +337,36 @@ export function Home() {
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row lg:col-span-4 lg:flex-col">
-                <Link
-                  to={`/id/inquiry?paket=${activeGuide.pkgId}`}
-                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft"
+                <WhatsAppLink
+                  message={waMessages.package(activeGuide.pkgName, activeGuide.price)}
+                  trackLabel={`ID Home Guide WA: ${activeGuide.pkgName}`}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft"
                 >
-                  Tanya Paket Ini
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to={activeGuide.demoTo}
-                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-forest/25 bg-white px-4 text-xs font-semibold text-forest transition-colors hover:border-forest"
-                >
-                  {activeGuide.demoLabel}
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
+                  <img
+                    src="/icons/brands/whatsapp-white.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+                  Konsultasi via WhatsApp
+                </WhatsAppLink>
+                <div className="flex gap-2">
+                  <Link
+                    to={`/id/inquiry?paket=${activeGuide.pkgId}`}
+                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded-xl border border-forest/25 bg-white px-3 text-xs font-semibold text-forest transition-colors hover:border-forest"
+                  >
+                    Susun Brief
+                  </Link>
+                  <Link
+                    to={activeGuide.demoTo}
+                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded-xl border border-forest/25 bg-white px-3 text-xs font-semibold text-forest transition-colors hover:border-forest"
+                  >
+                    Demo
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -385,10 +399,10 @@ export function Home() {
                     <p className={`mt-1 text-xs font-medium tabular-nums ${isFeatured ? 'text-white/80' : 'text-ink-muted'}`}>
                       DP 50%: {formatRupiah(bundle.initialUpfrontTotal)} + Lunas {formatRupiah(bundle.finalPaymentAmount)}
                     </p>
-                    <p className={`mt-3 text-xs leading-relaxed ${isFeatured ? 'text-white/85' : 'text-ink-muted'}`}>
-                      {pkg.benefit}
+                    <p className={`mt-2.5 text-xs leading-relaxed ${isFeatured ? 'text-white/85' : 'text-ink-muted'}`}>
+                      <strong className={isFeatured ? 'text-[#e7c37e]' : 'text-ink'}>Cocok untuk:</strong> {pkg.targetNiche}
                     </p>
-                    <ul className={`mt-4 space-y-1.5 border-t pt-3 text-xs ${isFeatured ? 'border-white/15 text-white/90' : 'border-line text-ink'}`}>
+                    <ul className={`mt-3.5 space-y-1.5 border-t pt-3 text-xs ${isFeatured ? 'border-white/15 text-white/90' : 'border-line text-ink'}`}>
                       {pkg.scope.slice(0, 3).map((item) => (
                         <li key={item} className="flex items-start gap-2">
                           <Check className={`mt-0.5 size-3.5 shrink-0 ${isFeatured ? 'text-[#e7c37e]' : 'text-forest'}`} aria-hidden="true" />
@@ -396,6 +410,12 @@ export function Home() {
                         </li>
                       ))}
                     </ul>
+                    <details className={`mt-3 rounded-xl border px-3 py-2 text-[11px] ${isFeatured ? 'border-white/15 bg-white/6 text-white/85' : 'border-line bg-paper text-ink-muted'}`}>
+                      <summary className={`cursor-pointer font-semibold ${isFeatured ? 'text-[#e7c37e]' : 'text-forest'}`}>
+                        Ketentuan &amp; batasan paket
+                      </summary>
+                      <p className="mt-1.5 leading-relaxed">{pkg.limits}</p>
+                    </details>
                   </div>
 
                   <WhatsAppLink

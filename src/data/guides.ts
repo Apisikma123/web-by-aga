@@ -77,7 +77,7 @@ export const guideArticles: readonly GuideArticle[] = [
           headers: ['Kategori Biaya', 'Status di Web by Aga', 'Rincian Nominal'],
           rows: [
             ['Jasa Pembuatan Website', 'Sekali Bayar (Skema 50/50)', 'Rp99.000 (Mini) hingga Rp660.000 (Digital Lengkap); Custom mulai Rp1.500.000'],
-            ['Domain (.my.id / .com)', 'Tahunan (Milik Usaha Anda)', '.my.id Rp40.000 thn-1, perpanjangan + DNS Rp60.000/thn; .com Rp200.000 thn-1'],
+            ['Domain (.my.id / .com)', 'Tahunan (Milik Usaha Anda)', '.my.id Rp40.000 thn-1, perpanjangan + DNS Rp60.000/thn; .com Rp250.000 thn-1'],
             ['Hosting Statis vs cPanel', 'Rp0 Statis / Tahunan cPanel', 'Cloudflare Static Rp0 (8 paket); Server Pro cPanel Rp400.000/thn khusus Custom App'],
             ['Maintenance Bulanan', 'Opsional (Tidak Wajib)', 'Website Care Lite Rp85.000/bln (6 poin) atau Care Plus Rp150.000/bln (15 poin + 1 banner)'],
           ],
@@ -270,7 +270,7 @@ export const guideArticles: readonly GuideArticle[] = [
     updatedAt: '2026-12-18',
     readingMinutes: 5,
     directAnswer:
-      'Pada paket standar Web by Aga, tahun pertama menggunakan Domain .my.id + pengaturan awal Rp40.000 dan Cloudflare Static Rp0. Mulai tahun kedua, biaya perpanjangan domain .my.id beserta pengelolaan DNS adalah Rp60.000/tahun. Pilihan ekstensi .com (Rp250.000 thn-1, estimasi Rp280.000 thn-2) dan Server cPanel tersedia jika membutuhkan email bisnis atau database.',
+      'Pada paket standar Web by Aga, tahun pertama menggunakan Domain .my.id + pengaturan awal Rp40.000 dan Cloudflare Static Rp0. Mulai tahun kedua, biaya perpanjangan domain .my.id beserta pengelolaan DNS adalah Rp60.000/tahun. Pilihan ekstensi .com (Rp250.000 thn-1, perpanjangan Rp280.000/thn) dan Server cPanel tersedia jika membutuhkan email bisnis atau database.',
     keyTakeaways: [
       'Jasa pembuatan website tidak diperpanjang tiap tahun; yang diperpanjang hanyalah sewa nama domain (dan server cPanel bila memilih paket cPanel).',
       'Kepemilikan domain tetap atas nama usaha Anda dan bebas dipindahkan.',
@@ -281,13 +281,13 @@ export const guideArticles: readonly GuideArticle[] = [
       {
         heading: '1. Memilih Ekstensi Domain Sesuai Jenis Usaha',
         paragraphs: [
-          'Untuk UMKM rintisan, teknisi panggilan, atau usaha lokal yang baru mulai online, .my.id sangat ekonomis (Rp40.000 tahun pertama, Rp60.000/tahun perpanjangan + pengelolaan DNS tahun kedua), seperti yang digunakan Fastclean Cleaning Service di Semarang. Untuk CV/PT atau bisnis yang ingin alamat lebih umum di mata klien korporat, .com (Rp250.000 tahun pertama) seperti Pratama Tehnik Service dan PT. Waja Mulia Indah atau .id (Rp270.000 tahun pertama) menjadi pilihan paling masuk akal.',
+          'Untuk UMKM rintisan, teknisi panggilan, atau usaha lokal yang baru mulai online, .my.id sangat ekonomis (Rp40.000 tahun pertama, Rp60.000/tahun perpanjangan + pengelolaan DNS tahun kedua), seperti yang digunakan Fastclean Cleaning Service di Semarang. Untuk CV/PT atau bisnis yang ingin alamat lebih umum di mata klien korporat, .com (Rp250.000 tahun pertama, perpanjangan Rp280.000/thn) seperti Pratama Tehnik Service dan PT. Waja Mulia Indah atau .id (Rp270.000 tahun pertama) menjadi pilihan paling masuk akal.',
         ],
         table: {
           headers: ['Opsi Domain', 'Tahun Pertama', 'Estimasi Tahun Ke-2+', 'Keterangan'],
           rows: [
             ['.my.id + pengaturan awal', 'Rp40.000', 'Rp60.000/tahun', 'Termasuk pengelolaan DNS & pengingat masa aktif'],
-            ['.com', 'Rp200.000', 'Rp250.000/tahun', 'Ekstensi komersial umum tanpa syarat dokumen'],
+            ['.com', 'Rp250.000', 'Rp280.000/tahun', 'Ekstensi komersial umum tanpa syarat dokumen'],
             ['.id', 'Rp270.000', 'Rp300.000/tahun', 'Identitas resmi Indonesia singkat'],
             ['.co.id', 'Rp330.000', 'Rp350.000/tahun', 'Khusus badan usaha PT/CV berdokumen resmi'],
           ],
@@ -393,7 +393,7 @@ export const guideArticles: readonly GuideArticle[] = [
       {
         heading: '2. Domain & Paket yang Sesuai untuk Perusahaan CV / PT',
         paragraphs: [
-          'Meskipun .my.id dapat dipakai untuk memulai, perusahaan berbentuk CV atau PT sering memilih domain .com (Rp250.000 thn-1) atau .co.id (Rp330.000 thn-1 dengan dokumen legalitas) agar terlihat lebih formal pada kop surat dan penawaran tender.',
+          'Meskipun .my.id dapat dipakai untuk memulai, perusahaan berbentuk CV atau PT sering memilih domain .com (Rp250.000 thn-1, perpanjangan Rp280.000/thn) atau .co.id (Rp330.000 thn-1 dengan dokumen legalitas) agar terlihat lebih formal pada kop surat dan penawaran tender.',
           'Untuk kebutuhan multi-divisi atau grup usaha dengan beberapa anak perusahaan, Web by Aga menyediakan Paket Digital Lengkap Rp700.000 ditambah add-on Halaman Cabang / Anak Usaha Rp250.000 per divisi dengan nomor WhatsApp masing-masing.',
         ],
       },
@@ -521,7 +521,7 @@ export const guideArticles: readonly GuideArticle[] = [
     updatedAt: '2026-12-18',
     readingMinutes: 5,
     directAnswer:
-      'Sebelum pengerjaan dimulai di Web by Aga, pemilik usaha tidak perlu menyiapkan naskah sempurna: cukup kirim nama usaha, daftar 3-5 layanan/produk utama, nomor WhatsApp aktif, lokasi atau wilayah kerja, dan foto asli seadanya dari HP. Setelah jadi dan lunas, seluruh source code diserahkan kepada klien, sehingga perubahan konten kecil bisa diedit mandiri, via Revisi Ekstra (Rp30.000 per putaran maks. 3 poin), atau lewat Website Care Lite (Rp100.000/bulan) tanpa kewajiban langganan.',
+      'Sebelum pengerjaan dimulai di Web by Aga, pemilik usaha tidak perlu menyiapkan naskah sempurna: cukup kirim nama usaha, daftar 3-5 layanan/produk utama, nomor WhatsApp aktif, lokasi atau wilayah kerja, dan foto asli seadanya dari HP. Setelah jadi dan lunas, seluruh source code diserahkan kepada klien, sehingga perubahan konten kecil bisa diedit mandiri, via Update Eceran (Rp30.000 per putaran maks. 3 poin), atau lewat Website Care Lite (Rp85.000/bulan) tanpa kewajiban langganan.',
     keyTakeaways: [
       'Materi awal dikirim lewat WhatsApp berupa poin ringkas; susunan kalimat halaman dirapikan oleh developer.',
       'Revisi minor gratis diberikan 2 putaran pada paket dasar/khusus dan 4 putaran pada Paket Digital Lengkap sebelum serah terima.',

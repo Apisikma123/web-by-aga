@@ -38,6 +38,9 @@ export function Footer() {
           </p>
           <p className="text-xs font-semibold tracking-wide text-lime/90">{siteConfig.tagline}</p>
           <div className="pt-1">
+            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/65">
+              Pilih Pasar &amp; Mata Uang
+            </p>
             <LanguageSwitcher dark />
           </div>
         </div>
