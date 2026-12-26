@@ -71,17 +71,19 @@ const essentialAddonIds = new Set([
   'ADD_BRANCH_PAGE',
   'ADD_REVISI_EKSTRA',
   'ADD_THEME_TOGGLE',
+  'ADD_SEO_AUTHORITY',
   'ADD_SERVER_CARE',
+  'ADD_SERVER_CARE_PLUS',
 ]);
 
 /** Panduan faktual tiap paket utama (DP 50% dari total paket tahun pertama; selisih Digital Lengkap Rp210rb tanpa double-count). */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Bundling siap online Rp200.000 (skema 50/50: DP Rp100.000 awal, pelunasan Rp100.000 sebelum live): Jasa Rp99.000 + Pin Maps & QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000.',
+    'Bundling siap online Rp200.000 (DP 50% Rp100.000 awal, pelunasan Rp100.000 sebelum live): sudah termasuk jasa, Pin Maps & QR, Domain .my.id thn-1 & Cloudflare Rp0.',
   PKG_PROFIL_USAHA:
-    'Pembanding inti (Business) Rp490.000 (DP 50% Rp245.000, sisa Rp245.000): Jasa Rp450.000 + .my.id Rp40.000. Tepat bila hanya butuh 1 halaman profil esensial tanpa galeri & Maps/QR.',
+    'Pembanding inti (Business) Rp490.000 (DP 50% Rp245.000, sisa Rp245.000): cocok bila butuh 1 halaman profil perusahaan lengkap tanpa galeri proyek & Maps/QR.',
   PKG_DIGITAL_LENGKAP:
-    'Recommended Rp700.000 (DP 50% Rp350.000, sisa Rp350.000): Tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor.',
+    'Recommended Rp700.000 (DP 50% Rp350.000, sisa Rp350.000): tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor.',
 };
 
 /** 3 Preset Utama di Kalkulator: Entry (Mini Rp200rb) · Anchor (Profil Usaha Rp490rb) · Recommended (Digital Lengkap Rp700rb). */
@@ -90,7 +92,7 @@ const quickPresets = [
     id: 'preset-entry',
     label: 'Entry · Website Mini',
     priceTag: 'Rp200.000',
-    sub: 'Jasa Rp99.000 + Maps & QR Rp61.000 + .my.id & setup Rp40.000',
+    sub: '1 halaman profil ringkas + Pin Maps & QR + domain .my.id',
     note: 'DP 50% awal Rp100.000 · Pelunasan Rp100.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
@@ -102,8 +104,8 @@ const quickPresets = [
     id: 'preset-business',
     label: 'Anchor · Profil Usaha',
     priceTag: 'Rp490.000',
-    sub: 'Jasa Profil Usaha Rp450.000 + .my.id & setup Rp40.000 + Cloudflare Rp0',
-    note: '1 halaman profil esensial · DP 50% Rp245.000 · Pelunasan Rp245.000 · Thn 2+ Rp60.000/thn',
+    sub: '1 halaman profil usaha lengkap + maks. 6 layanan + domain .my.id',
+    note: 'DP 50% Rp245.000 · Pelunasan Rp245.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -114,8 +116,8 @@ const quickPresets = [
     id: 'preset-recommended',
     label: 'Recommended · Digital Lengkap',
     priceTag: 'Rp700.000',
-    sub: 'Jasa Rp660.000 + .my.id & setup Rp40.000 + Cloudflare Rp0 (+Rp210rb dr Profil)',
-    note: 'Multi-bagian + Maps & QR, Favicon, OG, Logo Pro & 4x revisi · DP 50% Rp350.000',
+    sub: 'Multi-bagian + galeri 15 proyek + Maps/QR, Logo Pro & 4x revisi',
+    note: 'DP 50% Rp350.000 · Pelunasan Rp350.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -233,7 +235,7 @@ function PackageCard({
               featured ? 'text-lime hover:text-white' : 'text-forest hover:text-accent'
             }`}
           >
-            Rincian biaya, ketentuan &amp; batasan
+            Lihat rincian komponen biaya &amp; batasan
           </summary>
           <div className="mt-2 space-y-1.5 border-t border-current/12 pt-2 leading-snug">
             <dl className="space-y-0.5">
@@ -873,7 +875,7 @@ export function Pricing() {
 
                       <details className="mt-2 rounded-xl border border-ink/12 bg-paper px-3 py-2">
                         <summary className="cursor-pointer text-[11px] font-bold text-forest">
-                          Tambahan Kreatif, SEO &amp; Iklan Opsional (3D, Foto Sequence, Video Reels, Google/Meta Ads)
+                          Layanan Tambahan Kreatif &amp; Iklan Opsional (Reels, 3D, Foto Sequence, Google/Meta Ads)
                         </summary>
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {pricingAddons

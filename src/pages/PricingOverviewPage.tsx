@@ -80,9 +80,9 @@ export default function PricingOverviewPage() {
             </p>
             <div className="mt-4 space-y-3 md:hidden">
               <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
-                <p className="font-bold text-ink">1. Sekali Bayar (Jasa)</p>
-                <p className="mt-1 font-semibold text-forest tabular-nums">Rp99.000 - Rp660.000 (Custom mulai Rp1.500.000)</p>
-                <p className="mt-1 text-ink-muted">DP 50% di awal, pelunasan 50% sebelum live. Source code diserahkan setelah lunas.</p>
+                <p className="font-bold text-ink">1. Paket Siap Online (Sekali Bayar)</p>
+                <p className="mt-1 font-semibold text-forest tabular-nums">Rp200.000 - Rp700.000 (Custom mulai Rp1.940.000)</p>
+                <p className="mt-1 text-ink-muted">Sudah termasuk komponen jasa (Rp99.000 - Rp660.000) &amp; domain .my.id thn-1. DP 50% awal, lunas 50% sebelum live.</p>
               </div>
               <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
                 <p className="font-bold text-ink">2. Tahunan (Domain &amp; Server)</p>
@@ -107,10 +107,10 @@ export default function PricingOverviewPage() {
                 </thead>
                 <tbody className="divide-y divide-line">
                   <tr>
-                    <td className="px-4 py-3 font-bold text-ink">Sekali Bayar (Jasa)</td>
-                    <td className="px-4 py-3 text-ink-muted">Desain, penyusunan konten, coding &amp; add-on satu kali</td>
-                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp99.000 - Rp660.000 (Custom mulai Rp1.500.000)</td>
-                    <td className="px-4 py-3 text-ink-muted">DP 50% dari total paket di awal, pelunasan 50% saat selesai sebelum live. Source code diserahkan setelah lunas.</td>
+                    <td className="px-4 py-3 font-bold text-ink">Paket Siap Online (Sekali Bayar)</td>
+                    <td className="px-4 py-3 text-ink-muted">Desain, penyusunan konten, domain .my.id thn-1 &amp; add-on satu kali</td>
+                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp200.000 - Rp700.000 (Custom mulai Rp1.940.000)</td>
+                    <td className="px-4 py-3 text-ink-muted">Sudah mencakup komponen jasa (Rp99.000 - Rp660.000). DP 50% di awal, pelunasan 50% sebelum live. Source code diserahkan setelah lunas.</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-bold text-ink">Tahunan (Domain &amp; Server)</td>
@@ -208,12 +208,15 @@ export default function PricingOverviewPage() {
 
             <details className="group mt-4 rounded-2xl border border-line bg-white px-4 py-3">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-forest sm:text-sm">
-                <span>Layanan Tambahan Kreatif &amp; Iklan (3D, Foto Sequence, Video Reels, Google/Meta Ads)</span>
+                <span>Layanan Tambahan Kreatif &amp; Iklan (Terpisah dari Paket Website)</span>
                 <span className="shrink-0 rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                   Buka / Tutup
                 </span>
               </summary>
-              <div className="mt-3 divide-y divide-line border-t border-line pt-2">
+              <p className="mt-2 border-t border-line pt-2 text-[11px] leading-relaxed text-ink-muted">
+                Hanya perlu dilihat bila Anda membutuhkan produksi video Reels, animasi Foto Sequence, objek 3D WebGL, atau pemasangan Google/Meta Ads. Tidak diperlukan untuk memilih paket website utama.
+              </p>
+              <div className="mt-2 divide-y divide-line border-t border-line pt-1">
                 {pricingAddons
                   .filter((a) => creativeAddonIds.has(a.id))
                   .map((a) => (
@@ -236,6 +239,46 @@ export default function PricingOverviewPage() {
                   ))}
               </div>
             </details>
+
+            <div className="mt-4 rounded-2xl border border-line bg-white p-5">
+              <h3 className="font-display text-base font-bold text-ink">
+                Panduan Singkat Web Care &amp; Perbandingan Logo
+              </h3>
+              <div className="mt-3 space-y-3 text-xs leading-relaxed text-ink-muted">
+                <div className="rounded-xl border border-line bg-paper p-3.5">
+                  <p className="font-bold text-ink">Web Care Lite (Rp85.000/bln) vs Care Plus (Rp150.000/bln) — Opsional</p>
+                  <p className="mt-1">
+                    <strong>1 poin update</strong> berarti 1 ubahan ringan pada desain yang sudah ada — misalnya ganti 1 foto produk, ubah 1 harga layanan, perbarui nomor WA/jam buka, atau ganti 1 teks promo.
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4">
+                    <li>
+                      <strong>Care Lite (Rp85.000/bln):</strong> cek status web, SSL &amp; tombol WA + kuota <strong>6 poin/bulan</strong> + optimasi foto HP (estimasi maks. 1x24 jam kerja).
+                    </li>
+                    <li>
+                      <strong>Care Plus (Rp150.000/bln):</strong> semua fitur Care Lite + kuota <strong>15 poin/bulan</strong> + gratis 1 banner promo sederhana/bln + prioritas hari yang sama.
+                    </li>
+                    <li>
+                      <strong>Batas pekerjaan:</strong> kuota berlaku per bulan berjalan (tidak terakumulasi), bukan revisi tanpa batas, serta tidak mencakup tambah halaman baru, fitur baru, atau redesign tata letak. Jika jarang update, gunakan <strong>Update Eceran Rp30.000/putaran</strong> (maks. 3 poin, est. 2–3 hari kerja).
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-line bg-paper p-3.5">
+                    <p className="font-bold text-ink">Logo Simple (Rp0 · Semua Paket)</p>
+                    <p className="mt-1">
+                      1 logo SVG/PNG transparan minimalis untuk header website, atau membantu merapikan logo bawaan Anda ke PNG transparan selama memungkinkan.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-forest/20 bg-mist p-3.5">
+                    <p className="font-bold text-forest">Logo Profesional (Rp200.000 → Rp0 · Digital Lengkap)</p>
+                    <p className="mt-1">
+                      Pembuatan logo bisnis lebih matang atau penyempurnaan logo Anda, plus <strong>Favicon</strong> tab browser &amp; <strong>Open Graph Meta</strong> agar link rapi saat dibagikan ke WhatsApp/IG.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           </div>
         </Container>

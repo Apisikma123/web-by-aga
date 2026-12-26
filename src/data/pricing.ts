@@ -419,11 +419,9 @@ export const costComparisonRows = [
 ] as const;
 
 export const logoPolicyDetails = [
-  'Logo Simple gratis untuk paket esensial; khusus Paket Digital Lengkap mendapat upgrade bonus Logo Profesional (nilai Rp200.000 menjadi Rp0).',
-  'Jika pelanggan sudah mempunyai logo, website akan menggunakan logo milik pelanggan.',
-  'Bantuan merapikan file logo sederhana menjadi PNG transparan diberikan gratis selama memungkinkan.',
-  'Pembuatan Favicon dari logo pelanggan sudah termasuk pada Paket Digital Lengkap.',
-  'Tidak ada potongan harga apabila pelanggan membawa logo sendiri.',
+  'Logo Simple (Rp0, termasuk di semua paket): 1 logo SVG/PNG transparan minimalis untuk identitas website, atau perapian logo bawaan klien ke PNG transparan selama memungkinkan.',
+  'Logo Profesional (nilai Rp200.000 menjadi Rp0, khusus Paket Digital Lengkap): pembuatan logo bisnis yang lebih matang atau penyempurnaan logo klien, dilengkapi Favicon tab browser dan Open Graph Meta (pratinjau rapi saat link dibagikan ke WhatsApp/IG).',
+  'Jika pelanggan sudah mempunyai logo sendiri, website akan memakai logo milik pelanggan tanpa potongan harga.',
 ] as const;
 
 export const transparencyDetails = [
