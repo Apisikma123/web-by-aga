@@ -19,7 +19,7 @@ export interface HeroProps {
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
-  `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=6`;
+  `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=7`;
 
 const HD_FRAMES = 96;
 const MOB_FRAMES = 64;
@@ -409,12 +409,12 @@ export function Hero({
             className={`${reducedMotion ? '' : 'hero-idle-breathe '}relative h-full w-full will-change-transform`}
           >
             <picture>
-              <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f00.webp?v=6" />
+              <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f00.webp?v=7" />
               <img
-                src="/images/hero/seq-hd/f00.webp?v=6"
+                src="/images/hero/seq-hd/f00.webp?v=7"
                 alt="Web by Aga studio background visual"
                 width={isMobile ? 720 : 1280}
-                height={isMobile ? 1280 : 720}
+                height={isMobile ? 1230 : 558}
                 fetchPriority="high"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-center"
@@ -424,7 +424,7 @@ export function Hero({
               <canvas ref={canvasRef} data-hero-canvas className="absolute inset-0 h-full w-full" />
             )}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#041217]/78 via-[#041217]/48 to-[#041217]/84" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#041217]/45 via-[#041217]/15 to-[#041217]/55" />
         </div>
 
         {/* LAYER 2: Restrained Atmospheric Sheen */}
