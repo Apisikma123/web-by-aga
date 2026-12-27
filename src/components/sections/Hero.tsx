@@ -186,7 +186,7 @@ export function Hero({
     };
 
     const currentTargetIdx = () =>
-      Math.round(Math.min(1, smoothP / 0.92) * (frameCount - 1));
+      Math.round(Math.min(1, smoothP / 0.96) * (frameCount - 1));
 
     const commitLoaded = (idx: number, frame: FrameSource) => {
       if (!alive) {
@@ -274,7 +274,7 @@ export function Hero({
     const drawFrameAtProgress = (p: number, force = false) => {
       if (!alive) return;
       if (canvasW === 0 || canvasH === 0) syncMetrics();
-      const idx = Math.max(0, Math.min(frameCount - 1, Math.round(Math.min(1, p / 0.92) * (frameCount - 1))));
+      const idx = Math.max(0, Math.min(frameCount - 1, Math.round(Math.min(1, p / 0.96) * (frameCount - 1))));
       ensureWindow(idx);
       if (force || idx !== lastDrawnIdx) {
         const frame = getNearest(idx);
@@ -284,12 +284,12 @@ export function Hero({
         }
       }
       if (scrollCopyRef.current) {
-        const cp = Math.min(1, Math.max(0, (p - 0.22) / 0.68));
+        const cp = Math.min(1, Math.max(0, (p - 0.35) / 0.55));
         scrollCopyRef.current.style.transform = `translate3d(0, ${(-28 * cp).toFixed(2)}px, 0)`;
-        scrollCopyRef.current.style.opacity = (1 - 0.68 * cp).toFixed(3);
+        scrollCopyRef.current.style.opacity = (1 - 0.72 * cp).toFixed(3);
       }
       if (scrollExitRef.current) {
-        const ep = Math.min(1, Math.max(0, (p - 0.82) / 0.18));
+        const ep = Math.min(1, Math.max(0, (p - 0.88) / 0.12));
         scrollExitRef.current.style.opacity = ep.toFixed(3);
       }
     };
@@ -311,7 +311,7 @@ export function Hero({
         return;
       }
 
-      const speed = isMobile ? 18 : 16;
+      const speed = isMobile ? 12 : 10;
       smoothP += diff * (1 - Math.exp(-speed * dt));
       drawFrameAtProgress(smoothP);
       rafId = window.requestAnimationFrame(tick);
@@ -422,7 +422,7 @@ export function Hero({
       ref={sectionRef}
       data-hero-root
       className={`relative overflow-x-clip bg-[#041217] ${
-        reducedMotion ? 'min-h-[92dvh]' : 'min-h-[900px] h-[175svh] sm:h-[185dvh]'
+        reducedMotion ? 'min-h-[92dvh]' : 'min-h-[900px] h-[270svh] sm:h-[310dvh]'
       }`}
       aria-labelledby="hero-title"
     >
