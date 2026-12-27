@@ -1,4 +1,4 @@
-import { siteConfig } from '../../config/site';
+import { BKJ_PUBLIC_LISTING_ENABLED, siteConfig } from '../../config/site';
 
 export const enSite = {
   brand: siteConfig.name,
@@ -133,7 +133,7 @@ export interface EnCaseStudy {
   readonly domainLabel: string;
 }
 
-export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
+const enAllVerifiedProjects: readonly EnCaseStudy[] = [
   {
     id: 'waja-mulia-indah',
     title: 'PT. Waja Mulia Indah',
@@ -290,6 +290,10 @@ export const enVerifiedProjects: readonly [EnCaseStudy, ...EnCaseStudy[]] = [
     domainLabel: 'donasi-buku.wbi.ac.id',
   },
 ];
+
+export const enVerifiedProjects: readonly EnCaseStudy[] = enAllVerifiedProjects.filter(
+  (p) => BKJ_PUBLIC_LISTING_ENABLED || p.id !== 'bkj'
+);
 
 export const CONCEPT_DEMO_LABEL =
   'Concept Demonstration · Sample Data · Not a Commercial Client Project' as const;

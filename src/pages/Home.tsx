@@ -404,6 +404,11 @@ export function Home() {
                     <p className={`mt-2.5 text-xs leading-relaxed ${isFeatured ? 'text-white/85' : 'text-ink-muted'}`}>
                       <strong className={isFeatured ? 'text-[#e7c37e]' : 'text-ink'}>Cocok untuk:</strong> {pkg.targetNiche}
                     </p>
+                    {isFeatured && (
+                      <p className="mt-2 rounded-xl border border-[#e7c37e]/30 bg-white/10 px-2.5 py-1.5 text-[11px] leading-snug text-white/95">
+                        <strong className="text-[#e7c37e]">+Rp210rb vs Profil Usaha:</strong> Multi-bagian + galeri 15 proyek, Maps/QR, Favicon/OG, Logo Pro Rp0 &amp; 4x revisi.
+                      </p>
+                    )}
                     <ul className={`mt-3.5 space-y-1.5 border-t pt-3 text-xs ${isFeatured ? 'border-white/15 text-white/90' : 'border-line text-ink'}`}>
                       {pkg.scope.slice(0, 3).map((item) => (
                         <li key={item} className="flex items-start gap-2">
@@ -412,12 +417,9 @@ export function Home() {
                         </li>
                       ))}
                     </ul>
-                    <details className={`mt-3 rounded-xl border px-3 py-2 text-[11px] ${isFeatured ? 'border-white/15 bg-white/6 text-white/85' : 'border-line bg-paper text-ink-muted'}`}>
-                      <summary className={`cursor-pointer font-semibold ${isFeatured ? 'text-[#e7c37e]' : 'text-forest'}`}>
-                        Ketentuan &amp; batasan paket
-                      </summary>
-                      <p className="mt-1.5 leading-relaxed">{pkg.limits}</p>
-                    </details>
+                    <p className={`mt-2.5 text-[11px] leading-snug ${isFeatured ? 'text-white/80' : 'text-ink-muted'}`}>
+                      <strong className={isFeatured ? 'text-[#e7c37e]' : 'text-ink'}>Bukan termasuk:</strong> {pkg.limits}
+                    </p>
                   </div>
 
                   <WhatsAppLink

@@ -277,6 +277,21 @@ export default function PricingOverviewPage() {
                     </p>
                   </div>
                 </div>
+
+                <div className="rounded-xl border border-line bg-paper p-3.5">
+                  <p className="font-bold text-ink">Perbedaan SEO Bawaan vs SEO Advanced (Rp150.000) vs Ongoing SEO</p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4">
+                    <li>
+                      <strong>Technical Baseline (otomatis ada di struktur web):</strong> halaman responsif HP, HTTPS, semantic HTML, serta tag judul/deskripsi dasar agar mesin pencari bisa membaca halaman — belum disertai riset kata kunci maupun optimasi per layanan.
+                    </li>
+                    <li>
+                      <strong>On-Page SEO Advanced (opsional Rp150.000, sekali bayar):</strong> riset kata kunci layanan relevan di Indonesia, penataan heading H1–H3 &amp; copy on-page, JSON-LD Schema, serta pengiriman sitemap ke Search Console (tetap tanpa janji peringkat #1 Google).
+                    </li>
+                    <li>
+                      <strong>Content &amp; Ongoing SEO (di luar paket standar):</strong> penulisan artikel berkala atau kampanye bulanan terpisah jika dibutuhkan di kemudian hari.
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

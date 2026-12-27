@@ -1,3 +1,5 @@
+import { BKJ_PUBLIC_LISTING_ENABLED } from '../config/site';
+
 export type BusinessSectorId =
   | 'jasa-teknik'
   | 'kontraktor'
@@ -663,7 +665,7 @@ export const realProjects: readonly RealProject[] = [
     title: 'BKJ Group (PT Bintang Kepri Jaya)',
     category: 'Website Bisnis',
     projectType: 'CLIENT_PROJECT',
-    publicationStatus: 'PUBLIC',
+    publicationStatus: BKJ_PUBLIC_LISTING_ENABLED ? 'PUBLIC' : 'INTERNAL_ONLY',
     status: 'Proyek Klien',
     location: 'Kepulauan Riau',
     businessContext: 'Logistik maritim, keagenan kapal, dan jasa bongkar muat (PT Bintang Kepri Jaya).',

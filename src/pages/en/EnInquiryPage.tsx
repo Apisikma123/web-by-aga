@@ -22,6 +22,7 @@ interface InquiryValues {
   description: string;
   budget: string;
   timeline: string;
+  referenceUrl: string;
   honeypot: string;
 }
 
@@ -138,6 +139,7 @@ export default function EnInquiryPage() {
     description: '',
     budget: '',
     timeline: '',
+    referenceUrl: '',
   });
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -232,6 +234,7 @@ export default function EnInquiryPage() {
     }
     if (v.budget.trim()) lines.push(`Budget: ${v.budget.trim()}`);
     if (v.timeline) lines.push(`Expected Timeline: ${v.timeline}`);
+    if (v.referenceUrl.trim()) lines.push(`Reference / Current URL: ${v.referenceUrl.trim()}`);
     lines.push('', 'Project Description:', v.description.trim());
     return lines.join('\n');
   };
@@ -340,7 +343,11 @@ export default function EnInquiryPage() {
                 </div>
               )}
 
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <p className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-forest">
+                Quick Inquiry (4 Required Fields · Ready in 30 Seconds)
+              </p>
+
+              <div className="mt-3 grid gap-5 sm:grid-cols-2">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <label htmlFor="inq-name" className="block text-xs font-bold text-ink">
@@ -369,37 +376,6 @@ export default function EnInquiryPage() {
                   {errors.name && (
                     <p id="err-name" className="mt-1 text-xs font-semibold text-[#9f1239]">
                       {errors.name}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="inq-email" className="block text-xs font-bold text-ink">
-                      Work Email <span className="font-normal text-ink-muted">(Optional)</span>
-                    </label>
-                    {isFieldValid('email') && (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-forest">
-                        <CheckCircle size={13} weight="bold" aria-hidden="true" /> OK
-                      </span>
-                    )}
-                  </div>
-                  <input
-                    id="inq-email"
-                    type="email"
-                    value={values.email}
-                    onChange={(e) => setField('email', e.target.value)}
-                    onBlur={() => handleBlur('email')}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'err-email' : undefined}
-                    placeholder="name@company.com (optional)"
-                    className={`mt-1.5 min-h-11 w-full rounded-xl border bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
-                      errors.email ? 'border-[#9f1239]' : 'border-line'
-                    }`}
-                  />
-                  {errors.email && (
-                    <p id="err-email" className="mt-1 text-xs font-semibold text-[#9f1239]">
-                      {errors.email}
                     </p>
                   )}
                 </div>
@@ -435,25 +411,11 @@ export default function EnInquiryPage() {
                     </p>
                   )}
                 </div>
-
-                <div>
-                  <label htmlFor="inq-business" className="block text-xs font-bold text-ink">
-                    Business Name <span className="font-normal text-ink-muted">(Optional)</span>
-                  </label>
-                  <input
-                    id="inq-business"
-                    type="text"
-                    value={values.businessName}
-                    onChange={(e) => setField('businessName', e.target.value)}
-                    placeholder="e.g., Apex Industrial Supply"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
-                  />
-                </div>
               </div>
 
               <div className="mt-5">
                 <label htmlFor="inq-service" className="block text-xs font-bold text-ink">
-                  Service Required <span className="text-accent">*</span>
+                  Website Type / Service Track <span className="text-accent">*</span>
                 </label>
                 <select
                   id="inq-service"
@@ -479,56 +441,9 @@ export default function EnInquiryPage() {
               </div>
 
               <div className="mt-5">
-                <p className="block text-xs font-bold text-ink">
-                  Optional Add-Ons <span className="font-normal text-ink-muted">(Optional, select any you would like quoted)</span>
-                </p>
-                <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  {enPricingAddons.map((addon) => {
-                    const includedInService =
-                      addon.id === 'us-advanced-form' && values.service === 'industrial-product-catalogs';
-                    const checked = !includedInService && values.selectedAddons.includes(addon.id);
-                    return (
-                      <label
-                        key={addon.id}
-                        className={`flex min-h-11 items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs transition-base ${
-                          includedInService
-                            ? 'cursor-default border-forest/30 bg-mist/70 text-ink opacity-85'
-                            : checked
-                              ? 'cursor-pointer border-forest bg-forest text-white'
-                              : 'cursor-pointer border-line bg-paper text-ink hover:border-forest'
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          disabled={includedInService}
-                          onChange={() => !includedInService && toggleAddon(addon.id)}
-                          className="mt-0.5 size-4 shrink-0 accent-lime"
-                        />
-                        <span className="min-w-0 leading-snug">
-                          <span className="block font-bold">{addon.name}</span>
-                          <span className={`block text-[11px] tabular-nums ${checked ? 'text-lime' : 'text-ink-muted'}`}>
-                            {includedInService
-                              ? 'Included in Industrial Catalog & RFQ'
-                              : `${addon.priceLabel} (${addon.unitOrCap})`}
-                          </span>
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-                {values.selectedAddons.includes('us-extra-page') &&
-                  (values.service === 'landing-campaign' || values.service === 'business-websites') && (
-                    <p className="mt-2 rounded-xl border border-forest/20 bg-mist px-3.5 py-2 text-xs leading-relaxed text-ink">
-                      <strong>Package comparison:</strong> If your scope reaches 5 total pages, Business Growth ($750, max 5 pages) costs less than Business Launch ($350) + 4 Additional Standard Pages ($850 total).
-                    </p>
-                  )}
-              </div>
-
-              <div className="mt-5">
                 <div className="flex items-center justify-between gap-2">
                   <label htmlFor="inq-desc" className="block text-xs font-bold text-ink">
-                    Tell Us About Your Project <span className="text-accent">*</span>
+                    Short Project Summary <span className="text-accent">*</span>
                   </label>
                   {isFieldValid('description') && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-forest">
@@ -536,21 +451,13 @@ export default function EnInquiryPage() {
                     </span>
                   )}
                 </div>
-                <div id="desc-helper" className="mt-1.5 rounded-xl border border-line bg-mist px-3.5 py-2.5 text-[11px] leading-relaxed text-ink-muted">
-                  <p className="font-semibold text-ink">Simple prompts to answer (no technical jargon needed):</p>
-                  <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                    <li>What kind of business do you operate?</li>
-                    <li>What do you want your website to help you achieve?</li>
-                    <li>What information, services, or products need to appear?</li>
-                    <li>What should visitors be able to do?</li>
-                    <li>Do you have a website or example reference already?</li>
-                  </ul>
-                  <p className="mt-1.5 border-t border-line pt-1.5 text-forest">{activePrompt.tip}</p>
-                </div>
+                <p id="desc-helper" className="mt-1 text-[11px] leading-relaxed text-ink-muted">
+                  <strong className="text-ink">Tip:</strong> Share what your business offers, key pages/items needed, and desired action. {activePrompt.tip}
+                </p>
                 <textarea
                   id="inq-desc"
                   required
-                  rows={6}
+                  rows={4}
                   value={values.description}
                   onChange={(e) => setField('description', e.target.value)}
                   onBlur={() => handleBlur('description')}
@@ -568,45 +475,159 @@ export default function EnInquiryPage() {
                 )}
               </div>
 
-              <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="inq-budget" className="block text-xs font-bold text-ink">
-                    Budget <span className="font-normal text-ink-muted">(Optional)</span>
-                  </label>
-                  <input
-                    id="inq-budget"
-                    type="text"
-                    value={values.budget}
-                    onChange={(e) => setField('budget', e.target.value)}
-                    placeholder="e.g., $750-$1,100 or leave blank"
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
-                  />
-                </div>
+              <details className="group mt-5 rounded-xl border border-line bg-paper p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-forest [&::-webkit-details-marker]:hidden">
+                  <span>+ Detailed Project Brief (Optional: company info, budget, timeline, add-ons &amp; reference)</span>
+                  <span className="shrink-0 rounded-full border border-forest/25 bg-white px-2.5 py-0.5 text-[11px]">
+                    Expand / Skip
+                  </span>
+                </summary>
 
-                <div>
-                  <label htmlFor="inq-timeline" className="block text-xs font-bold text-ink">
-                    Expected Timeline <span className="font-normal text-ink-muted">(Optional)</span>
-                  </label>
-                  <select
-                    id="inq-timeline"
-                    value={values.timeline}
-                    onChange={(e) => setField('timeline', e.target.value)}
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink"
-                  >
-                    <option value="">Select timeline (optional)</option>
-                    {timelineOptions
-                      .filter((t) => t.length > 0)
-                      .map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                  </select>
-                  <p className="mt-1 text-[11px] text-ink-muted">
-                    Exact schedules are confirmed in writing after scope review and material readiness.
-                  </p>
+                <div className="mt-4 space-y-5 border-t border-line pt-4">
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="inq-business" className="block text-xs font-bold text-ink">
+                        Business Name <span className="font-normal text-ink-muted">(Optional)</span>
+                      </label>
+                      <input
+                        id="inq-business"
+                        type="text"
+                        value={values.businessName}
+                        onChange={(e) => setField('businessName', e.target.value)}
+                        placeholder="e.g., Apex Industrial Supply"
+                        className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <label htmlFor="inq-email" className="block text-xs font-bold text-ink">
+                          Work Email <span className="font-normal text-ink-muted">(Optional)</span>
+                        </label>
+                        {isFieldValid('email') && (
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-forest">
+                            <CheckCircle size={13} weight="bold" aria-hidden="true" /> OK
+                          </span>
+                        )}
+                      </div>
+                      <input
+                        id="inq-email"
+                        type="email"
+                        value={values.email}
+                        onChange={(e) => setField('email', e.target.value)}
+                        onBlur={() => handleBlur('email')}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'err-email' : undefined}
+                        placeholder="name@company.com (optional)"
+                        className={`mt-1.5 min-h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/75 ${
+                          errors.email ? 'border-[#9f1239]' : 'border-line'
+                        }`}
+                      />
+                      {errors.email && (
+                        <p id="err-email" className="mt-1 text-xs font-semibold text-[#9f1239]">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="inq-budget" className="block text-xs font-bold text-ink">
+                        Budget (USD) <span className="font-normal text-ink-muted">(Optional)</span>
+                      </label>
+                      <input
+                        id="inq-budget"
+                        type="text"
+                        value={values.budget}
+                        onChange={(e) => setField('budget', e.target.value)}
+                        placeholder="e.g., $750-$1,100 or leave blank"
+                        className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="inq-timeline" className="block text-xs font-bold text-ink">
+                        Expected Timeline <span className="font-normal text-ink-muted">(Optional)</span>
+                      </label>
+                      <select
+                        id="inq-timeline"
+                        value={values.timeline}
+                        onChange={(e) => setField('timeline', e.target.value)}
+                        className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink"
+                      >
+                        <option value="">Select timeline (optional)</option>
+                        {timelineOptions
+                          .filter((t) => t.length > 0)
+                          .map((t) => (
+                            <option key={t} value={t}>
+                              {t}
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="inq-reference" className="block text-xs font-bold text-ink">
+                      Current Website or Reference Link <span className="font-normal text-ink-muted">(Optional)</span>
+                    </label>
+                    <input
+                      id="inq-reference"
+                      type="text"
+                      value={values.referenceUrl}
+                      onChange={(e) => setField('referenceUrl', e.target.value)}
+                      placeholder="https://... (optional)"
+                      className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="block text-xs font-bold text-ink">
+                      Optional Add-Ons <span className="font-normal text-ink-muted">(select any to include in your brief)</span>
+                    </p>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                      {enPricingAddons.map((addon) => {
+                        const includedInService =
+                          addon.id === 'us-advanced-form' && values.service === 'industrial-product-catalogs';
+                        const checked = !includedInService && values.selectedAddons.includes(addon.id);
+                        return (
+                          <label
+                            key={addon.id}
+                            className={`flex min-h-11 items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs transition-base ${
+                              includedInService
+                                ? 'cursor-default border-forest/30 bg-mist/70 text-ink opacity-85'
+                                : checked
+                                  ? 'cursor-pointer border-forest bg-forest text-white'
+                                  : 'cursor-pointer border-line bg-white text-ink hover:border-forest'
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              disabled={includedInService}
+                              onChange={() => !includedInService && toggleAddon(addon.id)}
+                              className="mt-0.5 size-4 shrink-0 accent-lime"
+                            />
+                            <span className="min-w-0 leading-snug">
+                              <span className="block font-bold">{addon.name}</span>
+                              <span className={`block text-[11px] tabular-nums ${checked ? 'text-lime' : 'text-ink-muted'}`}>
+                                {includedInService
+                                  ? 'Included in Industrial Catalog & RFQ'
+                                  : `${addon.priceLabel} (${addon.unitOrCap})`}
+                              </span>
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                    {values.selectedAddons.includes('us-extra-page') &&
+                      (values.service === 'landing-campaign' || values.service === 'business-websites') && (
+                        <p className="mt-2 rounded-xl border border-forest/20 bg-mist px-3.5 py-2 text-xs leading-relaxed text-ink">
+                          <strong>Package comparison:</strong> If your scope reaches 5 total pages, Business Growth ($750, max 5 pages) costs less than Business Launch ($350) + 4 Additional Standard Pages ($850 total).
+                        </p>
+                      )}
+                  </div>
                 </div>
-              </div>
+              </details>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
                 <strong>Before You Continue:</strong> This form prepares your project brief locally in your browser without storing data in a website database or charging payment. Clicking <strong>Continue to WhatsApp</strong> opens your draft in WhatsApp so you can review and send it manually; sending an inquiry is <strong>not</strong> a binding contract, invoice, or reserved slot. Use <strong>Copy Project Brief</strong> if you want to paste the text into another messaging channel.

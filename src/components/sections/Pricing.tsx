@@ -211,6 +211,12 @@ function PackageCard({
           {pkg.targetNiche}
         </p>
 
+        {featured && (
+          <p className="mt-2.5 rounded-xl border border-lime/30 bg-white/10 px-3 py-2 text-[11px] leading-snug text-white/95">
+            <strong className="text-lime">+Rp210rb vs Profil Usaha:</strong> dapat multi-bagian + galeri 15 proyek, Maps &amp; QR, Favicon/OG, Logo Pro (Rp0), &amp; 4x revisi.
+          </p>
+        )}
+
         <ul className={`mt-3 space-y-1.5 border-t pt-3 ${featured ? 'border-white/15' : 'border-ink/10'}`}>
           {pkg.scope.map((item) => (
             <li
@@ -226,6 +232,10 @@ function PackageCard({
             </li>
           ))}
         </ul>
+
+        <p className={`mt-2.5 text-[11px] leading-snug ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
+          <strong className={featured ? 'text-lime' : 'text-ink'}>Bukan termasuk:</strong> {pkg.limits}
+        </p>
 
         <details
           className={`mt-3 rounded-xl border px-3 py-2 text-[11px] ${

@@ -221,38 +221,16 @@ export default function EnHomePage() {
             </div>
           </div>
 
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:sticky lg:top-24 lg:col-span-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                10 Solution Categories
-              </p>
-              <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl">
-                Built around how your business operates.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-                Every website is scoped around your goals, content, and customer workflow, rather than forced into one narrow industry template.
-              </p>
-              <Link
-                to="/en/services"
-                className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
-              >
-                Explore all 10 business categories
-                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="lg:col-span-8">
-              <EnSolutionGrid cardTone="mist" />
-            </div>
-          </div>
-
-          <Reveal className="mt-14 border-t border-line pt-12">
+          <div className="mb-14">
             <div className="max-w-2xl">
-              <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                Detailed scope guides across common project types
-              </h3>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                4 Core Service Tracks
+              </p>
+              <h2 className="font-display mt-2 text-balance text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                Focused scopes with clear page caps, deliverables, and starting prices
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Inspect exact deliverables, maximum page/item caps, and exclusions across each core build track before requesting a quote.
+                Web by Aga focuses on four proven project architectures: business profiles, B2B product catalogs, equipment rental directories, and scoped custom web applications.
               </p>
             </div>
 
@@ -266,9 +244,9 @@ export default function EnHomePage() {
                     <span className="inline-block rounded-full bg-mist px-3 py-1 text-xs font-bold text-forest">
                       {service.startingPriceBadge}
                     </span>
-                    <h4 className="font-display mt-3 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                    <h3 className="font-display mt-3 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                       {service.title}
-                    </h4>
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
                   </div>
 
@@ -291,6 +269,42 @@ export default function EnHomePage() {
                 </article>
               ))}
             </div>
+          </div>
+
+          <Reveal className="border-t border-line pt-10">
+            <details className="group rounded-2xl border border-line bg-mist/45 p-5 sm:p-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                    Additional Supported Industries
+                  </p>
+                  <h2 className="font-display mt-1 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                    Other business setups built within these 4 tracks (10 scenarios)
+                  </h2>
+                </div>
+                <span className="shrink-0 rounded-full border border-forest/25 bg-white px-3.5 py-1.5 text-xs font-bold text-forest">
+                  Show / Hide Scenarios
+                </span>
+              </summary>
+              <div className="mt-6 grid gap-10 border-t border-line pt-6 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-4">
+                  <p className="text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                    Every website is scoped around your goals, content, and customer workflow rather than forced into one narrow template.
+                  </p>
+                  <Link
+                    to="/en/services"
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                  >
+                    Explore all 10 business categories
+                    <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="lg:col-span-8">
+                  <EnSolutionGrid cardTone="paper" />
+                </div>
+              </div>
+            </details>
           </Reveal>
         </Container>
       </section>

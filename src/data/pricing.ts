@@ -90,11 +90,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     scope: [
       'Website 1 halaman profil singkat & maks. 5 layanan utama (teks ringkas)',
       'Tombol chat langsung ke WhatsApp (tanpa formulir input)',
-      'Pin Google Maps + QR Code (terpasang di bundling Rp200.000)',
+      'Pin peta lokasi di halaman + QR Code siap cetak ke web/WA (termasuk bundling Rp200.000; bukan pendaftaran/verifikasi Google Business Profile)',
       'Logo Simple gratis & 2x revisi minor (maks. 3 poin ubahan ringan/putaran)',
     ],
     limits:
-      'Batas ketat: tanpa formulir booking/reservasi, tanpa galeri proyek foto, tanpa katalog/filter produk, dan tanpa SEO. Tambahan formulir booking atau fitur lain memakai add-on berbayar/upgrade paket.',
+      'Batas ketat: 1 halaman, maks. 5 layanan teks, tanpa formulir booking, tanpa galeri proyek, tanpa katalog/filter produk, tanpa pembuatan Google Business Profile, dan belum termasuk optimasi SEO on-page (hanya struktur halaman dasar).',
   },
   {
     id: 'PKG_PROFIL_USAHA',
@@ -110,13 +110,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     benefit:
       'Website profil perusahaan satu halaman dengan konten lebih lengkap mencakup info perusahaan, keunggulan, layanan esensial, kontak, WhatsApp, dan 2x revisi minor.',
     scope: [
-      'Website profil perusahaan satu halaman konten lengkap',
+      'Website profil perusahaan 1 halaman (bukan website korporat multi-halaman)',
       'Informasi perusahaan, deskripsi usaha & keunggulan',
       'Daftar layanan esensial (maks. 6 poin), informasi kontak & tombol WhatsApp',
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
-      '1 halaman profil perusahaan; tanpa galeri foto proyek, tanpa form booking jadwal, tanpa Pin Maps + QR, dan tanpa SEO (tersedia sebagai add-on).',
+      'Ketat 1 halaman profil usaha (bukan multi-halaman); tanpa galeri foto proyek, tanpa form booking, tanpa Pin Maps + QR, & tanpa SEO Advanced. Butuh profil multi-bagian + galeri maks. 15 proyek + Logo Pro? Pilih Paket Digital Lengkap Rp700.000.',
   },
   {
     id: 'PKG_PORTOFOLIO',
@@ -152,13 +152,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     benefit:
       'Etalase produk lengkap dengan pencarian produk, filter kategori, serta tombol WhatsApp dengan pesan otomatis berisi nama barang.',
     scope: [
-      'Etalase produk per kategori (input awal maks. 20 produk) & pencarian produk',
-      'Filter kategori, harga & spesifikasi barang',
-      'Tombol WhatsApp otomatis berisi nama barang',
+      'Etalase statis maks. 20 produk + kolom pencarian nama/kode barang',
+      'Filter kategori (contoh: pembeli pilih kategori "Alat Ukur" lalu ketik "Clamp Meter" dan klik pesan SKU langsung ke WhatsApp)',
+      'Harga/spesifikasi ringkas & tombol WhatsApp otomatis isi nama produk',
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
-      'Batas input awal maks. 20 produk; bukan sistem e-commerce dengan checkout, pembayaran, stok otomatis, atau SEO.',
+      'Batas input awal maks. 20 produk; katalog statis tanpa keranjang checkout pembayaran otomatis, tanpa database/login admin, tanpa sinkronisasi stok gudang real-time, & tanpa SEO Advanced.',
   },
   {
     id: 'PKG_KOST_RENTAL',
@@ -263,7 +263,7 @@ export const pricingPackages: readonly PricingPackage[] = [
       '2x revisi desain awal sesuai spesifikasi & garansi bug 14 hari',
     ],
     limits:
-      'Satu-satunya paket untuk booking anti-nabrak (kunci slot otomatis di database), login admin, & inventaris real-time. Sistem quotation; wajib Server Pro cPanel Rp400.000/thn atau server backend milik Anda.',
+      'Satu-satunya paket untuk booking anti-nabrak (kunci slot database), login admin, & inventaris real-time. Mulai Rp1.940.000 berlaku untuk modul MVP operasional skala kecil UMKM (wajib Server Pro cPanel Rp400.000/thn + .my.id); alur multi-role atau integrasi kompleks disepakati lewat SOW & quotation tertulis.',
   },
 ];
 
@@ -559,8 +559,8 @@ export const pricingAddons: readonly PricingAddon[] = [
     billing: 'sekali bayar',
     badge: 'Tier Tinggi · Full Setup',
     description:
-      'Optimasi SEO tingkat lanjut: riset kata kunci layanan & kota target, arsitektur heading H1–H3 & semantic HTML, Rich Schema Markup JSON-LD (LocalBusiness & Service), optimasi Core Web Vitals, canonical tag, serta pengiriman XML sitemap dan permintaan indexing ke Google Search Console.',
-    note: 'Tersedia sebagai toping terpisah Rp150.000 untuk semua paket (semua paket utama belum termasuk SEO). Fondasi SEO teknis tingkat lanjut tanpa klaim jaminan peringkat tertentu.',
+      'Optimasi SEO on-page & teknis lanjutan (satu kali setup): riset kata kunci layanan relevan di Indonesia, penataan heading H1–H3 & metadata unik, Rich Schema Markup JSON-LD (Organization/Service), canonical tag, serta pengajuan XML sitemap ke Google Search Console.',
+    note: 'Opsional Rp150.000 untuk seluruh paket (paket standar baru memuat struktur dasar agar halaman bisa dibaca browser/crawler tanpa riset keyword & on-page setup). Tidak menjanjikan peringkat #1 Google ataupun jasa konten/SEO bulanan.',
   },
   {
     id: 'ADD_GOOGLE_ADS',

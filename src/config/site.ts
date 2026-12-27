@@ -25,6 +25,9 @@ function resolveWhatsAppDigits(): string {
 /** Set true ONLY after owner sign-off and qualified legal review remove Draft status. */
 export const PUBLIC_LEGAL_PAGES_ENABLED = false;
 
+/** Set false to hide BKJ Group across public portfolios until written client permission is filed. */
+export const BKJ_PUBLIC_LISTING_ENABLED = true;
+
 export const siteConfig: SiteConfig = {
   name: 'Web by Aga',
   owner: 'Muhammad Aga Putra',
