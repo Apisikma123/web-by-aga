@@ -19,7 +19,10 @@ export interface HeroProps {
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
-  `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=5`;
+  `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=6`;
+
+const HD_FRAMES = 96;
+const MOB_FRAMES = 64;
 
 export function Hero({
   eyebrow = 'Web by Aga · Solusi Website Usaha Indonesia',
@@ -38,23 +41,39 @@ export function Hero({
   const scrollCopyRef = useRef<HTMLDivElement>(null);
   const scrollExitRef = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mqMobile = window.matchMedia('(max-width: 767px)');
+    setReducedMotion(mqMotion.matches);
+    setIsMobile(mqMobile.matches);
+    const onMotion = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    const onMobile = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mqMotion.addEventListener('change', onMotion);
+    mqMobile.addEventListener('change', onMobile);
+    return () => {
+      mqMotion.removeEventListener('change', onMotion);
+      mqMobile.removeEventListener('change', onMobile);
+    };
   }, []);
 
   useEffect(() => {
+    if (reducedMotion) return;
+
     const canvas = canvasRef.current;
     const ctx2d = canvas?.getContext('2d', { alpha: false });
-    const isMobile = window.innerWidth < 768;
     const seqDir: 'seq-hd' | 'seq-mob' = isMobile ? 'seq-mob' : 'seq-hd';
-    const frameCount = isMobile ? 64 : 94;
+    const frameCount = isMobile ? MOB_FRAMES : HD_FRAMES;
+    const maxCache = isMobile ? 28 : 40;
 
-    const frames: (HTMLImageElement | null)[] = new Array(frameCount).fill(null);
+    // Bounded LRU cache (frame 0 pinned separately for instant top-of-page return)
+    const cache = new Map<number, HTMLImageElement>();
+    const loading = new Set<number>();
+    const activeImages = new Set<HTMLImageElement>();
+    let posterImg: HTMLImageElement | null = null;
     let lastDrawn = -1;
     let alive = true;
     let canvasW = 0;
@@ -64,7 +83,6 @@ export function Hero({
     let targetP = 0;
     let smoothP = 0;
     let lastRafTs = 0;
-    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const syncCanvasSize = () => {
       if (!canvas) return;
@@ -72,8 +90,8 @@ export function Hero({
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
       if (cw === 0 || ch === 0) return;
-      const maxW = isMobile ? 720 : 1920;
-      const maxH = isMobile ? 1280 : 1080;
+      const maxW = isMobile ? 720 : 1280;
+      const maxH = isMobile ? 1280 : 720;
       const rw = Math.min(Math.round(cw * dpr), maxW);
       const rh = Math.min(Math.round(ch * dpr), maxH);
       if (canvas.width !== rw || canvas.height !== rh) {
@@ -101,16 +119,88 @@ export function Hero({
       ctx2d.globalAlpha = 1;
     };
 
-    const getNearestFrame = (idx: number): HTMLImageElement | null => {
-      const clamped = Math.max(0, Math.min(frameCount - 1, idx));
-      if (frames[clamped]) return frames[clamped] ?? null;
-      for (let offset = 1; offset < frameCount; offset++) {
-        const left = clamped - offset >= 0 ? frames[clamped - offset] : null;
-        if (left) return left;
-        const right = clamped + offset < frameCount ? frames[clamped + offset] : null;
-        if (right) return right;
+    const getCachedFrame = (idx: number): HTMLImageElement | null => {
+      if (idx === 0) return posterImg;
+      const hit = cache.get(idx);
+      if (hit) {
+        cache.delete(idx);
+        cache.set(idx, hit);
+        return hit;
       }
       return null;
+    };
+
+    const evictIfNeeded = (keepA: number, keepB: number) => {
+      if (cache.size <= maxCache) return;
+      for (const key of cache.keys()) {
+        if (cache.size <= maxCache) break;
+        if (key === keepA || key === keepB) continue;
+        cache.delete(key);
+      }
+    };
+
+    const getNearestFrame = (idx: number): HTMLImageElement | null => {
+      const clamped = Math.max(0, Math.min(frameCount - 1, idx));
+      const exact = getCachedFrame(clamped);
+      if (exact) return exact;
+      for (let offset = 1; offset < frameCount; offset++) {
+        const left = clamped - offset >= 0 ? getCachedFrame(clamped - offset) : null;
+        if (left) return left;
+        const right = clamped + offset < frameCount ? getCachedFrame(clamped + offset) : null;
+        if (right) return right;
+      }
+      return posterImg;
+    };
+
+    const loadSingle = (idx: number) => {
+      if (!alive || idx < 0 || idx >= frameCount) return;
+      if (idx === 0 ? posterImg : cache.has(idx)) return;
+      if (loading.has(idx)) return;
+      loading.add(idx);
+      const im = new Image();
+      im.decoding = 'async';
+      activeImages.add(im);
+      im.src = frameSrc(seqDir, idx);
+      const cleanupImg = () => {
+        loading.delete(idx);
+        activeImages.delete(im);
+      };
+      im.onerror = cleanupImg;
+      im.onload = () => {
+        if (!alive) {
+          cleanupImg();
+          return;
+        }
+        const commitFrame = () => {
+          cleanupImg();
+          if (!alive) return;
+          if (idx === 0) {
+            posterImg = im;
+          } else {
+            cache.set(idx, im);
+            const cur = currentExactFrame();
+            evictIfNeeded(Math.floor(cur), Math.min(frameCount - 1, Math.ceil(cur)));
+          }
+          const cur = currentExactFrame();
+          if (lastDrawn === -1 || Math.abs(idx - cur) <= 4) {
+            lastDrawn = cur;
+            drawInterpolatedFrame(cur);
+          }
+        };
+        if (typeof im.decode === 'function') {
+          im.decode().then(commitFrame, commitFrame);
+        } else {
+          commitFrame();
+        }
+      };
+    };
+
+    const ensureWindow = (exactIdx: number) => {
+      const center = Math.round(exactIdx);
+      for (let offset = -3; offset <= 4; offset++) {
+        const target = center + offset;
+        if (target >= 0 && target < frameCount) loadSingle(target);
+      }
     };
 
     /** Renders exact or linearly blended adjacent keyframes for 120Hz silky scrub fluidity. */
@@ -124,12 +214,15 @@ export function Hero({
       const nextIdx = Math.min(frameCount - 1, baseIdx + 1);
       const frac = clampedExact - baseIdx;
 
+      ensureWindow(clampedExact);
+
       const baseImg = getNearestFrame(baseIdx);
       if (!baseImg) return;
 
       drawCover(baseImg, 1);
-      if (frac > 0.02 && nextIdx !== baseIdx && frames[nextIdx]) {
-        drawCover(frames[nextIdx]!, frac);
+      const nextImg = nextIdx !== baseIdx ? getCachedFrame(nextIdx) : null;
+      if (frac > 0.02 && nextImg) {
+        drawCover(nextImg, frac);
       }
     };
 
@@ -141,7 +234,6 @@ export function Hero({
         lastDrawn = exactIdx;
         drawInterpolatedFrame(exactIdx);
       }
-      if (isReduced) return;
       if (scrollMediaRef.current) {
         scrollMediaRef.current.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}px, 0) scale(${(1 + 0.03 * p).toFixed(4)})`;
       }
@@ -175,7 +267,7 @@ export function Hero({
       lastRafTs = now;
 
       const diff = targetP - smoothP;
-      if (Math.abs(diff) < 0.00025 || isReduced) {
+      if (Math.abs(diff) < 0.00025) {
         smoothP = targetP;
         lastRafTs = 0;
         applyProgress(smoothP);
@@ -197,40 +289,10 @@ export function Hero({
       }
     };
 
-    const loadSingle = (idx: number) => {
-      if (frames[idx]) return;
-      const im = new Image();
-      im.decoding = 'async';
-      im.src = frameSrc(seqDir, idx);
-      im.onload = () => {
-        if (!alive) return;
-        const commitFrame = () => {
-          if (!alive) return;
-          frames[idx] = im;
-          const cur = currentExactFrame();
-          if (lastDrawn === -1 || Math.abs(idx - cur) <= 4) {
-            lastDrawn = cur;
-            drawInterpolatedFrame(cur);
-          }
-        };
-        if (typeof im.decode === 'function') {
-          im.decode().then(commitFrame, commitFrame);
-        } else {
-          commitFrame();
-        }
-      };
-    };
-
     loadSingle(0);
     targetP = readTargetProgress();
     smoothP = targetP;
     applyProgress(smoothP);
-
-    if (isReduced) {
-      return () => {
-        alive = false;
-      };
-    }
 
     const onResize = () => {
       syncCanvasSize();
@@ -243,20 +305,18 @@ export function Hero({
     window.addEventListener('resize', onResize, { passive: true });
 
     let sequenceStarted = false;
-    const startSequenceLoad = (full: boolean) => {
+    const startSequenceLoad = () => {
       if (!alive) return;
       const loadOrder: number[] = [];
       const pushUnique = (idx: number) => {
-        if (idx > 0 && idx < frameCount && !frames[idx] && !loadOrder.includes(idx)) loadOrder.push(idx);
+        if (idx > 0 && idx < frameCount && !cache.has(idx) && !loadOrder.includes(idx)) loadOrder.push(idx);
       };
+      // Warm initial 10 frames + coarse anchor keyframes (bounded, never all frames at once)
+      const initialEnd = Math.min(frameCount, 12);
+      for (let i = 1; i < initialEnd; i++) pushUnique(i);
       const step = Math.max(1, Math.floor(frameCount / 8));
       for (let i = step; i < frameCount; i += step) pushUnique(i);
       pushUnique(frameCount - 1);
-      if (full) {
-        for (let i = 4; i < frameCount; i += 4) pushUnique(i);
-        for (let i = 2; i < frameCount; i += 2) pushUnique(i);
-        for (let i = 1; i < frameCount; i++) pushUnique(i);
-      }
 
       if (pumpTimer !== null) clearTimeout(pumpTimer);
       let cursor = 0;
@@ -266,12 +326,12 @@ export function Hero({
           pumpTimer = window.setTimeout(pumpQueue, 350);
           return;
         }
-        const batch = Math.min(cursor + 6, loadOrder.length);
+        const batch = Math.min(cursor + 3, loadOrder.length);
         for (; cursor < batch; cursor++) {
           loadSingle(loadOrder[cursor]!);
         }
         if (cursor < loadOrder.length) {
-          pumpTimer = window.setTimeout(pumpQueue, 16);
+          pumpTimer = window.setTimeout(pumpQueue, 32);
         }
       };
       pumpQueue();
@@ -286,7 +346,7 @@ export function Hero({
       warmTimer = window.setTimeout(() => {
         if (!sequenceStarted) {
           sequenceStarted = true;
-          startSequenceLoad(true);
+          startSequenceLoad();
         }
       }, 250);
     };
@@ -299,7 +359,7 @@ export function Hero({
     const cancelInteract = onFirstInteraction(() => {
       sequenceStarted = true;
       if (warmTimer !== null) clearTimeout(warmTimer);
-      if (!lowBandwidth) startSequenceLoad(true);
+      if (!lowBandwidth) startSequenceLoad();
     });
 
     return () => {
@@ -311,8 +371,17 @@ export function Hero({
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      for (const im of activeImages) {
+        im.onload = null;
+        im.onerror = null;
+        im.src = '';
+      }
+      activeImages.clear();
+      loading.clear();
+      cache.clear();
+      posterImg = null;
     };
-  }, []);
+  }, [isMobile, reducedMotion]);
 
   return (
     <section
@@ -340,12 +409,12 @@ export function Hero({
             className={`${reducedMotion ? '' : 'hero-idle-breathe '}relative h-full w-full will-change-transform`}
           >
             <picture>
-              <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f00.webp?v=5" />
+              <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f00.webp?v=6" />
               <img
-                src="/images/hero/seq-hd/f00.webp?v=5"
+                src="/images/hero/seq-hd/f00.webp?v=6"
                 alt="Web by Aga studio background visual"
-                width={1920}
-                height={1080}
+                width={isMobile ? 720 : 1280}
+                height={isMobile ? 1280 : 720}
                 fetchPriority="high"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-center"
