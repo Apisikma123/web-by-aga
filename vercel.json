@@ -11,6 +11,11 @@
       "source": "/jasa-website-medan",
       "destination": "/jasa-website-umkm",
       "permanent": true
+    },
+    {
+      "source": "/panduan/website-mini-200rb",
+      "destination": "/panduan/website-mini",
+      "permanent": true
     }
   ],
   "headers": [

@@ -157,7 +157,7 @@ export default function EnInquiryPage() {
   const markFormStart = () => {
     if (formStartedRef.current) return;
     formStartedRef.current = true;
-    trackEvent('inquiry_form_start', { service: values.service });
+    trackEvent('brief_builder_start', { service: values.service, package: values.service, location: '/en/inquiry' });
   };
 
   const fullValues = (v: Omit<InquiryValues, 'honeypot'>): InquiryValues => ({ ...v, honeypot: '' });
@@ -261,13 +261,13 @@ export default function EnInquiryPage() {
     const formattedBrief = validateAndPrepareBrief();
     if (!formattedBrief) return;
 
-    trackEvent('inquiry_submission_success', { service: values.service, location: '/en/inquiry' });
+    trackEvent('brief_builder_submit', { service: values.service, package: values.service, location: '/en/inquiry' });
 
     const waHref = buildWhatsAppUrl(formattedBrief);
     if (waHref && typeof window !== 'undefined') {
       const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
       if (opened) {
-        trackEvent('whatsapp_click', { label: 'EN Inquiry Submit Continue to WhatsApp', location: '/en/inquiry' });
+        trackEvent('whatsapp_click', { label: 'EN Inquiry Submit Continue to WhatsApp', package: values.service, location: '/en/inquiry' });
       }
     }
 
@@ -282,7 +282,7 @@ export default function EnInquiryPage() {
     try {
       await navigator.clipboard.writeText(briefToCopy);
       setCopied(true);
-      trackEvent('brief_copied_or_downloaded', { service: values.service, action: 'copy' });
+      trackEvent('brief_copy', { service: values.service, package: values.service, action: 'copy', location: '/en/inquiry' });
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
@@ -321,6 +321,8 @@ export default function EnInquiryPage() {
                 <WhatsAppLink
                   message={enWaMessages.general}
                   trackLabel="EN Inquiry Direct WhatsApp Path 1"
+                  trackLocation="en-inquiry-path-1"
+                  eventName="inquiry_direct_click"
                   className={btn('lime', 'min-h-11 px-5 text-xs font-bold sm:text-sm')}
                 >
                   <ChatCircle size={17} weight="fill" aria-hidden="true" className="shrink-0" />

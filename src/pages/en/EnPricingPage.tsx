@@ -137,9 +137,14 @@ export default function EnPricingPage() {
                 <div className="mt-6 border-t border-line pt-4">
                   <Link
                     to={`/en/inquiry?service=${tier.serviceSlug}`}
-                    onClick={() =>
-                      trackEvent('pricing_cta_click', { label: tier.name, service: tier.serviceSlug })
-                    }
+                    onClick={() => {
+                      trackEvent('whatsapp_package_click', {
+                        label: tier.name,
+                        package: tier.name,
+                        service: tier.serviceSlug,
+                        location: 'en-pricing-cards',
+                      });
+                    }}
                     className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                   >
                     Request a Project Quote
@@ -209,7 +214,7 @@ export default function EnPricingPage() {
           <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/20 bg-mist p-5 sm:flex-row sm:items-center">
             <div className="max-w-3xl space-y-1.5 text-xs leading-relaxed text-ink sm:text-sm">
               <p>
-                <strong>5-Page Package Comparison:</strong> If your project needs 5 pages, compare <strong>Business Growth ($749, max 5 pages)</strong> directly against Business Launch ($349) + 4 additional pages ($849 total).
+                <strong>Multi-Page Projects (2–5 Pages):</strong> Business Launch ($349) stays strictly 1 landing route and cannot be expanded with $125 Extra Page add-ons. Projects needing multi-page navigation start on <strong>Business Growth ($749, max 5 pages)</strong>; Additional Standard Page ($125/page) applies only beyond included multi-page limits.
               </p>
               <p>
                 <strong>Custom-Scoped Requests:</strong> {enAddonQuotationScopeNote}
@@ -237,7 +242,7 @@ export default function EnPricingPage() {
               Clear Separation of Included Work, Hosting &amp; Add-Ons
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
-              No hidden recurring agency markups. Infrastructure, optional requests, and out-of-scope additions stay transparently separated.
+              Scope boundaries, optional add-ons, domain, hosting, third-party tools, and additional work are disclosed and agreed in writing before kickoff.
             </p>
           </div>
 

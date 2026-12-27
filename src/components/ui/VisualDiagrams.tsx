@@ -180,7 +180,7 @@ export function HandoverOwnershipDiagram({ lang = 'en' }: { readonly lang?: Diag
         <p className="mt-1 text-xs leading-relaxed text-ink-muted">
           {isEn
             ? 'Covers functional bugs inside signed scope; new features or external changes are quoted separately.'
-            : 'Menanggung perbaikan bug teknis sesuai kesepakatan awal tanpa biaya tambahan tersembunyi.'}
+            : 'Menanggung perbaikan bug teknis sesuai ruang lingkup yang disepakati tertulis sebelum mulai.'}
         </p>
       </div>
     </div>

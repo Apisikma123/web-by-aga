@@ -568,7 +568,7 @@ export const enDemoRoadmap: readonly EnDemoRoadmapItem[] = [
   {
     phase: 'Priority 03',
     sector: 'Additional Sectors',
-    title: 'Education, Travel, Clinics & Multi-Vendor Marketplaces',
+    title: 'Clinics, Travel & Multi-Vendor Marketplaces',
     plannedCapabilities:
       'Prioritized strictly according to verified client inquiry volume and applicable compliance/privacy review requirements.',
     status: 'Market-Demand Backlog',

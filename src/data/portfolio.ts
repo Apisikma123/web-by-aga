@@ -371,7 +371,7 @@ export const portfolioItems: readonly PortfolioItem[] = [
     brand: 'AgaOps Panel',
     category: 'Aplikasi Web Operasional Custom',
     projectType: 'CONCEPT_DEMO',
-    fitsBusinesses: 'Sistem order/inventaris B2B, manajemen proyek/servis, portal sekolah & kebutuhan aplikasi kustom',
+    fitsBusinesses: 'Sistem order/inventaris B2B, manajemen proyek/servis & kebutuhan aplikasi kustom',
     sectors: ['supplier-katalog', 'jasa-teknik'],
     description: 'Simulasi antarmuka dashboard operasional kustom untuk antrean transaksi dan pengelolaan stok (kebutuhan sistem kompleks dihitung terpisah).',
     summary: 'Simulasi panel dashboard admin interaktif: antrean order live, ubah status, input transaksi, dan pantau stok.',

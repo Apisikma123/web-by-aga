@@ -199,6 +199,7 @@ export function AppRoutes() {
             <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
             <Route path="tentang" element={<AboutPage />} />
             <Route path="panduan" element={<GuidesIndexPage />} />
+            <Route path="panduan/website-mini-200rb" element={<Navigate to="/panduan/website-mini" replace />} />
             <Route path="panduan/:slug" element={<GuideDetailPage />} />
             <Route path="404" element={<NotFound />} />
             <Route path="*" element={<NotFound />} />

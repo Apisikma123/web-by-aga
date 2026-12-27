@@ -371,6 +371,9 @@ export function Home() {
                 <WhatsAppLink
                   message={waMessages.package(activeGuide.pkgName, activeGuide.price)}
                   trackLabel={`ID Home Guide WA: ${activeGuide.pkgName}`}
+                  trackLocation="id-home-guide-helper"
+                  packageName={activeGuide.pkgName}
+                  eventName="whatsapp_package_click"
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft"
                 >
                   <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0" />
@@ -447,6 +450,9 @@ export function Home() {
                   <WhatsAppLink
                     message={waMessages.package(pkg.name, standardBundlePriceLabel(bundle))}
                     trackLabel={`ID Home Package: ${pkg.name}`}
+                    trackLocation="id-home-pricing"
+                    packageName={pkg.name}
+                    eventName="whatsapp_package_click"
                     className={btn(isFeatured ? 'lime' : 'forest', 'mt-5 min-h-11 w-full text-xs font-bold')}
                   >
                     Konsultasi via WhatsApp

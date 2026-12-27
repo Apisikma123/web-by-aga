@@ -86,7 +86,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     clientProjectIds: ['fastclean', 'pratama-tehnik'],
     relatedLinks: [
       { label: 'Bandingkan Harga Semua Paket', to: '/harga-pembuatan-website' },
-      { label: 'Rincian Website Mini Rp199.999', to: '/panduan/website-mini-200rb' },
+      { label: 'Rincian Website Mini Rp199.999', to: '/panduan/website-mini' },
       { label: 'Panduan Biaya Website UMKM', to: '/panduan/biaya-pembuatan-website-umkm' },
       { label: 'Kapan UMKM Butuh Website?', to: '/panduan/kapan-umkm-butuh-website' },
       { label: 'Persiapan Materi, Revisi & Update', to: '/panduan/persiapan-materi-revisi-update-website' },

@@ -8,6 +8,7 @@ import { Container } from '../../components/ui/Container';
 import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { CONCEPT_DEMO_LABEL, enConceptDemos, enDemoRoadmap, enVerifiedProjects } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
+import { trackEvent } from '../../lib/analytics';
 
 type WorkTab = 'all' | 'commercial' | 'institutional' | 'concepts';
 
@@ -167,6 +168,12 @@ export default function EnWorkPage() {
                         href={proj.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('portfolio_case_click', {
+                            label: proj.title,
+                            location: 'en-work-commercial',
+                          })
+                        }
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                       >
                         See It Live ({proj.domainLabel})
@@ -275,6 +282,12 @@ export default function EnWorkPage() {
                         href={proj.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('portfolio_case_click', {
+                            label: proj.title,
+                            location: 'en-work-commercial',
+                          })
+                        }
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-forest underline decoration-forest/35 hover:text-accent"
                       >
                         See It Live ({proj.domainLabel})

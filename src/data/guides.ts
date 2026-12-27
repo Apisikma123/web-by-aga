@@ -307,7 +307,7 @@ export const guideArticles: readonly GuideArticle[] = [
     waMessage: 'Halo Aga, saya ingin bertanya soal pilihan domain .my.id/.com dan hosting untuk website bisnis saya.',
   },
   {
-    slug: 'website-mini-200rb',
+    slug: 'website-mini',
     title: 'Website Mini Rp199.999: Rincian Apa Saja yang Didapat dan Batasannya',
     seoTitle: 'Website Mini Rp199.999: Rincian Fitur & Batasan | Web by Aga',
     seoDescription:

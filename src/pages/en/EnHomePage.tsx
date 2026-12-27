@@ -478,12 +478,18 @@ export default function EnHomePage() {
                     ))}
                   </div>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={institutionalProject.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest px-5 text-xs font-bold text-white hover:bg-forest-soft"
-                    >
+                  <a
+                    href={institutionalProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('portfolio_case_click', {
+                        label: institutionalProject.title,
+                        location: 'en-home-institutional',
+                      })
+                    }
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest px-5 text-xs font-bold text-white hover:bg-forest-soft"
+                  >
                       Inspect Portal ({institutionalProject.domainLabel})
                       <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                     </a>
@@ -590,10 +596,10 @@ export default function EnHomePage() {
               Transparent Investment
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl">
-              Clear USD starting prices, zero hidden fees.
+              Clear USD starting prices, agreed in writing before kickoff.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-              Fixed-scope static websites cover exact page, SKU, unit, and revision limits. Custom web applications are quoted from a written technical specification.
+              Fixed-scope static websites cover exact page, SKU, unit, and revision limits. Optional services, domain, hosting, third-party fees, and extra requests are disclosed and agreed in writing upfront.
             </p>
           </div>
 

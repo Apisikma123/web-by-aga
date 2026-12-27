@@ -180,7 +180,7 @@ export default function IdInquiryPage() {
   const setField = (key: FieldKey, val: string) => {
     if (!startedRef.current) {
       startedRef.current = true;
-      trackEvent('inquiry_form_start', { service: values.service, location: '/id/inquiry' });
+      trackEvent('brief_builder_start', { service: values.service, package: values.service, location: '/id/inquiry' });
     }
     const next = { ...values, [key]: val };
     setValues(next);
@@ -244,13 +244,13 @@ export default function IdInquiryPage() {
     const brief = validateAndPrepare();
     if (!brief) return;
 
-    trackEvent('inquiry_submission_success', { service: values.service, location: '/id/inquiry' });
+    trackEvent('brief_builder_submit', { service: values.service, package: values.service, location: '/id/inquiry' });
 
     const waHref = buildWhatsAppUrl(brief);
     if (waHref && typeof window !== 'undefined') {
       const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
       if (opened) {
-        trackEvent('whatsapp_click', { label: 'ID Inquiry Continue to WhatsApp', location: '/id/inquiry' });
+        trackEvent('whatsapp_click', { label: 'ID Inquiry Continue to WhatsApp', package: values.service, location: '/id/inquiry' });
       }
     }
 
@@ -265,7 +265,7 @@ export default function IdInquiryPage() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      trackEvent('brief_copied_or_downloaded', { service: values.service, action: 'copy' });
+      trackEvent('brief_copy', { service: values.service, package: values.service, action: 'copy', location: '/id/inquiry' });
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);

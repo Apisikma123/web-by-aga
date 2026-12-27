@@ -1,5 +1,6 @@
 import { ArrowUpRight, Buildings, Check, GraduationCap } from '@phosphor-icons/react';
 import { useState } from 'react';
+import { trackEvent } from '../../lib/analytics';
 import { Link } from 'react-router-dom';
 import { realProjects } from '../../data/portfolio';
 import { Container } from '../ui/Container';
@@ -125,6 +126,12 @@ export function RealProjects() {
               href={item.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('portfolio_case_click', {
+                  label: item.title,
+                  location: 'id-real-projects',
+                })
+              }
               className="inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 transition-base hover:text-accent hover:decoration-accent"
             >
               Kunjungi Website Live

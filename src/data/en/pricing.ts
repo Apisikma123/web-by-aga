@@ -38,7 +38,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
       '2 consolidated minor revision rounds during staging review',
     ],
     boundaries: [
-      'Maximum 1 landing route (no multi-page navigation or CMS)',
+      'Strict 1-page limit: cannot be extended via $125 Extra Page add-ons (multi-page sites start on Business Growth at $749)',
       'No searchable catalog, user login, or database workflow',
       'Domain, hosting, and client copy/photos supplied outside package fee',
     ],
@@ -161,7 +161,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     unitOrCap: 'per page',
     summary: 'Adds a responsive static page following the established layout and navigation structure.',
     guardrail:
-      'If total need reaches 5 pages, compare Business Growth ($749, max 5 pages) vs Business Launch ($349) + 4 pages ($849). Excludes custom auth/admin portals.',
+      'Applies solely to expanding multi-page tiers (Business Growth, Industrial Catalog, Equipment Rental, Custom Web App) beyond their included page limits. Business Launch ($349) stays strictly 1 landing route.',
   },
   {
     id: 'us-catalog-entry',

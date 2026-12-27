@@ -3,6 +3,15 @@ import { isEnglishPath, normalizePathname } from '../data/i18n';
 export type ConversionEventName =
   | 'primary_cta_click'
   | 'whatsapp_click'
+  | 'whatsapp_package_click'
+  | 'inquiry_direct_click'
+  | 'brief_builder_start'
+  | 'brief_builder_submit'
+  | 'brief_copy'
+  | 'pricing_calculator_complete'
+  | 'package_select'
+  | 'portfolio_case_click'
+  | 'language_switch'
   | 'service_page_view'
   | 'pricing_cta_click'
   | 'demo_open'
@@ -15,13 +24,17 @@ export type ConversionEventName =
 export interface WhatsAppTrackPayload {
   readonly label: string;
   readonly location?: string;
+  readonly packageName?: string;
+  readonly eventName?: 'whatsapp_click' | 'whatsapp_package_click' | 'inquiry_direct_click';
 }
 
 export interface AnalyticsEventPayload {
   readonly label?: string;
   readonly location?: string;
+  readonly package?: string;
   readonly service?: string;
   readonly action?: string;
+  readonly targetMarket?: 'ID_IDR' | 'EN_USD';
 }
 
 interface UtmAttribution {
@@ -204,14 +217,21 @@ export function trackEvent(eventName: ConversionEventName, details: AnalyticsEve
   if (typeof window === 'undefined') return;
   const pagePath = normalizePathname(window.location.pathname);
   const siteLocale = isEnglishPath(pagePath) ? 'en' : 'id';
+  const market = details.targetMarket ?? (siteLocale === 'en' ? 'EN_USD' : 'ID_IDR');
+  const pkg = details.package ?? details.service;
+  const ctaLocation = details.location ?? pagePath;
   const utm = getSessionUtm();
   const sessionAttr = getSessionAttribution();
   const payload = {
     event: eventName,
+    page: pagePath,
+    language: siteLocale,
+    package: pkg,
+    cta_location: ctaLocation,
+    market,
     page_path: pagePath,
     site_locale: siteLocale,
     cta_label: details.label,
-    cta_location: details.location ?? pagePath,
     service_track: details.service,
     brief_action: details.action,
     ...(sessionAttr ?? {}),
@@ -220,8 +240,12 @@ export function trackEvent(eventName: ConversionEventName, details: AnalyticsEve
 
   if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, {
+      page: pagePath,
+      language: siteLocale,
+      package: pkg,
+      cta_location: ctaLocation,
+      market,
       cta_label: payload.cta_label,
-      cta_location: payload.cta_location,
       service_track: payload.service_track,
       brief_action: payload.brief_action,
       page_path: pagePath,
@@ -236,6 +260,11 @@ export function trackEvent(eventName: ConversionEventName, details: AnalyticsEve
   window.dispatchEvent(new CustomEvent(`webbyaga:${eventName}`, { detail: payload }));
 }
 
-export function trackWhatsAppClick({ label, location }: WhatsAppTrackPayload): void {
-  trackEvent('whatsapp_click', { label, location });
+export function trackWhatsAppClick({
+  label,
+  location,
+  packageName,
+  eventName = 'whatsapp_click',
+}: WhatsAppTrackPayload): void {
+  trackEvent(eventName, { label, location, package: packageName });
 }

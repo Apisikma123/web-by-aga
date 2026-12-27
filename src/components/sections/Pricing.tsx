@@ -292,6 +292,9 @@ function PackageCard({
         <WhatsAppLink
           message={waFullMessage}
           trackLabel={`Pricing Card WA: ${pkg.name}`}
+          trackLocation="id-pricing-cards"
+          packageName={pkg.name}
+          eventName="whatsapp_package_click"
           className={btn(
             featured ? 'lime' : 'forest',
             '!min-h-11 min-w-0 flex-1 !px-3.5 !text-xs font-bold sm:!px-4',
@@ -408,7 +411,12 @@ export function Pricing() {
   };
 
   const handleSelectForCalculator = (nextPkgId: string) => {
-    trackEvent('pricing_cta_click', { label: nextPkgId, location: 'id-pricing-cards', service: nextPkgId });
+    trackEvent('package_select', {
+      label: nextPkgId,
+      package: nextPkgId,
+      location: 'id-pricing-cards',
+      service: nextPkgId,
+    });
     handlePackageChange(nextPkgId);
     setActiveEstimatorTab('calc');
     scrollSmoothTo('kalkulator');
@@ -1133,9 +1141,32 @@ export function Pricing() {
                   </div>
 
                   <div className="mt-3.5">
-                    <WhatsAppLink message={waMessage} className={btn('lime', 'min-h-11 w-full text-xs font-bold')}>
+                    <WhatsAppLink
+                      message={waMessage}
+                      trackLabel={`Calculator Estimate WA: ${estimate.pkg.name}`}
+                      trackLocation="id-pricing-calculator"
+                      packageName={estimate.pkg.name}
+                      eventName="whatsapp_package_click"
+                      className={btn('lime', 'min-h-11 w-full text-xs font-bold')}
+                    >
                       Konsultasi Estimasi via WhatsApp
                     </WhatsAppLink>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackEvent('pricing_calculator_complete', {
+                          label: estimate.pkg.name,
+                          package: estimate.pkg.name,
+                          location: 'id-pricing-calculator',
+                        });
+                        if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                          void navigator.clipboard.writeText(waMessage);
+                        }
+                      }}
+                      className="mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-full border border-white/25 bg-white/8 px-4 text-[11px] font-semibold text-white/90 transition-base hover:bg-white/15 hover:text-white"
+                    >
+                      Salin Ringkasan Estimasi (Tanpa Mengirim WA)
+                    </button>
                     <p className="mt-2 text-[10px] leading-snug text-white/75" data-testid="calc-handover-note">
                       Pembayaran 50/50: DP 50% di awal pengerjaan, pelunasan 50% setelah website selesai sebelum live. Termasuk{' '}
                       {estimate.pkg.id === 'PKG_DIGITAL_LENGKAP' ? '4' : '2'} putaran revisi minor gratis &amp; garansi

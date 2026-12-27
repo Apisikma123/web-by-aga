@@ -11,6 +11,12 @@ interface WhatsAppLinkProps {
   previewOnEmpty?: boolean;
   /** Label konteks CTA untuk event tracking analitik. */
   trackLabel?: string;
+  /** Lokasi CTA non-sensitif untuk GA4 tracking. */
+  trackLocation?: string;
+  /** Nama paket bila CTA berasal dari kartu paket. */
+  packageName?: string;
+  /** Event konversi spesifik selain whatsapp_click. */
+  eventName?: 'whatsapp_click' | 'whatsapp_package_click' | 'inquiry_direct_click';
 }
 
 /**
@@ -23,6 +29,9 @@ export function WhatsAppLink({
   children,
   previewOnEmpty = false,
   trackLabel = 'Diskusikan Proyek',
+  trackLocation,
+  packageName,
+  eventName = 'whatsapp_click',
 }: WhatsAppLinkProps) {
   const configured = hasWhatsAppConfigured();
   const [open, setOpen] = useState(false);
@@ -128,7 +137,14 @@ export function WhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       data-cta="whatsapp"
-      onClick={() => trackWhatsAppClick({ label: trackLabel })}
+      onClick={() =>
+        trackWhatsAppClick({
+          label: trackLabel,
+          location: trackLocation,
+          packageName,
+          eventName,
+        })
+      }
       className={className ? `cursor-pointer ${className}` : 'cursor-pointer'}
     >
       {children}

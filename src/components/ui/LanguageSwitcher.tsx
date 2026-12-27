@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { getAlternatePath, getLocaleFromPath, type SiteLocale } from '../../data/i18n';
+import { trackEvent } from '../../lib/analytics';
 
 interface LanguageSwitcherProps {
   readonly dark?: boolean;
@@ -58,7 +59,14 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
         <Link
           to={idTarget}
           hrefLang="id-ID"
-          onClick={onSwitch}
+          onClick={() => {
+            trackEvent('language_switch', {
+              label: 'Switch to ID · IDR',
+              location: dark ? 'navbar' : 'footer',
+              targetMarket: 'ID_IDR',
+            });
+            onSwitch?.();
+          }}
           title="Indonesia — Paket UMKM (IDR)"
           aria-label="Indonesia — Paket UMKM (IDR)"
           className={`inline-flex items-center justify-center transition-base ${pillSize} ${inactiveClass}`}
@@ -79,7 +87,14 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
         <Link
           to={enTarget}
           hrefLang="en"
-          onClick={onSwitch}
+          onClick={() => {
+            trackEvent('language_switch', {
+              label: 'Switch to EN · USD',
+              location: dark ? 'navbar' : 'footer',
+              targetMarket: 'EN_USD',
+            });
+            onSwitch?.();
+          }}
           title="International — Business Websites (USD)"
           aria-label="International — Business Websites (USD)"
           className={`inline-flex items-center justify-center transition-base ${pillSize} ${inactiveClass}`}
