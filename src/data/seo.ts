@@ -4,6 +4,7 @@ import { enTrustFaqs } from './en/process';
 import { enServices, getEnServiceByPath } from './en/services';
 import { enConceptDemos, enHomeFaqs } from './en/site';
 import { guideArticles, getGuideBySlug } from './guides';
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../config/site';
 import { getHreflangLinks, isEnglishPath, normalizePathname, type SiteLocale } from './i18n';
 import { portfolioItems } from './portfolio';
 import { pricingPackages } from './pricing';
@@ -395,7 +396,7 @@ const demoRoutes: readonly SeoRouteMeta[] = portfolioItems.map((item) => ({
   lang: 'id',
   ogLocale: 'id_ID',
   ogImageAlt: ID_OG_ALT,
-  title: `${item.brand} | Demo ${item.category} | Web by Aga`,
+  title: `${item.brand} | Demo Konsep | Web by Aga`,
   description: `Demo konsep ${item.brand} untuk ${item.fitsBusinesses}. Contoh struktur website dari studio Web by Aga.`,
   robots: DEMO_ROBOTS,
   sitemapPriority: null,
@@ -434,13 +435,15 @@ export const enNotFoundMeta: SeoRouteMeta = {
   breadcrumbs: [{ name: 'Home', path: '/' }],
 };
 
+const LEGAL_ROUTE_PATHS = new Set(['/id/terms', '/id/privacy', '/en/terms', '/en/privacy']);
+
 export const prerenderRoutes: readonly SeoRouteMeta[] = [
   ...staticCorePages,
   ...englishCorePages,
   ...demoRoutes,
   notFoundMeta,
   enNotFoundMeta,
-];
+].filter((r) => PUBLIC_LEGAL_PAGES_ENABLED || !LEGAL_ROUTE_PATHS.has(r.path));
 
 export function normalizeRoutePath(pathname: string): string {
   return normalizePathname(pathname);

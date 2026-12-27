@@ -13,6 +13,7 @@ import {
   Storefront,
 } from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router-dom';
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
@@ -46,7 +47,7 @@ export default function EnServiceDetailPage() {
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   return (
-    <div className="bg-paper text-ink">
+    <div className="overflow-x-clip bg-paper text-ink">
       {/* HERO */}
       <section className="border-b border-white/10 bg-[#06181e] pb-14 pt-24 text-white sm:pb-18 sm:pt-28">
         <Container className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -77,7 +78,7 @@ export default function EnServiceDetailPage() {
               </Link>
               <Link
                 to={service.referenceLink.to}
-                className={btn('outlineLight', 'min-h-12 whitespace-nowrap px-6 text-sm font-semibold')}
+                className={btn('outlineLight', 'min-h-12 max-w-full px-6 text-center text-sm font-semibold')}
               >
                 {service.referenceLink.label}
                 <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
@@ -307,14 +308,16 @@ export default function EnServiceDetailPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-3 text-xs font-semibold">
-                <Link to="/en/terms" className="text-forest underline hover:text-accent">
-                  Website Terms of Use
-                </Link>
-                <Link to="/en/privacy" className="text-forest underline hover:text-accent">
-                  Privacy Notice
-                </Link>
-              </div>
+              {PUBLIC_LEGAL_PAGES_ENABLED && (
+                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-3 text-xs font-semibold">
+                  <Link to="/en/terms" className="text-forest underline hover:text-accent">
+                    Website Terms of Use
+                  </Link>
+                  <Link to="/en/privacy" className="text-forest underline hover:text-accent">
+                    Privacy Notice
+                  </Link>
+                </div>
+              )}
             </div>
           </aside>
         </Container>

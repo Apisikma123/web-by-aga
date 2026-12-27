@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { WhatsappLogo } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { trackEvent } from '../../lib/analytics';
@@ -13,6 +14,7 @@ export interface HeroProps {
   readonly subtitle?: string;
   readonly primaryCta?: { readonly label: string; readonly to: string };
   readonly secondaryCta?: ReactNode;
+  readonly marketNotice?: ReactNode;
   readonly highlights?: readonly string[];
 }
 
@@ -26,6 +28,7 @@ export function Hero({
   subtitle = 'Profil usaha, jasa panggilan, katalog produk, rental & portofolio, hingga aplikasi web custom. Paket siap online mulai Rp200.000.',
   primaryCta = { label: 'Lihat Harga Paket', to: '/id#harga' },
   secondaryCta,
+  marketNotice,
   highlights,
 }: HeroProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -340,7 +343,7 @@ export function Hero({
               <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f00.webp?v=5" />
               <img
                 src="/images/hero/seq-hd/f00.webp?v=5"
-                alt=""
+                alt="Web by Aga studio background visual"
                 width={1920}
                 height={1080}
                 fetchPriority="high"
@@ -409,18 +412,17 @@ export function Hero({
                   trackLabel="Hero Konsultasi via WhatsApp"
                   className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#82c9d6]/45 bg-[#071e26]/85 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/75 hover:bg-[#0c2d38] active:scale-[0.98]"
                 >
-                  <img
-                    src="/icons/brands/whatsapp-white.svg"
-                    alt=""
-                    width={16}
-                    height={16}
-                    aria-hidden="true"
-                    className="size-4"
-                  />
+                  <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0" />
                   Konsultasi via WhatsApp
                 </WhatsAppLink>
               )}
             </div>
+
+            {marketNotice && (
+              <div className="mt-4 text-xs text-white/80">
+                {marketNotice}
+              </div>
+            )}
 
             {highlights && highlights.length > 0 && (
               <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/14 pt-4 text-xs font-medium text-white/80">

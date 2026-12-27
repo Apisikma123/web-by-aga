@@ -1,3 +1,4 @@
+import { WhatsappLogo } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { waMessages } from '../../config/site';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
@@ -23,14 +24,7 @@ export function FinalCta() {
               trackLabel="ID Final CTA Konsultasi WhatsApp"
               className={btn('lime', 'min-h-12 px-8 text-sm font-bold sm:text-base')}
             >
-              <img
-                src="/icons/brands/whatsapp-dark.svg"
-                alt=""
-                width={20}
-                height={20}
-                aria-hidden="true"
-                className="size-5"
-              />
+              <WhatsappLogo size={20} weight="fill" aria-hidden="true" className="shrink-0" />
               Konsultasi via WhatsApp
             </WhatsAppLink>
             <Link

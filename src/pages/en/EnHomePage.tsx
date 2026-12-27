@@ -76,6 +76,15 @@ export default function EnHomePage() {
             Request a Project Quote
           </Link>
         }
+        marketNotice={
+          <Link
+            to="/id"
+            className="inline-flex items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
+          >
+            Usaha di Indonesia? Lihat Paket UMKM mulai Rp200.000 (IDR)
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        }
       />
 
       {/* 2. SHORT FACTUAL TRUST STRIP */}

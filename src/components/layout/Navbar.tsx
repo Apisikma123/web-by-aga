@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { List, X } from '@phosphor-icons/react';
+import { List, WhatsappLogo, X } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
 import { navLinks, siteConfig, waMessages } from '../../config/site';
 import { useDisclosure } from '../../hooks/useDisclosure';
@@ -180,14 +180,7 @@ export function Navbar() {
               trackLabel="ID Navbar Konsultasi WA"
               className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 text-xs font-semibold text-[#071b22] shadow-soft transition-base hover:bg-[#e7c37e] active:scale-[0.98] xl:px-4"
             >
-              <img
-                src="/icons/brands/whatsapp-dark.svg"
-                alt=""
-                width={15}
-                height={15}
-                aria-hidden="true"
-                className="size-3.5"
-              />
+              <WhatsappLogo size={15} weight="fill" aria-hidden="true" className="shrink-0" />
               <span className="xl:hidden">WhatsApp</span>
               <span className="hidden xl:inline">Konsultasi WhatsApp</span>
             </WhatsAppLink>
@@ -237,14 +230,7 @@ export function Navbar() {
             trackLabel="ID Mobile Drawer Konsultasi WA"
             className={btn('lime', 'mt-4 min-h-12 w-full text-sm font-bold')}
           >
-            <img
-              src="/icons/brands/whatsapp-dark.svg"
-              alt=""
-              width={16}
-              height={16}
-              aria-hidden="true"
-              className="size-4"
-            />
+            <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0" />
             Konsultasi via WhatsApp
           </WhatsAppLink>
         </Container>

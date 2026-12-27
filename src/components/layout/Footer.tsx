@@ -1,6 +1,6 @@
-import { InstagramLogo, MapPin } from '@phosphor-icons/react';
+import { InstagramLogo, MapPin, WhatsappLogo } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import { siteConfig, waMessages } from '../../config/site';
+import { PUBLIC_LEGAL_PAGES_ENABLED, siteConfig, waMessages } from '../../config/site';
 import { guideArticles } from '../../data/guides';
 import { Container } from '../ui/Container';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
@@ -91,14 +91,7 @@ export function Footer() {
                 trackLabel="Footer Diskusikan Proyek"
                 className={`inline-flex items-center gap-2 ${linkClass}`}
               >
-                <img
-                  src="/icons/brands/whatsapp-white.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  aria-hidden="true"
-                  className="size-4 shrink-0"
-                />
+                <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0 text-[#e7c37e]" />
                 <span>Diskusikan Proyek (WhatsApp)</span>
               </WhatsAppLink>
             </li>
@@ -134,16 +127,20 @@ export function Footer() {
                 Portfolio Developer (porto-aga)
               </a>
             </li>
-            <li>
-              <Link to="/id/terms" className={linkClass}>
-                Ketentuan Penggunaan Situs
-              </Link>
-            </li>
-            <li>
-              <Link to="/id/privacy" className={linkClass}>
-                Pemberitahuan Privasi
-              </Link>
-            </li>
+            {PUBLIC_LEGAL_PAGES_ENABLED && (
+              <>
+                <li>
+                  <Link to="/id/terms" className={linkClass}>
+                    Ketentuan Penggunaan Situs
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/id/privacy" className={linkClass}>
+                    Pemberitahuan Privasi
+                  </Link>
+                </li>
+              </>
+            )}
           </ul>
         </div>
       </Container>

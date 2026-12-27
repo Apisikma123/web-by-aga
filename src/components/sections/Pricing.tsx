@@ -1,6 +1,7 @@
 import { WarningCircle, ArrowUpRight, Calculator, Check, Globe, HardDrive, Package } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { portfolioItems } from '../../data/portfolio';
 import {
   costComparisonRows,
@@ -25,6 +26,7 @@ import {
   resolveCompatibleHostingId,
   standardBundlePriceLabel,
 } from '../../lib/calculator';
+import { trackEvent } from '../../lib/analytics';
 import { Container } from '../ui/Container';
 import { Icon3DBadge } from '../ui/Icon3DBadge';
 import { SnapCarousel } from '../ui/SnapCarousel';
@@ -392,6 +394,7 @@ export function Pricing() {
   };
 
   const handleSelectForCalculator = (nextPkgId: string) => {
+    trackEvent('pricing_cta_click', { label: nextPkgId, location: 'id-pricing-cards', service: nextPkgId });
     handlePackageChange(nextPkgId);
     setActiveEstimatorTab('calc');
     scrollSmoothTo('kalkulator');
@@ -1132,15 +1135,20 @@ export function Pricing() {
                       Tarif perpanjangan mengikuti harga layanan yang berlaku.
                     </p>
                       <p className="mt-2 text-[10px] leading-snug text-white/75">
-                        Konsultasi via WhatsApp membantu menyusun estimasi awal &amp; belum merupakan kontrak kerja atau penguncian jadwal otomatis.{' '}
-                        <Link to="/id/privacy" className="font-semibold text-lime underline hover:text-white">
-                          Kebijakan Privasi
-                        </Link>{' '}
-                        ·{' '}
-                        <Link to="/id/terms" className="font-semibold text-lime underline hover:text-white">
-                          Syarat &amp; Ketentuan
-                        </Link>
-                        .
+                        Konsultasi via WhatsApp membantu menyusun estimasi awal &amp; belum merupakan kontrak kerja atau penguncian jadwal otomatis.
+                        {PUBLIC_LEGAL_PAGES_ENABLED && (
+                          <>
+                            {' '}
+                            <Link to="/id/privacy" className="font-semibold text-lime underline hover:text-white">
+                              Kebijakan Privasi
+                            </Link>{' '}
+                            ·{' '}
+                            <Link to="/id/terms" className="font-semibold text-lime underline hover:text-white">
+                              Syarat &amp; Ketentuan
+                            </Link>
+                            .
+                          </>
+                        )}
                       </p>
                   </div>
                 </div>

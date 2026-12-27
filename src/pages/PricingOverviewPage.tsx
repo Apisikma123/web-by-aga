@@ -7,7 +7,7 @@ import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { pricingFaqs } from '../data/content';
-import { waMessages } from '../config/site';
+import { PUBLIC_LEGAL_PAGES_ENABLED, waMessages } from '../config/site';
 import {
   costComparisonRows,
   domainHostingOptions,
@@ -331,15 +331,22 @@ export default function PricingOverviewPage() {
                 Konsultasi Gratis via WhatsApp
               </WhatsAppLink>
               <p className="mt-3 text-[11px] leading-relaxed text-white/75">
-                Konsultasi awal belum mengikat kontrak ataupun memesan jadwal otomatis; rincian lengkap mengikuti{' '}
-                <Link to="/id/terms" className="font-semibold text-lime underline hover:text-white">
-                  Syarat &amp; Ketentuan
-                </Link>{' '}
-                dan{' '}
-                <Link to="/id/privacy" className="font-semibold text-lime underline hover:text-white">
-                  Kebijakan Privasi
-                </Link>
-                .
+                Konsultasi awal belum mengikat kontrak ataupun memesan jadwal otomatis
+                {PUBLIC_LEGAL_PAGES_ENABLED ? (
+                  <>
+                    ; rincian lengkap mengikuti{' '}
+                    <Link to="/id/terms" className="font-semibold text-lime underline hover:text-white">
+                      Syarat &amp; Ketentuan
+                    </Link>{' '}
+                    dan{' '}
+                    <Link to="/id/privacy" className="font-semibold text-lime underline hover:text-white">
+                      Kebijakan Privasi
+                    </Link>
+                    .
+                  </>
+                ) : (
+                  '.'
+                )}
               </p>
             </div>
             <div className="mt-5 rounded-2xl border border-line bg-white p-5">

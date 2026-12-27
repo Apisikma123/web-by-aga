@@ -58,14 +58,7 @@ export function EnContactBand({
                 className={btn('outlineLight', 'min-h-12 w-full justify-between px-6 text-sm font-semibold')}
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <img
-                    src="/icons/brands/whatsapp-white.svg"
-                    alt=""
-                    width={18}
-                    height={18}
-                    aria-hidden="true"
-                    className="size-[18px] shrink-0"
-                  />
+                  <WhatsappLogo size={18} weight="fill" aria-hidden="true" className="shrink-0" />
                   Continue to WhatsApp
                 </span>
                 <ArrowUpRight size={16} weight="bold" aria-hidden="true" />

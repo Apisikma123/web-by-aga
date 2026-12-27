@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
@@ -270,17 +271,19 @@ export default function EnProcessPage() {
                   Explore Portfolio
                   <ArrowRight size={14} weight="bold" aria-hidden="true" />
                 </Link>
-                <p className="text-center text-[11px] text-white/75">
-                  Review{' '}
-                  <Link to="/en/terms" className="font-semibold text-[#e7c37e] underline hover:text-white">
-                    Website Terms of Use
-                  </Link>{' '}
-                  &amp;{' '}
-                  <Link to="/en/privacy" className="font-semibold text-[#e7c37e] underline hover:text-white">
-                    Privacy Notice
-                  </Link>
-                  .
-                </p>
+                {PUBLIC_LEGAL_PAGES_ENABLED && (
+                  <p className="text-center text-[11px] text-white/75">
+                    Review{' '}
+                    <Link to="/en/terms" className="font-semibold text-[#e7c37e] underline hover:text-white">
+                      Website Terms of Use
+                    </Link>{' '}
+                    &amp;{' '}
+                    <Link to="/en/privacy" className="font-semibold text-[#e7c37e] underline hover:text-white">
+                      Privacy Notice
+                    </Link>
+                    .
+                  </p>
+                )}
               </div>
             </div>
           </aside>

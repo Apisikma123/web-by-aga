@@ -14,6 +14,7 @@ import {
   Truck,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
@@ -315,12 +316,14 @@ export default function EnPricingPage() {
                   Read Process &amp; Handover Terms
                   <ArrowRight size={14} weight="bold" aria-hidden="true" />
                 </Link>
-                <Link
-                  to="/en/terms"
-                  className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-4 text-xs font-semibold text-forest transition-base hover:border-forest"
-                >
-                  Website Terms of Use
-                </Link>
+                {PUBLIC_LEGAL_PAGES_ENABLED && (
+                  <Link
+                    to="/en/terms"
+                    className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-4 text-xs font-semibold text-forest transition-base hover:border-forest"
+                  >
+                    Website Terms of Use
+                  </Link>
+                )}
               </div>
             </div>
           </aside>

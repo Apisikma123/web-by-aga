@@ -17,6 +17,7 @@ import {
   Truck,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
@@ -82,15 +83,21 @@ export default function EnServicesPage() {
           <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-forest/20 bg-white p-4 text-xs leading-relaxed text-ink">
             <Icon3DBadge icon={ShieldWarning} tone="champagne" size="sm" />
             <p className="pt-0.5">
-              <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW. Read the public{' '}
-              <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
-                Website Terms of Use
-              </Link>{' '}
-              and{' '}
-              <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
-                Privacy Notice
-              </Link>
-              .
+              <strong>Complex &amp; Regulated Functionality Assessment:</strong> Projects involving live calendar locking, online payments, user accounts, ecommerce checkout, healthcare/wellness data, financial flows, or sensitive personal data require additional technical, security, privacy, and legal assessment under a written Custom SOW.
+              {PUBLIC_LEGAL_PAGES_ENABLED && (
+                <>
+                  {' '}
+                  Read the public{' '}
+                  <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
+                    Website Terms of Use
+                  </Link>{' '}
+                  and{' '}
+                  <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
+                    Privacy Notice
+                  </Link>
+                  .
+                </>
+              )}
             </p>
           </div>
         </Container>

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { WarningCircle, ArrowRight, ArrowUpRight, Check, CheckCircle, ClipboardText, Copy, Info, InstagramLogo } from '@phosphor-icons/react';
+import { WarningCircle, ArrowRight, ArrowUpRight, Check, CheckCircle, ClipboardText, Copy, Info, InstagramLogo, WhatsappLogo } from '@phosphor-icons/react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
-import { buildWhatsAppUrl, hasWhatsAppConfigured, siteConfig } from '../config/site';
+import { buildWhatsAppUrl, hasWhatsAppConfigured, PUBLIC_LEGAL_PAGES_ENABLED, siteConfig } from '../config/site';
 import { formatRupiah, pricingPackages } from '../data/pricing';
 import { getRouteSeo } from '../data/seo';
 import { trackEvent } from '../lib/analytics';
@@ -244,6 +244,8 @@ export default function IdInquiryPage() {
     const brief = validateAndPrepare();
     if (!brief) return;
 
+    trackEvent('inquiry_submission_success', { service: values.service, location: '/id/inquiry' });
+
     const waHref = buildWhatsAppUrl(brief);
     if (waHref && typeof window !== 'undefined') {
       const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
@@ -295,7 +297,7 @@ export default function IdInquiryPage() {
                 trackLabel="ID Inquiry Hero Direct WA"
                 className={btn('lime', 'min-h-12 px-7 text-sm font-bold')}
               >
-                <img src="/icons/brands/whatsapp-dark.svg" alt="" width={18} height={18} aria-hidden="true" className="size-4.5" />
+                <WhatsappLogo size={18} weight="fill" aria-hidden="true" className="shrink-0" />
                 Chat WhatsApp Langsung (Tanpa Form)
               </WhatsAppLink>
             </div>
@@ -536,20 +538,26 @@ export default function IdInquiryPage() {
               </div>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
-                <strong>Catatan Sebelum Melanjutkan:</strong> Form ini hanya menyusun ringkasan pesan secara lokal di browser (tidak disimpan ke database). Ini <strong>bukan</strong> kontrak, tagihan, atau jadwal kerja otomatis. Gunakan <strong>Salin Ringkasan</strong> jika ingin menempelkan pesan ke WhatsApp atau Instagram DM secara manual. DP 50% baru diminta setelah ruang lingkup, total harga, dan jadwal disepakati tertulis. Lihat{' '}
-                <Link to="/id/privacy" className="font-semibold text-forest underline hover:text-accent">
-                  Pemberitahuan Privasi
-                </Link>{' '}
-                dan{' '}
-                <Link to="/id/terms" className="font-semibold text-forest underline hover:text-accent">
-                  Ketentuan Penggunaan Situs
-                </Link>
-                .
+                <strong>Catatan Sebelum Melanjutkan:</strong> Form ini hanya menyusun ringkasan pesan secara lokal di browser (tidak disimpan ke database). Ini <strong>bukan</strong> kontrak, tagihan, atau jadwal kerja otomatis. Gunakan <strong>Salin Ringkasan</strong> jika ingin menempelkan pesan ke WhatsApp atau Instagram DM secara manual. DP 50% baru diminta setelah ruang lingkup, total harga, dan jadwal disepakati tertulis.
+                {PUBLIC_LEGAL_PAGES_ENABLED && (
+                  <>
+                    {' '}
+                    Lihat{' '}
+                    <Link to="/id/privacy" className="font-semibold text-forest underline hover:text-accent">
+                      Pemberitahuan Privasi
+                    </Link>{' '}
+                    dan{' '}
+                    <Link to="/id/terms" className="font-semibold text-forest underline hover:text-accent">
+                      Ketentuan Penggunaan Situs
+                    </Link>
+                    .
+                  </>
+                )}
               </p>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <button type="submit" className={btn('forest', 'min-h-12 flex-1 text-sm font-bold')}>
-                  <img src="/icons/brands/whatsapp-white.svg" alt="" width={18} height={18} aria-hidden="true" className="size-4.5" />
+                  <WhatsappLogo size={18} weight="fill" aria-hidden="true" className="shrink-0" />
                   Lanjutkan ke WhatsApp
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
@@ -593,7 +601,7 @@ export default function IdInquiryPage() {
                       trackLabel="ID Inquiry Brief Continue to WhatsApp"
                       className={btn('forest', 'min-h-12 w-full text-xs font-bold sm:text-sm')}
                     >
-                      <img src="/icons/brands/whatsapp-white.svg" alt="" width={18} height={18} aria-hidden="true" className="size-4.5" />
+                      <WhatsappLogo size={18} weight="fill" aria-hidden="true" className="shrink-0" />
                       Lanjutkan ke WhatsApp
                       <ArrowUpRight className="size-4" aria-hidden="true" />
                     </WhatsAppLink>
@@ -634,7 +642,7 @@ export default function IdInquiryPage() {
                         className={btn('forest', 'min-h-11 w-full justify-between px-4 text-xs font-bold')}
                       >
                         <span className="inline-flex min-w-0 items-center gap-2 truncate">
-                          <img src="/icons/brands/whatsapp-white.svg" alt="" width={16} height={16} aria-hidden="true" className="size-4 shrink-0" />
+                          <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0" />
                           <span className="truncate">Chat WhatsApp Langsung</span>
                         </span>
                         <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Buildings, Check, Code, Compass, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck } from '@phosphor-icons/react';
+import { ArrowUpRight, Buildings, Check, Code, Compass, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck, WhatsappLogo } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
@@ -183,6 +183,15 @@ export function Home() {
         titleAccent="lebih mudah dipahami dan dihubungi."
         subtitle="Ditangani langsung oleh pengembang dari diskusi awal sampai online. Paket siap pakai mulai Rp200.000 dengan skema 50/50."
         primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
+        marketNotice={
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
+          >
+            Looking for English / USD international business quotes? View International Studio
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        }
       />
 
       {/* 2. MASALAH BISNIS & SOLUSI WEB BY AGA */}
@@ -342,14 +351,7 @@ export function Home() {
                   trackLabel={`ID Home Guide WA: ${activeGuide.pkgName}`}
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-xs font-bold text-white transition-colors hover:bg-forest-soft"
                 >
-                  <img
-                    src="/icons/brands/whatsapp-white.svg"
-                    alt=""
-                    width={16}
-                    height={16}
-                    aria-hidden="true"
-                    className="size-4 shrink-0"
-                  />
+                  <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0" />
                   Konsultasi via WhatsApp
                 </WhatsAppLink>
                 <div className="flex gap-2">

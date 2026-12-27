@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   ArrowUpRight,
   Briefcase,
@@ -14,6 +15,7 @@ import {
   WhatsappLogo,
 } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../config/site';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Container } from '../components/ui/Container';
 import { BrowserFrame } from '../components/ui/DeviceFrames';
@@ -28,11 +30,18 @@ import { formatRupiah, priceLabel, pricingPackages } from '../data/pricing';
 import { getRouteSeo } from '../data/seo';
 import { getServicePageByPath } from '../data/servicePages';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
+import { trackEvent } from '../lib/analytics';
 import NotFound from './NotFound';
 
 export default function ServiceLandingPage() {
   const { pathname } = useLocation();
   const spec = getServicePageByPath(pathname);
+
+  useEffect(() => {
+    if (spec) {
+      trackEvent('service_page_view', { service: spec.path, location: spec.path });
+    }
+  }, [spec]);
 
   if (!spec) {
     return <NotFound />;
@@ -78,6 +87,9 @@ export default function ServiceLandingPage() {
             </WhatsAppLink>
             <Link
               to="/harga-pembuatan-website#kalkulator"
+              onClick={() =>
+                trackEvent('pricing_cta_click', { label: `Service Hero Calculator: ${spec.navLabel}`, service: spec.path })
+              }
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e]"
             >
               Hitung di Kalkulator
@@ -391,18 +403,22 @@ export default function ServiceLandingPage() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link to="/id/terms" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
-                    Ketentuan Penggunaan Situs
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/id/privacy" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
-                    Pemberitahuan Privasi
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                </li>
+                {PUBLIC_LEGAL_PAGES_ENABLED && (
+                  <>
+                    <li>
+                      <Link to="/id/terms" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                        Ketentuan Penggunaan Situs
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/id/privacy" className="inline-flex min-h-9 items-center gap-1 underline decoration-forest/35 hover:text-accent">
+                        Pemberitahuan Privasi
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  </>
+                )}
               </ul>
             </div>
           </div>

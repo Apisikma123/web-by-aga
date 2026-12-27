@@ -13,12 +13,6 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/en/:path*",
-      "destination": "/en/404.html"
-    }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",

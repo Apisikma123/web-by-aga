@@ -22,6 +22,9 @@ function resolveWhatsAppDigits(): string {
   return /^628\d{7,12}$/.test(digits) ? digits : '';
 }
 
+/** Set true ONLY after owner sign-off and qualified legal review remove Draft status. */
+export const PUBLIC_LEGAL_PAGES_ENABLED = false;
+
 export const siteConfig: SiteConfig = {
   name: 'Web by Aga',
   owner: 'Muhammad Aga Putra',

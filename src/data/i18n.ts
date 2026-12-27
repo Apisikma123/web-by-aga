@@ -1,3 +1,5 @@
+import { PUBLIC_LEGAL_PAGES_ENABLED } from '../config/site';
+
 export type SiteLocale = 'id' | 'en';
 
 export interface RouteLocalePair {
@@ -21,8 +23,12 @@ export const RECIPROCAL_ROUTE_PAIRS: readonly RouteLocalePair[] = [
   { idPath: '/jasa-website-company-profile', enPath: '/en/services/business-websites' },
   { idPath: '/jasa-website-katalog-produk', enPath: '/en/services/industrial-product-catalogs' },
   { idPath: '/id/inquiry', enPath: '/en/inquiry' },
-  { idPath: '/id/terms', enPath: '/en/terms' },
-  { idPath: '/id/privacy', enPath: '/en/privacy' },
+  ...(PUBLIC_LEGAL_PAGES_ENABLED
+    ? [
+        { idPath: '/id/terms', enPath: '/en/terms' },
+        { idPath: '/id/privacy', enPath: '/en/privacy' },
+      ]
+    : []),
 ];
 
 /**

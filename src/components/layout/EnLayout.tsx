@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { InstagramLogo, MapPin, List, X } from '@phosphor-icons/react';
+import { InstagramLogo, MapPin, List, WhatsappLogo, X } from '@phosphor-icons/react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { hasWhatsAppConfigured } from '../../config/site';
+import { hasWhatsAppConfigured, PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { enNavLinks, enSite, enWaMessages } from '../../data/en/site';
 import { enServices } from '../../data/en/services';
 import { useDisclosure } from '../../hooks/useDisclosure';
@@ -195,16 +195,20 @@ export function EnLayout() {
                   Request a Project Quote
                 </Link>
               </li>
-              <li>
-                <Link to="/en/terms" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  Website Terms of Use
-                </Link>
-              </li>
-              <li>
-                <Link to="/en/privacy" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                  Privacy Notice
-                </Link>
-              </li>
+              {PUBLIC_LEGAL_PAGES_ENABLED && (
+                <>
+                  <li>
+                    <Link to="/en/terms" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                      Website Terms of Use
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/en/privacy" className="text-white/75 transition-base hover:text-[#e7c37e]">
+                      Privacy Notice
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </nav>
 
@@ -218,14 +222,7 @@ export function EnLayout() {
                     trackLabel="EN Footer WhatsApp"
                     className="inline-flex items-center gap-2 text-white/75 transition-base hover:text-[#e7c37e]"
                   >
-                    <img
-                      src="/icons/brands/whatsapp-white.svg"
-                      alt=""
-                      width={16}
-                      height={16}
-                      aria-hidden="true"
-                      className="size-4 shrink-0"
-                    />
+                    <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0 text-[#e7c37e]" />
                     <span>WhatsApp Chat</span>
                   </WhatsAppLink>
                 </li>
@@ -277,12 +274,16 @@ export function EnLayout() {
               &copy; {new Date().getFullYear()} {enSite.brand}. Independent web studio operated by {enSite.developer}.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Link to="/en/terms" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
-                Website Terms of Use
-              </Link>
-              <Link to="/en/privacy" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
-                Privacy Notice
-              </Link>
+              {PUBLIC_LEGAL_PAGES_ENABLED && (
+                <>
+                  <Link to="/en/terms" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
+                    Website Terms of Use
+                  </Link>
+                  <Link to="/en/privacy" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
+                    Privacy Notice
+                  </Link>
+                </>
+              )}
               <span>Commercial clients, institutional work &amp; concept demos separated.</span>
             </div>
           </Container>

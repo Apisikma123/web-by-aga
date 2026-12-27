@@ -6,7 +6,7 @@ import { Container } from '../../components/ui/Container';
 import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { btn } from '../../components/ui/button';
-import { buildWhatsAppUrl, hasWhatsAppConfigured } from '../../config/site';
+import { buildWhatsAppUrl, hasWhatsAppConfigured, PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { enPricingAddons } from '../../data/en/pricing';
 import { enSite } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
@@ -257,6 +257,8 @@ export default function EnInquiryPage() {
 
     const formattedBrief = validateAndPrepareBrief();
     if (!formattedBrief) return;
+
+    trackEvent('inquiry_submission_success', { service: values.service, location: '/en/inquiry' });
 
     const waHref = buildWhatsAppUrl(formattedBrief);
     if (waHref && typeof window !== 'undefined') {
@@ -607,15 +609,21 @@ export default function EnInquiryPage() {
               </div>
 
               <p className="mt-5 rounded-xl border border-line bg-mist px-4 py-3 text-xs leading-relaxed text-ink">
-                <strong>Before You Continue:</strong> This form prepares your project brief locally in your browser without storing data in a website database or charging payment. Clicking <strong>Continue to WhatsApp</strong> opens your draft in WhatsApp so you can review and send it manually; sending an inquiry is <strong>not</strong> a binding contract, invoice, or reserved slot. Use <strong>Copy Project Brief</strong> if you want to paste the text into another messaging channel. See the{' '}
-                <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
-                  Privacy Notice
-                </Link>{' '}
-                and{' '}
-                <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
-                  Website Terms of Use
-                </Link>
-                .
+                <strong>Before You Continue:</strong> This form prepares your project brief locally in your browser without storing data in a website database or charging payment. Clicking <strong>Continue to WhatsApp</strong> opens your draft in WhatsApp so you can review and send it manually; sending an inquiry is <strong>not</strong> a binding contract, invoice, or reserved slot. Use <strong>Copy Project Brief</strong> if you want to paste the text into another messaging channel.
+                {PUBLIC_LEGAL_PAGES_ENABLED && (
+                  <>
+                    {' '}
+                    See the{' '}
+                    <Link to="/en/privacy" className="font-semibold text-forest underline hover:text-accent">
+                      Privacy Notice
+                    </Link>{' '}
+                    and{' '}
+                    <Link to="/en/terms" className="font-semibold text-forest underline hover:text-accent">
+                      Website Terms of Use
+                    </Link>
+                    .
+                  </>
+                )}
               </p>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
