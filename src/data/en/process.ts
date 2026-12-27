@@ -13,7 +13,7 @@ export const enProcessWorkflow = [
     summary:
       'Receive a written scope summary, fixed or custom quotation, exclusions, and revision limits.',
     detail:
-      'We confirm exact deliverables (static package $350–$1,100 or custom application quote) in writing before kickoff.',
+      'We confirm exact deliverables (static package $349–$1,099 or custom application quote) in writing before kickoff.',
   },
   {
     step: '03',

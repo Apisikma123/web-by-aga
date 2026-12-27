@@ -251,9 +251,7 @@ export function buildCalculatorWaMessage(res: CalculatorResult): string {
     }`
   );
   lines.push(
-    `Skema bayar 50/50 — DP 50% awal: ${res.pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(res.initialUpfrontTotal)} | Pelunasan 50% sebelum live: ${
-      res.pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(res.finalPaymentAmount)
-    }`
+    `Skema bayar 50/50 — DP 50% awal: ${res.pkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(res.initialUpfrontTotal)} | Pelunasan 50% sebelum live: ${res.pkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(res.finalPaymentAmount)}`
   );
   const renewalLabel = res.hasCustomDomainQuote
     ? 'Menyesuaikan tarif registrar'

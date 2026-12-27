@@ -180,7 +180,7 @@ export default function GuideDetailPage() {
               <Icon3DBadge icon={WhatsappLogo} tone="champagne" size="sm" className="mb-3" />
               <h2 className="font-display text-lg font-bold text-white">Konsultasikan Website Bisnis Anda</h2>
               <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
-                Paket siap online mulai Rp200.000 dengan jasa sekali bayar dan tombol WhatsApp langsung.
+                Paket siap online mulai Rp199.999 dengan jasa sekali bayar dan tombol WhatsApp langsung.
               </p>
               <WhatsAppLink
                 message={guide.waMessage}

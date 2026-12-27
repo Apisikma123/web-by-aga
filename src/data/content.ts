@@ -43,11 +43,11 @@ export const terms = pricingPolicies;
 export const faqs = [
   {
     q: 'Berapa investasi membuat website?',
-    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp200.000 (jasa Rp99.000 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp290.000, Booking WA Lite Rp390.000, Profil Usaha, Portofolio, Katalog Produk & Kost/Rental Rp490.000, Digital Lengkap Rp700.000, dan Custom App mulai ${formatRupiah((custom?.price ?? 1500000) + (myIdDomain?.price ?? 40000) + 400000)}.`,
+    a: `Siap online tahun ke-1 (sudah termasuk .my.id ${formatRupiah(myIdDomain?.price ?? 40000)} & Cloudflare Static Rp0): Website Mini Rp199.999 (jasa Rp98.999 + Maps & QR Rp61.000 + .my.id Rp40.000), Menu QR Rp289.999, Booking WA Lite Rp389.999, Profil Usaha, Portofolio, Katalog Produk & Kost/Rental Rp489.999, Digital Lengkap Rp699.999, dan Custom App mulai ${formatRupiah((custom?.price ?? 1499999) + (myIdDomain?.price ?? 40000) + 400000)}.`,
   },
   {
     q: 'Bagaimana skema pembayaran DP 50% / pelunasan 50%?',
-    a: 'Pembayaran dibagi 50/50 dari total investasi tahun pertama: DP 50% dibayar di awal sebelum pengerjaan dimulai (contoh Website Mini Rp200.000 -> DP awal Rp100.000), dan pelunasan 50% sisanya (Rp100.000) dibayar setelah website selesai sebelum live.',
+    a: 'Pembayaran dibagi 50/50 dari total investasi tahun pertama: DP 50% dibayar di awal sebelum pengerjaan dimulai (contoh Website Mini Rp199.999 -> DP awal Rp100.000), dan pelunasan 50% sisanya (Rp99.999) dibayar setelah website selesai sebelum live.',
   },
   {
     q: 'Apakah investasi website dibayar sekali atau bulanan?',
@@ -95,30 +95,30 @@ export const faqs = [
   },
   {
     q: 'Bagaimana jika saya punya 2 atau 3 anak usaha sekaligus?',
-    a: 'Pilih cara yang paling pas: (1) Gabung dalam 1 website grup/holding (misalnya Paket Digital Lengkap Rp700.000 + add-on Halaman Cabang / Anak Usaha Rp250.000 per divisi tambahan, sudah dapat nomor WA & daftar layanan masing-masing), atau (2) Buat website terpisah per merek sesuai paket masing-masing usaha (bisa pakai 1 domain + subdomain gratis via Cloudflare, atau domain terpisah).',
+    a: 'Pilih cara yang paling pas: (1) Gabung dalam 1 website grup/holding (misalnya Paket Digital Lengkap Rp699.999 + add-on Halaman Cabang / Anak Usaha Rp250.000 per divisi tambahan, sudah dapat nomor WA & daftar layanan masing-masing), atau (2) Buat website terpisah per merek sesuai paket masing-masing usaha (bisa pakai 1 domain + subdomain gratis via Cloudflare, atau domain terpisah).',
   },
 ] as const;
 
 export const pricingFaqs = [
   {
-    q: 'Berapa harga jasa Web by Aga dan apakah Web by Aga menyediakan website Rp200.000?',
-    a: 'Ya. Web by Aga menyediakan jasa pembuatan website UMKM dengan total investasi siap online tahun pertama mulai Rp200.000 untuk paket Website Mini (terdiri dari jasa pembuatan Rp99.000, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Pembayaran memakai skema 50/50 (DP 50% di awal Rp100.000 dan pelunasan 50% Rp100.000 setelah selesai sebelum live). Untuk paket lebih lengkap tersedia Rp290.000 hingga Rp700.000, serta Custom Web Application mulai Rp1.940.000.',
+    q: 'Berapa harga jasa Web by Aga dan apakah tersedia website mulai Rp199.999?',
+    a: 'Ya. Web by Aga menyediakan jasa pembuatan website UMKM dengan total investasi siap online tahun pertama mulai Rp199.999 untuk paket Website Mini (terdiri dari jasa pembuatan Rp98.999, Pin Google Maps + QR Code Rp61.000, domain .my.id Rp40.000, dan Cloudflare Static Rp0). Pembayaran memakai skema 50/50 (DP 50% di awal Rp100.000 dan pelunasan Rp99.999 setelah selesai sebelum live). Untuk paket lebih lengkap tersedia Rp289.999 hingga Rp699.999, serta Custom Web Application mulai Rp1.939.999.',
   },
   {
-    q: 'Apa yang didapatkan dari website Rp200.000 (Website Mini) dan batasannya?',
+    q: 'Apa yang didapatkan dari paket Website Mini Rp199.999 dan batasannya?',
     a: 'Website Mini mencakup 1 halaman profil singkat, maksimal 5 layanan utama dalam format teks, tombol chat langsung ke WhatsApp, Pin Google Maps + QR Code siap cetak, Logo Simple gratis, 2 putaran revisi minor, serta garansi bug teknis 14 hari kalender. Batasannya: belum termasuk fitur SEO (add-on SEO Advanced Rp150.000 opsional), galeri foto proyek, katalog 20 produk, maupun formulir booking.',
   },
   {
     q: 'Berapa harga website company profile Web by Aga?',
-    a: 'Tersedia dua pilihan company profile untuk CV, PT, kontraktor, dan perusahaan jasa: paket Profil Usaha Rp490.000 total siap online tahun pertama (skema 50/50: DP Rp245.000, pelunasan Rp245.000) untuk 1 halaman profil formal maks. 6 layanan; atau Paket Digital Lengkap Rp700.000 (skema 50/50: DP Rp350.000, pelunasan Rp350.000) dengan struktur multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), dan 4x revisi minor. Ada pula Website Portofolio Rp490.000 untuk galeri maks. 12 proyek.',
+    a: 'Tersedia dua pilihan company profile untuk CV, PT, kontraktor, dan perusahaan jasa: paket Profil Usaha Rp489.999 total siap online tahun pertama (skema 50/50: DP Rp245.000, pelunasan Rp244.999) untuk 1 halaman profil formal maks. 6 layanan; atau Paket Digital Lengkap Rp699.999 (skema 50/50: DP Rp350.000, pelunasan Rp349.999) dengan struktur multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), dan 4x revisi minor. Ada pula Website Portofolio Rp489.999 untuk galeri maks. 12 proyek.',
   },
   {
     q: 'Berapa harga website katalog produk di Web by Aga?',
-    a: 'Paket Katalog Produk total Rp490.000 siap online tahun pertama (jasa Rp450.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, skema 50/50: DP Rp245.000, lunas Rp245.000). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp290.000), Booking WhatsApp Lite (Rp390.000), dan Kost & Rental (Rp490.000).',
+    a: 'Paket Katalog Produk total Rp489.999 siap online tahun pertama (jasa Rp449.999 + domain .my.id Rp40.000 + Cloudflare Static Rp0, skema 50/50: DP Rp245.000, lunas Rp244.999). Mencakup input awal hingga 20 produk, filter kategori, pencarian produk, dan tombol pesan/RFQ ke WhatsApp. Untuk kategori khusus tersedia Menu Digital + QR (Rp289.999), Booking WhatsApp Lite (Rp389.999), dan Kost & Rental (Rp489.999).',
   },
   {
     q: 'Apakah Web by Aga memiliki layanan custom web application?',
-    a: `Ada. Paket Custom Web Application memiliki investasi jasa mulai Rp1.500.000 dan wajib memakai Server Pro cPanel Rp400.000/tahun ditambah domain (misalnya .my.id Rp40.000), sehingga total tahun pertama mulai Rp1.940.000 (skema DP ${paymentTerms.downPaymentPercent}% awal & ${paymentTerms.finalPaymentPercent}% pelunasan). Dikhususkan untuk sistem berdatabase, API backend, login panel admin, dan booking jadwal anti-nabrak.`,
+    a: `Ada. Paket Custom Web Application memiliki investasi jasa mulai Rp1.499.999 dan wajib memakai Server Pro cPanel Rp400.000/tahun ditambah domain (misalnya .my.id Rp40.000), sehingga total tahun pertama mulai Rp1.939.999 (DP mulai Rp970.000 awal & pelunasan mulai Rp969.999 sebelum live). Dikhususkan untuk sistem berdatabase, API backend, login panel admin, dan booking jadwal anti-nabrak.`,
   },
   {
     q: 'Apakah pembuatan website di Web by Aga ada investasi bulanan wajib atau perpanjangan?',
@@ -126,6 +126,6 @@ export const pricingFaqs = [
   },
   {
     q: 'Apa perbedaan Web by Aga dan portfolio Muhammad Aga Putra (porto-aga.vercel.app)?',
-    a: 'Web by Aga (web-by-aga.vercel.app) adalah studio pembuatan website independen yang dikelola langsung oleh Muhammad Aga Putra dengan paket mulai Rp200.000 hingga Rp700.000 serta Custom Web Application mulai Rp1.940.000. Sedangkan porto-aga.vercel.app adalah portofolio personal Muhammad Aga Putra sebagai Software Engineer.',
+    a: 'Web by Aga (web-by-aga.vercel.app) adalah studio pembuatan website independen yang dikelola langsung oleh Muhammad Aga Putra dengan paket mulai Rp199.999 hingga Rp699.999 serta Custom Web Application mulai Rp1.939.999. Sedangkan porto-aga.vercel.app adalah portofolio personal Muhammad Aga Putra sebagai Software Engineer.',
   },
 ] as const;

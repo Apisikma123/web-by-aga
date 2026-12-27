@@ -8,8 +8,6 @@ import {
   getHreflangLinks,
   getRouteSeo,
   normalizeRoutePath,
-  OG_IMAGE_EN_PATH,
-  OG_IMAGE_PATH,
 } from './data/seo';
 import AboutPage from './pages/AboutPage';
 import GuideDetailPage from './pages/GuideDetailPage';
@@ -82,7 +80,7 @@ function SeoSync() {
     const meta = getRouteSeo(cleanPath);
     const origin = window.location.origin.startsWith('http') ? window.location.origin : DEFAULT_SITE_URL;
     const absUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
-    const absOg = `${origin}${meta.lang === 'en' ? OG_IMAGE_EN_PATH : OG_IMAGE_PATH}`;
+    const absOg = `${origin}${meta.ogImage}`;
     const isNotFound = meta.path === '/404' || meta.path === '/en/404';
 
     document.documentElement.lang = meta.lang;

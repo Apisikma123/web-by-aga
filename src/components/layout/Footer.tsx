@@ -150,7 +150,7 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name} · Jasa Website UMKM &amp; Bisnis Indonesia.
           </p>
-          <p>Contoh demo terpisah dari proyek klien nyata; harga transparan mulai Rp200.000.</p>
+          <p>Contoh demo terpisah dari proyek klien nyata; harga transparan mulai Rp199.999.</p>
         </Container>
       </div>
     </footer>

@@ -55,7 +55,7 @@ export default function EnPricingPage() {
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Starting Prices &amp; Manual Milestone Billing:</strong> Listed USD figures ($350 to $1,100) are starting prices for fixed-scope static packages, and From $2,500 is the minimum for a bounded custom MVP defined in a written SOW. This website does not run automatic card checkout; final scope, payment milestones, accepted transfer methods, and applicable third-party fees are confirmed in writing before kickoff.
+              <strong>Starting Prices &amp; Manual Milestone Billing:</strong> Listed USD figures ($349 to $1,099) are starting prices for fixed-scope static packages, and From $2,499 is the minimum for a bounded custom MVP defined in a written SOW. This website does not run automatic card checkout; final scope, payment milestones, accepted transfer methods, and applicable third-party fees are confirmed in writing before kickoff.
             </p>
           </div>
         </Container>
@@ -83,6 +83,9 @@ export default function EnPricingPage() {
 
                   <p className="font-display mt-4 text-4xl font-bold tracking-tight text-forest">
                     {tier.startingPrice}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-ink-muted tabular-nums">
+                    50/50 split: {tier.depositAmount} deposit · {tier.balanceAmount} balance
                   </p>
                   <h2 className="font-display mt-1 text-xl font-bold text-ink">{tier.name}</h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{tier.summary}</p>
@@ -192,7 +195,7 @@ export default function EnPricingPage() {
           <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/20 bg-mist p-5 sm:flex-row sm:items-center">
             <div className="max-w-3xl space-y-1.5 text-xs leading-relaxed text-ink sm:text-sm">
               <p>
-                <strong>5-Page Package Comparison:</strong> If your project needs 5 pages, compare <strong>Business Growth ($750, max 5 pages)</strong> directly against Business Launch ($350) + 4 additional pages ($850 total).
+                <strong>5-Page Package Comparison:</strong> If your project needs 5 pages, compare <strong>Business Growth ($749, max 5 pages)</strong> directly against Business Launch ($349) + 4 additional pages ($849 total).
               </p>
               <p>
                 <strong>Custom-Scoped Requests:</strong> {enAddonQuotationScopeNote}
@@ -262,8 +265,8 @@ export default function EnPricingPage() {
               <thead>
                 <tr className="border-b border-line bg-forest text-white">
                   <th className="px-5 py-3.5 font-bold">Aspect</th>
-                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages ($350-$1,100)</th>
-                  <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,500)</th>
+                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages ($349-$1,099)</th>
+                  <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,499)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

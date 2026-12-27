@@ -30,15 +30,15 @@ type FieldKey = keyof InquiryValues;
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 const serviceOptions = [
-  { value: 'business-websites', label: 'Business Presence / Corporate / Service Website ($350 Launch / $750 Growth)' },
-  { value: 'landing-campaign', label: 'Landing Page or Campaign Website ($350 Launch)' },
-  { value: 'restaurant-menu', label: 'Restaurant, Cafe or F&B Menu Website ($350 Launch / $750 Growth)' },
-  { value: 'booking-appointments', label: 'Salon, Clinic or Service Booking Inquiries ($750 Growth / Custom DB)' },
-  { value: 'portfolio-showcase', label: 'Portfolio & Project Showcase Website ($750 Growth)' },
-  { value: 'industrial-product-catalogs', label: 'Retail, Fashion or Industrial Product Catalog ($750-$1,100 · Max 25 SKUs)' },
-  { value: 'equipment-rental-websites', label: 'Equipment / Fleet Rental Directory ($1,000 · Manual Confirmation)' },
-  { value: 'ecommerce-store', label: 'Ecommerce / Online Store (Custom SOW Quotation · From $2,500)' },
-  { value: 'custom-business-web-applications', label: 'Custom Business Web Application (Custom Functional Spec · From $2,500)' },
+  { value: 'business-websites', label: 'Business Presence / Corporate / Service Website ($349 Launch / $749 Growth)' },
+  { value: 'landing-campaign', label: 'Landing Page or Campaign Website ($349 Launch)' },
+  { value: 'restaurant-menu', label: 'Restaurant, Cafe or F&B Menu Website ($349 Launch / $749 Growth)' },
+  { value: 'booking-appointments', label: 'Salon, Clinic or Service Booking Inquiries ($749 Growth / Custom DB)' },
+  { value: 'portfolio-showcase', label: 'Portfolio & Project Showcase Website ($749 Growth)' },
+  { value: 'industrial-product-catalogs', label: 'Retail, Fashion or Industrial Product Catalog ($749-$1,099 · Max 25 SKUs)' },
+  { value: 'equipment-rental-websites', label: 'Equipment / Fleet Rental Directory ($999 · Manual Confirmation)' },
+  { value: 'ecommerce-store', label: 'Ecommerce / Online Store (Custom SOW Quotation · From $2,499)' },
+  { value: 'custom-business-web-applications', label: 'Custom Business Web Application (Custom Functional Spec · From $2,499)' },
   { value: 'unsure', label: 'Other Industry / Not Sure Yet (Recommend Architecture)' },
 ] as const;
 
@@ -539,7 +539,7 @@ export default function EnInquiryPage() {
                         type="text"
                         value={values.budget}
                         onChange={(e) => setField('budget', e.target.value)}
-                        placeholder="e.g., $750-$1,100 or leave blank"
+                        placeholder="e.g., $749-$1,099 or leave blank"
                         className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
                       />
                     </div>
@@ -622,7 +622,7 @@ export default function EnInquiryPage() {
                     {values.selectedAddons.includes('us-extra-page') &&
                       (values.service === 'landing-campaign' || values.service === 'business-websites') && (
                         <p className="mt-2 rounded-xl border border-forest/20 bg-mist px-3.5 py-2 text-xs leading-relaxed text-ink">
-                          <strong>Package comparison:</strong> If your scope reaches 5 total pages, Business Growth ($750, max 5 pages) costs less than Business Launch ($350) + 4 Additional Standard Pages ($850 total).
+                          <strong>Package comparison:</strong> If your scope reaches 5 total pages, Business Growth ($749, max 5 pages) costs less than Business Launch ($349) + 4 Additional Standard Pages ($849 total).
                         </p>
                       )}
                   </div>

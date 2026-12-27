@@ -3,6 +3,8 @@ export interface EnPricingTier {
   readonly name: string;
   readonly serviceSlug: string;
   readonly startingPrice: string;
+  readonly depositAmount: string;
+  readonly balanceAmount: string;
   readonly priceStatus: 'Introductory Starting Price' | 'Custom Written Quotation';
   readonly modelType: 'Fixed-Scope Package' | 'Custom SOW Quotation';
   readonly idealFor: string;
@@ -20,7 +22,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-launch',
     name: 'Business Launch Website',
     serviceSlug: 'business-websites',
-    startingPrice: '$350',
+    startingPrice: '$349',
+    depositAmount: '$175',
+    balanceAmount: '$174',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'Any business needing a clear, focused single-page website: solo owners, consultants, cafes, clinics, or local services.',
@@ -43,7 +47,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-growth',
     name: 'Business Growth Website',
     serviceSlug: 'business-websites',
-    startingPrice: '$750',
+    startingPrice: '$749',
+    depositAmount: '$375',
+    balanceAmount: '$374',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'Any business needing a multi-page website: growing companies, studios, retail brands, professional firms, and contractors.',
@@ -66,7 +72,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-catalog',
     name: 'Industrial Catalog & RFQ',
     serviceSlug: 'industrial-product-catalogs',
-    startingPrice: '$1,100',
+    startingPrice: '$1,099',
+    depositAmount: '$550',
+    balanceAmount: '$549',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'B2B industrial distributors, metal suppliers, PPE vendors, and spare-parts wholesalers.',
@@ -89,7 +97,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-rental',
     name: 'Equipment Rental Website',
     serviceSlug: 'equipment-rental-websites',
-    startingPrice: '$1,000',
+    startingPrice: '$999',
+    depositAmount: '$500',
+    balanceAmount: '$499',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'Heavy equipment rental, generator hire, scaffolding suppliers, and commercial fleet operators.',
@@ -112,7 +122,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-custom-app',
     name: 'Custom Business Web Application',
     serviceSlug: 'custom-business-web-applications',
-    startingPrice: 'From $2,500',
+    startingPrice: 'From $2,499',
+    depositAmount: '$1,250',
+    balanceAmount: '$1,249',
     priceStatus: 'Custom Written Quotation',
     modelType: 'Custom SOW Quotation',
     idealFor: 'Businesses requiring user logins, relational SQL databases, live booking locks, or internal operational portals.',
@@ -149,7 +161,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     unitOrCap: 'per page',
     summary: 'Adds a responsive static page following the established layout and navigation structure.',
     guardrail:
-      'If total need reaches 5 pages, compare Business Growth ($750, max 5 pages) vs Business Launch + 4 pages ($850). Excludes custom auth/admin portals.',
+      'If total need reaches 5 pages, compare Business Growth ($749, max 5 pages) vs Business Launch ($349) + 4 pages ($849). Excludes custom auth/admin portals.',
   },
   {
     id: 'us-catalog-entry',
@@ -168,7 +180,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     summary:
       'Conditional service/product fields, validation masks, itemized quantity summaries, and structured WhatsApp/copy brief output (beyond a basic name/contact/message CTA).',
     guardrail:
-      'Already included inside Industrial Catalog & RFQ ($1,100) and never sold twice there. Database-stored submissions or booking locks require Custom Web App.',
+      'Already included inside Industrial Catalog & RFQ ($1,099) and never sold twice there. Database-stored submissions or booking locks require Custom Web App.',
   },
   {
     id: 'us-booking-embed',
@@ -177,7 +189,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     unitOrCap: 'external tool connection',
     summary: 'Connects an external client-owned scheduling platform (e.g., Calendly or Cal.com) into your website flow.',
     guardrail:
-      'Connects external Client-billed schedulers only (distinct from standard contact inquiry CTAs); custom DB anti-double-booking logic requires Custom Web App ($2,500+).',
+      'Connects external Client-billed schedulers only (distinct from standard contact inquiry CTAs); custom DB anti-double-booking logic requires Custom Web App ($2,499+).',
   },
   {
     id: 'us-gbp-setup',
@@ -265,8 +277,8 @@ export const enPricingCostSeparation = [
 export const enPricingComparison = [
   {
     dimension: 'Starting Pricing Model',
-    fixed: 'Clear starting prices ($350-$1,100) confirmed in writing after brief review.',
-    custom: 'Custom SOW quotation starting from $2,500 after written Functional Specification.',
+    fixed: 'Clear starting prices ($349-$1,099) confirmed in writing after brief review.',
+    custom: 'Custom SOW quotation starting from $2,499 after written Functional Specification.',
   },
   {
     dimension: 'Hosting Architecture',

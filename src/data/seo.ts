@@ -17,14 +17,23 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/website_by_aga/';
 export const GOOGLE_BUSINESS_URL = 'https://share.google/isQGyGIH6n2D5ixnO';
 export const BRAND_NAME = 'Web by Aga';
 export const FOUNDER_NAME = 'Muhammad Aga Putra';
-export const OG_IMAGE_PATH = '/images/og-cover.jpg?v=3';
-export const OG_IMAGE_EN_PATH = '/images/og-cover-en.jpg?v=1';
+export const OG_IMAGE_PATH = '/images/og-cover.jpg?v=4';
+export const OG_IMAGE_EN_PATH = '/images/og-cover-en.jpg?v=2';
+export const OG_ID_PRICING_PATH = '/images/og/id-pricing.jpg?v=1';
+export const OG_ID_SERVICES_PATH = '/images/og/id-services.jpg?v=1';
+export const OG_ID_COMPANY_PATH = '/images/og/id-company.jpg?v=1';
+export const OG_ID_CATALOG_PATH = '/images/og/id-catalog.jpg?v=1';
+export const OG_ID_GUIDES_PATH = '/images/og/id-guides.jpg?v=1';
+export const OG_EN_WORK_PATH = '/images/og/en-work.jpg?v=1';
+export const OG_EN_SERVICES_PATH = '/images/og/en-services.jpg?v=1';
+export const OG_EN_PRICING_PATH = '/images/og/en-pricing.jpg?v=1';
 
 export interface SeoRouteMeta {
   readonly path: string;
   readonly outFile: string;
   readonly lang: SiteLocale;
   readonly ogLocale: 'id_ID' | 'en_US';
+  readonly ogImage: string;
   readonly ogImageAlt: string;
   readonly title: string;
   readonly description: string;
@@ -38,18 +47,29 @@ const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1';
 const DEMO_ROBOTS = 'noindex, follow';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
-const ID_OG_ALT = 'Web by Aga: Jasa Pembuatan Website UMKM & Bisnis Indonesia';
+const ID_OG_ALT = 'Web by Aga: Solusi Website Bisnis & UMKM Indonesia';
 const EN_OG_ALT = 'Web by Aga: Independent Business Website Studio';
+
+function resolveIdServiceOg(path: string): { ogImage: string; ogImageAlt: string } {
+  if (path === '/jasa-website-company-profile') {
+    return { ogImage: OG_ID_COMPANY_PATH, ogImageAlt: 'Web by Aga: Jasa Website Company Profile & Portofolio Proyek' };
+  }
+  if (path === '/jasa-website-katalog-produk') {
+    return { ogImage: OG_ID_CATALOG_PATH, ogImageAlt: 'Web by Aga: Website Katalog Produk & Rental Armada' };
+  }
+  return { ogImage: OG_ID_SERVICES_PATH, ogImageAlt: 'Web by Aga: Jasa Website UMKM & Landing Page Bisnis' };
+}
 
 const homeMeta: SeoRouteMeta = {
   path: '/id',
   outFile: 'id/index.html',
   lang: 'id',
   ogLocale: 'id_ID',
+  ogImage: OG_IMAGE_PATH,
   ogImageAlt: ID_OG_ALT,
   title: 'Web by Aga | Jasa Pembuatan Website Bisnis & Solusi Digital',
   description:
-    'Jasa pembuatan website bisnis dan perusahaan, katalog produk, serta aplikasi web oleh Muhammad Aga Putra. Solusi sesuai kendala usaha, mulai Rp200.000.',
+    'Jasa pembuatan website bisnis dan perusahaan, katalog produk, serta aplikasi web oleh Muhammad Aga Putra. Solusi sesuai kendala usaha, mulai Rp199.999.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
@@ -59,32 +79,37 @@ const homeMeta: SeoRouteMeta = {
 const staticCorePages: readonly SeoRouteMeta[] = [
   homeMeta,
   ...servicePages.map(
-    (sp): SeoRouteMeta => ({
-      path: sp.path,
-      outFile: `${sp.path.slice(1)}/index.html`,
-      lang: 'id',
-      ogLocale: 'id_ID',
-      ogImageAlt: ID_OG_ALT,
-      title: sp.seoTitle,
-      description: sp.seoDescription,
-      robots: INDEX_ROBOTS,
-      sitemapPriority: '0.9',
-      ogType: 'website',
-      breadcrumbs: [
-        { name: 'Beranda', path: '/id' },
-        { name: sp.navLabel, path: sp.path },
-      ],
-    })
+    (sp): SeoRouteMeta => {
+      const og = resolveIdServiceOg(sp.path);
+      return {
+        path: sp.path,
+        outFile: `${sp.path.slice(1)}/index.html`,
+        lang: 'id',
+        ogLocale: 'id_ID',
+        ogImage: og.ogImage,
+        ogImageAlt: og.ogImageAlt,
+        title: sp.seoTitle,
+        description: sp.seoDescription,
+        robots: INDEX_ROBOTS,
+        sitemapPriority: '0.9',
+        ogType: 'website',
+        breadcrumbs: [
+          { name: 'Beranda', path: '/id' },
+          { name: sp.navLabel, path: sp.path },
+        ],
+      };
+    }
   ),
   {
     path: '/harga-pembuatan-website',
     outFile: 'harga-pembuatan-website/index.html',
     lang: 'id',
     ogLocale: 'id_ID',
-    ogImageAlt: ID_OG_ALT,
+    ogImage: OG_ID_PRICING_PATH,
+    ogImageAlt: 'Web by Aga: Daftar Harga & Paket Pembuatan Website Transparan',
     title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp490.000, Digital Lengkap Rp700.000, bayar 50/50.',
+      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp199.999, Profil Usaha Rp489.999, Katalog Rp489.999, Digital Lengkap Rp699.999, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -98,7 +123,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     outFile: 'tentang/index.html',
     lang: 'id',
     ogLocale: 'id_ID',
-    ogImageAlt: ID_OG_ALT,
+    ogImage: OG_ID_GUIDES_PATH,
+    ogImageAlt: 'Tentang Web by Aga: Studio Web Independen Muhammad Aga Putra',
     title: 'Tentang Web by Aga | Studio Web Independen Muhammad Aga Putra',
     description:
       'Web by Aga adalah studio pengembangan website independen yang dikelola oleh Muhammad Aga Putra di Indonesia untuk melayani berbagai jenis usaha.',
@@ -115,7 +141,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     outFile: 'panduan/index.html',
     lang: 'id',
     ogLocale: 'id_ID',
-    ogImageAlt: ID_OG_ALT,
+    ogImage: OG_ID_GUIDES_PATH,
+    ogImageAlt: 'Panduan Website UMKM, Harga & Katalog Online | Web by Aga',
     title: 'Panduan Website UMKM, Harga & Katalog Online | Web by Aga',
     description:
       'Kumpulan panduan praktis memilih website UMKM, perbandingan Website Mini vs Company Profile, katalog WhatsApp, serta rincian biaya domain dan hosting.',
@@ -132,7 +159,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     outFile: 'id/inquiry/index.html',
     lang: 'id',
     ogLocale: 'id_ID',
-    ogImageAlt: ID_OG_ALT,
+    ogImage: OG_ID_GUIDES_PATH,
+    ogImageAlt: 'Konsultasi & Ringkasan Kebutuhan Website | Web by Aga',
     title: 'Konsultasi & Ringkasan Kebutuhan Website | Web by Aga',
     description:
       'Susun ringkasan kebutuhan website usaha Anda secara singkat dan lanjutkan manual ke WhatsApp Web by Aga. Tanpa kirim otomatis dan tanpa penyimpanan server.',
@@ -149,6 +177,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     outFile: 'id/terms/index.html',
     lang: 'id',
     ogLocale: 'id_ID',
+    ogImage: OG_ID_GUIDES_PATH,
     ogImageAlt: ID_OG_ALT,
     title: 'Ketentuan Penggunaan Situs | Web by Aga',
     description:
@@ -166,6 +195,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     outFile: 'id/privacy/index.html',
     lang: 'id',
     ogLocale: 'id_ID',
+    ogImage: OG_ID_GUIDES_PATH,
     ogImageAlt: ID_OG_ALT,
     title: 'Pemberitahuan Privasi | Web by Aga',
     description:
@@ -184,7 +214,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
       outFile: `panduan/${g.slug}/index.html`,
       lang: 'id',
       ogLocale: 'id_ID',
-      ogImageAlt: ID_OG_ALT,
+      ogImage: OG_ID_GUIDES_PATH,
+      ogImageAlt: `${g.title} | Web by Aga`,
       title: g.seoTitle,
       description: g.seoDescription,
       robots: INDEX_ROBOTS,
@@ -205,10 +236,11 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'index.html',
     lang: 'en',
     ogLocale: 'en_US',
+    ogImage: OG_IMAGE_EN_PATH,
     ogImageAlt: EN_OG_ALT,
     title: 'Web by Aga | Business & Small Business Website Studio',
     description:
-      'Independent web studio operated by Muhammad Aga Putra in Indonesia. Business websites, small business sites, catalogs & custom web apps ($350+ USD, remote).',
+      'Independent web studio operated by Muhammad Aga Putra in Indonesia. Business websites, small business sites, catalogs & custom web apps ($349+ USD, remote).',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -219,7 +251,8 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/work/index.html',
     lang: 'en',
     ogLocale: 'en_US',
-    ogImageAlt: EN_OG_ALT,
+    ogImage: OG_EN_WORK_PATH,
+    ogImageAlt: 'Web by Aga: Verified Commercial Websites & Concept Demos',
     title: 'Portfolio, Case Studies & Concept Demos | Web by Aga',
     description:
       'Verified commercial client websites, institutional portal delivery, and interactive industrial concept demonstrations by Web by Aga.',
@@ -236,10 +269,11 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/pricing/index.html',
     lang: 'en',
     ogLocale: 'en_US',
-    ogImageAlt: EN_OG_ALT,
+    ogImage: OG_EN_PRICING_PATH,
+    ogImageAlt: 'Web by Aga: Clear USD Scope, Starting Packages & Handover Terms',
     title: 'USD Pricing & Included Scope | Web by Aga',
     description:
-      'Clear USD starting prices from $350 (Launch) to $1,100 (Product Catalog & RFQ) and Custom Web Apps from $2,500 — scope confirmed in writing before starting.',
+      'Clear USD starting prices from $349 (Launch) to $1,099 (Product Catalog & RFQ) and Custom Web Apps from $2,499 — scope confirmed in writing before starting.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -253,7 +287,8 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/process/index.html',
     lang: 'en',
     ogLocale: 'en_US',
-    ogImageAlt: EN_OG_ALT,
+    ogImage: OG_EN_PRICING_PATH,
+    ogImageAlt: 'Web by Aga: Project Process, Written Scope & Source Handover',
     title: 'Project Process, Ordering Steps & Handover | Web by Aga',
     description:
       'How Web by Aga works from WhatsApp project inquiry and written SOW quotation to staging review, final payment, launch, and source code handover.',
@@ -270,7 +305,8 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/inquiry/index.html',
     lang: 'en',
     ogLocale: 'en_US',
-    ogImageAlt: EN_OG_ALT,
+    ogImage: OG_EN_PRICING_PATH,
+    ogImageAlt: 'Request a Project Quote | Project Brief Builder | Web by Aga',
     title: 'Request a Project Quote | Project Brief Builder | Web by Aga',
     description:
       'Prepare a structured project inquiry brief for business websites, industrial product catalogs, equipment rental sites, or custom web applications.',
@@ -287,6 +323,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/terms/index.html',
     lang: 'en',
     ogLocale: 'en_US',
+    ogImage: OG_EN_PRICING_PATH,
     ogImageAlt: EN_OG_ALT,
     title: 'Website Terms of Use | Web by Aga',
     description:
@@ -304,6 +341,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/privacy/index.html',
     lang: 'en',
     ogLocale: 'en_US',
+    ogImage: OG_EN_PRICING_PATH,
     ogImageAlt: EN_OG_ALT,
     title: 'Privacy Notice | Web by Aga',
     description:
@@ -322,7 +360,8 @@ const englishCorePages: readonly SeoRouteMeta[] = [
       outFile: `${demo.demoPath.slice(1)}/index.html`,
       lang: 'en',
       ogLocale: 'en_US',
-      ogImageAlt: EN_OG_ALT,
+      ogImage: OG_EN_WORK_PATH,
+      ogImageAlt: `${demo.title} | Concept Demonstration | Web by Aga`,
       title: `${demo.title} | Concept Demonstration | Web by Aga`,
       description: `Interactive concept demonstration with sample data: ${demo.summary}`,
       robots: DEMO_ROBOTS,
@@ -340,7 +379,8 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/about/index.html',
     lang: 'en',
     ogLocale: 'en_US',
-    ogImageAlt: EN_OG_ALT,
+    ogImage: OG_EN_PRICING_PATH,
+    ogImageAlt: 'About Web by Aga | Independent Web Studio by Muhammad Aga Putra',
     title: 'About Web by Aga | Independent Web Development Studio',
     description:
       'About Web by Aga by Muhammad Aga Putra: an independent web studio in Indonesia building business websites, product catalogs & custom web apps remotely.',
@@ -357,7 +397,8 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     outFile: 'en/services/index.html',
     lang: 'en',
     ogLocale: 'en_US',
-    ogImageAlt: EN_OG_ALT,
+    ogImage: OG_EN_SERVICES_PATH,
+    ogImageAlt: 'Web by Aga: Business Websites, Catalogs & Custom Web Apps',
     title: 'Business Website Development Services & Solutions | Web by Aga',
     description:
       'Ten structured web solution categories from small business landing pages and company websites to B2B product catalogs and custom web applications.',
@@ -375,7 +416,8 @@ const englishCorePages: readonly SeoRouteMeta[] = [
       outFile: `${sp.path.slice(1)}/index.html`,
       lang: 'en',
       ogLocale: 'en_US',
-      ogImageAlt: EN_OG_ALT,
+      ogImage: OG_EN_SERVICES_PATH,
+      ogImageAlt: `${sp.title} | Web by Aga`,
       title: sp.seoTitle,
       description: sp.seoDescription,
       robots: INDEX_ROBOTS,
@@ -395,7 +437,8 @@ const demoRoutes: readonly SeoRouteMeta[] = portfolioItems.map((item) => ({
   outFile: `${item.demoPath.slice(1)}/index.html`,
   lang: 'id',
   ogLocale: 'id_ID',
-  ogImageAlt: ID_OG_ALT,
+  ogImage: OG_ID_GUIDES_PATH,
+  ogImageAlt: `${item.brand} | Demo Konsep | Web by Aga`,
   title: `${item.brand} | Demo Konsep | Web by Aga`,
   description: `Demo konsep ${item.brand} untuk ${item.fitsBusinesses}. Contoh struktur website dari studio Web by Aga.`,
   robots: DEMO_ROBOTS,
@@ -412,6 +455,7 @@ export const notFoundMeta: SeoRouteMeta = {
   outFile: '404.html',
   lang: 'id',
   ogLocale: 'id_ID',
+  ogImage: OG_IMAGE_PATH,
   ogImageAlt: ID_OG_ALT,
   title: 'Halaman Tidak Ditemukan (404) | Web by Aga',
   description: 'Halaman yang Anda cari tidak tersedia. Kembali ke beranda atau lihat daftar layanan pembuatan website Web by Aga.',
@@ -426,6 +470,7 @@ export const enNotFoundMeta: SeoRouteMeta = {
   outFile: 'en/404.html',
   lang: 'en',
   ogLocale: 'en_US',
+  ogImage: OG_IMAGE_EN_PATH,
   ogImageAlt: EN_OG_ALT,
   title: 'Page Not Found (404) | Web by Aga',
   description: 'The requested page could not be found. Return to the English homepage or browse Web by Aga services.',
@@ -488,7 +533,7 @@ function makeOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'Penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
+      'Penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp199.999.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -520,7 +565,7 @@ function makeOrganizationEntity(origin: string) {
       'Landing Page Bisnis',
       'Aplikasi Web Custom',
     ],
-    priceRange: 'Rp200.000 - Rp1.940.000',
+    priceRange: 'Rp199.999 - Rp1.939.999',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Paket Jasa Pembuatan Website UMKM & Bisnis',
@@ -585,7 +630,7 @@ function makeEnglishOrganizationEntity(origin: string) {
       'Equipment Rental Websites',
       'Custom Business Web Applications',
     ],
-    priceRange: '$350 - $2,500+',
+    priceRange: '$349 - $2,499+',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Business Website Starting Packages (USD)',
@@ -794,7 +839,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
       name: BRAND_NAME,
       inLanguage: 'id-ID',
       description:
-        'Solusi website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
+        'Solusi website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp199.999.',
       publisher: { '@id': `${cleanOrigin}/#organization` },
     },
     makeOrganizationEntity(cleanOrigin),
@@ -942,7 +987,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
         },
         publisher: { '@id': `${cleanOrigin}/#organization` },
         mainEntityOfPage: pageUrl,
-        image: `${cleanOrigin}${OG_IMAGE_PATH}`,
+        image: `${cleanOrigin}${OG_ID_GUIDES_PATH}`,
       });
       graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
       return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });

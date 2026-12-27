@@ -70,7 +70,7 @@ export const revisionTerms = {
   additionalMinorRevisionFee: 30000,
 } as const;
 
-/** Tiga paket utama: Entry (Website Mini Rp200rb) · Business Anchor (Profil Usaha Rp490rb) · Recommended (Digital Lengkap Rp700rb). */
+/** Tiga paket utama: Entry (Website Mini Rp199.999) · Business Anchor (Profil Usaha Rp489.999) · Recommended (Digital Lengkap Rp699.999). */
 export const entryPackageIds = ['PKG_WEB_MINI', 'PKG_PROFIL_USAHA', 'PKG_DIGITAL_LENGKAP'] as const;
 
 export const pricingPackages: readonly PricingPackage[] = [
@@ -79,18 +79,18 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Website Mini',
     tier: 'entry',
     tierLabel: 'ENTRY',
-    price: 99000,
+    price: 98999,
     group: 'start',
     targetNiche:
       'Website pertama untuk teknisi, tukang panggilan, cleaning, servis AC, listrik, CCTV, pompa air, dan UMKM sederhana',
     summary:
-      'Total siap online Rp200.000 (jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id thn-1 Rp40.000) — DP 50% awal Rp100.000, pelunasan Rp100.000.',
+      'Total siap online Rp199.999 (jasa Rp98.999 + Pin Maps & QR Rp61.000 + domain .my.id thn-1 Rp40.000) — DP 50% awal Rp100.000, pelunasan Rp99.999.',
     benefit:
       'Website 1 halaman super ringkas: profil usaha singkat, maks. 5 layanan utama (teks), tombol chat langsung WhatsApp, Pin Google Maps + QR Code, Logo Simple gratis, dan 2x revisi minor.',
     scope: [
       'Website 1 halaman profil singkat & maks. 5 layanan utama (teks ringkas)',
       'Tombol chat langsung ke WhatsApp (tanpa formulir input)',
-      'Pin peta lokasi di halaman + QR Code siap cetak ke web/WA (termasuk bundling Rp200.000; bukan pendaftaran/verifikasi Google Business Profile)',
+      'Pin peta lokasi di halaman + QR Code siap cetak ke web/WA (termasuk bundling Rp199.999; bukan pendaftaran/verifikasi Google Business Profile)',
       'Logo Simple gratis & 2x revisi minor (maks. 3 poin ubahan ringan/putaran)',
     ],
     limits:
@@ -101,12 +101,12 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Profil Usaha',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 450000,
+    price: 449999,
     group: 'start',
     targetNiche:
       'CV, PT, kontraktor, perusahaan jasa, bengkel las, dan bisnis yang ingin memiliki profil usaha online lebih profesional',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp244.999.',
     benefit:
       'Website profil perusahaan satu halaman dengan konten lebih lengkap mencakup info perusahaan, keunggulan, layanan esensial, kontak, WhatsApp, dan 2x revisi minor.',
     scope: [
@@ -116,18 +116,18 @@ export const pricingPackages: readonly PricingPackage[] = [
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
-      'Ketat 1 halaman profil usaha (bukan multi-halaman); tanpa galeri foto proyek, tanpa form booking, tanpa Pin Maps + QR, & tanpa SEO Advanced. Butuh profil multi-bagian + galeri maks. 15 proyek + Logo Pro? Pilih Paket Digital Lengkap Rp700.000.',
+      'Ketat 1 halaman profil usaha (bukan multi-halaman); tanpa galeri foto proyek, tanpa form booking, tanpa Pin Maps + QR, & tanpa SEO Advanced. Butuh profil multi-bagian + galeri maks. 15 proyek + Logo Pro? Pilih Paket Digital Lengkap Rp699.999.',
   },
   {
     id: 'PKG_PORTOFOLIO',
     name: 'Website Portofolio',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 450000,
+    price: 449999,
     group: 'start',
     targetNiche: 'Kontraktor, bengkel las, jasa renovasi, fotografer, dan jasa kreatif',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp244.999.',
     benefit:
       'Menampilkan galeri proyek per kategori, rincian paket atau layanan, alur kerja, FAQ, dan tombol WhatsApp.',
     scope: [
@@ -144,11 +144,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Katalog Produk',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 450000,
+    price: 449999,
     group: 'sell',
     targetNiche: 'Supplier, distributor, packaging, kardus custom, konveksi, dan toko B2B',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp244.999.',
     benefit:
       'Etalase produk lengkap dengan pencarian produk, filter kategori, serta tombol WhatsApp dengan pesan otomatis berisi nama barang.',
     scope: [
@@ -165,11 +165,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Kost & Rental',
     tier: 'business',
     tierLabel: 'BUSINESS',
-    price: 450000,
+    price: 449999,
     group: 'sell',
     targetNiche: 'Rental scaffolding, alat berat, molen, genset, armada, dan usaha kost',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp245.000, lunas Rp244.999.',
     benefit:
       'Menyajikan daftar unit, alat, armada, atau kamar lengkap dengan spesifikasi, tarif, syarat sewa, dan tombol WhatsApp untuk pengecekan unit.',
     scope: [
@@ -186,14 +186,14 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Paket Digital Lengkap',
     tier: 'recommended',
     tierLabel: 'RECOMMENDED',
-    price: 660000,
+    price: 659999,
     group: 'complete',
     targetNiche:
       'Perusahaan, kontraktor, supplier, distributor, dan bisnis yang membutuhkan presentasi online lebih lengkap',
     summary:
-      'Total siap online Rp700.000 (jasa Rp660.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp350.000, lunas Rp350.000.',
+      'Total siap online Rp699.999 (jasa Rp659.999 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp350.000, lunas Rp349.999.',
     benefit:
-      'Selisih Rp210.000 dari Profil Usaha (Rp490.000) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp200.000 jadi Rp0) & 4x revisi minor (total 4x vs 2x).',
+      'Selisih Rp210.000 dari Profil Usaha (Rp489.999) sudah mencakup profil multi-bagian, galeri proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp200.000 jadi Rp0) & 4x revisi minor (total 4x vs 2x).',
     scope: [
       'Website profil multi-bagian & galeri proyek (input awal maks. 15 proyek)',
       'Pin Maps + QR Code terpasang siap pakai',
@@ -208,11 +208,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Menu Digital + QR',
     tier: 'specialist',
     tierLabel: 'SPECIALIST',
-    price: 250000,
+    price: 249999,
     group: 'sell',
     targetNiche: 'Restoran, kafe, warung, dan bisnis kuliner',
     summary:
-      'Total siap online Rp290.000 (jasa Rp250.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp145.000, lunas Rp145.000.',
+      'Total siap online Rp289.999 (jasa Rp249.999 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp145.000, lunas Rp144.999.',
     benefit:
       'Menu digital dengan foto, pengelompokan kategori menu, QR meja siap cetak, dan pemesanan menuju WhatsApp kasir.',
     scope: [
@@ -228,11 +228,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Booking WhatsApp Lite',
     tier: 'specialist',
     tierLabel: 'SPECIALIST',
-    price: 350000,
+    price: 349999,
     group: 'sell',
     targetNiche: 'Cleaning service, teknisi, servis panggilan, klinik, & usaha jasa berbasis jadwal',
     summary:
-      'Total siap online Rp390.000 (jasa Rp350.000 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp195.000, lunas Rp195.000.',
+      'Total siap online Rp389.999 (jasa Rp349.999 + domain .my.id & pengaturan awal Rp40.000) — skema bayar 50/50: DP Rp195.000, lunas Rp194.999.',
     benefit:
       '1 halaman fokus jasa (maks. 8 layanan) dengan form pilih layanan, tanggal & jam, validasi input, dan format rekap booking otomatis ke WhatsApp admin.',
     scope: [
@@ -248,13 +248,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Custom Web Application',
     tier: 'specialist',
     tierLabel: 'SPECIALIST',
-    price: 1500000,
+    price: 1499999,
     startingFrom: true,
     group: 'custom',
     requiresBackend: true,
     targetNiche: 'Operasional internal, pencatatan order, inventaris, atau alur kerja khusus',
     summary:
-      'Total tahun pertama mulai Rp1.940.000 (jasa mulai Rp1.500.000 + domain .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn), skema DP 50% awal & pelunasan 50% sebelum live.',
+      'Total tahun pertama mulai Rp1.939.999 (jasa mulai Rp1.499.999 + domain .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn) — DP mulai Rp970.000 awal & pelunasan mulai Rp969.999 sebelum live.',
     benefit:
       'Sistem aplikasi web dengan database aktif, API backend, dan panel admin yang dikembangkan sesuai alur operasional usaha Anda.',
     scope: [
@@ -263,7 +263,7 @@ export const pricingPackages: readonly PricingPackage[] = [
       '2x revisi desain awal sesuai spesifikasi & garansi bug 14 hari',
     ],
     limits:
-      'Satu-satunya paket untuk booking anti-nabrak (kunci slot database), login admin, & inventaris real-time. Mulai Rp1.940.000 berlaku untuk modul MVP operasional skala kecil UMKM (wajib Server Pro cPanel Rp400.000/thn + .my.id); alur multi-role atau integrasi kompleks disepakati lewat SOW & quotation tertulis.',
+      'Satu-satunya paket untuk booking anti-nabrak (kunci slot database), login admin, & inventaris real-time. Mulai Rp1.939.999 berlaku untuk modul MVP operasional skala kecil UMKM (wajib Server Pro cPanel Rp400.000/thn + .my.id); alur multi-role atau integrasi kompleks disepakati lewat SOW & quotation tertulis.',
   },
 ];
 
@@ -376,18 +376,18 @@ export const domainHostingOptions = {
     {
       id: 'BND_MY_ID_FREE',
       name: 'Website Mini (Siap Online Thn Ke-1)',
-      price: 200000,
+      price: 199999,
       billing: 'per tahun',
       description:
-        'Jasa Website Mini Rp99.000 + Pin Maps + QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp100.000 awal, lunas Rp100.000 sebelum live).',
+        'Jasa Website Mini Rp98.999 + Pin Maps + QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp100.000 awal, lunas Rp99.999 sebelum live).',
     },
     {
       id: 'BND_LENGKAP_MYID',
       name: 'Paket Digital Lengkap (Siap Online Thn Ke-1)',
-      price: 700000,
+      price: 699999,
       billing: 'per tahun',
       description:
-        'Jasa Paket Digital Lengkap Rp660.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp350.000 awal, lunas Rp350.000). Multi-bagian, galeri proyek, Maps & QR, Favicon, OG & 4x revisi.',
+        'Jasa Paket Digital Lengkap Rp659.999 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp350.000 awal, lunas Rp349.999). Multi-bagian, galeri proyek, Maps & QR, Favicon, OG & 4x revisi.',
     },
     {
       id: 'BND_COM_MAX',
@@ -431,7 +431,7 @@ export const transparencyDetails = [
   },
   {
     title: 'Skema bayar 50% awal, 50% lunas',
-    text: 'Pembayaran dibagi dua tahap yang ringkas: DP 50% dari total paket tahun pertama di awal pengerjaan (contoh Website Mini Rp200.000 -> DP Rp100.000), lalu pelunasan 50% sisanya (Rp100.000) dibayar setelah website selesai sebelum live.',
+    text: 'Pembayaran dibagi dua tahap yang ringkas: DP 50% dari total paket tahun pertama di awal pengerjaan (contoh Website Mini Rp199.999 -> DP Rp100.000), lalu pelunasan 50% sisanya (Rp99.999) dibayar setelah website selesai sebelum live.',
   },
   {
     title: 'Domain tahun kedua & DNS',
@@ -463,7 +463,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     billing: 'sekali bayar',
     description:
       'Pemasangan titik lokasi usaha di Google Maps (menggantikan layanan terpisah sebelumnya) plus file QR Code siap cetak yang mengarah ke website atau WhatsApp.',
-    note: 'Sudah termasuk di Website Mini (bundling Rp200.000) dan Paket Digital Lengkap. Tidak dijual ulang untuk kedua paket tersebut.',
+    note: 'Sudah termasuk di Website Mini (bundling Rp199.999) dan Paket Digital Lengkap. Tidak dijual ulang untuk kedua paket tersebut.',
   },
   {
     id: 'ADD_GMAPS_SETUP',
@@ -495,7 +495,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     badge: 'Fitur Interaktif',
     description:
       'Penambahan formulir pilih layanan, tanggal, & jam beserta validasi input yang otomatis menyusun rekap pesan reservasi ke WhatsApp admin (untuk paket selain Booking WA Lite).',
-    note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di Booking WhatsApp Lite Rp390.000 sehingga tidak dijual ulang.',
+    note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di Booking WhatsApp Lite Rp389.999 sehingga tidak dijual ulang.',
   },
   {
     id: 'ADD_BRANCH_PAGE',
@@ -687,6 +687,14 @@ export function downPaymentAmount(pkg: PricingPackage): number {
   return Math.round(firstYearTotal * (paymentTerms.downPaymentPercent / 100));
 }
 
+export function finalPaymentAmount(pkg: PricingPackage): number {
+  const defaultDomainFirstYear = 40000;
+  const miniMandatoryBundle = pkg.id === 'PKG_WEB_MINI' ? 61000 : 0;
+  const customMandatoryServer = pkg.requiresBackend ? 400000 : 0;
+  const firstYearTotal = pkg.price + miniMandatoryBundle + defaultDomainFirstYear + customMandatoryServer;
+  return firstYearTotal - downPaymentAmount(pkg);
+}
+
 export function downPaymentLabel(pkg: PricingPackage): string {
-  return pkg.startingFrom ? '50% dari kesepakatan' : formatRupiah(downPaymentAmount(pkg));
+  return `${pkg.startingFrom ? 'Mulai ' : ''}${formatRupiah(downPaymentAmount(pkg))}`;
 }

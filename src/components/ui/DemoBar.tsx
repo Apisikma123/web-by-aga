@@ -178,7 +178,7 @@ export function DemoBar({ title }: DemoBarProps) {
             </p>
             <div className="flex shrink-0 items-center gap-3 font-semibold text-[#e7c37e]">
               <Link to="/harga-pembuatan-website" className="underline decoration-[#e7c37e]/45 hover:text-white">
-                Harga Resmi (Mulai Rp200rb)
+                Harga Resmi (Mulai Rp199.999)
               </Link>
               <Link to="/jasa-website-umkm" className="underline decoration-[#e7c37e]/45 hover:text-white">
                 Jasa Website UMKM

@@ -81,7 +81,7 @@ export default function EnHomePage() {
             to="/id"
             className="inline-flex items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
           >
-            Usaha di Indonesia? Lihat Paket UMKM mulai Rp200.000 (IDR)
+            Usaha di Indonesia? Lihat Paket UMKM mulai Rp199.999 (IDR)
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         }

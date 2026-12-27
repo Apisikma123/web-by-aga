@@ -44,35 +44,35 @@ const coreSolutions = [
     icon: Buildings,
     name: 'Website Profil Usaha',
     detail: 'Profil perusahaan, bidang layanan, area pengerjaan, dan tombol kontak WhatsApp.',
-    priceHint: 'Profil Usaha Rp490.000 Thn-1',
+    priceHint: 'Profil Usaha Rp489.999 Thn-1',
     to: '/jasa-website-company-profile',
   },
   {
     icon: Compass,
     name: 'Website Jasa & Layanan Lokal',
     detail: 'Penawaran ringkas untuk teknisi, klinik, perbaikan, dan layanan lokal agar cepat dipahami.',
-    priceHint: 'Mini Rp200.000 / Digital Lengkap Rp700.000',
+    priceHint: 'Mini Rp199.999 / Digital Lengkap Rp699.999',
     to: '/jasa-landing-page',
   },
   {
     icon: ShoppingBag,
     name: 'Website Katalog Produk',
     detail: 'Etalase kategori barang, spesifikasi produk, dan tombol permintaan harga ke WhatsApp.',
-    priceHint: 'Katalog Produk Rp490.000 Thn-1',
+    priceHint: 'Katalog Produk Rp489.999 Thn-1',
     to: '/jasa-website-katalog-produk',
   },
   {
     icon: Truck,
     name: 'Website Rental & Portofolio',
     detail: 'Menampilkan daftar armada, kapasitas unit, galeri proyek selesai, dan form cek unit WA.',
-    priceHint: 'Kost & Rental / Portofolio Rp490.000 Thn-1',
+    priceHint: 'Kost & Rental / Portofolio Rp489.999 Thn-1',
     to: '/jasa-website-umkm',
   },
   {
     icon: Code,
     name: 'Aplikasi Web Custom',
     detail: 'Sistem login admin, database, booking anti-bentrok, atau dashboard internal operasional.',
-    priceHint: 'Mulai Rp1.940.000 Thn-1 (Server Pro)',
+    priceHint: 'Mulai Rp1.939.999 Thn-1 (Server Pro)',
     to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
   },
 ] as const;
@@ -114,8 +114,8 @@ const idPackageGuides = [
     need: 'Baru mulai tampil online & tombol WhatsApp',
     pkgId: 'PKG_WEB_MINI',
     pkgName: 'Website Mini',
-    price: 'Rp200.000',
-    dp: 'DP 50% Rp100.000',
+    price: 'Rp199.999',
+    dp: 'DP 50% Rp100.000 · Lunas Rp99.999',
     summary: '1 halaman ringkas (maks. 5 layanan teks), tombol WA langsung, Pin Google Maps + QR Code, dan domain .my.id tahun pertama.',
     limit: 'Tanpa galeri proyek, katalog filter, form booking, atau SEO lanjutan.',
     demoTo: '/demo/mini',
@@ -126,8 +126,8 @@ const idPackageGuides = [
     need: 'Jelaskan jasa, wilayah kerja & cara hubungi',
     pkgId: 'PKG_PROFIL_USAHA',
     pkgName: 'Profil Usaha',
-    price: 'Rp490.000',
-    dp: 'DP 50% Rp245.000',
+    price: 'Rp489.999',
+    dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
     summary: 'Halaman profil usaha rapi untuk menjelaskan maks. 6 layanan utama, area layanan, keunggulan kerja, dan tombol WA.',
     limit: 'Cocok untuk jasa teknis, bengkel, konsultan, dan usaha jasa lokal (tanpa login/database).',
     demoTo: '/demo/servis',
@@ -138,8 +138,8 @@ const idPackageGuides = [
     need: 'Pamerkan daftar produk / paket katering',
     pkgId: 'PKG_KATALOG_PRODUK',
     pkgName: 'Katalog Produk',
-    price: 'Rp490.000',
-    dp: 'DP 50% Rp245.000',
+    price: 'Rp489.999',
+    dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
     summary: 'Etalase hingga 20 produk atau paket dengan foto, filter kategori, dan pesan langsung per item ke WhatsApp.',
     limit: 'Bukan keranjang checkout pembayaran otomatis atau sinkronisasi stok gudang.',
     demoTo: '/demo/catering',
@@ -150,8 +150,8 @@ const idPackageGuides = [
     need: 'Tampil lengkap + galeri proyek + Maps + QR',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     pkgName: 'Paket Digital Lengkap',
-    price: 'Rp700.000',
-    dp: 'DP 50% Rp350.000',
+    price: 'Rp699.999',
+    dp: 'DP 50% Rp350.000 · Lunas Rp349.999',
     summary: 'Struktur multi-bagian, maks. 15 proyek, Pin Maps + QR Code, Favicon/OG share, Logo Profesional Rp0, dan 4x revisi minor.',
     limit: 'Belum termasuk SEO Advanced (+Rp150.000) atau Form Booking WA (+Rp200.000).',
     demoTo: '/demo/lengkap',
@@ -162,8 +162,8 @@ const idPackageGuides = [
     need: 'Butuh login, database, atau booking anti-nabrak',
     pkgId: 'PKG_CUSTOM_APP',
     pkgName: 'Custom Web Application',
-    price: 'Mulai Rp1.940.000 Thn-1',
-    dp: 'Sesuai SOW tertulis',
+    price: 'Mulai Rp1.939.999 Thn-1',
+    dp: 'DP mulai Rp970.000 · Lunas Rp969.999 (SOW)',
     summary: 'Aplikasi web dengan login staf/pelanggan, database SQL, dan alur khusus (sudah termasuk Server Pro cPanel Rp400.000/thn + .my.id).',
     limit: 'Wajib diskusi kebutuhan dan rincian tertulis (SOW) sebelum penawaran final.',
     demoTo: '/demo/custom-app',
@@ -181,7 +181,7 @@ export function Home() {
         eyebrow="Web by Aga · Muhammad Aga Putra"
         titleLead="Website yang membuat usaha Anda"
         titleAccent="lebih mudah dipahami dan dihubungi."
-        subtitle="Ditangani langsung oleh pengembang dari diskusi awal sampai online. Paket siap pakai mulai Rp200.000 dengan skema 50/50."
+        subtitle="Ditangani langsung oleh pengembang dari diskusi awal sampai online. Paket siap pakai mulai Rp199.999 dengan skema 50/50."
         primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
         marketNotice={
           <Link
@@ -441,7 +441,7 @@ export function Home() {
           <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
               <strong className="text-ink">Butuh login, database, atau sistem booking anti-bentrok?</strong> Tersedia{' '}
-              <strong className="text-forest">Custom Web Application</strong> mulai Rp1.940.000 tahun pertama (jasa mulai Rp1.500.000 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
+              <strong className="text-forest">Custom Web Application</strong> mulai Rp1.939.999 tahun pertama (jasa mulai Rp1.499.999 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
             </p>
             <Link
               to="/harga-pembuatan-website"

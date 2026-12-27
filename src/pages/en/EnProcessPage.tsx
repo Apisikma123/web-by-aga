@@ -217,7 +217,7 @@ export default function EnProcessPage() {
               { q: 'Who provides the service?', a: 'Web by Aga, an independent studio led directly by Muhammad Aga Putra in Indonesia (UTC+7). No anonymous outsourcing.' },
               { q: 'Which businesses can be served?', a: 'Solo owners, startups, SMBs, F&B, retail, consultants, contractors, suppliers, and rental operators via remote collaboration, subject to written scope fit.' },
               { q: 'What website can I get?', a: 'Static business sites, menus, retail/B2B catalogs, rental directories, portfolios, or custom database web apps scoped in writing.' },
-              { q: 'What does it cost?', a: 'Introductory USD starting tiers: $350 Launch, $750 Growth, $1,000 Rental, $1,100 Catalog & RFQ, or Custom Apps from $2,500.' },
+              { q: 'What does it cost?', a: 'Introductory USD starting tiers: $349 Launch, $749 Growth, $999 Rental, $1,099 Catalog & RFQ, or Custom Apps from $2,499.' },
               { q: 'What is included and excluded?', a: 'Each SOW lists exact page, SKU, unit, and revision caps. Excluded items (live DB lock, payment gateways, ERP sync) require a separate quote.' },
               { q: 'What happens after inquiry?', a: 'I review your WhatsApp brief, check scope fit and materials, and return a written quotation and SOW proposal.' },
               { q: 'When does development begin?', a: 'Strictly after written scope approval, receipt of required content/assets, and verified initial milestone payment.' },
