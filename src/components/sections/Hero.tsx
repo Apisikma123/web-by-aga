@@ -19,10 +19,10 @@ export interface HeroProps {
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
-  `/images/hero/${dir}/f${String(idx).padStart(3, '0')}.webp?v=9`;
+  `/images/hero/${dir}/f${String(idx).padStart(3, '0')}.webp?v=10`;
 
-const HD_FRAMES = 120;
-const MOB_FRAMES = 84;
+const HD_FRAMES = 96;
+const MOB_FRAMES = 72;
 
 type FrameSource = ImageBitmap | HTMLImageElement;
 
@@ -74,14 +74,15 @@ export function Hero({
     const ctx2d = canvas?.getContext('2d', { alpha: false, desynchronized: true });
     const seqDir: 'seq-hd' | 'seq-mob' = isMobile ? 'seq-mob' : 'seq-hd';
     const frameCount = isMobile ? MOB_FRAMES : HD_FRAMES;
-    const maxCache = isMobile ? 28 : 40;
-    const maxConcurrent = 4;
+    const maxCache = isMobile ? 40 : 48;
+    const maxConcurrent = 6;
 
     if (posterRef.current) posterRef.current.style.opacity = '1';
     if (canvas) canvas.style.opacity = '0';
 
     // Bounded LRU cache using off-thread ImageBitmap (frame 0 pinned separately)
     const cache = new Map<number, FrameSource>();
+    const pending = new Set<number>();
     const inFlight = new Map<number, AbortController>();
     let posterFrame: FrameSource | null = null;
     let lastDrawnIdx = -1;
@@ -106,12 +107,12 @@ export function Hero({
         maxScroll = Math.max(1, sec.offsetHeight - window.innerHeight);
       }
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.25);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
       if (cw === 0 || ch === 0) return;
-      const maxW = isMobile ? 720 : 1440;
-      const maxH = isMobile ? 1280 : 810;
+      const maxW = isMobile ? 900 : 1920;
+      const maxH = isMobile ? 1600 : 1080;
       const rw = Math.min(Math.round(cw * dpr), maxW);
       const rh = Math.min(Math.round(ch * dpr), maxH);
       if (canvas.width !== rw || canvas.height !== rh) {
@@ -120,7 +121,7 @@ export function Hero({
       }
       if (ctx2d) {
         ctx2d.imageSmoothingEnabled = true;
-        ctx2d.imageSmoothingQuality = 'medium';
+        ctx2d.imageSmoothingQuality = 'high';
       }
       canvasW = rw;
       canvasH = rh;
@@ -142,7 +143,7 @@ export function Hero({
         drawW = canvasH * imgRatio;
       }
       const dx = (canvasW - drawW) * 0.5;
-      const dy = (canvasH - drawH) * (viewRatio >= 1 ? 0.52 : 0.5);
+      const dy = (canvasH - drawH) * (viewRatio >= 1 ? 0.5 : 0.5);
       ctx2d.drawImage(frame, dx, dy, drawW, drawH);
       if (!hasPaintedCanvas) {
         hasPaintedCanvas = true;
@@ -164,11 +165,22 @@ export function Hero({
 
     const evictIfNeeded = (keepIdx: number) => {
       if (cache.size <= maxCache) return;
-      for (const [key, val] of cache.entries()) {
-        if (cache.size <= maxCache) break;
-        if (Math.abs(key - keepIdx) <= 2) continue;
-        cache.delete(key);
-        closeFrame(val);
+      // Evict furthest frame from current scroll position first
+      while (cache.size > maxCache) {
+        let evictKey = -1;
+        let maxDist = -1;
+        for (const key of cache.keys()) {
+          if (Math.abs(key - keepIdx) <= 4) continue;
+          const d = Math.abs(key - keepIdx);
+          if (d > maxDist) {
+            maxDist = d;
+            evictKey = key;
+          }
+        }
+        if (evictKey === -1) break;
+        const val = cache.get(evictKey);
+        cache.delete(evictKey);
+        if (val) closeFrame(val);
       }
     };
 
@@ -187,6 +199,59 @@ export function Hero({
 
     const currentTargetIdx = () =>
       Math.round(Math.min(1, smoothP / 0.96) * (frameCount - 1));
+
+    const drainQueue = () => {
+      if (!alive) return;
+      while (inFlight.size < maxConcurrent && pending.size > 0) {
+        const cur = currentTargetIdx();
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        for (const candidate of pending) {
+          const d = candidate === 0 ? -1 : Math.abs(candidate - cur);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = candidate;
+          }
+        }
+        if (bestIdx === -1) break;
+        pending.delete(bestIdx);
+        if (bestIdx === 0 ? posterFrame : cache.has(bestIdx)) continue;
+        if (inFlight.has(bestIdx)) continue;
+
+        const ac = new AbortController();
+        inFlight.set(bestIdx, ac);
+        const url = frameSrc(seqDir, bestIdx);
+        const targetIdx = bestIdx;
+
+        if (typeof createImageBitmap === 'function') {
+          fetch(url, { signal: ac.signal })
+            .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('HTTP'))))
+            .then((blob) => createImageBitmap(blob))
+            .then((bitmap) => {
+              inFlight.delete(targetIdx);
+              commitLoaded(targetIdx, bitmap);
+              drainQueue();
+            })
+            .catch(() => {
+              inFlight.delete(targetIdx);
+              drainQueue();
+            });
+        } else {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = url;
+          im.onerror = () => {
+            inFlight.delete(targetIdx);
+            drainQueue();
+          };
+          im.onload = () => {
+            inFlight.delete(targetIdx);
+            commitLoaded(targetIdx, im);
+            drainQueue();
+          };
+        }
+      }
+    };
 
     const commitLoaded = (idx: number, frame: FrameSource) => {
       if (!alive) {
@@ -210,65 +275,26 @@ export function Hero({
       }
     };
 
-    const loadSingle = (idx: number, urgent = false) => {
+    const enqueue = (idx: number) => {
       if (!alive || idx < 0 || idx >= frameCount) return;
       if (idx === 0 ? posterFrame : cache.has(idx)) return;
-      if (inFlight.has(idx)) return;
-
-      if (inFlight.size >= maxConcurrent) {
-        if (!urgent) return;
-        const cur = currentTargetIdx();
-        let furthestKey = -1;
-        let furthestDist = -1;
-        for (const key of inFlight.keys()) {
-          if (key === 0 || key === cur) continue;
-          const dist = Math.abs(key - cur);
-          if (dist > furthestDist) {
-            furthestDist = dist;
-            furthestKey = key;
-          }
-        }
-        if (furthestKey !== -1 && furthestDist > Math.abs(idx - cur)) {
-          inFlight.get(furthestKey)?.abort();
-          inFlight.delete(furthestKey);
-        } else {
-          return;
-        }
-      }
-
-      const ac = new AbortController();
-      inFlight.set(idx, ac);
-      const url = frameSrc(seqDir, idx);
-
-      if (typeof createImageBitmap === 'function') {
-        fetch(url, { signal: ac.signal })
-          .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('HTTP'))))
-          .then((blob) => createImageBitmap(blob))
-          .then((bitmap) => {
-            inFlight.delete(idx);
-            commitLoaded(idx, bitmap);
-          })
-          .catch(() => {
-            inFlight.delete(idx);
-          });
-      } else {
-        const im = new Image();
-        im.decoding = 'async';
-        im.src = url;
-        im.onerror = () => inFlight.delete(idx);
-        im.onload = () => {
-          inFlight.delete(idx);
-          commitLoaded(idx, im);
-        };
-      }
+      if (inFlight.has(idx) || pending.has(idx)) return;
+      pending.add(idx);
     };
 
     const ensureWindow = (center: number) => {
-      loadSingle(center, true);
-      for (let d = 1; d <= 4; d++) {
-        if (center + d < frameCount) loadSingle(center + d, d <= 2);
-        if (center - d >= 0) loadSingle(center - d, d <= 2);
+      enqueue(center);
+      for (let d = 1; d <= 10; d++) {
+        if (center + d < frameCount) enqueue(center + d);
+        if (center - d >= 0) enqueue(center - d);
       }
+      // Drop queued frames too far from active window so queue stays tight
+      for (const q of pending) {
+        if (Math.abs(q - center) > 22 && q % 8 !== 0) {
+          pending.delete(q);
+        }
+      }
+      drainQueue();
     };
 
     const drawFrameAtProgress = (p: number, force = false) => {
@@ -311,7 +337,7 @@ export function Hero({
         return;
       }
 
-      const speed = isMobile ? 12 : 10;
+      const speed = isMobile ? 22 : 20;
       smoothP += diff * (1 - Math.exp(-speed * dt));
       drawFrameAtProgress(smoothP);
       rafId = window.requestAnimationFrame(tick);
@@ -333,7 +359,8 @@ export function Hero({
     };
 
     syncMetrics();
-    loadSingle(0, true);
+    enqueue(0);
+    drainQueue();
     targetP = readTargetProgress();
     smoothP = targetP;
     drawFrameAtProgress(smoothP, true);
@@ -348,26 +375,26 @@ export function Hero({
       const pushUnique = (idx: number) => {
         if (idx > 0 && idx < frameCount && !cache.has(idx) && !loadOrder.includes(idx)) loadOrder.push(idx);
       };
-      // Warm initial 10 frames + evenly spaced anchor keyframes (bounded cache)
-      for (let i = 1; i < Math.min(frameCount, 12); i++) pushUnique(i);
-      const step = Math.max(1, Math.floor(frameCount / 10));
-      for (let i = step; i < frameCount; i += step) pushUnique(i);
-      pushUnique(frameCount - 1);
+      // Warm initial window + evenly spaced anchor keyframes first, then denser coverage up to cache cap
+      for (let i = 1; i < Math.min(frameCount, 20); i++) pushUnique(i);
+      for (let i = 8; i < frameCount; i += 8) pushUnique(i);
+      for (let i = 4; i < frameCount; i += 4) pushUnique(i);
 
       if (pumpTimer !== null) clearTimeout(pumpTimer);
       let cursor = 0;
       const pumpQueue = () => {
         if (!alive || cursor >= loadOrder.length) return;
-        if (window.scrollY > window.innerHeight * 1.6) {
+        if (window.scrollY > window.innerHeight * 2.2) {
           pumpTimer = window.setTimeout(pumpQueue, 350);
           return;
         }
-        const batch = Math.min(cursor + 2, loadOrder.length);
+        const batch = Math.min(cursor + 4, loadOrder.length);
         for (; cursor < batch; cursor++) {
-          loadSingle(loadOrder[cursor]!);
+          enqueue(loadOrder[cursor]!);
         }
+        drainQueue();
         if (cursor < loadOrder.length) {
-          pumpTimer = window.setTimeout(pumpQueue, 40);
+          pumpTimer = window.setTimeout(pumpQueue, 45);
         }
       };
       pumpQueue();
@@ -383,7 +410,7 @@ export function Hero({
           sequenceStarted = true;
           startSequenceLoad();
         }
-      }, 200);
+      }, 150);
     };
     if (document.readyState === 'complete') {
       scheduleWarm();
@@ -406,6 +433,7 @@ export function Hero({
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      pending.clear();
       for (const ac of inFlight.values()) ac.abort();
       inFlight.clear();
       for (const val of cache.values()) closeFrame(val);
@@ -422,7 +450,7 @@ export function Hero({
       ref={sectionRef}
       data-hero-root
       className={`relative overflow-x-clip bg-[#041217] ${
-        reducedMotion ? 'min-h-[92dvh]' : 'min-h-[900px] h-[270svh] sm:h-[310dvh]'
+        reducedMotion ? 'min-h-[92dvh]' : 'min-h-[900px] h-[240svh] sm:h-[260dvh]'
       }`}
       aria-labelledby="hero-title"
     >
@@ -438,12 +466,12 @@ export function Hero({
           aria-hidden="true"
         >
           <picture ref={posterRef} className="absolute inset-0 block h-full w-full transition-opacity duration-150">
-            <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=9" />
+            <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=10" />
             <img
-              src="/images/hero/seq-hd/f000.webp?v=9"
+              src="/images/hero/seq-hd/f000.webp?v=10"
               alt="Web by Aga studio background visual"
-              width={isMobile ? 720 : 1440}
-              height={isMobile ? 1230 : 627}
+              width={isMobile ? 900 : 1920}
+              height={isMobile ? 1538 : 836}
               fetchPriority="high"
               decoding="async"
               className="h-full w-full object-cover object-center"
