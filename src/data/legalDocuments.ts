@@ -28,272 +28,88 @@ export interface LegalDocSpec {
 }
 
 export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
-  'en-terms': {
-    key: 'en-terms',
-    path: '/en/terms',
-    lang: 'en',
-    eyebrow: 'Website Terms of Use · Independent Studio',
-    title: 'Website Terms of Use',
-    lead: 'Governs informational browsing, interactive concept demos, scope workflow, payment & handover principles, third-party services, and non-binding inquiries on https://web-by-aga.vercel.app.',
-    scopeBadge: 'DRAFT · PENDING OWNER & LEGAL SIGN-OFF.',
-    scopeNotice:
-      'Status: Pre-approval Draft pending owner sign-off and qualified legal review. This document explains public website use and Web by Aga’s standard operating framework; paid projects are governed by the written Project Quotation and Statement of Work (SOW) agreed before kickoff.',
-    meta: {
-      version: 'Draft · Public Site v2.3',
-      lastReviewed: '2026-12-26',
-      operator: 'Web by Aga — Independent Web Studio operated by Muhammad Aga Putra (Indonesia, UTC+7)',
-      contactChannelLabel: 'Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga)',
-    },
-    sections: [
-      {
-        id: 'website-use-boundary',
-        heading: '1. Service Provider, Non-Binding Inquiries & Ordering Flow',
-        paragraphs: [
-          'https://web-by-aga.vercel.app is operated directly by Muhammad Aga Putra (Web by Aga, based in Indonesia). Viewing packages, using calculators, testing concept demos, or submitting a brief via /en/inquiry opens a consultation only and does not form a binding contract or reserve production capacity.',
-          'Engagements move through written quotation and SOW approval before any payment. Work starts strictly after written scope agreement, delivery of initial client materials, and confirmed receipt of the agreed initial 50% milestone deposit.',
-        ],
-      },
-      {
-        id: 'scope-revisions-schedule',
-        heading: '2. Project Scope, Revisions, Timeline & Client Delays',
-        paragraphs: [
-          'Each package or custom build defines exact page, product/unit, revision round, and exclusion limits in writing (summarized on /en/pricing and /en/process). Requests beyond agreed scope—such as extra pages, custom workflows, or layout redesigns after preview sign-off—require a separate written Change Request before work begins.',
-          'Estimated timelines are agreed in writing before kickoff and depend on timely client materials (business overview, service/product list, contact details, authentic photos) and consolidated feedback. Delays in providing materials or feedback shift projected launch dates accordingly.',
-        ],
-      },
-      {
-        id: 'pricing-cancellation-handover',
-        heading: '3. Pricing, Milestones, Cancellation & Handover Ownership',
-        paragraphs: [
-          'Standard packages follow a 50/50 payment schedule (50% initial deposit before kickoff; 50% final balance upon staging approval and before live launch). Online card checkout is not active on this website.',
-          'Cancellation or pause terms—including accounting for completed work before any refund decision—are confirmed in writing in the project agreement before kickoff. No blanket automatic refund percentage is promised on this informational page.',
-          'Upon 100% cleared payment, domains remain registered in the client’s own account and Web by Aga transfers the completed website build/source repository and handover notes. A 14-calendar-day bug-fix window covers defects strictly within the agreed SOW scope.',
-        ],
-      },
-      {
-        id: 'third-party-and-care',
-        heading: '4. Third-Party Infrastructure, Domains & Optional Care',
-        paragraphs: [
-          'Domain registrars, hosting providers (such as Cloudflare Static or cPanel hosts), WhatsApp, analytics, and embedded APIs operate under each provider’s own pricing, uptime, and terms. Clients remain responsible for ongoing domain renewal and third-party server bills where applicable.',
-          'Optional post-launch content updates are never forced as mandatory subscriptions; recurring Website Care or one-off updates apply only to content replacements inside the active design under separate written agreement.',
-        ],
-      },
-      {
-        id: 'demos-and-portfolio',
-        heading: '5. Concept Demos & Verified Client Projects',
-        paragraphs: [
-          'Interactive concept demos (/en/demos/*, /demo/*, and AgaOps Portal) use sample data solely to illustrate structure and inquiry flows. Commercial client websites (PT. Waja Mulia Indah, Fastclean Cleaning Service, Pratama Tehnik Service, BKJ Group / PT Bintang Kepri Jaya) and the academic institutional project (Wilmar Buku at donasi-buku.wbi.ac.id) reflect delivered scope without claiming guaranteed business outcomes.',
-        ],
-      },
-      {
-        id: 'ip-liability-disputes',
-        heading: '6. Intellectual Property, Disclaimers & Dispute Resolution',
-        paragraphs: [
-          'Website UI code, copy, and branding on web-by-aga.vercel.app belong to Web by Aga; open-source dependencies remain under their respective licenses, and client trademarks/materials remain owned by their respective owners.',
-          'Information on this site is provided as-is without guarantees of search rankings, indexing speed, traffic, or revenue. Parties resolve project questions or disputes first through good-faith written discussion via official contact channels, without limiting non-waivable statutory rights.',
-        ],
-      },
-    ],
-    relatedLinks: [
-      { label: 'Privacy Notice (/en/privacy)', to: '/en/privacy' },
-      { label: 'USD Starting Pricing (/en/pricing)', to: '/en/pricing' },
-      { label: 'How Projects Work (/en/process)', to: '/en/process' },
-      { label: 'Ketentuan Penggunaan Situs (Indonesia)', to: '/id/terms' },
-    ],
-    inquiryCta: {
-      label: 'Prepare a Project Brief',
-      to: '/en/inquiry',
-    },
-  },
-
-  'en-privacy': {
-    key: 'en-privacy',
-    path: '/en/privacy',
-    lang: 'en',
-    eyebrow: 'Privacy Notice · Actual Data Practices',
-    title: 'Privacy Notice',
-    lead: 'Transparent overview of what browser, inquiry, hosting, and project data Web by Aga actually processes—and what it does not store.',
-    scopeBadge: 'DRAFT · PENDING OWNER & LEGAL SIGN-OFF.',
-    scopeNotice:
-      'Status: Pre-approval Draft pending owner sign-off and qualified legal review. Describes actual behavior of https://web-by-aga.vercel.app; Web by Aga makes no unverified compliance certification claims.',
-    meta: {
-      version: 'Draft · Public Site v2.3',
-      lastReviewed: '2026-12-26',
-      operator: 'Web by Aga — Independent Web Studio by Muhammad Aga Putra (Indonesia)',
-      contactChannelLabel: 'Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga)',
-    },
-    sections: [
-      {
-        id: 'inquiry-and-browser-data',
-        heading: '1. Information Collected & Browser-Only Brief Handling',
-        paragraphs: [
-          'The /en/inquiry brief builder prepares your message entirely inside your browser. This static site does not run a server-side form endpoint, user account login, or cloud inquiry database.',
-        ],
-        bullets: [
-          'Voluntary Inquiry Inputs: Name, Country, Service Category, and Project Description (plus optional Business Name, Work Email, Budget, and Timeline).',
-          'Manual WhatsApp Transmission: Clicking "Continue to WhatsApp" builds a wa.me/6285169084136 link for you to review and send manually. Messages you send are processed by WhatsApp / Meta Platforms under their privacy policy.',
-          'Cookies, Browser Storage & Analytics Status: No advertising cookies are set. Optional UTM parameters (utm_source/medium/campaign/content) stay solely in sessionStorage during your tab session; /demo/custom-app stores sample demo state in localStorage. Google Analytics 4 is NOT active unless VITE_GA_MEASUREMENT_ID is configured at build time.',
-        ],
-      },
-      {
-        id: 'purpose-basis-transfers',
-        heading: '2. Purpose, Legal Basis, Hosting Logs & Cross-Border Routing',
-        paragraphs: [
-          'Purpose & Basis: Voluntary contact and project details sent over WhatsApp are processed solely to answer your inquiry, verify project scope, prepare written quotations, and deliver agreed website builds (based on your active request/consent and pre-contractual preparation consistent with Indonesian Personal Data Protection Law No. 27/2022 principles).',
-          'Third-Party & Cross-Border Infrastructure: Static delivery and security logs (IP address, user-agent, URL, timestamp) are processed by hosting provider Vercel, and messages you send via WhatsApp traverse Meta infrastructure globally according to each provider’s policies.',
-        ],
-      },
-      {
-        id: 'security-retention-rights',
-        heading: '3. Client Assets, Security, Retention & Data Requests',
-        paragraphs: [
-          'Client Project Materials & Security: Site traffic is encrypted over HTTPS, no form database or client password is stored in this website repository, and clients sharing temporary registrar or hosting credentials during a build are advised to rotate/revoke them after project handover.',
-          'Retention & User Rights: Web by Aga never sells or rents contact data. Correspondence in WhatsApp is retained only as long as needed to handle the inquiry or active project unless deletion is requested earlier. To request information, correction, withdrawal of consent, or deletion of inquiry records held by Web by Aga, contact Official WhatsApp (wa.me/6285169084136) or Instagram (@website_by_aga).',
-        ],
-      },
-    ],
-    relatedLinks: [
-      { label: 'Website Terms of Use (/en/terms)', to: '/en/terms' },
-      { label: 'Project Brief Builder (/en/inquiry)', to: '/en/inquiry' },
-      { label: 'Services Overview (/en/services)', to: '/en/services' },
-      { label: 'Pemberitahuan Privasi (Indonesia)', to: '/id/privacy' },
-    ],
-    inquiryCta: {
-      label: 'Prepare a Project Brief',
-      to: '/en/inquiry',
-    },
-  },
-
-  'id-terms': {
-    key: 'id-terms',
-    path: '/id/terms',
-    lang: 'id',
-    eyebrow: 'Ketentuan Penggunaan Situs · Studio Independen',
-    title: 'Ketentuan Penggunaan Situs',
-    lead: 'Ketentuan penggunaan situs publik, alur penawaran & pembayaran 50/50, ruang lingkup, pembatalan, kepemilikan aset, serta layanan Web Care pada https://web-by-aga.vercel.app.',
-    scopeBadge: 'DRAF · MENUNGGU PERSETUJUAN PEMILIK & TINJAUAN HUKUM.',
-    scopeNotice:
-      'Status: Draf pratinjau menunggu persetujuan final pemilik usaha & peninjauan hukum. Mengatur pemakaian situs publik ini dan gambaran umum cara kerja Web by Aga; setiap proyek berbayar wajib didahului kesepakatan penawaran dan ruang lingkup tertulis.',
-    meta: {
-      version: 'Draf · Situs Publik v2.3',
-      lastReviewed: '2026-12-26',
-      operator: 'Web by Aga — Studio Web Independen perorangan dikelola Muhammad Aga Putra (Indonesia)',
-      contactChannelLabel: 'WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga)',
-    },
-    sections: [
-      {
-        id: 'penggunaan-situs-id',
-        heading: '1. Identitas Pengelola, Konsultasi Non-Ikatan & Alur Order',
-        paragraphs: [
-          'Situs https://web-by-aga.vercel.app dikelola langsung oleh Muhammad Aga Putra (Web by Aga, berbasis di Indonesia). Mengakses halaman harga (/harga-pembuatan-website), mencoba kalkulator, melihat demo konsep, atau mengirim brief lewat /id/inquiry bersifat konsultasi awal—belum membentuk kontrak kerja mengikat maupun pemesanan jadwal otomatis.',
-          'Pengerjaan berbayar baru dimulai setelah kedua belah pihak menyepakati penawaran & ruang lingkup tertulis, klien menyerahkan materi awal yang dibutuhkan, dan pembayaran DP 50% diterima.',
-        ],
-      },
-      {
-        id: 'ruang-lingkup-revisi-jadwal-id',
-        heading: '2. Ruang Lingkup, Revisi, Jadwal & Keterlambatan Materi',
-        paragraphs: [
-          'Setiap paket memiliki batasan halaman, produk/unit, putaran revisi minor (2x paket standar; 4x Digital Lengkap), dan fitur yang disepakati tertulis sebelum pengerjaan. Permintaan tambahan di luar ruang lingkup atau perubahan tata letak setelah pratinjau disetujui dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
-          'Estimasi waktu pengerjaan ditetapkan tertulis sebelum DP dibayar dan bergantung pada kelengkapan materi awal dari klien (profil usaha, daftar layanan/produk, foto, nomor kontak) serta umpan balik revisi. Keterlambatan pengiriman materi atau revisi dari klien menggeser jadwal tayang menyesuaikan kondisi aktual.',
-        ],
-      },
-      {
-        id: 'pembayaran-pembatalan-serah-terima-id',
-        heading: '3. Skema Pembayaran, Pembatalan & Hak Kepemilikan Aset',
-        paragraphs: [
-          'Paket statis menggunakan skema 50/50 dari total investasi tahun pertama (DP 50% di awal sebelum pengerjaan, pelunasan 50% setelah pratinjau selesai dan sebelum website tayang publik). Tidak ada pembayaran kartu otomatis pada situs ini.',
-          'Ketentuan penundaan, pembatalan proyek sepihak, dan perhitungan refund (memperhitungkan proporsi pekerjaan yang sudah dikerjakan atau biaya domain pihak ketiga yang telah didaftarkan atas nama klien) ditetapkan secara tertulis saat kesepakatan proyek sebelum pengerjaan dimulai.',
-          'Setelah pelunasan 100%, domain terdaftar atas nama usaha klien dan seluruh file/source code diserahkan kepada klien, disertai garansi perbaikan bug teknis selama 14 hari kalender untuk ruang lingkup yang disepakati.',
-        ],
-      },
-      {
-        id: 'demo-dan-portofolio-id',
-        heading: '4. Pemisahan Proyek Klien Nyata, Demo Konsep & Layanan Pihak Ketiga',
-        paragraphs: [
-          'Seluruh 21 demo Indonesia (/demo/*, termasuk AgaOps Portal) dan 5 demo Inggris (/en/demos/*) memakai data simulasi contoh, bukan sistem transaksi klien nyata. Proyek klien aktif (Fastclean Cleaning Service, Pratama Tehnik Service, PT. Waja Mulia Indah, BKJ Group / PT Bintang Kepri Jaya) serta proyek institusi (Wilmar Buku di donasi-buku.wbi.ac.id) ditampilkan sesuai lingkup pekerjaan tanpa jaminan hasil penjualan atau peringkat Google #1.',
-          'Registrar domain, penyedia hosting (Cloudflare Static atau server cPanel), WhatsApp, dan layanan eksternal berjalan sesuai syarat dan tarif penyedia masing-masing; perpanjangan domain tahun ke-2+ dan server berbayar menjadi tanggung jawab pemilik website.',
-        ],
-      },
-      {
-        id: 'sk-website-care-id',
-        heading: '5. Syarat & Ketentuan Layanan Opsional Web Care & Update Eceran',
-        paragraphs: [
-          'Pemeliharaan pasca-live bersifat opsional tanpa kontrak mengikat: Update Eceran (Rp30.000/putaran, maks. 3 poin ubahan ringan, est. 2–3 hari kerja), Website Care Lite (Rp85.000/bulan, cek web/SSL/tombol WA, kuota 6 poin update/bulan + optimasi foto HP, est. maks. 1x24 jam kerja), dan Website Care Plus (Rp150.000/bulan, fitur Care Lite + kuota 15 poin update/bulan + 1 banner promo sederhana/bln + prioritas hari sama).',
-        ],
-        bullets: [
-          'Batas Layanan: hanya mengganti isi pada desain yang sudah ada (teks, harga, foto produk, nomor kontak, promo). Tambah halaman, fitur baru, atau redesign dihitung terpisah.',
-          'Aturan Kuota Bulanan: kuota 6 atau 15 poin berlaku pada bulan berjalan, tidak terakumulasi ke bulan berikutnya, dan bukan revisi tanpa batas. Klien bebas berhenti berlangganan sebelum periode bulan berikutnya.',
-        ],
-      },
-      {
-        id: 'tanggung-jawab-perselisihan-id',
-        heading: '6. Tanggung Jawab Pihak, Penyangkalan & Penyelesaian Perselisihan',
-        paragraphs: [
-          'Klien bertanggung jawab memastikan materi teks, foto, merek, dan izin usaha yang diberikan tidak melanggar hukum atau hak pihak ketiga. Informasi di situs ini disajikan sebagaimana adanya tanpa jaminan peringkat #1 Google maupun angka penjualan.',
-          'Jika terjadi kendala teknis atau ketidaksepahaman proyek, para pihak mengutamakan musyawarah tertulis secara itikad baik melalui kanal kontak resmi Web by Aga (WhatsApp wa.me/6285169084136 / Instagram @website_by_aga), tanpa mengurangi hak wajib menurut hukum Indonesia.',
-        ],
-      },
-    ],
-    relatedLinks: [
-      { label: 'Pemberitahuan Privasi (/id/privacy)', to: '/id/privacy' },
-      { label: 'Daftar Harga & Kalkulator', to: '/harga-pembuatan-website' },
-      { label: 'Form Ringkasan Proyek (/id/inquiry)', to: '/id/inquiry' },
-      { label: 'Website Terms of Use (English)', to: '/en/terms' },
-    ],
-    inquiryCta: {
-      label: 'Lihat Harga & Hitung di Kalkulator',
-      to: '/harga-pembuatan-website#kalkulator',
-    },
-  },
-
   'id-privacy': {
     key: 'id-privacy',
     path: '/id/privacy',
     lang: 'id',
-    eyebrow: 'Pemberitahuan Privasi · Praktik Data Aktual',
-    title: 'Pemberitahuan Privasi',
-    lead: 'Penjelasan terbuka mengenai data yang dikumpulkan, dasar & tujuan pemrosesan, penyedia pihak ketiga, pengamanan, masa simpan, dan hak Anda di https://web-by-aga.vercel.app.',
-    scopeBadge: 'DRAF · MENUNGGU PERSETUJUAN PEMILIK & TINJAUAN HUKUM.',
+    eyebrow: 'Web by Aga · Privacy Notice',
+    title: 'Web by Aga — Privacy Notice',
+    lead: 'Pemberitahuan ini menjelaskan bagaimana informasi pengunjung dan calon pelanggan ditangani ketika menggunakan website Web by Aga.',
+    scopeBadge: 'Terakhir diperbarui: 27 Desember 2026',
     scopeNotice:
-      'Status: Draf keterbukaan privasi menunggu persetujuan pemilik usaha & peninjauan hukum (bukan dokumen final). Menjelaskan cara situs statis Web by Aga bekerja saat ini sesuai prinsip keterbukaan data.',
+      'Web by Aga adalah layanan pengembangan website independen yang dikelola langsung oleh Muhammad Aga Putra. Proyek dibahas terlebih dahulu secara tertulis melalui kanal resmi sebelum pengerjaan dimulai.',
     meta: {
-      version: 'Draf · Situs Publik v2.3',
-      lastReviewed: '2026-12-26',
-      operator: 'Web by Aga — Studio Web Independen dikelola Muhammad Aga Putra (Indonesia)',
-      contactChannelLabel: 'WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga)',
+      version: 'Aktif · 27 Desember 2026',
+      lastReviewed: '2026-12-27',
+      operator: 'Web by Aga — Muhammad Aga Putra (Indonesia)',
+      contactChannelLabel: 'WhatsApp: https://wa.me/6285169084136',
     },
     sections: [
       {
-        id: 'data-dikumpulkan-id',
-        heading: '1. Data yang Dikumpulkan, Penyimpanan Browser & Status Analytics',
+        id: 'tentang-web-by-aga',
+        heading: '1. Tentang Web by Aga',
         paragraphs: [
-          'Halaman Indonesia (/id, /id/inquiry, /harga-pembuatan-website, /jasa-*) berjalan sebagai situs statis tanpa database akun pengguna maupun endpoint form backend di server.',
+          'Web by Aga adalah layanan pengembangan website independen yang dikelola langsung oleh Muhammad Aga Putra.',
+          'Pemberitahuan ini menjelaskan bagaimana informasi pengunjung dan calon pelanggan ditangani ketika menggunakan website Web by Aga.',
         ],
+      },
+      {
+        id: 'informasi-pengunjung',
+        heading: '2. Informasi yang Diberikan Pengunjung',
+        paragraphs: [
+          'Pengunjung dapat memberikan informasi secara sukarela melalui komunikasi WhatsApp atau fitur Project Brief Builder.',
+          'Informasi yang mungkin diberikan meliputi nama, informasi bisnis, kebutuhan website, dan detail proyek.',
+          'Project Brief Builder memproses informasi di browser pengunjung. Informasi tersebut tidak disimpan ke database server Web by Aga melalui fitur tersebut. Jika pengunjung memilih membuka WhatsApp atau menyalin brief, informasi akan diteruskan sesuai tindakan yang dipilih pengunjung.',
+        ],
+      },
+      {
+        id: 'google-analytics',
+        heading: '3. Google Analytics',
+        paragraphs: [
+          'Web by Aga dapat menggunakan Google Analytics 4 (GA4) untuk memahami penggunaan website dan meningkatkan pengalaman pengunjung.',
+          'Saat diaktifkan, GA4 dapat memproses informasi penggunaan seperti halaman yang dikunjungi, interaksi, browser, perangkat, serta perkiraan lokasi. Google Analytics dapat menggunakan cookie atau identifier untuk membedakan kunjungan.',
+          'Web by Aga tidak bermaksud mengirimkan nama, nomor telepon, alamat email, atau isi percakapan pribadi ke GA4.',
+          'Pengunjung dapat menolak penggunaan analytics opsional melalui pilihan privasi yang tersedia di website.',
+        ],
+      },
+      {
+        id: 'layanan-pihak-ketiga',
+        heading: '4. Layanan Pihak Ketiga',
+        paragraphs: [
+          'Website dapat mengarahkan pengunjung ke layanan pihak ketiga, termasuk WhatsApp dan Google Analytics.',
+          'Penggunaan layanan tersebut mengikuti kebijakan privasi penyedia masing-masing.',
+          'Web by Aga tidak mengendalikan seluruh praktik pemrosesan data oleh penyedia eksternal tersebut.',
+        ],
+      },
+      {
+        id: 'penggunaan-informasi',
+        heading: '5. Penggunaan Informasi',
+        paragraphs: ['Informasi yang diberikan secara sukarela dapat digunakan untuk:'],
         bullets: [
-          'Form Ringkasan Proyek Opsional (/id/inquiry): Data wajib berupa Nama, Paket/Kebutuhan, dan Cerita Kebutuhan Usaha; data opsional berupa Email, Kota/Wilayah, Nama Usaha, Perkiraan Anggaran, dan Target Waktu. Seluruh isian dirangkai lokal di browser Anda tanpa tersimpan di server situs ini.',
-          'Handoff WhatsApp Manual: Tombol Lanjutkan ke WhatsApp menyusun tautan wa.me/6285169084136 agar Anda memeriksa dan mengirim pesan sendiri. Pesan yang Anda kirim diproses oleh WhatsApp / Meta Platforms.',
-          'Penyimpanan Browser & Analytics: Parameter kampanye UTM (bila ada di URL, tanpa cookie/PII) disimpan sementara di sessionStorage tab; hanya halaman demo /demo/custom-app yang menyimpan data simulasi di localStorage. Google Analytics 4 saat ini TIDAK aktif di situs live karena VITE_GA_MEASUREMENT_ID belum diisi saat build.',
+          'Menanggapi pertanyaan dan permintaan penawaran.',
+          'Memahami kebutuhan proyek.',
+          'Menyusun scope pekerjaan.',
+          'Berkomunikasi mengenai pengerjaan website.',
+          'Meningkatkan kualitas website dan layanan.',
         ],
       },
       {
-        id: 'tujuan-dasar-transfer-id',
-        heading: '2. Tujuan, Dasar Pemrosesan, Log Hosting & Pemrosesan Lintas Negara',
+        id: 'permintaan-informasi-pribadi',
+        heading: '6. Permintaan Terkait Informasi Pribadi',
         paragraphs: [
-          'Tujuan & Dasar Pemrosesan (selaras UU No. 27 Tahun 2022 / UU PDP): Data yang Anda kirimkan secara sukarela melalui WhatsApp digunakan terbatas untuk menjawab pertanyaan layanan, mengevaluasi kecocokan lingkup, menyusun penawaran tertulis, dan melaksanakan proyek yang disepakati atas persetujuan aktif dan persiapan perjanjian dengan Anda.',
-          'Penyedia Pihak Ketiga & Lintas Negara: Penyedia hosting Vercel memproses metadata koneksi HTTP standar (alamat IP, jenis browser, URL akses, waktu akses) untuk penayangan dan keamanan situs; komunikasi via WhatsApp melewati infrastruktur global Meta sesuai kebijakan privasi penyedia masing-masing.',
+          'Untuk pertanyaan atau permintaan terkait informasi yang diberikan kepada Web by Aga, pengunjung dapat menghubungi melalui WhatsApp: https://wa.me/6285169084136',
         ],
       },
       {
-        id: 'keamanan-retensi-hak-id',
-        heading: '3. Pengamanan, Masa Simpan & Hak Pemilik Data Pribadi',
+        id: 'pembaruan-privasi',
+        heading: '7. Pembaruan',
         paragraphs: [
-          'Pengamanan & Materi Proyek: Koneksi situs dienkripsi HTTPS, tanpa database formulir maupun kata sandi akun tersimpan di repositori publik. Jika klien membagikan kredensial sementara domain atau hosting saat pengerjaan proyek, klien diimbau mengganti atau mencabut akses sementara setelah serah terima selesai.',
-          'Masa Simpan & Hak Pengguna: Web by Aga tidak pernah menjual atau menyewakan data kontak pengunjung. Riwayat pesan WhatsApp disimpan hanya selama diperlukan untuk komunikasi layanan atau pengerjaan proyek hingga Anda meminta penghapusan. Anda berhak meminta informasi pemrosesan, akses salinan korespondensi, koreksi, penarikan persetujuan, atau penghapusan data melalui WhatsApp Resmi (wa.me/6285169084136) atau Instagram (@website_by_aga).',
+          'Pemberitahuan ini dapat diperbarui apabila fitur website atau cara pengelolaan informasi berubah.',
         ],
       },
     ],
     relatedLinks: [
-      { label: 'Ketentuan Penggunaan Situs (/id/terms)', to: '/id/terms' },
+      { label: 'Syarat Layanan (/id/terms)', to: '/id/terms' },
       { label: 'Form Ringkasan Proyek (/id/inquiry)', to: '/id/inquiry' },
       { label: 'Daftar Harga & Kalkulator', to: '/harga-pembuatan-website' },
       { label: 'Privacy Notice (English)', to: '/en/privacy' },
@@ -301,6 +117,338 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     inquiryCta: {
       label: 'Lihat Harga & Hitung Paket',
       to: '/harga-pembuatan-website',
+    },
+  },
+
+  'id-terms': {
+    key: 'id-terms',
+    path: '/id/terms',
+    lang: 'id',
+    eyebrow: 'Web by Aga · Syarat Layanan',
+    title: 'Web by Aga — Syarat Layanan',
+    lead: 'Syarat layanan pengembangan website independen Web by Aga yang dikerjakan langsung oleh Muhammad Aga Putra.',
+    scopeBadge: 'Terakhir diperbarui: 27 Desember 2026',
+    scopeNotice:
+      'Setiap proyek mengikuti paket, penawaran, dan scope tertulis yang disepakati sebelum pengerjaan dimulai.',
+    meta: {
+      version: 'Aktif · 27 Desember 2026',
+      lastReviewed: '2026-12-27',
+      operator: 'Web by Aga — Muhammad Aga Putra (Indonesia)',
+      contactChannelLabel: 'WhatsApp: https://wa.me/6285169084136',
+    },
+    sections: [
+      {
+        id: 'tentang-layanan',
+        heading: '1. Tentang Layanan',
+        paragraphs: [
+          'Web by Aga merupakan layanan pengembangan website independen yang dikerjakan langsung oleh Muhammad Aga Putra.',
+          'Layanan dapat mencakup website profil bisnis, katalog produk, website rental, website jasa, landing page, dan aplikasi web custom.',
+        ],
+      },
+      {
+        id: 'scope-pekerjaan',
+        heading: '2. Scope Pekerjaan',
+        paragraphs: [
+          'Setiap proyek mengikuti paket, penawaran, dan scope tertulis yang disepakati sebelum pengerjaan.',
+          'Scope menjelaskan fitur, jumlah halaman atau item, materi yang disediakan, batas revisi, biaya, serta hal-hal yang tidak termasuk.',
+          'Permintaan di luar scope awal dapat memerlukan penawaran dan persetujuan biaya tambahan sebelum dikerjakan.',
+        ],
+      },
+      {
+        id: 'pembayaran',
+        heading: '3. Pembayaran',
+        paragraphs: ['Untuk paket standar, pembayaran menggunakan skema:'],
+        bullets: [
+          '50% uang muka sebelum pengerjaan dimulai.',
+          '50% pelunasan sesuai tahapan yang tercantum dalam penawaran, sebelum serah terima final.',
+        ],
+      },
+      {
+        id: 'materi-klien',
+        heading: '4. Materi dari Klien',
+        paragraphs: [
+          'Jika suatu proyek menggunakan milestone berbeda, ketentuannya dicantumkan secara tertulis dalam penawaran.',
+          'Klien bertanggung jawab menyediakan informasi bisnis, teks, gambar, logo, dan materi lain yang diperlukan serta berhak digunakan.',
+          'Keterlambatan pemberian materi atau persetujuan dapat memengaruhi jadwal pengerjaan.',
+        ],
+      },
+      {
+        id: 'revisi-perubahan-scope',
+        heading: '5. Revisi dan Perubahan Scope',
+        paragraphs: [
+          'Jumlah revisi yang termasuk dalam layanan mengikuti paket yang dipilih.',
+          'Revisi tambahan, fitur baru, perubahan besar, atau pekerjaan di luar kesepakatan awal akan dibicarakan dan disetujui terlebih dahulu sebelum dikerjakan.',
+        ],
+      },
+      {
+        id: 'domain-hosting-biaya-tambahan',
+        heading: '6. Domain, Hosting, dan Biaya Tambahan',
+        paragraphs: [
+          'Biaya domain, perpanjangan, hosting, server, layanan pihak ketiga, dan layanan opsional mengikuti rincian penawaran.',
+          'Paket tanpa biaya hosting bulanan wajib tidak berarti semua layanan pihak ketiga bebas biaya selamanya. Biaya perpanjangan atau layanan tambahan akan dijelaskan dalam penawaran.',
+        ],
+      },
+      {
+        id: 'source-code-kepemilikan',
+        heading: '7. Source Code dan Kepemilikan',
+        paragraphs: [
+          'Setelah seluruh pembayaran diselesaikan, source code dan akses atau kepemilikan aset proyek diserahkan kepada klien sesuai scope dan kesepakatan tertulis.',
+          'Ketentuan khusus terkait akun registrar, layanan hosting, atau lisensi pihak ketiga mengikuti aturan penyedia masing-masing.',
+        ],
+      },
+      {
+        id: 'garansi-bug',
+        heading: '8. Garansi Bug',
+        paragraphs: [
+          'Paket yang menyertakan garansi mendapatkan dukungan perbaikan bug selama 14 hari sesuai ketentuan penawaran.',
+          'Garansi mencakup masalah teknis yang berasal dari implementasi pekerjaan dan masih berada dalam scope yang disepakati.',
+          'Fitur baru, perubahan kebutuhan, perubahan oleh pihak lain, serta gangguan penyedia layanan pihak ketiga tidak otomatis termasuk dalam garansi.',
+        ],
+      },
+      {
+        id: 'seo-hasil-bisnis',
+        heading: '9. SEO dan Hasil Bisnis',
+        paragraphs: [
+          'Web by Aga berupaya membangun website dengan struktur teknis dan konten sesuai scope.',
+          'Namun, Web by Aga tidak menjamin posisi tertentu di mesin pencari, waktu pengindeksan, jumlah pengunjung, citation AI, jumlah inquiry, atau penjualan tertentu. Hasil tersebut dipengaruhi banyak faktor di luar kendali pengembang.',
+        ],
+      },
+      {
+        id: 'pembatalan-ketentuan-khusus',
+        heading: '10. Pembatalan dan Ketentuan Khusus',
+        paragraphs: [
+          'Ketentuan pembatalan, perubahan jadwal, dan pengembalian pembayaran mengikuti penawaran atau kesepakatan tertulis yang disetujui sebelum pembayaran.',
+        ],
+      },
+      {
+        id: 'kontak-layanan',
+        heading: '11. Kontak',
+        paragraphs: [
+          'Pertanyaan mengenai layanan dan ketentuan dapat disampaikan melalui WhatsApp: https://wa.me/6285169084136',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Privacy Notice (/id/privacy)', to: '/id/privacy' },
+      { label: 'Daftar Harga & Kalkulator', to: '/harga-pembuatan-website' },
+      { label: 'Form Ringkasan Proyek (/id/inquiry)', to: '/id/inquiry' },
+      { label: 'Terms of Service (English)', to: '/en/terms' },
+    ],
+    inquiryCta: {
+      label: 'Lihat Harga & Hitung di Kalkulator',
+      to: '/harga-pembuatan-website#kalkulator',
+    },
+  },
+
+  'en-privacy': {
+    key: 'en-privacy',
+    path: '/en/privacy',
+    lang: 'en',
+    eyebrow: 'Web by Aga · Privacy Notice',
+    title: 'Web by Aga — Privacy Notice (English)',
+    lead: 'This notice explains how visitor and prospective-client information is handled when using the Web by Aga website.',
+    scopeBadge: 'Last updated: December 27, 2026',
+    scopeNotice:
+      'Web by Aga is an independent website development service operated directly by Muhammad Aga Putra.',
+    meta: {
+      version: 'Active · December 27, 2026',
+      lastReviewed: '2026-12-27',
+      operator: 'Web by Aga — Muhammad Aga Putra (Indonesia)',
+      contactChannelLabel: 'WhatsApp: https://wa.me/6285169084136',
+    },
+    sections: [
+      {
+        id: 'about-web-by-aga',
+        heading: '1. About Web by Aga',
+        paragraphs: [
+          'Web by Aga is an independent website development service operated directly by Muhammad Aga Putra.',
+          'This notice explains how visitor and prospective-client information is handled when using the Web by Aga website.',
+        ],
+      },
+      {
+        id: 'information-you-provide',
+        heading: '2. Information You Provide',
+        paragraphs: [
+          'Visitors may voluntarily provide information through WhatsApp communication or the Project Brief Builder.',
+          'This may include a name, business information, website requirements, and project details.',
+          'The Project Brief Builder processes information locally in the visitor\'s browser. This feature does not submit or store the brief in a Web by Aga server database. If a visitor chooses to open WhatsApp or copy the brief, the information is handled according to that action.',
+        ],
+      },
+      {
+        id: 'google-analytics',
+        heading: '3. Google Analytics',
+        paragraphs: [
+          'Web by Aga may use Google Analytics 4 (GA4) to understand website usage and improve the visitor experience.',
+          'When enabled, GA4 may process usage information such as visited pages, interactions, browser, device, and approximate location. Google Analytics may use cookies or identifiers to distinguish visits.',
+          'Web by Aga does not intend to send names, phone numbers, email addresses, or private conversation content to GA4.',
+          'Visitors may decline optional analytics through the privacy choices provided on the website.',
+        ],
+      },
+      {
+        id: 'third-party-services',
+        heading: '4. Third-Party Services',
+        paragraphs: [
+          'The website may direct visitors to third-party services, including WhatsApp and Google Analytics.',
+          'Use of those services is subject to their respective privacy policies.',
+          'Web by Aga does not control every data-processing practice of external providers.',
+        ],
+      },
+      {
+        id: 'how-information-is-used',
+        heading: '5. How Information Is Used',
+        paragraphs: ['Information voluntarily provided may be used to:'],
+        bullets: [
+          'Respond to inquiries and quotation requests.',
+          'Understand project requirements.',
+          'Prepare a written project scope.',
+          'Communicate during website development.',
+          'Improve the website and services.',
+        ],
+      },
+      {
+        id: 'privacy-requests',
+        heading: '6. Privacy Requests',
+        paragraphs: [
+          'For questions or requests regarding information provided directly to Web by Aga, contact WhatsApp: https://wa.me/6285169084136',
+        ],
+      },
+      {
+        id: 'updates',
+        heading: '7. Updates',
+        paragraphs: [
+          'This notice may be updated when website features or information-handling practices change.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Terms of Service (/en/terms)', to: '/en/terms' },
+      { label: 'Project Brief Builder (/en/inquiry)', to: '/en/inquiry' },
+      { label: 'Services Overview (/en/services)', to: '/en/services' },
+      { label: 'Privacy Notice (Indonesia)', to: '/id/privacy' },
+    ],
+    inquiryCta: {
+      label: 'Prepare a Project Brief',
+      to: '/en/inquiry',
+    },
+  },
+
+  'en-terms': {
+    key: 'en-terms',
+    path: '/en/terms',
+    lang: 'en',
+    eyebrow: 'Web by Aga · Terms of Service',
+    title: 'Web by Aga — Terms of Service (English)',
+    lead: 'Terms of service governing projects and engagements with Web by Aga, an independent website development service operated directly by Muhammad Aga Putra.',
+    scopeBadge: 'Last updated: December 27, 2026',
+    scopeNotice:
+      'Each project follows the package, quotation, and written scope agreed before development begins.',
+    meta: {
+      version: 'Active · December 27, 2026',
+      lastReviewed: '2026-12-27',
+      operator: 'Web by Aga — Muhammad Aga Putra (Indonesia, UTC+7)',
+      contactChannelLabel: 'WhatsApp: https://wa.me/6285169084136',
+    },
+    sections: [
+      {
+        id: 'about-the-service',
+        heading: '1. About the Service',
+        paragraphs: [
+          'Web by Aga is an independent website development service operated directly by Muhammad Aga Putra.',
+          'Services may include business profile websites, product catalogs, rental websites, service websites, landing pages, and custom web applications.',
+        ],
+      },
+      {
+        id: 'project-scope',
+        heading: '2. Project Scope',
+        paragraphs: [
+          'Each project follows the package, quotation, and written scope agreed before development begins.',
+          'The scope describes features, page or item limits, supplied materials, revision limits, fees, and exclusions.',
+          'Requests outside the original scope may require a separate quotation and approval before work begins.',
+        ],
+      },
+      {
+        id: 'payment',
+        heading: '3. Payment',
+        paragraphs: ['Standard packages generally use the following payment structure:'],
+        bullets: [
+          '50% deposit before development begins.',
+          '50% balance according to the milestone stated in the quotation, before final handover.',
+        ],
+      },
+      {
+        id: 'client-materials',
+        heading: '4. Client Materials',
+        paragraphs: [
+          'Projects with different milestones will have their payment terms stated in writing.',
+          'Clients are responsible for providing accurate business information, text, images, logos, and other materials they are authorized to use.',
+          'Delays in providing materials or approvals may affect the project schedule.',
+        ],
+      },
+      {
+        id: 'revisions-and-scope-changes',
+        heading: '5. Revisions and Scope Changes',
+        paragraphs: [
+          'Included revisions follow the selected package.',
+          'Additional revisions, new features, major changes, or work outside the agreed scope will be discussed and approved before implementation.',
+        ],
+      },
+      {
+        id: 'domain-hosting-additional-costs',
+        heading: '6. Domain, Hosting, and Additional Costs',
+        paragraphs: [
+          'Domain registration, renewals, hosting, servers, third-party services, and optional services follow the quotation.',
+          'A package with no mandatory monthly hosting fee does not mean that every third-party service remains free indefinitely. Renewal and additional service costs will be disclosed in the quotation.',
+        ],
+      },
+      {
+        id: 'source-code-and-ownership',
+        heading: '7. Source Code and Ownership',
+        paragraphs: [
+          'After full payment, project source code and the relevant asset access or ownership will be handed over according to the agreed scope.',
+          'Specific arrangements for registrar accounts, hosting services, and third-party licenses remain subject to their respective providers\' terms.',
+        ],
+      },
+      {
+        id: 'bug-warranty',
+        heading: '8. Bug Warranty',
+        paragraphs: [
+          'Packages that include a warranty receive 14 days of bug-fix support under the quotation terms.',
+          'The warranty covers technical issues attributable to the delivered implementation and within the agreed scope.',
+          'New features, changed requirements, modifications by other parties, and third-party service interruptions are not automatically covered.',
+        ],
+      },
+      {
+        id: 'seo-and-business-results',
+        heading: '9. SEO and Business Results',
+        paragraphs: [
+          'Web by Aga aims to build websites with technical structure and content appropriate to the agreed scope.',
+          'However, Web by Aga does not guarantee a specific search ranking, indexing timeline, visitor volume, AI citation, inquiry volume, or sales result. These outcomes depend on factors beyond the developer\'s control.',
+        ],
+      },
+      {
+        id: 'cancellations-and-special-terms',
+        heading: '10. Cancellations and Special Terms',
+        paragraphs: [
+          'Cancellation, rescheduling, and refund terms follow the written quotation or agreement accepted before payment.',
+        ],
+      },
+      {
+        id: 'contact',
+        heading: '11. Contact',
+        paragraphs: [
+          'For service or terms-related questions, contact WhatsApp: https://wa.me/6285169084136',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Privacy Notice (/en/privacy)', to: '/en/privacy' },
+      { label: 'USD Starting Pricing (/en/pricing)', to: '/en/pricing' },
+      { label: 'How Projects Work (/en/process)', to: '/en/process' },
+      { label: 'Syarat Layanan (Indonesia)', to: '/id/terms' },
+    ],
+    inquiryCta: {
+      label: 'Prepare a Project Brief',
+      to: '/en/inquiry',
     },
   },
 };

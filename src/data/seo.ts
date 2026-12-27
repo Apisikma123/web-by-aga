@@ -179,7 +179,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogLocale: 'id_ID',
     ogImage: OG_ID_GUIDES_PATH,
     ogImageAlt: ID_OG_ALT,
-    title: 'Ketentuan Penggunaan Situs | Web by Aga',
+    title: 'Syarat Layanan | Web by Aga',
     description:
       'Ketentuan penggunaan situs web-by-aga.vercel.app: status demo konsep, hak cipta konten, kalkulator harga, layanan Web Care, dan konsultasi non-mengikat.',
     robots: INDEX_ROBOTS,
@@ -187,7 +187,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogType: 'website',
     breadcrumbs: [
       { name: 'Beranda', path: '/id' },
-      { name: 'Ketentuan Penggunaan Situs', path: '/id/terms' },
+      { name: 'Syarat Layanan', path: '/id/terms' },
     ],
   },
   {
@@ -197,7 +197,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogLocale: 'id_ID',
     ogImage: OG_ID_GUIDES_PATH,
     ogImageAlt: ID_OG_ALT,
-    title: 'Pemberitahuan Privasi | Web by Aga',
+    title: 'Privacy Notice | Web by Aga',
     description:
       'Pemberitahuan privasi Web by Aga: penyusunan ringkasan proyek lokal di browser, pengalihan manual ke WhatsApp, log hosting Vercel, dan permintaan data.',
     robots: INDEX_ROBOTS,
@@ -205,7 +205,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogType: 'website',
     breadcrumbs: [
       { name: 'Beranda', path: '/id' },
-      { name: 'Pemberitahuan Privasi', path: '/id/privacy' },
+      { name: 'Privacy Notice', path: '/id/privacy' },
     ],
   },
   ...guideArticles.map(
@@ -325,7 +325,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogLocale: 'en_US',
     ogImage: OG_EN_PRICING_PATH,
     ogImageAlt: EN_OG_ALT,
-    title: 'Website Terms of Use | Web by Aga',
+    title: 'Terms of Service | Web by Aga',
     description:
       'Website terms of use for web-by-aga.vercel.app covering concept demos, intellectual property, pricing calculators, and non-binding inquiries.',
     robots: INDEX_ROBOTS,
@@ -333,7 +333,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Website Terms of Use', path: '/en/terms' },
+      { name: 'Terms of Service', path: '/en/terms' },
     ],
   },
   {

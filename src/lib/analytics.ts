@@ -173,9 +173,31 @@ declare global {
 
 let analyticsInitialized = false;
 
+export function isAnalyticsOptedOut(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem('wba_analytics_opt_out') === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setAnalyticsOptedOut(optOut: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem('wba_analytics_opt_out', optOut ? '1' : '0');
+  } catch {
+    void 0;
+  }
+  const rawId = ((import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) ?? '').trim();
+  if (/^G-[A-Z0-9]{6,14}$/i.test(rawId)) {
+    (window as unknown as Record<string, unknown>)[`ga-disable-${rawId}`] = optOut;
+  }
+}
+
 /**
  * Captures session-only non-PII UTM/organic attribution and initializes optional GA4
- * only when VITE_GA_MEASUREMENT_ID is explicitly provided at build time.
+ * only when VITE_GA_MEASUREMENT_ID is explicitly provided at build time and not opted out.
  */
 export function initOptionalAnalytics(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined' || analyticsInitialized) return;
@@ -183,7 +205,7 @@ export function initOptionalAnalytics(): void {
   const utm = captureSessionUtm();
 
   const rawId = ((import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) ?? '').trim();
-  if (/^G-[A-Z0-9]{6,14}$/i.test(rawId)) {
+  if (/^G-[A-Z0-9]{6,14}$/i.test(rawId) && !isAnalyticsOptedOut()) {
     analyticsInitialized = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag(...args: unknown[]) {
@@ -214,7 +236,7 @@ export function initOptionalAnalytics(): void {
  * Dispatches privacy-safe conversion measurement events without PII.
  */
 export function trackEvent(eventName: ConversionEventName, details: AnalyticsEventPayload = {}): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isAnalyticsOptedOut()) return;
   const pagePath = normalizePathname(window.location.pathname);
   const siteLocale = isEnglishPath(pagePath) ? 'en' : 'id';
   const market = details.targetMarket ?? (siteLocale === 'en' ? 'EN_USD' : 'ID_IDR');
