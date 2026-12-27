@@ -19,10 +19,18 @@ export interface HeroProps {
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
-  `/images/hero/${dir}/f${String(idx).padStart(3, '0')}.webp?v=8`;
+  `/images/hero/${dir}/f${String(idx).padStart(3, '0')}.webp?v=9`;
 
-const HD_FRAMES = 144;
-const MOB_FRAMES = 120;
+const HD_FRAMES = 120;
+const MOB_FRAMES = 84;
+
+type FrameSource = ImageBitmap | HTMLImageElement;
+
+function closeFrame(frame: FrameSource) {
+  if ('close' in frame && typeof frame.close === 'function') {
+    frame.close();
+  }
+}
 
 export function Hero({
   eyebrow = 'Web by Aga · Solusi Website Usaha Indonesia',
@@ -36,8 +44,7 @@ export function Hero({
 }: HeroProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const scrollMediaRef = useRef<HTMLDivElement>(null);
-  const scrollRayRef = useRef<HTMLDivElement>(null);
+  const posterRef = useRef<HTMLPictureElement>(null);
   const scrollCopyRef = useRef<HTMLDivElement>(null);
   const scrollExitRef = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -64,34 +71,47 @@ export function Hero({
     if (reducedMotion) return;
 
     const canvas = canvasRef.current;
-    const ctx2d = canvas?.getContext('2d', { alpha: false });
+    const ctx2d = canvas?.getContext('2d', { alpha: false, desynchronized: true });
     const seqDir: 'seq-hd' | 'seq-mob' = isMobile ? 'seq-mob' : 'seq-hd';
     const frameCount = isMobile ? MOB_FRAMES : HD_FRAMES;
     const maxCache = isMobile ? 28 : 40;
+    const maxConcurrent = 4;
 
-    // Bounded LRU cache (frame 0 pinned separately for instant top-of-page return)
-    const cache = new Map<number, HTMLImageElement>();
-    const loading = new Set<number>();
-    const activeImages = new Set<HTMLImageElement>();
-    let posterImg: HTMLImageElement | null = null;
-    let lastDrawn = -1;
+    if (posterRef.current) posterRef.current.style.opacity = '1';
+    if (canvas) canvas.style.opacity = '0';
+
+    // Bounded LRU cache using off-thread ImageBitmap (frame 0 pinned separately)
+    const cache = new Map<number, FrameSource>();
+    const inFlight = new Map<number, AbortController>();
+    let posterFrame: FrameSource | null = null;
+    let lastDrawnIdx = -1;
+    let hasPaintedCanvas = false;
     let alive = true;
     let canvasW = 0;
     let canvasH = 0;
+    let secTop = 0;
+    let maxScroll = 1;
     let pumpTimer: number | null = null;
+    let warmTimer: number | null = null;
     let rafId = 0;
     let targetP = 0;
     let smoothP = 0;
     let lastRafTs = 0;
 
-    const syncCanvasSize = () => {
+    const syncMetrics = () => {
+      const sec = sectionRef.current;
+      if (sec) {
+        const rect = sec.getBoundingClientRect();
+        secTop = rect.top + window.scrollY;
+        maxScroll = Math.max(1, sec.offsetHeight - window.innerHeight);
+      }
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.25);
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
       if (cw === 0 || ch === 0) return;
-      const maxW = isMobile ? 1080 : 1920;
-      const maxH = isMobile ? 1920 : 1080;
+      const maxW = isMobile ? 720 : 1440;
+      const maxH = isMobile ? 1280 : 810;
       const rw = Math.min(Math.round(cw * dpr), maxW);
       const rh = Math.min(Math.round(ch * dpr), maxH);
       if (canvas.width !== rw || canvas.height !== rh) {
@@ -100,16 +120,21 @@ export function Hero({
       }
       if (ctx2d) {
         ctx2d.imageSmoothingEnabled = true;
-        ctx2d.imageSmoothingQuality = 'high';
+        ctx2d.imageSmoothingQuality = 'medium';
       }
       canvasW = rw;
       canvasH = rh;
     };
 
-    const drawCover = (img: HTMLImageElement, alpha = 1) => {
-      if (!ctx2d || !img.complete || img.naturalWidth === 0) return;
+    const frameSize = (f: FrameSource): [number, number] =>
+      'naturalWidth' in f ? [f.naturalWidth, f.naturalHeight] : [f.width, f.height];
+
+    const drawCover = (frame: FrameSource) => {
+      if (!ctx2d || canvasW === 0 || canvasH === 0) return;
+      const [fw, fh] = frameSize(frame);
+      if (fw === 0 || fh === 0) return;
       const viewRatio = canvasW / canvasH;
-      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const imgRatio = fw / fh;
       let drawW = canvasW;
       let drawH = canvasW / imgRatio;
       if (drawH < canvasH) {
@@ -118,13 +143,16 @@ export function Hero({
       }
       const dx = (canvasW - drawW) * 0.5;
       const dy = (canvasH - drawH) * (viewRatio >= 1 ? 0.52 : 0.5);
-      ctx2d.globalAlpha = alpha;
-      ctx2d.drawImage(img, dx, dy, drawW, drawH);
-      ctx2d.globalAlpha = 1;
+      ctx2d.drawImage(frame, dx, dy, drawW, drawH);
+      if (!hasPaintedCanvas) {
+        hasPaintedCanvas = true;
+        if (canvas) canvas.style.opacity = '1';
+        if (posterRef.current) posterRef.current.style.opacity = '0';
+      }
     };
 
-    const getCachedFrame = (idx: number): HTMLImageElement | null => {
-      if (idx === 0) return posterImg;
+    const getCached = (idx: number): FrameSource | null => {
+      if (idx === 0) return posterFrame;
       const hit = cache.get(idx);
       if (hit) {
         cache.delete(idx);
@@ -134,120 +162,131 @@ export function Hero({
       return null;
     };
 
-    const evictIfNeeded = (keepA: number, keepB: number) => {
+    const evictIfNeeded = (keepIdx: number) => {
       if (cache.size <= maxCache) return;
-      for (const key of cache.keys()) {
+      for (const [key, val] of cache.entries()) {
         if (cache.size <= maxCache) break;
-        if (key === keepA || key === keepB) continue;
+        if (Math.abs(key - keepIdx) <= 2) continue;
         cache.delete(key);
+        closeFrame(val);
       }
     };
 
-    const getNearestFrame = (idx: number): HTMLImageElement | null => {
+    const getNearest = (idx: number): FrameSource | null => {
       const clamped = Math.max(0, Math.min(frameCount - 1, idx));
-      const exact = getCachedFrame(clamped);
+      const exact = getCached(clamped);
       if (exact) return exact;
       for (let offset = 1; offset < frameCount; offset++) {
-        const left = clamped - offset >= 0 ? getCachedFrame(clamped - offset) : null;
+        const left = clamped - offset >= 0 ? getCached(clamped - offset) : null;
         if (left) return left;
-        const right = clamped + offset < frameCount ? getCachedFrame(clamped + offset) : null;
+        const right = clamped + offset < frameCount ? getCached(clamped + offset) : null;
         if (right) return right;
       }
-      return posterImg;
+      return posterFrame;
     };
 
-    const loadSingle = (idx: number) => {
+    const currentTargetIdx = () =>
+      Math.round(Math.min(1, smoothP / 0.92) * (frameCount - 1));
+
+    const commitLoaded = (idx: number, frame: FrameSource) => {
+      if (!alive) {
+        closeFrame(frame);
+        return;
+      }
+      if (idx === 0) {
+        posterFrame = frame;
+      } else {
+        cache.set(idx, frame);
+        evictIfNeeded(currentTargetIdx());
+      }
+      const cur = currentTargetIdx();
+      if (lastDrawnIdx === -1 || idx === cur || Math.abs(idx - cur) <= 2) {
+        if (canvasW === 0 || canvasH === 0) syncMetrics();
+        const best = getNearest(cur);
+        if (best) {
+          drawCover(best);
+          lastDrawnIdx = cur;
+        }
+      }
+    };
+
+    const loadSingle = (idx: number, urgent = false) => {
       if (!alive || idx < 0 || idx >= frameCount) return;
-      if (idx === 0 ? posterImg : cache.has(idx)) return;
-      if (loading.has(idx)) return;
-      loading.add(idx);
-      const im = new Image();
-      im.decoding = 'async';
-      activeImages.add(im);
-      im.src = frameSrc(seqDir, idx);
-      const cleanupImg = () => {
-        loading.delete(idx);
-        activeImages.delete(im);
-      };
-      im.onerror = cleanupImg;
-      im.onload = () => {
-        if (!alive) {
-          cleanupImg();
+      if (idx === 0 ? posterFrame : cache.has(idx)) return;
+      if (inFlight.has(idx)) return;
+
+      if (inFlight.size >= maxConcurrent) {
+        if (!urgent) return;
+        const cur = currentTargetIdx();
+        let furthestKey = -1;
+        let furthestDist = -1;
+        for (const key of inFlight.keys()) {
+          if (key === 0 || key === cur) continue;
+          const dist = Math.abs(key - cur);
+          if (dist > furthestDist) {
+            furthestDist = dist;
+            furthestKey = key;
+          }
+        }
+        if (furthestKey !== -1 && furthestDist > Math.abs(idx - cur)) {
+          inFlight.get(furthestKey)?.abort();
+          inFlight.delete(furthestKey);
+        } else {
           return;
         }
-        const commitFrame = () => {
-          cleanupImg();
-          if (!alive) return;
-          if (idx === 0) {
-            posterImg = im;
-          } else {
-            cache.set(idx, im);
-            const cur = currentExactFrame();
-            evictIfNeeded(Math.floor(cur), Math.min(frameCount - 1, Math.ceil(cur)));
-          }
-          const cur = currentExactFrame();
-          if (lastDrawn === -1 || Math.abs(idx - cur) <= 4) {
-            lastDrawn = cur;
-            drawInterpolatedFrame(cur);
-          }
+      }
+
+      const ac = new AbortController();
+      inFlight.set(idx, ac);
+      const url = frameSrc(seqDir, idx);
+
+      if (typeof createImageBitmap === 'function') {
+        fetch(url, { signal: ac.signal })
+          .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('HTTP'))))
+          .then((blob) => createImageBitmap(blob))
+          .then((bitmap) => {
+            inFlight.delete(idx);
+            commitLoaded(idx, bitmap);
+          })
+          .catch(() => {
+            inFlight.delete(idx);
+          });
+      } else {
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = url;
+        im.onerror = () => inFlight.delete(idx);
+        im.onload = () => {
+          inFlight.delete(idx);
+          commitLoaded(idx, im);
         };
-        if (typeof im.decode === 'function') {
-          im.decode().then(commitFrame, commitFrame);
-        } else {
-          commitFrame();
+      }
+    };
+
+    const ensureWindow = (center: number) => {
+      loadSingle(center, true);
+      for (let d = 1; d <= 4; d++) {
+        if (center + d < frameCount) loadSingle(center + d, d <= 2);
+        if (center - d >= 0) loadSingle(center - d, d <= 2);
+      }
+    };
+
+    const drawFrameAtProgress = (p: number, force = false) => {
+      if (!alive) return;
+      if (canvasW === 0 || canvasH === 0) syncMetrics();
+      const idx = Math.max(0, Math.min(frameCount - 1, Math.round(Math.min(1, p / 0.92) * (frameCount - 1))));
+      ensureWindow(idx);
+      if (force || idx !== lastDrawnIdx) {
+        const frame = getNearest(idx);
+        if (frame) {
+          drawCover(frame);
+          lastDrawnIdx = idx;
         }
-      };
-    };
-
-    const ensureWindow = (exactIdx: number) => {
-      const center = Math.round(exactIdx);
-      for (let offset = -5; offset <= 7; offset++) {
-        const target = center + offset;
-        if (target >= 0 && target < frameCount) loadSingle(target);
-      }
-    };
-
-    /** Renders exact or linearly blended adjacent keyframes for 120Hz silky scrub fluidity. */
-    const drawInterpolatedFrame = (exactIdx: number) => {
-      if (!ctx2d || !alive) return;
-      if (canvasW === 0 || canvasH === 0) syncCanvasSize();
-      if (canvasW === 0 || canvasH === 0) return;
-
-      const clampedExact = Math.max(0, Math.min(frameCount - 1, exactIdx));
-      const baseIdx = Math.floor(clampedExact);
-      const nextIdx = Math.min(frameCount - 1, baseIdx + 1);
-      const frac = clampedExact - baseIdx;
-
-      ensureWindow(clampedExact);
-
-      const baseImg = getNearestFrame(baseIdx);
-      if (!baseImg) return;
-
-      drawCover(baseImg, 1);
-      const nextImg = nextIdx !== baseIdx ? getCachedFrame(nextIdx) : null;
-      if (frac > 0.02 && nextImg) {
-        drawCover(nextImg, frac);
-      }
-    };
-
-    const currentExactFrame = () => Math.min(1, smoothP / 0.92) * (frameCount - 1);
-
-    const applyProgress = (p: number) => {
-      const exactIdx = Math.min(1, p / 0.92) * (frameCount - 1);
-      if (Math.abs(exactIdx - lastDrawn) > 0.008 || lastDrawn === -1) {
-        lastDrawn = exactIdx;
-        drawInterpolatedFrame(exactIdx);
-      }
-      if (scrollMediaRef.current) {
-        scrollMediaRef.current.style.transform = `translate3d(0, ${(-14 * p).toFixed(2)}px, 0) scale(${(1 + 0.03 * p).toFixed(4)})`;
-      }
-      if (scrollRayRef.current) {
-        scrollRayRef.current.style.transform = `translate3d(${(3 * p).toFixed(2)}%, ${(2.5 * p).toFixed(2)}%, 0) scale(${(1 + 0.08 * p).toFixed(4)})`;
       }
       if (scrollCopyRef.current) {
-        const cp = Math.min(1, Math.max(0, (p - 0.16) / 0.72));
-        scrollCopyRef.current.style.transform = `translate3d(0, ${(-32 * cp).toFixed(2)}px, 0)`;
-        scrollCopyRef.current.style.opacity = (1 - 0.72 * cp).toFixed(3);
+        const cp = Math.min(1, Math.max(0, (p - 0.22) / 0.68));
+        scrollCopyRef.current.style.transform = `translate3d(0, ${(-28 * cp).toFixed(2)}px, 0)`;
+        scrollCopyRef.current.style.opacity = (1 - 0.68 * cp).toFixed(3);
       }
       if (scrollExitRef.current) {
         const ep = Math.min(1, Math.max(0, (p - 0.82) / 0.18));
@@ -255,14 +294,8 @@ export function Hero({
       }
     };
 
-    const readTargetProgress = () => {
-      const sec = sectionRef.current;
-      if (!sec) return 0;
-      const rect = sec.getBoundingClientRect();
-      const maxScroll = sec.offsetHeight - window.innerHeight;
-      if (maxScroll <= 0) return 0;
-      return Math.min(1, Math.max(0, -rect.top / maxScroll));
-    };
+    const readTargetProgress = () =>
+      Math.min(1, Math.max(0, (window.scrollY - secTop) / maxScroll));
 
     const tick = (now: number) => {
       rafId = 0;
@@ -271,17 +304,16 @@ export function Hero({
       lastRafTs = now;
 
       const diff = targetP - smoothP;
-      if (Math.abs(diff) < 0.00025) {
+      if (Math.abs(diff) < 0.0003) {
         smoothP = targetP;
         lastRafTs = 0;
-        applyProgress(smoothP);
+        drawFrameAtProgress(smoothP);
         return;
       }
 
-      // Frame-rate independent exponential smoothing (silky across 60Hz, 120Hz, 144Hz+)
-      const speed = isMobile ? 16 : 14;
+      const speed = isMobile ? 18 : 16;
       smoothP += diff * (1 - Math.exp(-speed * dt));
-      applyProgress(smoothP);
+      drawFrameAtProgress(smoothP);
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -293,18 +325,19 @@ export function Hero({
       }
     };
 
-    loadSingle(0);
-    targetP = readTargetProgress();
-    smoothP = targetP;
-    applyProgress(smoothP);
-
     const onResize = () => {
-      syncCanvasSize();
+      syncMetrics();
       targetP = readTargetProgress();
       smoothP = targetP;
-      drawInterpolatedFrame(currentExactFrame());
-      applyProgress(smoothP);
+      drawFrameAtProgress(smoothP, true);
     };
+
+    syncMetrics();
+    loadSingle(0, true);
+    targetP = readTargetProgress();
+    smoothP = targetP;
+    drawFrameAtProgress(smoothP, true);
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
@@ -315,10 +348,9 @@ export function Hero({
       const pushUnique = (idx: number) => {
         if (idx > 0 && idx < frameCount && !cache.has(idx) && !loadOrder.includes(idx)) loadOrder.push(idx);
       };
-      // Warm initial 10 frames + coarse anchor keyframes (bounded, never all frames at once)
-      const initialEnd = Math.min(frameCount, 12);
-      for (let i = 1; i < initialEnd; i++) pushUnique(i);
-      const step = Math.max(1, Math.floor(frameCount / 8));
+      // Warm initial 10 frames + evenly spaced anchor keyframes (bounded cache)
+      for (let i = 1; i < Math.min(frameCount, 12); i++) pushUnique(i);
+      const step = Math.max(1, Math.floor(frameCount / 10));
       for (let i = step; i < frameCount; i += step) pushUnique(i);
       pushUnique(frameCount - 1);
 
@@ -330,12 +362,12 @@ export function Hero({
           pumpTimer = window.setTimeout(pumpQueue, 350);
           return;
         }
-        const batch = Math.min(cursor + 3, loadOrder.length);
+        const batch = Math.min(cursor + 2, loadOrder.length);
         for (; cursor < batch; cursor++) {
           loadSingle(loadOrder[cursor]!);
         }
         if (cursor < loadOrder.length) {
-          pumpTimer = window.setTimeout(pumpQueue, 32);
+          pumpTimer = window.setTimeout(pumpQueue, 40);
         }
       };
       pumpQueue();
@@ -344,7 +376,6 @@ export function Hero({
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const lowBandwidth = Boolean(conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g');
 
-    let warmTimer: number | null = null;
     const scheduleWarm = () => {
       if (lowBandwidth) return;
       warmTimer = window.setTimeout(() => {
@@ -352,7 +383,7 @@ export function Hero({
           sequenceStarted = true;
           startSequenceLoad();
         }
-      }, 250);
+      }, 200);
     };
     if (document.readyState === 'complete') {
       scheduleWarm();
@@ -375,15 +406,14 @@ export function Hero({
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      for (const im of activeImages) {
-        im.onload = null;
-        im.onerror = null;
-        im.src = '';
-      }
-      activeImages.clear();
-      loading.clear();
+      for (const ac of inFlight.values()) ac.abort();
+      inFlight.clear();
+      for (const val of cache.values()) closeFrame(val);
       cache.clear();
-      posterImg = null;
+      if (posterFrame) {
+        closeFrame(posterFrame);
+        posterFrame = null;
+      }
     };
   }, [isMobile, reducedMotion]);
 
@@ -403,53 +433,30 @@ export function Hero({
       >
         {/* LAYER 1: HD Scroll-Controlled Canvas + Static Reduced-Motion Backdrop */}
         <div
-          ref={scrollMediaRef}
           data-hero-scroll="media"
-          className="pointer-events-none absolute inset-0 -z-30 will-change-transform"
+          className="pointer-events-none absolute inset-0 -z-30"
           aria-hidden="true"
         >
-          <div
-            data-hero-idle="media"
-            className={`${reducedMotion ? '' : 'hero-idle-breathe '}relative h-full w-full will-change-transform`}
-          >
-            <picture>
-              <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=8" />
-              <img
-                src="/images/hero/seq-hd/f000.webp?v=8"
-                alt="Web by Aga studio background visual"
-                width={isMobile ? 1080 : 1920}
-                height={isMobile ? 1844 : 836}
-                fetchPriority="high"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-            </picture>
-            {!reducedMotion && (
-              <canvas ref={canvasRef} data-hero-canvas className="absolute inset-0 h-full w-full" />
-            )}
-          </div>
+          <picture ref={posterRef} className="absolute inset-0 block h-full w-full transition-opacity duration-150">
+            <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=9" />
+            <img
+              src="/images/hero/seq-hd/f000.webp?v=9"
+              alt="Web by Aga studio background visual"
+              width={isMobile ? 720 : 1440}
+              height={isMobile ? 1230 : 627}
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-cover object-center"
+            />
+          </picture>
+          {!reducedMotion && (
+            <canvas ref={canvasRef} data-hero-canvas className="absolute inset-0 h-full w-full" />
+          )}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 75% 65% at 50% 50%, rgba(4,18,23,0.42) 0%, rgba(4,18,23,0.06) 72%, rgba(4,18,23,0.26) 100%)',
-            }}
-          />
-        </div>
-
-        {/* LAYER 2: Restrained Atmospheric Sheen */}
-        <div
-          ref={scrollRayRef}
-          data-hero-scroll="ray"
-          className="pointer-events-none absolute inset-0 -z-20 overflow-hidden will-change-transform"
-          aria-hidden="true"
-        >
-          <div
-            data-hero-idle="ray"
-            className={`${reducedMotion ? '' : 'hero-ray-pulse '}absolute inset-[-12%] will-change-transform`}
-            style={{
-              background:
-                'linear-gradient(126deg, transparent 26%, rgba(96, 198, 218, 0.06) 44%, rgba(231, 195, 126, 0.05) 55%, transparent 72%)',
+                'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(4,18,23,0.34) 0%, rgba(4,18,23,0.04) 68%, rgba(4,18,23,0.22) 100%)',
             }}
           />
         </div>
