@@ -69,7 +69,7 @@ export default function PricingOverviewPage() {
 
       <Pricing />
 
-      <section className="border-b border-line bg-mist py-10 sm:py-14">
+      <section id="domain-hosting" className="border-b border-line bg-mist py-10 sm:py-14">
         <Container className="space-y-8">
           <div className="rounded-2xl border border-line bg-white p-5 sm:p-6">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
@@ -176,9 +176,9 @@ export default function PricingOverviewPage() {
             </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-6">
+          <div id="addon-website" className="min-w-0 lg:col-span-6">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              Daftar Layanan Tambahan (Add-On Opsional)
+              Daftar Layanan Tambahan Website (Add-On Opsional)
             </h2>
             <p className="mt-1.5 text-xs text-ink-muted">
               Hanya ditambahkan jika usaha Anda membutuhkannya. Fitur yang sudah masuk di paket tidak dijual ulang.
@@ -205,40 +205,6 @@ export default function PricingOverviewPage() {
                   </div>
                 ))}
             </div>
-
-            <details className="group mt-4 rounded-2xl border border-line bg-white px-4 py-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-forest sm:text-sm">
-                <span>Layanan Tambahan Kreatif &amp; Iklan (Terpisah dari Paket Website)</span>
-                <span className="shrink-0 rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-ink">
-                  Buka / Tutup
-                </span>
-              </summary>
-              <p className="mt-2 border-t border-line pt-2 text-[11px] leading-relaxed text-ink-muted">
-                Hanya perlu dilihat bila Anda membutuhkan produksi video Reels, animasi Foto Sequence, objek 3D WebGL, atau pemasangan Google/Meta Ads. Tidak diperlukan untuk memilih paket website utama.
-              </p>
-              <div className="mt-2 divide-y divide-line border-t border-line pt-1">
-                {pricingAddons
-                  .filter((a) => creativeAddonIds.has(a.id))
-                  .map((a) => (
-                    <div key={a.id} className="py-3">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <span className="text-xs font-bold text-ink sm:text-sm">{a.name}</span>
-                        <span className="shrink-0 text-xs font-bold tabular-nums text-forest">
-                          {a.priceByRequest
-                            ? 'By Request'
-                            : a.price === 0
-                              ? 'Gratis'
-                              : `${formatRupiah(a.price)} (${a.billing})`}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.description}</p>
-                      {a.note && (
-                        <p className="mt-1 text-[11px] leading-relaxed text-forest/90">{a.note}</p>
-                      )}
-                    </div>
-                  ))}
-              </div>
-            </details>
 
             <div className="mt-4 rounded-2xl border border-line bg-white p-5">
               <h3 className="font-display text-base font-bold text-ink">
@@ -299,7 +265,43 @@ export default function PricingOverviewPage() {
         </Container>
       </section>
 
-      <section className="border-b border-line bg-paper py-10 sm:py-14">
+      <section id="layanan-kreatif" className="border-b border-line bg-white py-10 sm:py-14">
+        <Container>
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+              Terpisah dari Paket Website Utama
+            </p>
+            <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.02em] text-ink">
+              Creative Services &amp; Layanan Iklan (Opsional)
+            </h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Layanan produksi video Reels, animasi Foto Sequence, objek 3D WebGL, dan setup/pengelolaan iklan bersifat terpisah dari paket website standar (saldo iklan dibayar langsung ke platform).
+            </p>
+          </div>
+          <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {pricingAddons
+              .filter((a) => creativeAddonIds.has(a.id))
+              .map((a) => (
+                <article key={a.id} className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-4 sm:p-5">
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="text-xs font-bold text-ink sm:text-sm">{a.name}</h3>
+                      <span className="shrink-0 text-xs font-bold tabular-nums text-forest">
+                        {formatRupiah(a.price)} ({a.billing})
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{a.description}</p>
+                  </div>
+                  {a.note && (
+                    <p className="mt-2.5 border-t border-line pt-2 text-[11px] leading-relaxed text-forest/90">{a.note}</p>
+                  )}
+                </article>
+              ))}
+          </div>
+        </Container>
+      </section>
+
+      <section id="faq-harga" className="border-b border-line bg-paper py-10 sm:py-14">
         <Container className="grid gap-8 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">

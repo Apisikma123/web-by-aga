@@ -202,6 +202,12 @@ function PackageCard({
           <p className={`mt-1.5 text-[11px] tabular-nums ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
             {`Skema 50/50: DP awal ${pkg.startingFrom ? 'mulai ' : ''}${formatRupiah(bundle.initialUpfrontTotal)} · Pelunasan ${pkg.startingFrom ? 'mulai ' : ''}${formatRupiah(bundle.finalPaymentAmount)}`}
           </p>
+          <p className={`mt-1 text-[10px] leading-snug ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
+            <strong className={featured ? 'text-lime' : 'text-ink'}>Wajib thn-1:</strong>{' '}
+            {pkg.requiresBackend ? 'Jasa + Server Pro Rp400rb + .my.id Rp40rb' : pkg.id === 'PKG_WEB_MINI' ? 'Jasa + Maps/QR Rp61rb + .my.id Rp40rb' : 'Jasa + .my.id Rp40rb (Cloudflare Rp0)'}
+            {' · '}
+            <strong>Thn-2+:</strong> {pkg.requiresBackend ? 'Domain + Server Pro' : 'Rp60.000/thn (.my.id)'}
+          </p>
         </div>
 
         <p className={`mt-3 text-xs leading-snug ${featured ? 'text-white/90' : 'text-ink-muted'}`}>
@@ -502,97 +508,97 @@ export function Pricing() {
             ))}
           </div>
 
-          {/* 5 PAKET KHUSUS LAINNYA & PERBANDINGAN LENGKAP (Dapat Dibuka) */}
-          <details className="group mt-6 rounded-2xl border border-ink/14 bg-mist/65 p-4 sm:p-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-forest sm:text-sm [&::-webkit-details-marker]:hidden">
-              <span>
-                Butuh paket khusus lain? (Portofolio, Kost &amp; Rental, Menu QR, Booking WA Lite, atau Custom Web App)
-              </span>
-              <span className="shrink-0 rounded-full border border-forest/25 bg-white px-3 py-1 text-[11px] font-semibold text-forest">
-                Lihat 5 Paket Lainnya
-              </span>
-            </summary>
-
-            <div className="mt-5 space-y-6 border-t border-ink/10 pt-5">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {otherPackages.map((pkg) => (
-                  <PackageCard
-                    key={pkg.id}
-                    pkg={pkg}
-                    onSelectForCalculator={handleSelectForCalculator}
-                  />
-                ))}
-              </div>
-
-              <div className="overflow-x-auto rounded-2xl border border-line bg-white p-4">
-                <p className="mb-3 text-xs font-bold uppercase tracking-wider text-forest">
-                  Perbandingan Ringkas Semua Kategori
-                </p>
-                <table className="w-full border-collapse text-left text-[11px] sm:text-xs">
-                  <thead>
-                    <tr className="border-b border-line bg-mist text-forest">
-                      <th className="px-3 py-2.5 font-bold">Aspek</th>
-                      <th className="px-3 py-2.5 font-bold">Website Mini</th>
-                      <th className="px-3 py-2.5 font-bold">Menu QR / Booking WA</th>
-                      <th className="px-3 py-2.5 font-bold">Profil / Katalog / Rental / Portofolio</th>
-                      <th className="px-3 py-2.5 font-bold">Digital Lengkap</th>
-                      <th className="px-3 py-2.5 font-bold">Custom App</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line text-ink">
-                    <tr>
-                      <td className="px-3 py-2 font-semibold">Total Thn-1 (.my.id)</td>
-                      <td className="px-3 py-2 font-bold tabular-nums">Rp199.999</td>
-                      <td className="px-3 py-2 font-bold tabular-nums">Rp289.999 / Rp389.999</td>
-                      <td className="px-3 py-2 font-bold tabular-nums">Rp489.999</td>
-                      <td className="px-3 py-2 font-bold text-forest tabular-nums">Rp699.999</td>
-                      <td className="px-3 py-2 font-bold tabular-nums">Mulai Rp1.939.999</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2 font-semibold">DP 50% / Pelunasan</td>
-                      <td className="px-3 py-2 tabular-nums">Rp100.000 / Rp99.999</td>
-                      <td className="px-3 py-2 tabular-nums">Rp145.000 &amp; Rp144.999 / Rp195.000 &amp; Rp194.999</td>
-                      <td className="px-3 py-2 tabular-nums">Rp245.000 / Rp244.999</td>
-                      <td className="px-3 py-2 tabular-nums">Rp350.000 / Rp349.999</td>
-                      <td className="px-3 py-2 tabular-nums">DP Rp970.000 / Rp969.999 (SOW)</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2 font-semibold">Kapasitas Konten</td>
-                      <td className="px-3 py-2">Maks. 5 layanan teks</td>
-                      <td className="px-3 py-2">25 menu / 8 layanan</td>
-                      <td className="px-3 py-2">6 jasa / 20 produk / 20 unit / 12 proyek</td>
-                      <td className="px-3 py-2">Multi-bagian + maks. 15 proyek</td>
-                      <td className="px-3 py-2">Database SQL dinamis</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2 font-semibold">Maps + QR &amp; Logo</td>
-                      <td className="px-3 py-2">Maps + QR, Logo Simple</td>
-                      <td className="px-3 py-2">QR Meja (Menu), Logo Simple</td>
-                      <td className="px-3 py-2">Logo Simple (Maps opsional)</td>
-                      <td className="px-3 py-2 font-semibold text-forest">Maps + QR + Logo Pro Rp0</td>
-                      <td className="px-3 py-2">Sesuai spesifikasi</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2 font-semibold">Revisi &amp; Garansi</td>
-                      <td className="px-3 py-2">2x revisi · 14 hari bug</td>
-                      <td className="px-3 py-2">2x revisi · 14 hari bug</td>
-                      <td className="px-3 py-2">2x revisi · 14 hari bug</td>
-                      <td className="px-3 py-2 font-semibold text-forest">4x revisi · 14 hari bug</td>
-                      <td className="px-3 py-2">2 tahap tinjauan + SOW</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2 font-semibold">Tahun Ke-2+ (.my.id)</td>
-                      <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
-                      <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
-                      <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
-                      <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
-                      <td className="px-3 py-2">Domain + Server Pro cPanel</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+          {/* 2. PAKET KHUSUS (5 PAKET) & 3. PERBANDINGAN LENGKAP */}
+          <div id="paket-khusus" className="mt-10 border-t border-ink/12 pt-8">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
+                5 Paket Khusus &amp; Custom
+              </p>
+              <h3 className="font-display mt-1 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                Portofolio, Kost &amp; Rental, Menu QR, Booking WA Lite, dan Custom App.
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                Paket spesialis dengan batasan jelas. Add-on opsional (seperti SEO Advanced Rp150.000 atau Web Care) hanya ditambahkan bila dibutuhkan.
+              </p>
             </div>
-          </details>
+            <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {otherPackages.map((pkg) => (
+                <PackageCard
+                  key={pkg.id}
+                  pkg={pkg}
+                  onSelectForCalculator={handleSelectForCalculator}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div id="perbandingan-paket" className="mt-8 overflow-x-auto rounded-2xl border border-line bg-white p-4 sm:p-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-forest">
+              Perbandingan Ringkas Semua 9 Kategori Paket
+            </p>
+            <table className="w-full border-collapse text-left text-[11px] sm:text-xs">
+              <thead>
+                <tr className="border-b border-line bg-mist text-forest">
+                  <th className="px-3 py-2.5 font-bold">Aspek</th>
+                  <th className="px-3 py-2.5 font-bold">Website Mini</th>
+                  <th className="px-3 py-2.5 font-bold">Menu QR / Booking WA</th>
+                  <th className="px-3 py-2.5 font-bold">Profil / Katalog / Rental / Portofolio</th>
+                  <th className="px-3 py-2.5 font-bold">Digital Lengkap</th>
+                  <th className="px-3 py-2.5 font-bold">Custom App</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line text-ink">
+                <tr>
+                  <td className="px-3 py-2 font-semibold">Total Thn-1 (.my.id)</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Rp199.999</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Rp289.999 / Rp389.999</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Rp489.999</td>
+                  <td className="px-3 py-2 font-bold text-forest tabular-nums">Rp699.999</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Mulai Rp1.939.999</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2 font-semibold">DP 50% / Pelunasan</td>
+                  <td className="px-3 py-2 tabular-nums">Rp100.000 / Rp99.999</td>
+                  <td className="px-3 py-2 tabular-nums">Rp145.000 &amp; Rp144.999 / Rp195.000 &amp; Rp194.999</td>
+                  <td className="px-3 py-2 tabular-nums">Rp245.000 / Rp244.999</td>
+                  <td className="px-3 py-2 tabular-nums">Rp350.000 / Rp349.999</td>
+                  <td className="px-3 py-2 tabular-nums">DP Rp970.000 / Rp969.999 (SOW)</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2 font-semibold">Kapasitas Konten</td>
+                  <td className="px-3 py-2">Maks. 5 layanan teks</td>
+                  <td className="px-3 py-2">25 menu / 8 layanan</td>
+                  <td className="px-3 py-2">6 jasa / 20 produk / 20 unit / 12 proyek</td>
+                  <td className="px-3 py-2">Multi-bagian + maks. 15 proyek</td>
+                  <td className="px-3 py-2">Database SQL dinamis</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2 font-semibold">Maps + QR &amp; Logo</td>
+                  <td className="px-3 py-2">Maps + QR, Logo Simple</td>
+                  <td className="px-3 py-2">QR Meja (Menu), Logo Simple</td>
+                  <td className="px-3 py-2">Logo Simple (Maps opsional)</td>
+                  <td className="px-3 py-2 font-semibold text-forest">Maps + QR + Logo Pro Rp0</td>
+                  <td className="px-3 py-2">Sesuai spesifikasi</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2 font-semibold">Revisi &amp; Garansi</td>
+                  <td className="px-3 py-2">2x revisi · 14 hari bug</td>
+                  <td className="px-3 py-2">2x revisi · 14 hari bug</td>
+                  <td className="px-3 py-2">2x revisi · 14 hari bug</td>
+                  <td className="px-3 py-2 font-semibold text-forest">4x revisi · 14 hari bug</td>
+                  <td className="px-3 py-2">2 tahap tinjauan + SOW</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2 font-semibold">Tahun Ke-2+ (.my.id)</td>
+                  <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                  <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                  <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                  <td className="px-3 py-2 tabular-nums">Rp60.000/thn</td>
+                  <td className="px-3 py-2">Domain + Server Pro cPanel</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <p className="mt-4 text-xs leading-relaxed text-ink-muted">
             <strong className="text-ink">Ketentuan Logo:</strong> {logoPolicyDetails.join(' ')}

@@ -8,7 +8,7 @@ import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { btn } from '../../components/ui/button';
 import { buildWhatsAppUrl, hasWhatsAppConfigured, PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { enPricingAddons } from '../../data/en/pricing';
-import { enSite } from '../../data/en/site';
+import { enSite, enWaMessages } from '../../data/en/site';
 import { getRouteSeo } from '../../data/seo';
 import { trackEvent } from '../../lib/analytics';
 
@@ -299,18 +299,59 @@ export default function EnInquiryPage() {
         <Container>
           <Breadcrumbs items={meta.breadcrumbs} dark />
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c37e]">
-            WhatsApp Project Brief Builder
+            Two Ways to Start · Direct Developer Access
           </p>
           <h1 className="font-display mt-3 max-w-4xl text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl">
-            Prepare your scope brief and continue on WhatsApp.
+            Ask directly on WhatsApp, or prepare a project brief.
           </h1>
           <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-            Complete the project details below to prepare a clean, structured brief prefilled for Web by Aga&apos;s official WhatsApp chat, so you never start from a blank message.
+            Have a quick question? Message me directly on WhatsApp without filling out any form. Ready to share project scope? Use the local browser brief builder below.
           </p>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="flex flex-col justify-between rounded-2xl border border-[#e7c37e]/45 bg-white/[0.06] p-5 sm:p-6">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">Path 1 · No Form Required</p>
+                <h2 className="font-display mt-1.5 text-xl font-bold text-white">Direct WhatsApp Inquiry</h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/80 sm:text-sm">
+                  Best for quick questions about scope fit, availability, timelines, or domain/hosting boundaries before sharing full details.
+                </p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <WhatsAppLink
+                  message={enWaMessages.general}
+                  trackLabel="EN Inquiry Direct WhatsApp Path 1"
+                  className={btn('lime', 'min-h-11 px-5 text-xs font-bold sm:text-sm')}
+                >
+                  <ChatCircle size={17} weight="fill" aria-hidden="true" className="shrink-0" />
+                  Chat Directly on WhatsApp
+                </WhatsAppLink>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-white/20 bg-white/[0.04] p-5 sm:p-6">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#82c9d6]">Path 2 · Local Browser Tool</p>
+                <h2 className="font-display mt-1.5 text-xl font-bold text-white">Prepare a Project Brief</h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/80 sm:text-sm">
+                  Fill 4 quick fields below to format a structured scope draft locally in your browser (zero server storage), ready to review before sending.
+                </p>
+              </div>
+              <div className="mt-4">
+                <a
+                  href="#en-brief-builder"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-5 text-xs font-bold text-white transition-base hover:border-[#e7c37e] hover:text-[#e7c37e] sm:text-sm"
+                >
+                  Go to Brief Builder
+                  <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
 
-      <section className="py-14 sm:py-18">
+      <section id="en-brief-builder" className="py-14 sm:py-18">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
             <form

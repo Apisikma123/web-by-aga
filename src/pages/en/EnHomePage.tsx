@@ -24,7 +24,7 @@ import { enServices } from '../../data/en/services';
 import { enConceptDemos, enHomeFaqs, enSite, enVerifiedProjects } from '../../data/en/site';
 import { trackEvent } from '../../lib/analytics';
 
-type PortfolioTab = 'commercial' | 'institutional' | 'concepts';
+type PortfolioTab = 'commercial' | 'institutional';
 
 const trustFacts = [
   {
@@ -33,7 +33,7 @@ const trustFacts = [
   },
   {
     icon: Compass,
-    text: 'Written scope, USD starting prices, and manual milestone billing (no instant checkout)',
+    text: 'Written scope, 50/50 split & 2–3 revisions · Domain/hosting billed separately',
   },
   {
     icon: ShieldCheck,
@@ -329,9 +329,8 @@ export default function EnHomePage() {
             >
               {(
                 [
-                  { id: 'commercial', label: 'Client Websites' },
-                  { id: 'institutional', label: 'Institutional Project' },
-                  { id: 'concepts', label: 'Concept Demos' },
+                  { id: 'commercial', label: `Client Websites (${commercialProjects.length})` },
+                  { id: 'institutional', label: 'Institutional Project (1)' },
                 ] as const
               ).map((tab) => {
                 const active = portfolioTab === tab.id;
@@ -499,53 +498,10 @@ export default function EnHomePage() {
               </div>
             </div>
           )}
-
-          {portfolioTab === 'concepts' && (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {enConceptDemos.map((concept) => (
-                <article
-                  key={concept.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/14 bg-white shadow-soft"
-                >
-                  <div>
-                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-paper">
-                      <img
-                        src={concept.image}
-                        alt={`${concept.title} concept demonstration`}
-                        width={1200}
-                        height={750}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-accent">
-                        Concept Demo · Sample Data
-                      </p>
-                      <h3 className="font-display mt-1.5 text-lg font-bold text-ink">{concept.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                        {concept.summary}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-5 pb-5">
-                    <Link
-                      to={concept.demoPath}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
-                    >
-                      Launch Interactive Demo
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
         </Container>
       </section>
 
-      {/* 5. INTERACTIVE CONCEPT DEMONSTRATIONS BAR (ALWAYS ACCESSIBLE DIRECTLY) */}
+      {/* 5. INTERACTIVE CONCEPT DEMONSTRATIONS BAR (SINGLE NON-DUPLICATED SHOWCASE) */}
       <section className="border-b border-line bg-paper py-12 sm:py-16">
         <Container>
           <div className="max-w-2xl">
@@ -714,7 +670,7 @@ export default function EnHomePage() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted sm:text-sm">
-            <p>USD figures are starting prices. Final scope, manual milestone schedule, and accepted transfer methods are confirmed in writing before kickoff (no instant checkout).</p>
+            <p>USD figures are starting package fees (domain, hosting, content &amp; third-party fees excluded). Final scope and manual 50/50 milestones are confirmed in writing before kickoff.</p>
             <Link
               to="/en/pricing"
               className="inline-flex items-center gap-1 font-bold text-forest underline decoration-forest/35 hover:text-accent"

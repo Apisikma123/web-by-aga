@@ -55,8 +55,16 @@ export default function EnPricingPage() {
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Starting Prices &amp; Manual Milestone Billing:</strong> Listed USD figures ($349 to $1,099) are starting prices for fixed-scope static packages, and From $2,499 is the minimum for a bounded custom MVP defined in a written SOW. This website does not run automatic card checkout; final scope, payment milestones, accepted transfer methods, and applicable third-party fees are confirmed in writing before kickoff.
+              <strong>Starting Prices, Exclusions &amp; Manual Milestone Billing:</strong> Listed USD figures ($349 to $1,099) are starting package fees for fixed-scope static websites, and From $2,499 is the minimum for a bounded custom MVP in a written SOW. <strong>Domain registration, hosting/VPS, client copy/photos, and third-party tool fees are billed separately outside package fees.</strong> Final scope, 50/50 payment milestones, and handover terms are confirmed in writing before kickoff (no automatic card checkout).
             </p>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-white/85">
+            <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">Direct Developer: Muhammad Aga Putra</span>
+            <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">Written SOW Before Deposit</span>
+            <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">2–3 Included Minor Revisions</span>
+            <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">Client Owns Domain &amp; Source Code</span>
+            <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">14-Day Scope Bug Warranty</span>
           </div>
         </Container>
       </section>
@@ -86,6 +94,12 @@ export default function EnPricingPage() {
                   </p>
                   <p className="mt-1 text-xs font-medium text-ink-muted tabular-nums">
                     50/50 split: {tier.depositAmount} deposit · {tier.balanceAmount} balance
+                  </p>
+                  <p className="mt-1.5 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-[11px] leading-snug text-ink-muted">
+                    <strong className="text-ink">Outside package fee:</strong>{' '}
+                    {tier.id === 'en-custom-app'
+                      ? 'Client VPS/cloud server, database, domain, content & external API bills.'
+                      : 'Domain registration, hosting (Cloudflare Pages $0/mo static tier available), content copy/photos & third-party fees.'}
                   </p>
                   <h2 className="font-display mt-1 text-xl font-bold text-ink">{tier.name}</h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{tier.summary}</p>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Buildings, Check, Code, Compass, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck, WhatsappLogo } from '@phosphor-icons/react';
+import { ArrowUpRight, Buildings, Check, Code, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck, WhatsappLogo } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
@@ -42,39 +42,40 @@ const directBenefits = [
 const coreSolutions = [
   {
     icon: Buildings,
-    name: 'Website Profil Usaha',
-    detail: 'Profil perusahaan, bidang layanan, area pengerjaan, dan tombol kontak WhatsApp.',
-    priceHint: 'Profil Usaha Rp489.999 Thn-1',
+    name: 'Profil Usaha & Company Profile',
+    detail: 'Profil resmi CV/PT, layanan utama, galeri proyek, & kontak WhatsApp B2B.',
+    priceHint: 'Profil Usaha Rp489.999 · Digital Lengkap Rp699.999',
     to: '/jasa-website-company-profile',
   },
   {
-    icon: Compass,
-    name: 'Website Jasa & Layanan Lokal',
-    detail: 'Penawaran ringkas untuk teknisi, klinik, perbaikan, dan layanan lokal agar cepat dipahami.',
-    priceHint: 'Mini Rp199.999 / Digital Lengkap Rp699.999',
-    to: '/jasa-landing-page',
-  },
-  {
     icon: ShoppingBag,
-    name: 'Website Katalog Produk',
-    detail: 'Etalase kategori barang, spesifikasi produk, dan tombol permintaan harga ke WhatsApp.',
-    priceHint: 'Katalog Produk Rp489.999 Thn-1',
+    name: 'Katalog Produk & Supplier',
+    detail: 'Etalase kategori barang, pencarian SKU, spesifikasi, & order/RFQ ke WhatsApp.',
+    priceHint: 'Katalog Produk Rp489.999 · Menu QR Rp289.999',
     to: '/jasa-website-katalog-produk',
   },
   {
     icon: Truck,
-    name: 'Website Rental & Portofolio',
-    detail: 'Menampilkan daftar armada, kapasitas unit, galeri proyek selesai, dan form cek unit WA.',
-    priceHint: 'Kost & Rental / Portofolio Rp489.999 Thn-1',
+    name: 'Rental Armada & Jasa Lokal',
+    detail: 'Halaman ringkas jasa panggilan, booking jadwal WA, atau katalog armada & kost.',
+    priceHint: 'Mini Rp199.999 · Booking Rp389.999 · Rental Rp489.999',
     to: '/jasa-website-umkm',
   },
   {
     icon: Code,
     name: 'Aplikasi Web Custom',
-    detail: 'Sistem login admin, database, booking anti-bentrok, atau dashboard internal operasional.',
-    priceHint: 'Mulai Rp1.939.999 Thn-1 (Server Pro)',
+    detail: 'Sistem login admin, database SQL, booking anti-bentrok, atau dashboard operasional.',
+    priceHint: 'Mulai Rp1.939.999 Thn-1 (Server Pro cPanel)',
     to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
   },
+] as const;
+
+const supportedSecondaryNiches = [
+  'Kontraktor & MEP',
+  'Bengkel & Jasa Teknis',
+  'Katering & Kuliner',
+  'Klinik & Salon',
+  'Laundry & UMKM Lokal',
 ] as const;
 
 const corePackageIds = [
@@ -247,7 +248,7 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {coreSolutions.map((sol) => {
               const SolIcon = sol.icon;
               return (
@@ -274,6 +275,18 @@ export function Home() {
                 </Link>
               );
             })}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-mist/60 px-4 py-3 text-xs text-ink-muted">
+            <span className="font-bold text-ink">Bidang lain tetap dilayani:</span>
+            {supportedSecondaryNiches.map((niche) => (
+              <span key={niche} className="rounded-full border border-line bg-white px-2.5 py-0.5 font-medium text-ink">
+                {niche}
+              </span>
+            ))}
+            <Link to="/#contoh" className="ml-auto font-bold text-forest underline decoration-forest/35 hover:text-accent">
+              Lihat Demo per Bidang
+            </Link>
           </div>
         </Container>
       </section>
@@ -305,6 +318,15 @@ export function Home() {
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
+
+          <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {paymentSummaryCards.map((item) => (
+              <li key={item.title} className="rounded-xl border border-forest/14 bg-white px-4 py-3 text-xs">
+                <p className="font-bold text-forest">{item.title}</p>
+                <p className="mt-1 leading-snug text-ink-muted">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
 
           {/* Problem-oriented recommendation helper for non-technical UMKM owners */}
           <div className="mt-7 rounded-2xl border border-forest/18 bg-white p-5 shadow-soft sm:p-6">
@@ -457,30 +479,7 @@ export function Home() {
       {/* 7. SIMPLE WORK PROCESS */}
       <Process />
 
-      {/* 8. PAYMENT, REVISIONS & HANDOVER SUMMARY */}
-      <section className="border-b border-line bg-mist py-12 sm:py-14">
-        <Container>
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              Aturan Transparan
-            </p>
-            <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-3xl">
-              Ringkasan pembayaran, revisi, kepemilikan &amp; garansi.
-            </h2>
-          </div>
-
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {paymentSummaryCards.map((card) => (
-              <article key={card.title} className="rounded-2xl border border-line bg-white p-5">
-                <h3 className="font-display text-base font-bold text-ink">{card.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{card.detail}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 9. SHORT FAQ */}
+      {/* 8. SHORT FAQ */}
       <section id="faq" className="border-b border-line bg-paper py-12 sm:py-14">
         <Container className="max-w-4xl">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

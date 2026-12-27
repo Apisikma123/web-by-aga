@@ -199,10 +199,10 @@ export function Portfolio() {
               {activeSector ? (
                 <>
                   <span className="font-semibold text-[#e7c37e]">{activeSector.label}:</span> {activeSector.examples}.{' '}
-                  <span className="opacity-75">(Sebagian demo relevan di lebih dari satu kategori.)</span>
+                  <span className="opacity-75">(Catatan: 1 demo dapat muncul di lebih dari 1 kategori sektor; total keseluruhan tetap {portfolioItems.length} demo konsep.)</span>
                 </>
               ) : (
-                'Mencakup katering, kuliner, laundry, bengkel, teknisi, kontraktor, rental alat berat, katalog supplier B2B, hingga aplikasi custom.'
+                `Catatan: hitungan per tab kategori bisa overlap karena 1 demo relevan di beberapa sektor (total unik tetap ${portfolioItems.length} demo konsep, terpisah dari Proyek Klien).`
               )}
             </p>
             <WhatsAppLink
@@ -250,23 +250,9 @@ export function Portfolio() {
                   onClick={() => setShowAllDemos((prev) => !prev)}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e7c37e] bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-colors hover:bg-[#f0d195] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
                 >
-                  {showAllDemos ? 'Tampilkan 6 Demo Unggulan' : `Lihat Semua ${portfolioItems.length} Demo`}
+                  {showAllDemos ? 'Tampilkan 6 Demo Unggulan' : `Lihat Semua ${portfolioItems.length} Demo Konsep`}
                 </button>
               </div>
-            )}
-
-            {isCollapsedDefault && (
-              <nav aria-label="Indeks tautan langsung 21 demo konsep" className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[11px] text-white/75">
-                <span className="font-semibold text-[#e7c37e]">Akses cepat semua {portfolioItems.length} demo: </span>
-                {portfolioItems.map((item, i) => (
-                  <span key={item.slug}>
-                    <Link to={item.previewUrl} className="underline decoration-white/25 hover:text-[#e7c37e]">
-                      {item.name}
-                    </Link>
-                    {i < portfolioItems.length - 1 ? ' · ' : ''}
-                  </span>
-                ))}
-              </nav>
             )}
           </>
         )}
