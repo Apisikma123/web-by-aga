@@ -19,10 +19,10 @@ export interface HeroProps {
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
-  `/images/hero/${dir}/f${String(idx).padStart(2, '0')}.webp?v=7`;
+  `/images/hero/${dir}/f${String(idx).padStart(3, '0')}.webp?v=8`;
 
-const HD_FRAMES = 96;
-const MOB_FRAMES = 64;
+const HD_FRAMES = 144;
+const MOB_FRAMES = 120;
 
 export function Hero({
   eyebrow = 'Web by Aga · Solusi Website Usaha Indonesia',
@@ -86,17 +86,21 @@ export function Hero({
 
     const syncCanvasSize = () => {
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
       if (cw === 0 || ch === 0) return;
-      const maxW = isMobile ? 720 : 1280;
-      const maxH = isMobile ? 1280 : 720;
+      const maxW = isMobile ? 1080 : 1920;
+      const maxH = isMobile ? 1920 : 1080;
       const rw = Math.min(Math.round(cw * dpr), maxW);
       const rh = Math.min(Math.round(ch * dpr), maxH);
       if (canvas.width !== rw || canvas.height !== rh) {
         canvas.width = rw;
         canvas.height = rh;
+      }
+      if (ctx2d) {
+        ctx2d.imageSmoothingEnabled = true;
+        ctx2d.imageSmoothingQuality = 'high';
       }
       canvasW = rw;
       canvasH = rh;
@@ -197,7 +201,7 @@ export function Hero({
 
     const ensureWindow = (exactIdx: number) => {
       const center = Math.round(exactIdx);
-      for (let offset = -3; offset <= 4; offset++) {
+      for (let offset = -5; offset <= 7; offset++) {
         const target = center + offset;
         if (target >= 0 && target < frameCount) loadSingle(target);
       }
@@ -275,7 +279,7 @@ export function Hero({
       }
 
       // Frame-rate independent exponential smoothing (silky across 60Hz, 120Hz, 144Hz+)
-      const speed = isMobile ? 13.5 : 10.5;
+      const speed = isMobile ? 16 : 14;
       smoothP += diff * (1 - Math.exp(-speed * dt));
       applyProgress(smoothP);
       rafId = window.requestAnimationFrame(tick);
@@ -409,12 +413,12 @@ export function Hero({
             className={`${reducedMotion ? '' : 'hero-idle-breathe '}relative h-full w-full will-change-transform`}
           >
             <picture>
-              <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f00.webp?v=7" />
+              <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=8" />
               <img
-                src="/images/hero/seq-hd/f00.webp?v=7"
+                src="/images/hero/seq-hd/f000.webp?v=8"
                 alt="Web by Aga studio background visual"
-                width={isMobile ? 720 : 1280}
-                height={isMobile ? 1230 : 558}
+                width={isMobile ? 1080 : 1920}
+                height={isMobile ? 1844 : 836}
                 fetchPriority="high"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-center"
@@ -424,7 +428,13 @@ export function Hero({
               <canvas ref={canvasRef} data-hero-canvas className="absolute inset-0 h-full w-full" />
             )}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#041217]/45 via-[#041217]/15 to-[#041217]/55" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 75% 65% at 50% 50%, rgba(4,18,23,0.42) 0%, rgba(4,18,23,0.06) 72%, rgba(4,18,23,0.26) 100%)',
+            }}
+          />
         </div>
 
         {/* LAYER 2: Restrained Atmospheric Sheen */}
@@ -439,7 +449,7 @@ export function Hero({
             className={`${reducedMotion ? '' : 'hero-ray-pulse '}absolute inset-[-12%] will-change-transform`}
             style={{
               background:
-                'linear-gradient(126deg, transparent 22%, rgba(96, 198, 218, 0.18) 41%, rgba(231, 195, 126, 0.14) 53%, transparent 71%)',
+                'linear-gradient(126deg, transparent 26%, rgba(96, 198, 218, 0.06) 44%, rgba(231, 195, 126, 0.05) 55%, transparent 72%)',
             }}
           />
         </div>
