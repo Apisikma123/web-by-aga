@@ -19,7 +19,7 @@ export interface HeroProps {
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
-  `/images/hero/${dir}/f${String(idx).padStart(3, '0')}.webp?v=10`;
+  `/images/hero/${dir}/f${String(idx).padStart(3, '0')}.webp?v=11`;
 
 const HD_FRAMES = 96;
 const MOB_FRAMES = 72;
@@ -111,8 +111,8 @@ export function Hero({
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
       if (cw === 0 || ch === 0) return;
-      const maxW = isMobile ? 900 : 1920;
-      const maxH = isMobile ? 1600 : 1080;
+      const maxW = isMobile ? 1080 : 1920;
+      const maxH = isMobile ? 1920 : 1080;
       const rw = Math.min(Math.round(cw * dpr), maxW);
       const rh = Math.min(Math.round(ch * dpr), maxH);
       if (canvas.width !== rw || canvas.height !== rh) {
@@ -466,12 +466,12 @@ export function Hero({
           aria-hidden="true"
         >
           <picture ref={posterRef} className="absolute inset-0 block h-full w-full transition-opacity duration-150">
-            <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=10" />
+            <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=11" />
             <img
-              src="/images/hero/seq-hd/f000.webp?v=10"
+              src="/images/hero/seq-hd/f000.webp?v=11"
               alt="Web by Aga studio background visual"
-              width={isMobile ? 900 : 1920}
-              height={isMobile ? 1538 : 836}
+              width={isMobile ? 1080 : 1920}
+              height={isMobile ? 1920 : 836}
               fetchPriority="high"
               decoding="async"
               className="h-full w-full object-cover object-center"
