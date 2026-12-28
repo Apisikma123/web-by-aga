@@ -49,7 +49,7 @@ export function OverviewBento() {
           {/* Left: Value propositions & Trust commitments */}
           <div className="scroll-bento-left lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-accent">
-              Dirancang Sesuai Masalah Usaha · {''}Dikerjakan Langsung oleh Muhammad Aga Putra
+              Dirancang Sesuai Masalah Usaha · {''}Dikerjakan Langsung Tanpa Perantara
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-bold leading-[1.14] tracking-[-0.025em] text-ink sm:text-[2.45rem]">
               Usaha jelas, klien lebih yakin sebelum chat admin.

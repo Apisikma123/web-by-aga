@@ -52,7 +52,7 @@ export default function EnProcessPage() {
               Simple 5-Step Project Workflow
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
-              Clear direct workflow with Muhammad Aga Putra—from first WhatsApp chat to domain launch.
+              Clear direct workflow with Web by Aga—from first WhatsApp chat to domain launch.
             </p>
           </div>
 

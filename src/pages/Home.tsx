@@ -215,7 +215,7 @@ export function Home() {
     <div className="bg-paper text-ink">
       {/* 1. CLEAR INDONESIAN HERO */}
       <Hero
-        eyebrow="Web by Aga · Muhammad Aga Putra"
+        eyebrow="Web by Aga"
         titleLead="Website yang membuat usaha Anda"
         titleAccent="lebih mudah dipahami dan dihubungi."
         subtitle="Ditangani langsung oleh pengembang dari diskusi awal sampai online. Paket siap pakai mulai Rp199.999 dengan skema 50/50."

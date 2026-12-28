@@ -100,7 +100,7 @@ export default function GuidesIndexPage() {
                 Sudah Menemukan Konsep yang Cocok untuk Usaha Anda?
               </h2>
               <p className="mt-1 text-xs text-ink-muted sm:text-sm">
-                Konsultasi awal gratis bersama Muhammad Aga Putra tanpa komitmen wajib.
+                Konsultasi awal gratis bersama Web by Aga tanpa komitmen wajib.
               </p>
             </div>
           </div>

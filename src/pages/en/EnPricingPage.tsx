@@ -60,7 +60,7 @@ export default function EnPricingPage() {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-white/85">
-            <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">Direct Developer: Muhammad Aga Putra</span>
+            <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">Direct Developer</span>
             <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">Written SOW Before Deposit</span>
             <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">2–3 Included Minor Revisions</span>
             <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1">Client Owns Domain &amp; Source Code</span>

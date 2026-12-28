@@ -572,7 +572,7 @@ export default function EnHomePage() {
               How a project moves from message to launch
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-white/80">
-              Work directly with developer Muhammad Aga Putra from initial WhatsApp brief through full source code handover.
+              Work directly with Web by Aga from initial WhatsApp brief through full source code handover.
             </p>
           </div>
 
