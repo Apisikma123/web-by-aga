@@ -172,6 +172,8 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+    __wbaGtmLoaded?: boolean;
+    __wbaLoadGtm?: () => void;
   }
 }
 
@@ -241,11 +243,15 @@ export function setAnalyticsConsent(choice: 'accepted' | 'rejected'): void {
   }
 
   const granted = choice === 'accepted';
+  (window as unknown as Record<string, unknown>)['ga-disable-G-ERZLHDC689'] = !granted;
   updateGtmConsent(granted);
 
   if (granted) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'wba_consent_granted', consent_analytics: 'granted' });
+    if (typeof window.__wbaLoadGtm === 'function') {
+      window.__wbaLoadGtm();
+    }
     initOptionalAnalytics();
   } else {
     clearAnalyticsCookies();
