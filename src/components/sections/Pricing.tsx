@@ -162,9 +162,9 @@ function PackageCard({
       } ${className}`}
     >
       <div>
-        <div className="mb-1.5 flex items-center justify-between gap-2">
+        <div className="mb-2 flex items-center justify-between gap-2">
           <span
-            className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+            className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
               featured ? 'bg-lime/20 text-lime' : 'bg-mist text-forest'
             }`}
           >
@@ -173,20 +173,20 @@ function PackageCard({
           <button
             type="button"
             onClick={() => onSelectForCalculator(pkg.id)}
-            className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold underline transition-base ${
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold underline transition-base ${
               featured
                 ? 'text-lime decoration-lime/40 hover:text-white'
                 : 'text-forest decoration-forest/35 hover:text-accent'
             }`}
           >
-            <Calculator className="size-3" aria-hidden="true" />
+            <Calculator className="size-3.5" aria-hidden="true" />
             Simulasikan
           </button>
         </div>
 
-        <h3 className="font-display text-lg font-bold tracking-[-0.02em] sm:text-xl">{pkg.name}</h3>
+        <h3 className="font-display text-lg font-bold leading-snug tracking-[-0.02em] sm:text-xl">{pkg.name}</h3>
 
-        <div className={`mt-2.5 border-y py-2.5 ${featured ? 'border-white/15' : 'border-ink/10'}`}>
+        <div className={`mt-3 space-y-1.5 border-y py-3 ${featured ? 'border-white/15' : 'border-ink/10'}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <p
               className={`font-display text-[1.75rem] font-bold leading-none tracking-[-0.02em] tabular-nums ${
@@ -195,37 +195,37 @@ function PackageCard({
             >
               {standardBundlePriceLabel(bundle)}
             </p>
-            <span className={`text-[11px] font-semibold ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
+            <span className={`text-xs font-semibold ${featured ? 'text-white/85' : 'text-ink-muted'}`}>
               Siap online thn-1
             </span>
           </div>
-          <p className={`mt-1.5 text-[11px] tabular-nums ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
-            {`Skema 50/50: DP awal ${pkg.startingFrom ? 'mulai ' : ''}${formatRupiah(bundle.initialUpfrontTotal)} · Pelunasan ${pkg.startingFrom ? 'mulai ' : ''}${formatRupiah(bundle.finalPaymentAmount)}`}
+          <p className={`text-xs leading-relaxed tabular-nums ${featured ? 'text-white/85' : 'text-ink-muted'}`}>
+            {`DP 50%: ${pkg.startingFrom ? 'mulai ' : ''}${formatRupiah(bundle.initialUpfrontTotal)} · Lunas: ${pkg.startingFrom ? 'mulai ' : ''}${formatRupiah(bundle.finalPaymentAmount)}`}
           </p>
-          <p className={`mt-1 text-[10px] leading-snug ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
-            <strong className={featured ? 'text-lime' : 'text-ink'}>Wajib thn-1:</strong>{' '}
+          <p className={`text-[11px] leading-relaxed ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
+            <strong className={featured ? 'text-lime' : 'text-ink'}>Termasuk:</strong>{' '}
             {pkg.requiresBackend ? 'Jasa + Server Pro Rp400rb + .my.id Rp40rb' : pkg.id === 'PKG_WEB_MINI' ? 'Jasa + Maps/QR Rp61rb + .my.id Rp40rb' : 'Jasa + .my.id Rp40rb (Cloudflare Rp0)'}
             {' · '}
-            <strong>Thn-2+:</strong> {pkg.requiresBackend ? 'Domain + Server Pro' : 'Rp60.000/thn (.my.id)'}
+            <strong>Thn-2+:</strong> {pkg.requiresBackend ? 'Domain + Server Pro' : 'Rp60.000/thn'}
           </p>
         </div>
 
-        <p className={`mt-3 text-xs leading-snug ${featured ? 'text-white/90' : 'text-ink-muted'}`}>
+        <p className={`mt-3 text-xs leading-relaxed ${featured ? 'text-white/90' : 'text-ink-muted'}`}>
           <strong className={`font-semibold ${featured ? 'text-lime' : 'text-ink'}`}>Cocok untuk:</strong>{' '}
           {pkg.targetNiche}
         </p>
 
         {featured && (
-          <p className="mt-2.5 rounded-xl border border-lime/30 bg-white/10 px-3 py-2 text-[11px] leading-snug text-white/95">
-            <strong className="text-lime">+Rp210.000 vs Profil Usaha:</strong> dapat multi-bagian + galeri 15 proyek, Maps &amp; QR, Favicon/OG, Logo Pro (Rp0), &amp; 4x revisi.
+          <p className="mt-2.5 rounded-xl border border-lime/30 bg-white/10 px-3 py-2 text-xs leading-relaxed text-white/95">
+            <strong className="text-lime">+Rp210.000 vs Website Profil Usaha:</strong> multi-bagian + galeri 15 proyek, Maps &amp; QR, Favicon/OG, Logo Pro (Rp0), &amp; 4x revisi.
           </p>
         )}
 
-        <ul className={`mt-3 space-y-1.5 border-t pt-3 ${featured ? 'border-white/15' : 'border-ink/10'}`}>
+        <ul className={`mt-3 space-y-2 border-t pt-3 ${featured ? 'border-white/15' : 'border-ink/10'}`}>
           {pkg.scope.map((item) => (
             <li
               key={item}
-              className={`flex gap-2 text-xs leading-snug ${featured ? 'text-white/92' : 'text-ink'}`}
+              className={`flex gap-2 text-xs leading-relaxed ${featured ? 'text-white/92' : 'text-ink'}`}
             >
               <Check
                 className={`mt-0.5 size-3.5 shrink-0 ${featured ? 'text-lime' : 'text-forest'}`}
@@ -237,12 +237,8 @@ function PackageCard({
           ))}
         </ul>
 
-        <p className={`mt-2.5 text-[11px] leading-snug ${featured ? 'text-white/80' : 'text-ink-muted'}`}>
-          <strong className={featured ? 'text-lime' : 'text-ink'}>Bukan termasuk:</strong> {pkg.limits}
-        </p>
-
         <details
-          className={`mt-3 rounded-xl border px-3 py-2 text-[11px] ${
+          className={`mt-3.5 rounded-xl border px-3 py-2.5 text-xs ${
             featured ? 'border-white/18 bg-white/6 text-white/85' : 'border-ink/12 bg-paper text-ink-muted'
           }`}
         >
@@ -251,9 +247,9 @@ function PackageCard({
               featured ? 'text-lime hover:text-white' : 'text-forest hover:text-accent'
             }`}
           >
-            Lihat rincian komponen biaya &amp; batasan
+            Rincian biaya &amp; batasan paket
           </summary>
-          <div className="mt-2 space-y-1.5 border-t border-current/12 pt-2 leading-snug">
+          <div className="mt-2 space-y-1.5 border-t border-current/12 pt-2 leading-relaxed">
             <dl className="space-y-0.5">
               <div className="flex justify-between gap-2">
                 <dt>Jasa pembuatan (1x)</dt>
@@ -261,7 +257,7 @@ function PackageCard({
               </div>
               {bundle.oneTimeAddonTotal > 0 && (
                 <div className="flex justify-between gap-2">
-                  <dt>Pin Maps &amp; QR (bundling)</dt>
+                  <dt>Pin Lokasi Maps &amp; QR</dt>
                   <dd className="font-semibold tabular-nums">{formatRupiah(bundle.oneTimeAddonTotal)}</dd>
                 </div>
               )}
@@ -282,7 +278,7 @@ function PackageCard({
             </dl>
             {valueCue && <p className="pt-1">{valueCue}</p>}
             <p className="pt-1">
-              <strong>Batasan paket:</strong> {pkg.limits}
+              <strong>Bukan termasuk / batasan:</strong> {pkg.limits}
             </p>
           </div>
         </details>
@@ -505,7 +501,7 @@ export function Pricing() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
             {corePackages.map((pkg) => (
               <PackageCard
                 key={pkg.id}
