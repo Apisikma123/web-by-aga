@@ -389,7 +389,13 @@ export function Pricing() {
   const [discoveryFeature, setDiscoveryFeature] = useState<string>('Website informasi + tombol WhatsApp');
   const [discoveryDomain, setDiscoveryDomain] = useState<string>('Belum punya domain');
 
-  const handlePackageChange = (nextPkgId: string) => {
+  const handlePackageChange = (nextPkgId: string, location = 'id-pricing-calculator') => {
+    trackEvent('package_select', {
+      label: nextPkgId,
+      package: nextPkgId,
+      location,
+      service: nextPkgId,
+    });
     setPkgId(nextPkgId);
     const complimentaryIds = getComplimentaryIncludedAddonIds(nextPkgId);
     setSelectedAddons((prev) => {
@@ -411,13 +417,7 @@ export function Pricing() {
   };
 
   const handleSelectForCalculator = (nextPkgId: string) => {
-    trackEvent('package_select', {
-      label: nextPkgId,
-      package: nextPkgId,
-      location: 'id-pricing-cards',
-      service: nextPkgId,
-    });
-    handlePackageChange(nextPkgId);
+    handlePackageChange(nextPkgId, 'id-pricing-cards');
     setActiveEstimatorTab('calc');
     scrollSmoothTo('kalkulator');
   };

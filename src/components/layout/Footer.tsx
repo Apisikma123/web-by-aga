@@ -1,6 +1,7 @@
 import { InstagramLogo, MapPin, WhatsappLogo } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { PUBLIC_LEGAL_PAGES_ENABLED, siteConfig, waMessages } from '../../config/site';
+import { openConsentPreferences } from '../../lib/analytics';
 import { guideArticles } from '../../data/guides';
 import { Container } from '../ui/Container';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
@@ -131,13 +132,18 @@ export function Footer() {
               <>
                 <li>
                   <Link to="/id/terms" className={linkClass}>
-                    Ketentuan Penggunaan Situs
+                    Syarat Layanan
                   </Link>
                 </li>
                 <li>
                   <Link to="/id/privacy" className={linkClass}>
-                    Pemberitahuan Privasi
+                    Privacy Notice
                   </Link>
+                </li>
+                <li>
+                  <button type="button" onClick={openConsentPreferences} className={`${linkClass} text-left`}>
+                    Pilihan Privasi
+                  </button>
                 </li>
               </>
             )}

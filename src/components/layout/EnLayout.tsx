@@ -6,8 +6,10 @@ import { enNavLinks, enSite, enWaMessages } from '../../data/en/site';
 import { enServices } from '../../data/en/services';
 import { useDisclosure } from '../../hooks/useDisclosure';
 import { Container } from '../ui/Container';
+import { ConsentBanner } from '../ui/ConsentBanner';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
+import { openConsentPreferences } from '../../lib/analytics';
 import { Logo } from './Navbar';
 
 export function EnLayout() {
@@ -199,13 +201,22 @@ export function EnLayout() {
                 <>
                   <li>
                     <Link to="/en/terms" className="text-white/75 transition-base hover:text-[#e7c37e]">
-                      Website Terms of Use
+                      Terms of Service
                     </Link>
                   </li>
                   <li>
                     <Link to="/en/privacy" className="text-white/75 transition-base hover:text-[#e7c37e]">
                       Privacy Notice
                     </Link>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={openConsentPreferences}
+                      className="text-left text-white/75 transition-base hover:text-[#e7c37e]"
+                    >
+                      Privacy Choices
+                    </button>
                   </li>
                 </>
               )}
@@ -277,11 +288,18 @@ export function EnLayout() {
               {PUBLIC_LEGAL_PAGES_ENABLED && (
                 <>
                   <Link to="/en/terms" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
-                    Website Terms of Use
+                    Terms of Service
                   </Link>
                   <Link to="/en/privacy" className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]">
                     Privacy Notice
                   </Link>
+                  <button
+                    type="button"
+                    onClick={openConsentPreferences}
+                    className="font-semibold text-white/85 underline decoration-white/30 transition-base hover:text-[#e7c37e]"
+                  >
+                    Privacy Choices
+                  </button>
                 </>
               )}
               <span>Commercial clients, institutional work &amp; concept demos separated.</span>
@@ -289,6 +307,7 @@ export function EnLayout() {
           </Container>
         </div>
       </footer>
+      <ConsentBanner lang="en" />
     </div>
   );
 }

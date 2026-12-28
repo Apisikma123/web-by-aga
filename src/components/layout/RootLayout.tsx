@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { ConsentBanner } from '../ui/ConsentBanner';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 
@@ -16,6 +17,7 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Footer />
+      <ConsentBanner lang="id" />
     </div>
   );
 }

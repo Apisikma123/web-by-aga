@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, FileText, Info, LockKey, ShieldCheck } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
@@ -7,19 +7,24 @@ import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { btn } from '../components/ui/button';
 import { legalDocuments, type LegalDocKey } from '../data/legalDocuments';
 import { getRouteSeo } from '../data/seo';
-import { isAnalyticsOptedOut, setAnalyticsOptedOut } from '../lib/analytics';
+import {
+  getAnalyticsConsentState,
+  setAnalyticsConsent,
+  type AnalyticsConsentState,
+} from '../lib/analytics';
 
 export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDocKey }) {
   const doc = legalDocuments[docKey];
   const meta = getRouteSeo(doc.path);
   const isEn = doc.lang === 'en';
-  const [optedOut, setOptedOut] = useState<boolean>(() => isAnalyticsOptedOut());
+  const [consentState, setConsentState] = useState<AnalyticsConsentState>('unset');
 
-  const handleToggleOptOut = () => {
-    const next = !optedOut;
-    setAnalyticsOptedOut(next);
-    setOptedOut(next);
-  };
+  useEffect(() => {
+    setConsentState(getAnalyticsConsentState());
+    const sync = () => setConsentState(getAnalyticsConsentState());
+    window.addEventListener('wba:consent-change', sync);
+    return () => window.removeEventListener('wba:consent-change', sync);
+  }, []);
 
   return (
     <div className="overflow-x-clip bg-paper text-ink">
@@ -129,37 +134,58 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
                   {isEn
-                    ? 'If optional analytics (Google Analytics 4) is enabled in production, you can decline or allow analytics tracking in this browser below.'
-                    : 'Apabila analytics opsional (Google Analytics 4) diaktifkan di produksi, Anda dapat menolak atau mengizinkan pencatatan analytics di browser ini di bawah.'}
+                    ? 'By default, optional analytics collection is off until you choose Accept Analytics. You can update or change your choice in this browser at any time.'
+                    : 'Secara default, pengumpulan analytics opsional tidak aktif sebelum Anda memilih Accept Analytics. Pilihan ini tersimpan di browser dan dapat diubah kapan saja.'}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white p-4">
                   <div className="text-xs">
                     <span className="font-bold text-ink">
-                      {isEn ? 'Current browser preference: ' : 'Preferensi browser saat ini: '}
+                      {isEn ? 'Current status: ' : 'Status saat ini: '}
                     </span>
-                    <span className={optedOut ? 'font-bold text-accent' : 'font-bold text-forest'}>
-                      {optedOut
+                    <span
+                      className={
+                        consentState === 'accepted'
+                          ? 'font-bold text-forest'
+                          : 'font-bold text-accent'
+                      }
+                    >
+                      {consentState === 'accepted'
                         ? isEn
-                          ? 'Optional analytics declined (opted out)'
-                          : 'Analytics opsional ditolak (nonaktif)'
-                        : isEn
-                          ? 'Optional analytics allowed when active'
-                          : 'Analytics opsional diizinkan bila aktif'}
+                          ? 'Accepted (Analytics enabled)'
+                          : 'Accept Analytics (Analytics diizinkan)'
+                        : consentState === 'rejected'
+                          ? isEn
+                            ? 'Rejected (Analytics disabled)'
+                            : 'Ditolak (Analytics nonaktif)'
+                          : isEn
+                            ? 'Not chosen yet (Default: Analytics disabled)'
+                            : 'Belum memilih (Default: Analytics nonaktif)'}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleToggleOptOut}
-                    className="inline-flex min-h-10 items-center justify-center rounded-full border border-forest/30 bg-paper px-4 text-xs font-bold text-forest transition-base hover:bg-forest hover:text-white"
-                  >
-                    {optedOut
-                      ? isEn
-                        ? 'Allow Optional Analytics'
-                        : 'Izinkan Analytics Opsional'
-                      : isEn
-                        ? 'Decline Optional Analytics'
-                        : 'Tolak Analytics Opsional'}
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setAnalyticsConsent('rejected')}
+                      className={`inline-flex min-h-10 items-center justify-center rounded-full border px-4 text-xs font-bold transition-base ${
+                        consentState === 'rejected'
+                          ? 'border-accent bg-accent text-white'
+                          : 'border-ink/20 bg-paper text-ink hover:border-accent'
+                      }`}
+                    >
+                      {isEn ? 'Reject Analytics' : 'Tolak Analytics'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAnalyticsConsent('accepted')}
+                      className={`inline-flex min-h-10 items-center justify-center rounded-full border px-4 text-xs font-bold transition-base ${
+                        consentState === 'accepted'
+                          ? 'border-forest bg-forest text-white'
+                          : 'border-forest/30 bg-paper text-forest hover:bg-forest hover:text-white'
+                      }`}
+                    >
+                      Accept Analytics
+                    </button>
+                  </div>
                 </div>
               </section>
             )}

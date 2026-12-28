@@ -21,6 +21,8 @@ export type ConversionEventName =
   | 'inquiry_submission_success'
   | 'brief_copied_or_downloaded';
 
+export type AnalyticsConsentState = 'accepted' | 'rejected' | 'unset';
+
 export interface WhatsAppTrackPayload {
   readonly label: string;
   readonly location?: string;
@@ -54,6 +56,8 @@ interface SessionAttribution {
 
 const UTM_STORAGE_KEY = 'wba_utm_attribution';
 const SESSION_ATTR_KEY = 'wba_session_attribution';
+const CONSENT_STORAGE_KEY = 'wba_analytics_consent';
+const LEGACY_OPT_OUT_KEY = 'wba_analytics_opt_out';
 
 const SEARCH_ENGINE_HOSTS = [
   'google.',
@@ -171,56 +175,106 @@ declare global {
   }
 }
 
-let analyticsInitialized = false;
+let landingTracked = false;
 
-export function isAnalyticsOptedOut(): boolean {
-  if (typeof window === 'undefined') return false;
+export function getAnalyticsConsentState(): AnalyticsConsentState {
+  if (typeof window === 'undefined') return 'unset';
   try {
-    return window.localStorage.getItem('wba_analytics_opt_out') === '1';
+    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (raw === 'accepted' || raw === 'rejected') return raw;
+    if (window.localStorage.getItem(LEGACY_OPT_OUT_KEY) === '1') return 'rejected';
+    return 'unset';
   } catch {
-    return false;
+    return 'unset';
   }
 }
 
-export function setAnalyticsOptedOut(optOut: boolean): void {
+export function hasAnalyticsConsent(): boolean {
+  return getAnalyticsConsentState() === 'accepted';
+}
+
+export function isAnalyticsOptedOut(): boolean {
+  return !hasAnalyticsConsent();
+}
+
+function clearAnalyticsCookies(): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  const host = window.location.hostname;
+  const domains = ['', host, `.${host}`];
+  const cookieNames = document.cookie
+    .split(';')
+    .map((c) => c.trim().split('=')[0] ?? '')
+    .filter((name) => /^(_ga|_gid|_gat)/.test(name));
+
+  for (const name of cookieNames) {
+    for (const domain of domains) {
+      const domPart = domain ? `; domain=${domain}` : '';
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domPart}`;
+    }
+  }
+}
+
+function updateGtmConsent(granted: boolean): void {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  const updateArgs = {
+    analytics_storage: granted ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  };
+  if (typeof window.gtag === 'function') {
+    window.gtag('consent', 'update', updateArgs);
+  } else {
+    // Push standard arguments-style consent update for GTM when gtag wrapper is absent
+    window.dataLayer.push(['consent', 'update', updateArgs]);
+  }
+}
+
+export function setAnalyticsConsent(choice: 'accepted' | 'rejected'): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem('wba_analytics_opt_out', optOut ? '1' : '0');
+    window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+    window.localStorage.setItem(LEGACY_OPT_OUT_KEY, choice === 'rejected' ? '1' : '0');
   } catch {
     void 0;
   }
-  const rawId = ((import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) ?? '').trim();
-  if (/^G-[A-Z0-9]{6,14}$/i.test(rawId)) {
-    (window as unknown as Record<string, unknown>)[`ga-disable-${rawId}`] = optOut;
+
+  const granted = choice === 'accepted';
+  updateGtmConsent(granted);
+
+  if (granted) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'wba_consent_granted', consent_analytics: 'granted' });
+    initOptionalAnalytics();
+  } else {
+    clearAnalyticsCookies();
   }
+
+  window.dispatchEvent(new CustomEvent('wba:consent-change', { detail: choice }));
+}
+
+export function setAnalyticsOptedOut(optOut: boolean): void {
+  setAnalyticsConsent(optOut ? 'rejected' : 'accepted');
+}
+
+export function openConsentPreferences(): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent('wba:open-consent'));
 }
 
 /**
- * Captures session-only non-PII UTM/organic attribution and initializes optional GA4
- * only when VITE_GA_MEASUREMENT_ID is explicitly provided at build time and not opted out.
+ * Captures session-only non-PII UTM/organic attribution without injecting gtag.js directly.
+ * Google Tag Manager (GTM-MMK6BKT5 in index.html) is the single container loader.
+ * Landing events are only pushed to dataLayer after explicit visitor consent.
  */
 export function initOptionalAnalytics(): void {
-  if (typeof window === 'undefined' || typeof document === 'undefined' || analyticsInitialized) return;
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
   const sessionAttr = captureSessionAttribution();
   const utm = captureSessionUtm();
 
-  const rawId = ((import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) ?? '').trim();
-  if (/^G-[A-Z0-9]{6,14}$/i.test(rawId) && !isAnalyticsOptedOut()) {
-    analyticsInitialized = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
-    };
-    window.gtag('js', new Date());
-    window.gtag('config', rawId, { anonymize_ip: true });
-
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(rawId)}`;
-    document.head.appendChild(s);
-  } else {
-    analyticsInitialized = true;
-  }
+  if (!hasAnalyticsConsent() || landingTracked) return;
+  landingTracked = true;
 
   if (utm?.utm_source) {
     trackEvent('utm_landing', { label: utm.utm_source, location: window.location.pathname });
@@ -233,17 +287,20 @@ export function initOptionalAnalytics(): void {
 }
 
 /**
- * Dispatches privacy-safe conversion measurement events without PII.
+ * Dispatches privacy-safe non-PII conversion events solely to GTM dataLayer
+ * once analytics consent is explicitly accepted.
  */
 export function trackEvent(eventName: ConversionEventName, details: AnalyticsEventPayload = {}): void {
-  if (typeof window === 'undefined' || isAnalyticsOptedOut()) return;
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
+
   const pagePath = normalizePathname(window.location.pathname);
   const siteLocale = isEnglishPath(pagePath) ? 'en' : 'id';
   const market = details.targetMarket ?? (siteLocale === 'en' ? 'EN_USD' : 'ID_IDR');
   const pkg = details.package ?? details.service;
   const ctaLocation = details.location ?? pagePath;
   const utm = getSessionUtm();
-  const sessionAttr = getSessionAttribution();
+  const sessionAttr = captureSessionAttribution();
+
   const payload = {
     event: eventName,
     page: pagePath,
@@ -251,8 +308,6 @@ export function trackEvent(eventName: ConversionEventName, details: AnalyticsEve
     package: pkg,
     cta_location: ctaLocation,
     market,
-    page_path: pagePath,
-    site_locale: siteLocale,
     cta_label: details.label,
     service_track: details.service,
     brief_action: details.action,
@@ -260,25 +315,8 @@ export function trackEvent(eventName: ConversionEventName, details: AnalyticsEve
     ...(utm ?? {}),
   };
 
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, {
-      page: pagePath,
-      language: siteLocale,
-      package: pkg,
-      cta_location: ctaLocation,
-      market,
-      cta_label: payload.cta_label,
-      service_track: payload.service_track,
-      brief_action: payload.brief_action,
-      page_path: pagePath,
-      site_locale: siteLocale,
-      ...(sessionAttr ?? {}),
-      ...(utm ?? {}),
-    });
-  } else if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push(payload);
-  }
-
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(payload);
   window.dispatchEvent(new CustomEvent(`webbyaga:${eventName}`, { detail: payload }));
 }
 
