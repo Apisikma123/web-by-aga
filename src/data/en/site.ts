@@ -269,6 +269,39 @@ const enAllVerifiedProjects: readonly EnCaseStudy[] = [
     domainLabel: 'bkjgrup.com',
   },
   {
+    id: 'alisha-travel',
+    title: 'Alisha Travel (Rental Motor Pontianak)',
+    classification: 'Commercial Client',
+    buildOrigin: 'Built from scratch',
+    relevance: 'Motorbike/car rental operators and local travel businesses needing transparent rates, terms, and WhatsApp booking inquiries.',
+    sector: 'Motorbike Rental & Local Travel',
+    location: 'Pontianak, Indonesia',
+    clientNeed:
+      'A clear website for daily, weekly, and monthly motorbike rentals in Pontianak starting from Rp100.000/day with transparent terms and WhatsApp booking.',
+    purpose:
+      'Present rental rates, included gear, clear rental requirements, location details, and direct WhatsApp booking.',
+    challenge:
+      'Out-of-town travelers needed quick clarity on daily/weekly pricing, included helmet/raincoat gear, delivery pickup, and rental requirements before messaging.',
+    workCompleted:
+      'Built a responsive rental website featuring dedicated Rates, Requirements, Booking Form, Location sections, and direct WhatsApp inquiry links.',
+    technicalConsideration:
+      'Lightweight mobile-friendly layout putting key rental rates, included facilities, and WhatsApp booking upfront.',
+    outcome:
+      'Active live website at rentalmotor-pontianak.com serving Pontianak motorbike rental inquiries.',
+    displayPermissionNote:
+      'Verified live domain link; factual build reference with zero invented metrics.',
+    stack: ['Responsive Web', 'Rental Rate Showcase', 'WhatsApp Booking Flow'],
+    deliverables: [
+      'Daily, weekly & monthly rental rate presentation',
+      'Clear requirements, facilities & location sections',
+      'Booking form & direct WhatsApp inquiry buttons',
+    ],
+    image: '/images/projects/alishatravel.webp',
+    mobileImage: '/images/projects/alishatravel-mobile.webp',
+    liveUrl: 'https://rentalmotor-pontianak.com/',
+    domainLabel: 'rentalmotor-pontianak.com',
+  },
+  {
     id: 'wilmarbuku',
     title: 'Wilmar Buku',
     classification: 'Institutional / Academic Project',
