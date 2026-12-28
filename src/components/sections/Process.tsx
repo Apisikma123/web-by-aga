@@ -89,7 +89,7 @@ export function Process() {
               <div>
                 <h3 className="font-display text-sm font-bold text-lime">Estimasi Waktu &amp; Ketentuan Jadwal</h3>
                 <p className="mt-1 text-xs leading-relaxed text-white/85">
-                  Jadwal pengerjaan website disepakati tertulis sebelum DP 50% dibayar, menyesuaikan paket yang dipilih serta kelengkapan materi dari Anda. Untuk perubahan isi setelah live: Update Eceran est. <strong>2–3 hari kerja</strong>, Care Lite <strong>maks. 1x24 jam kerja</strong>, dan Care Plus <strong>prioritas hari yang sama</strong>.
+                  Jadwal pengerjaan website disepakati tertulis sebelum DP 50% dibayar, menyesuaikan paket yang dipilih serta kelengkapan materi dari Anda. Untuk perubahan isi setelah live: Update Konten Tambahan est. <strong>2–3 hari kerja</strong>, Perawatan Website <strong>maks. 1x24 jam kerja</strong>, dan Perawatan Website Prioritas <strong>prioritas hari yang sama</strong>.
                 </p>
               </div>
               <div className="border-t border-white/12 pt-3">
@@ -144,8 +144,8 @@ export function Process() {
                   <div className="mt-2 space-y-1 border-t border-white/10 pt-2 text-[11px] text-white/80">
                     <p className="font-bold text-[#e7c37e]">CONTOH SAMPEL · BUKAN PERJANJIAN KLIEN NYATA</p>
                     <p><strong>Klien:</strong> [Nama Usaha Anda] · <strong>Kota:</strong> [Wilayah Layanan]</p>
-                    <p><strong>Paket:</strong> Profil Usaha (1 halaman, maks. 6 layanan teks, tombol WA, Logo Simple Rp0)</p>
-                    <p><strong>Tidak termasuk:</strong> Galeri proyek, form booking, SEO Advanced, login/database</p>
+                    <p><strong>Paket:</strong> Website Profil Usaha (1 halaman, maks. 6 layanan teks, tombol WA, Logo Simple Rp0)</p>
+                    <p><strong>Tidak termasuk:</strong> Galeri proyek, form pengajuan jadwal, Optimasi SEO On-Page Lanjutan, login/database</p>
                     <p><strong>Investasi Thn-1:</strong> Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000 + Cloudflare Static Rp0)</p>
                     <p><strong>Pembayaran:</strong> DP 50% Rp245.000 sebelum mulai · Pelunasan Rp244.999 sebelum live (2x revisi minor)</p>
                     <p><strong>Jadwal &amp; Serah Terima:</strong> Disepakati tertulis setelah materi diterima; preview staging -&gt; lunas -&gt; domain &amp; source code diserahkan + garansi bug 14 hari.</p>

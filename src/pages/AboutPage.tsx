@@ -272,7 +272,7 @@ export default function AboutPage() {
               <p className="text-[11px] font-bold uppercase tracking-wider text-accent">Portal &amp; Aplikasi Khusus (.ac.id)</p>
               <h3 className="font-display mt-1.5 text-lg font-bold text-ink">Pemisahan Statis vs Sistem Database</h3>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                Pengerjaan sistem terstruktur seperti portal donasi buku Wilmar Bisnis Indonesia (WBI) menegaskan perlunya memisahkan paket statis UMKM (mulai Rp199.999) dari sistem berdatabase dan login admin (Custom Web Application di Server Pro cPanel).
+                Pengerjaan sistem terstruktur seperti portal donasi buku Wilmar Bisnis Indonesia (WBI) menegaskan perlunya memisahkan paket website statis (mulai Rp199.999) dari sistem berdatabase dan login admin (Aplikasi Web Custom di Server Pro cPanel).
               </p>
             </article>
           </div>
@@ -284,7 +284,7 @@ export default function AboutPage() {
               <a href="https://web-by-aga.vercel.app/" className="font-semibold text-forest underline decoration-forest/35">
                 web-by-aga.vercel.app
               </a>
-              ) menyediakan jasa pembuatan website UMKM dengan total biaya siap online tahun pertama mulai Rp199.999 untuk Website Mini, Profil Usaha Rp489.999, Katalog Produk Rp489.999, hingga Digital Lengkap Rp699.999 (serta Custom Web Application mulai Rp1.939.999). Sementara{' '}
+              ) menyediakan pengembangan website dan aplikasi web bisnis dengan total biaya siap online tahun pertama mulai Rp199.999 untuk Website Mini, Website Profil Usaha Rp489.999, Website Katalog Produk Rp489.999, hingga Website Profil &amp; Galeri Proyek Rp699.999 (serta Aplikasi Web Custom mulai Rp1.939.999). Sementara{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"

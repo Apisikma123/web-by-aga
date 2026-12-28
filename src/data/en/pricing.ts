@@ -20,7 +20,7 @@ export interface EnPricingTier {
 export const enPricingTiers: readonly EnPricingTier[] = [
   {
     id: 'en-launch',
-    name: 'Business Launch Website',
+    name: 'One-Page Business Website',
     serviceSlug: 'business-websites',
     startingPrice: '$349',
     depositAmount: '$175',
@@ -29,7 +29,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     modelType: 'Fixed-Scope Package',
     idealFor: 'Any business needing a clear, focused single-page website: solo owners, consultants, cafes, clinics, or local services.',
     summary:
-      'Focused single-page responsive website structured around what you offer, your service area, and direct customer contact.',
+      'A single-page website to introduce a business, its services, and contact information.',
     deliverables: [
       'One landing page (maximum 6 sections)',
       'Responsive layout across desktop, tablet, and mobile',
@@ -38,14 +38,14 @@ export const enPricingTiers: readonly EnPricingTier[] = [
       '2 consolidated minor revision rounds during staging review',
     ],
     boundaries: [
-      'Strict 1-page limit: cannot be extended via $125 Extra Page add-ons (multi-page sites start on Business Growth at $749)',
+      'Strict 1-page limit: cannot be extended via $125 Additional Website Page add-ons (multi-page sites start on Multi-Page Business Website at $749)',
       'No searchable catalog, user login, or database workflow',
       'Domain, hosting, and client copy/photos supplied outside package fee',
     ],
   },
   {
     id: 'en-growth',
-    name: 'Business Growth Website',
+    name: 'Multi-Page Business Website',
     serviceSlug: 'business-websites',
     startingPrice: '$749',
     depositAmount: '$375',
@@ -54,7 +54,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     modelType: 'Fixed-Scope Package',
     idealFor: 'Any business needing a multi-page website: growing companies, studios, retail brands, professional firms, and contractors.',
     summary:
-      'Structured multi-page business website with service breakdowns, portfolio/showcase pages, Schema.org metadata, and clean source handover.',
+      'A multi-page business website with structured sections and navigation, portfolio/showcase pages, Schema.org metadata, and clean source handover.',
     deliverables: [
       'Maximum 5 static pages/routes',
       'Structured company profile & project showcase (up to 12 projects)',
@@ -70,7 +70,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
   },
   {
     id: 'en-catalog',
-    name: 'Industrial Catalog & RFQ',
+    name: 'B2B Product Catalog Website',
     serviceSlug: 'industrial-product-catalogs',
     startingPrice: '$1,099',
     depositAmount: '$550',
@@ -79,17 +79,17 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     modelType: 'Fixed-Scope Package',
     idealFor: 'B2B industrial distributors, metal suppliers, PPE vendors, and spare-parts wholesalers.',
     summary:
-      'Searchable SKU showcase replacing heavy PDFs with category filters, technical spec sheets, and structured RFQ inquiry building.',
+      'A searchable B2B product catalog with product specifications and Request for Quotation (RFQ) requests sent through WhatsApp.',
     deliverables: [
       'Maximum 25 SKUs across maximum 5 product categories',
       'Instant keyword search and category filtering',
       'Technical specification views (dimensions, material grades, MOQ notes)',
-      'Structured multi-item RFQ brief builder & 3 minor revision rounds',
+      'Structured multi-item Request for Quotation (RFQ) brief builder sent via WhatsApp & 3 minor revision rounds',
       'Source code & clean product data handover',
     ],
     boundaries: [
       'No ERP stock synchronization, online card checkout, or unlimited SKU import',
-      'Self-service admin CMS login requires Custom Business Web Application scope',
+      'Self-service admin CMS login requires Custom Web Application scope',
       'Client supplies structured SKU spreadsheet and product photos',
     ],
   },
@@ -104,7 +104,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     modelType: 'Fixed-Scope Package',
     idealFor: 'Heavy equipment rental, generator hire, scaffolding suppliers, and commercial fleet operators.',
     summary:
-      'Fleet showcase built for project coordinators to verify unit capacities, review rental terms, and send availability requests.',
+      'A website for presenting rental equipment, specifications, availability information, and inquiry options within the package scope.',
     deliverables: [
       'Maximum 20 rental units across maximum 4 equipment categories',
       'Equipment capacity and specification cards',
@@ -115,12 +115,12 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     boundaries: [
       'No automatic live calendar locking or database inventory reservations',
       'No online deposit checkout or GPS telematics integration',
-      'Live slot locking requires Custom Business Web Application scope',
+      'Live slot locking requires Custom Web Application scope',
     ],
   },
   {
     id: 'en-custom-app',
-    name: 'Custom Business Web Application',
+    name: 'Custom Web Application',
     serviceSlug: 'custom-business-web-applications',
     startingPrice: 'From $2,499',
     depositAmount: '$1,250',
@@ -129,7 +129,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     modelType: 'Custom SOW Quotation',
     idealFor: 'Businesses requiring user logins, relational SQL databases, live booking locks, or internal operational portals.',
     summary:
-      'Custom-quoted operational software built strictly from a written Functional Specification and Statement of Work.',
+      'A custom web application built around specific business workflows and requirements, scoped by a written Functional Specification and Statement of Work.',
     deliverables: [
       'Mandatory written Functional Specification & Statement of Work (SOW)',
       'Minimum MVP floor: 1 core workflow, role-based auth (max 2 roles), relational SQL DB (max 4 core entities)',
@@ -156,40 +156,40 @@ export interface EnPricingAddon {
 export const enPricingAddons: readonly EnPricingAddon[] = [
   {
     id: 'us-extra-page',
-    name: 'Additional Standard Page',
+    name: 'Additional Website Page',
     priceLabel: '$125',
     unitOrCap: 'per page',
     summary: 'Adds a responsive static page following the established layout and navigation structure.',
     guardrail:
-      'Applies solely to expanding multi-page tiers (Business Growth, Industrial Catalog, Equipment Rental, Custom Web App) beyond their included page limits. Business Launch ($349) stays strictly 1 landing route.',
+      'Applies solely to expanding multi-page tiers (Multi-Page Business Website, B2B Product Catalog Website, Equipment Rental Website, Custom Web Application) beyond their included page limits. One-Page Business Website ($349) stays strictly 1 landing route.',
   },
   {
     id: 'us-catalog-entry',
-    name: 'Additional Catalog / Rental Entry',
+    name: 'Additional Product or Rental Unit',
     priceLabel: '$10',
     unitOrCap: 'per item',
     summary: 'Formats and adds extra catalog SKUs or rental units from your structured CSV beyond included tier caps.',
     guardrail:
-      'Never resold inside initial 25 SKUs (Industrial Catalog) or 20 units (Equipment Rental). Self-service database CMS or ERP sync requires Custom Web App.',
+      'Never resold inside initial 25 SKUs (B2B Product Catalog Website) or 20 units (Equipment Rental Website). Self-service database CMS or ERP sync requires Custom Web Application.',
   },
   {
     id: 'us-advanced-form',
-    name: 'Advanced Inquiry / Quote Form',
+    name: 'Advanced Quote Request Form',
     priceLabel: 'from $150',
     unitOrCap: 'one-time setup',
     summary:
       'Conditional service/product fields, validation masks, itemized quantity summaries, and structured WhatsApp/copy brief output (beyond a basic name/contact/message CTA).',
     guardrail:
-      'Already included inside Industrial Catalog & RFQ ($1,099) and never sold twice there. Database-stored submissions or booking locks require Custom Web App.',
+      'Already included inside B2B Product Catalog Website ($1,099) and never sold twice there. Database-stored submissions or booking locks require Custom Web Application.',
   },
   {
     id: 'us-booking-embed',
-    name: 'Booking Platform Integration',
+    name: 'External Booking Platform Integration',
     priceLabel: 'from $200',
     unitOrCap: 'external tool connection',
     summary: 'Connects an external client-owned scheduling platform (e.g., Calendly or Cal.com) into your website flow.',
     guardrail:
-      'Connects external Client-billed schedulers only (distinct from standard contact inquiry CTAs); custom DB anti-double-booking logic requires Custom Web App ($2,499+).',
+      'Connects external Client-billed schedulers only (distinct from standard contact inquiry CTAs); custom DB anti-double-booking logic requires Custom Web Application ($2,499+).',
   },
   {
     id: 'us-gbp-setup',
@@ -202,7 +202,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
   },
   {
     id: 'us-local-seo',
-    name: 'Local SEO Enhancement',
+    name: 'Advanced On-Page SEO',
     priceLabel: 'from $250',
     unitOrCap: 'maximum 5 pages',
     summary: 'Local keyword mapping, service-area metadata, internal local linking, and tuned Schema.org LocalBusiness markup.',
@@ -211,7 +211,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
   },
   {
     id: 'us-ga4-gsc',
-    name: 'GA4 + Google Search Console Setup',
+    name: 'Google Analytics & Search Console Setup',
     priceLabel: '$100',
     unitOrCap: 'one-time setup',
     summary: 'Wires your Google Analytics 4 tag, XML sitemap submission in Search Console, and key CTA event triggers.',
@@ -219,7 +219,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
   },
   {
     id: 'us-second-language',
-    name: 'Second Language Setup',
+    name: 'Additional Language',
     priceLabel: 'from $250',
     unitOrCap: 'maximum 5 pages',
     summary: 'Implements a bilingual UI toggle and localized static routes with reciprocal hreflang metadata.',
@@ -304,7 +304,7 @@ export const enPricingFaqs = [
   },
   {
     q: 'What happens if my catalog has more than 25 SKUs or my fleet exceeds 20 units?',
-    a: 'Additional structured SKU/unit batches can be quoted transparently from a clean CSV import, or if your business needs a self-service admin login to manage larger inventory independently, I quote under Custom Business Web Applications.',
+    a: 'Additional structured SKU/unit batches can be quoted transparently from a clean CSV import, or if your business needs a self-service admin login to manage larger inventory independently, I quote under Custom Web Applications.',
   },
   {
     q: 'Are hosting, domains, or monthly retainers mandatory?',

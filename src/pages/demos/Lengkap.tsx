@@ -86,7 +86,7 @@ export default function LengkapDemo() {
   const activeSeo = seoTabs.find((s) => s.id === seoTabId) ?? seoTabs[0];
 
   useEffect(() => {
-    document.title = 'PT. Gulali Marpaung | Demo Paket Digital Lengkap | Web by Aga';
+    document.title = 'PT. Gulali Marpaung | Demo Website Profil & Galeri Proyek | Web by Aga';
   }, []);
 
   const handleSubmit = (e: FormEvent) => {
@@ -94,13 +94,13 @@ export default function LengkapDemo() {
     setSubmitted(true);
   };
 
-  const waQuote = `Halo tim pemasaran PT. Gulali Marpaung (Demo Paket Digital Lengkap),\nPerusahaan: ${
+  const waQuote = `Halo tim pemasaran PT. Gulali Marpaung (Demo Website Profil & Galeri Proyek),\nPerusahaan: ${
     company.trim() || 'Mitra Usaha F&B'
   }\nProduk diminati: ${need}\nEstimasi kebutuhan: ${volume}\nMohon kirim daftar harga grosir dan informasi pengiriman.`;
 
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#FAF8F4] font-sans text-[#192030]">
-      <DemoBar title="PT. Gulali Marpaung (Paket Digital Lengkap)" />
+      <DemoBar title="PT. Gulali Marpaung (Website Profil & Galeri Proyek)" />
 
       {/* Heritage Agro-Industrial Header */}
       <header className="border-b border-white/10 bg-[#141A29] text-white">
@@ -287,7 +287,7 @@ export default function LengkapDemo() {
           {/* Interactive SEO Architecture Switcher + Quote Form */}
           <div id="penawaran" className="flex flex-col justify-between gap-6">
             <div className="rounded-3xl border border-[#E5DEC9] bg-[#FAF8F4] p-6">
-              <h2 className="text-lg font-bold text-[#141A29]">Fondasi Paket Digital Lengkap</h2>
+              <h2 className="text-lg font-bold text-[#141A29]">Fondasi Website Profil &amp; Galeri Proyek</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {seoTabs.map((t) => (
                   <button
@@ -392,7 +392,7 @@ export default function LengkapDemo() {
       <footer className="bg-[#141A29] py-8 text-xs text-[#CBD3E2]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="font-semibold text-white">PT. Gulali Marpaung · Jl. Gatot Subroto Km 6.5, Medan</p>
-          <p>Contoh konsep demo Paket Digital Lengkap buatan Web by Aga.</p>
+          <p>Contoh konsep demo Website Profil &amp; Galeri Proyek buatan Web by Aga.</p>
         </div>
       </footer>
     </div>

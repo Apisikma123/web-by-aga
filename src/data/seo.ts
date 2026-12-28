@@ -109,7 +109,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Daftar Harga & Paket Pembuatan Website Transparan',
     title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp199.999, Profil Usaha Rp489.999, Katalog Rp489.999, Digital Lengkap Rp699.999, bayar 50/50.',
+      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp199.999, Website Profil Usaha Rp489.999, Website Katalog Produk Rp489.999, Website Profil & Galeri Proyek Rp699.999, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -238,9 +238,9 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogLocale: 'en_US',
     ogImage: OG_IMAGE_EN_PATH,
     ogImageAlt: EN_OG_ALT,
-    title: 'Web by Aga | Business & Small Business Website Studio',
+    title: 'Web by Aga | Business Website & Custom Web Application Development',
     description:
-      'Independent web studio operated by Muhammad Aga Putra in Indonesia. Business websites, small business sites, catalogs & custom web apps ($349+ USD, remote).',
+      'Business Website & Custom Web Application Development operated directly by Muhammad Aga Putra in Indonesia ($349+ USD, remote).',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -273,7 +273,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Clear USD Scope, Starting Packages & Handover Terms',
     title: 'USD Pricing & Included Scope | Web by Aga',
     description:
-      'Clear USD starting prices from $349 (Launch) to $1,099 (Product Catalog & RFQ) and Custom Web Apps from $2,499 — scope confirmed in writing before starting.',
+      'Clear USD starting prices from $349 (One-Page Business Website) to $1,099 (B2B Product Catalog Website) and Custom Web Applications from $2,499 — scope confirmed in writing before starting.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -401,7 +401,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Business Websites, Catalogs & Custom Web Apps',
     title: 'Business Website Development Services & Solutions | Web by Aga',
     description:
-      'Ten structured web solution categories from small business landing pages and company websites to B2B product catalogs and custom web applications.',
+      'Ten structured web solution categories from single-page business websites and company profiles to B2B product catalogs and custom web applications.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -609,7 +609,7 @@ function makeEnglishOrganizationEntity(origin: string) {
       knowsAbout: [
         'Web Development',
         'Business Websites',
-        'Small Business Website Design',
+        'Company Profile Websites',
         'Product Catalog Websites',
         'Custom Web Applications',
         'React',
@@ -624,11 +624,11 @@ function makeEnglishOrganizationEntity(origin: string) {
     },
     areaServed: [{ '@type': 'Country', name: 'Indonesia' }],
     knowsAbout: [
-      'Small Business Website Development',
+      'Business Website Development',
       'Company Website Design',
-      'Industrial Product Catalog Websites',
+      'B2B Product Catalog Websites',
       'Equipment Rental Websites',
-      'Custom Business Web Applications',
+      'Custom Web Applications',
     ],
     priceRange: '$349 - $2,499+',
     hasOfferCatalog: {

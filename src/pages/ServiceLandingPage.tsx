@@ -130,7 +130,7 @@ export default function ServiceLandingPage() {
                 Pilihan Paket &amp; Rincian Biaya Transparan
               </h2>
               <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-                Sudah termasuk Domain .my.id tahun ke-1 (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application.
+                Sudah termasuk Domain .my.id tahun ke-1 (Rp40.000) dan Cloudflare Static (Rp0), kecuali Aplikasi Web Custom.
               </p>
             </div>
             <Link
@@ -222,7 +222,7 @@ export default function ServiceLandingPage() {
                   Tanpa Bulanan Wajib
                 </p>
                 <p className="mt-1 text-ink-muted">
-                  Tidak ada kewajiban langganan bulanan. Update Eceran Rp30.000/putaran, Website Care Lite Rp85.000/bln, atau Care Plus Rp150.000/bln hanya opsional.
+                  Tidak ada kewajiban langganan bulanan. Update Konten Tambahan Rp30.000/putaran, Perawatan Website Rp85.000/bln, atau Perawatan Website Prioritas Rp150.000/bln hanya opsional.
                 </p>
               </div>
               <div>

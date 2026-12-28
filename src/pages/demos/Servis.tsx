@@ -565,7 +565,7 @@ export default function ServisDemo() {
             </div>
           </div>
 
-          {/* Dokumentasi Kerja & Pin Maps + QR (Benefit Paket Digital Lengkap) */}
+          {/* Dokumentasi Kerja & Pin Lokasi Google Maps + QR Code (Benefit Website Profil & Galeri Proyek) */}
           <div className="mx-auto mt-12 max-w-7xl border-t border-[#D9E4DE] px-4 pt-12 sm:px-8">
             <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
               <div className="min-w-0">

@@ -59,7 +59,7 @@ export default function BookingDemo() {
   const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
-    document.title = 'Klinik Gigi Senyum Prima | Demo Booking WhatsApp Lite | Web by Aga';
+    document.title = 'Klinik Gigi Senyum Prima | Demo Website Booking via WhatsApp | Web by Aga';
   }, []);
 
   const currentService = services.find((s) => s.id === serviceId) ?? services[0]!;
@@ -88,7 +88,7 @@ export default function BookingDemo() {
 
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F5F8FC] font-sans text-[#0F172A]">
-      <DemoBar title="Klinik Gigi Senyum Prima (Booking WhatsApp Lite)" />
+      <DemoBar title="Klinik Gigi Senyum Prima (Website Booking via WhatsApp)" />
 
       {/* Top Clinical Header */}
       <header className="border-b border-[#D5E3E2] bg-white">
@@ -390,7 +390,7 @@ export default function BookingDemo() {
       <footer className="border-t border-[#DCE5F0] bg-white py-8 text-xs text-[#64748B]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="font-semibold text-[#0F172A]">Klinik Gigi Senyum Prima · Jl. Iskandar Muda No. 21</p>
-          <p>Konsep demo Paket Booking WhatsApp Lite buatan Web by Aga.</p>
+          <p>Konsep demo Website Booking via WhatsApp buatan Web by Aga.</p>
         </div>
       </footer>
     </div>

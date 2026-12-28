@@ -13,25 +13,25 @@
 - **Garansi & Kepemilikan:** Domain didaftarkan atas nama usaha klien; source code/file website diserahkan setelah pelunasan; garansi perbaikan bug teknis 14 hari kalender dalam ruang lingkup yang disepakati.
 
 ## Paket Layanan Utama (Bundling Siap Online Tahun Ke-1)
-Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) dan Cloudflare Static (Rp0), kecuali Custom Web Application:
-- **Website Mini (Entry):** Rp199.999 (Jasa Rp98.999 + Pin Maps & QR Rp61.000 + .my.id Rp40.000, DP Rp100.000 / pelunasan Rp99.999). 1 halaman ringkas, maks. 5 layanan, tombol WhatsApp, Logo Simple gratis, 2x revisi minor. Tanpa form booking, galeri, katalog, atau SEO.
-- **Menu Digital + QR (Specialist):** Rp289.999 (Jasa Rp249.999 + .my.id Rp40.000, DP Rp145.000 / pelunasan Rp144.999). Maks. 25 item menu berfoto, QR meja siap cetak, order WhatsApp.
-- **Booking WhatsApp Lite (Specialist):** Rp389.999 (Jasa Rp349.999 + .my.id Rp40.000, DP Rp195.000 / pelunasan Rp194.999). Maks. 8 layanan, form tanggal/jam menuju WhatsApp admin (bukan kunci slot database otomatis).
-- **Profil Usaha (Business):** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). 1 halaman profil perusahaan, maks. 6 layanan dasar, kontak & WhatsApp.
-- **Website Portofolio (Business):** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). Galeri maks. 12 proyek, rincian layanan, FAQ & WhatsApp.
-- **Katalog Produk (Business):** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). Etalase maks. 20 produk, filter kategori, pencarian & order WhatsApp.
-- **Kost & Rental (Business):** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). Daftar maks. 20 unit/kamar/armada, tarif & cek ketersediaan via WhatsApp (tanpa kunci slot real-time).
-- **Paket Digital Lengkap (Recommended):** Rp699.999 (Jasa Rp659.999 + .my.id Rp40.000, DP Rp350.000 / pelunasan Rp349.999). Profil multi-bagian, galeri maks. 15 proyek, Pin Maps + QR, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor (belum termasuk SEO & form booking).
-- **Custom Web Application (Specialist):** Mulai Rp1.939.999 tahun pertama (Jasa mulai Rp1.499.999 + .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn; DP mulai Rp970.000 / pelunasan mulai Rp969.999). Untuk sistem database, API backend, panel admin & booking anti-nabrak.
+Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) dan Cloudflare Static (Rp0), kecuali Aplikasi Web Custom:
+- **Website Mini (Entry):** Rp199.999 (Jasa Rp98.999 + Pin Lokasi Google Maps + QR Code Rp61.000 + .my.id Rp40.000, DP Rp100.000 / pelunasan Rp99.999). 1 halaman ringkas, maks. 5 layanan, tombol WhatsApp, Logo Simple gratis, 2x revisi minor. Tanpa form booking, galeri, katalog, atau SEO.
+- **Menu Digital + QR :** Rp289.999 (Jasa Rp249.999 + .my.id Rp40.000, DP Rp145.000 / pelunasan Rp144.999). Maks. 25 item menu berfoto, QR meja siap cetak, order WhatsApp.
+- **Website Booking via WhatsApp :** Rp389.999 (Jasa Rp349.999 + .my.id Rp40.000, DP Rp195.000 / pelunasan Rp194.999). Maks. 8 layanan, form tanggal/jam menuju WhatsApp admin (bukan kunci slot database otomatis).
+- **Website Profil Usaha :** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). 1 halaman profil perusahaan, maks. 6 layanan dasar, kontak & WhatsApp.
+- **Website Portofolio :** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). Galeri maks. 12 proyek, rincian layanan, FAQ & WhatsApp.
+- **Website Katalog Produk :** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). Etalase maks. 20 produk, filter kategori, pencarian & order WhatsApp.
+- **Website Kost & Rental :** Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000, DP Rp245.000 / pelunasan Rp244.999). Daftar maks. 20 unit/kamar/armada, tarif & cek ketersediaan via WhatsApp (tanpa kunci slot real-time).
+- **Website Profil & Galeri Proyek :** Rp699.999 (Jasa Rp659.999 + .my.id Rp40.000, DP Rp350.000 / pelunasan Rp349.999). Profil multi-bagian, galeri maks. 15 proyek, Pin Lokasi Google Maps + QR Code, Favicon, Open Graph, Logo Profesional (Rp0), 4x revisi minor (belum termasuk SEO & form booking).
+- **Aplikasi Web Custom :** Mulai Rp1.939.999 tahun pertama (Jasa mulai Rp1.499.999 + .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn; DP mulai Rp970.000 / pelunasan mulai Rp969.999). Untuk sistem database, API backend, panel admin & booking anti-nabrak.
 - **Perpanjangan Domain .my.id + DNS (Tahun Ke-2 dst):** Rp60.000/tahun (opsi `.com` Rp250.000 thn-1 / est. renewal Rp280.000/thn).
-- **Add-On Opsional:** SEO Advanced Rp150.000, Form Booking WA Rp200.000, Halaman Cabang/Anak Usaha Rp250.000/divisi, Google Business Profile Setup Rp150.000, Pin Maps + QR Rp61.000, Bilingual ID-EN Rp200.000, Update Eceran Rp30.000/putaran, Website Care Lite Rp85.000/bln (6 poin/bln), Care Plus Rp150.000/bln (15 poin + 1 banner/bln).
+- **Add-On Opsional:** Optimasi SEO On-Page Lanjutan Rp150.000, Form Pengajuan Jadwal via WhatsApp Rp200.000, Halaman Cabang atau Divisi Tambahan Rp250.000/divisi, Penyiapan Profil Bisnis Google Rp150.000, Pin Lokasi Google Maps + QR Code Rp61.000, Bilingual ID-EN Rp200.000, Update Konten Tambahan Rp30.000/putaran, Perawatan Website Rp85.000/bln (6 poin/bln), Care Plus Rp150.000/bln (15 poin + 1 banner/bln).
 
 ## International Starting Packages (USD — Global Market)
-- **Business Launch Website:** From $349 (DP $175, balance $174; 1 landing page max 6 sections, core hierarchy, contact CTA, technical SEO baseline, 2 minor revisions).
-- **Business Growth Website:** From $749 (DP $375, balance $374; max 5 static pages, up to 12 portfolio projects, Schema.org & Open Graph, 3 minor revisions, source handover).
+- **One-Page Business Website:** From $349 (DP $175, balance $174; 1 landing page max 6 sections, core hierarchy, contact CTA, technical SEO baseline, 2 minor revisions).
+- **Multi-Page Business Website:** From $749 (DP $375, balance $374; max 5 static pages, up to 12 portfolio projects, Schema.org & Open Graph, 3 minor revisions, source handover).
 - **Equipment Rental Website:** From $999 (DP $500, balance $499; max 20 units across 4 categories, spec cards, terms & WhatsApp inquiry flow).
-- **Industrial Catalog & RFQ:** From $1,099 (DP $550, balance $549; max 25 SKUs across 5 categories, search/filter, spec sheets & RFQ brief builder).
-- **Custom Business Web Application:** From $2,499 (DP $1,250, balance $1,249; scoped via written Functional Specification & SOW; auth, relational SQL DB, live booking/workflow logic).
+- **B2B Product Catalog Website:** From $1,099 (DP $550, balance $549; max 25 SKUs across 5 categories, search/filter, spec sheets & RFQ brief builder).
+- **Aplikasi Web Custom:** From $2,499 (DP $1,250, balance $1,249; scoped via written Functional Specification & SOW; auth, relational SQL DB, live booking/workflow logic).
 
 ## Halaman Resmi Utama (Indonesia & International)
 - Beranda Internasional (EN / USD): https://web-by-aga.vercel.app/

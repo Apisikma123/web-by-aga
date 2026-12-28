@@ -19,7 +19,7 @@ export const businessGoals: readonly BusinessGoalOption[] = [
   {
     id: 'presence',
     goal: 'Establish a credible online presence',
-    serviceName: 'Business Launch Website',
+    serviceName: 'One-Page Business Website',
     startingPrice: '$349',
     problem:
       'Prospects cannot quickly understand your core business offer, service area, or how to contact you.',
@@ -48,12 +48,12 @@ export const businessGoals: readonly BusinessGoalOption[] = [
   {
     id: 'growth',
     goal: 'Explain company services, capabilities & completed work',
-    serviceName: 'Business Growth Website',
+    serviceName: 'Multi-Page Business Website',
     startingPrice: '$749',
     problem:
       'A single one-page site forces multiple service lines, company credentials, and completed project evidence into one crowded scroll, leaving B2B or high-value buyers without dedicated proof pages.',
     solutionSummary:
-      'Choose Business Growth ($749) when you need separate static routes for each core service, detailed company background, and up to twelve completed project case entries so prospects can evaluate capability depth before inquiring.',
+      'Choose Multi-Page Business Website ($749) when you need separate static routes for each core service, detailed company background, and up to twelve completed project case entries so prospects can evaluate capability depth before inquiring.',
     customerOutcome:
       'Buyers navigate directly to the service they need, review up to twelve completed projects, and submit a structured quote inquiry.',
     includedFeatures: [
@@ -78,19 +78,19 @@ export const businessGoals: readonly BusinessGoalOption[] = [
   {
     id: 'catalog',
     goal: 'Show searchable products & collect quote requests',
-    serviceName: 'Industrial Catalog & RFQ',
+    serviceName: 'B2B Product Catalog Website',
     startingPrice: '$1,099',
     problem:
       'Buyers lose time requesting heavy PDFs, checking SKU specs, and typing model numbers manually.',
     solutionSummary:
-      'A structured product catalog where buyers search SKUs, filter categories, inspect technical specs, and assemble multi-item quotation requests.',
+      'A searchable B2B product catalog with product specifications and Request for Quotation (RFQ) requests sent through WhatsApp.',
     customerOutcome:
-      'Procurement teams find matching items quickly, compare specifications, and send an organized multi-item RFQ.',
+      'Procurement teams find matching items quickly, compare specifications, and send an organized multi-item Request for Quotation (RFQ) via WhatsApp.',
     includedFeatures: [
       'Maximum 25 SKUs across maximum five product categories',
       'Keyword search and category filtering',
       'Structured technical specifications per product',
-      'Structured multi-item RFQ inquiry builder',
+      'Structured multi-item Request for Quotation (RFQ) brief sent via WhatsApp',
       'Three minor revision rounds plus source code and clean product data handover',
     ],
     scopeBoundaries: [
@@ -136,7 +136,7 @@ export const businessGoals: readonly BusinessGoalOption[] = [
   {
     id: 'custom',
     goal: 'Manage user accounts, live bookings & custom workflows',
-    serviceName: 'Custom Business Web Application',
+    serviceName: 'Custom Web Application',
     startingPrice: 'From $2,499',
     problem:
       'Static websites cannot support staff/customer logins, live database state, conflict-free booking locks, or internal operational portals.',

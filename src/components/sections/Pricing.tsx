@@ -409,7 +409,7 @@ export function Pricing() {
     if (check.adjusted) {
       setHostingId(check.hostingId);
       setAutoSwitchNotice(
-        'Tempat simpan website otomatis dipindah ke Server Pro cPanel karena Custom Web Application membutuhkan infrastruktur backend & database aktif.'
+        'Tempat simpan website otomatis dipindah ke Server Pro cPanel karena Aplikasi Web Custom membutuhkan infrastruktur backend & database aktif.'
       );
     } else {
       setAutoSwitchNotice(null);
@@ -469,14 +469,14 @@ export function Pricing() {
           <div className="flex flex-col gap-3 border-b border-ink/12 pb-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-                4 Paket Utama UMKM &amp; Bisnis Indonesia
+                1. Paket Website
               </p>
               <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl">
-                Pilih paket yang paling pas dengan kebutuhan usaha Anda.
+                Pilih paket website sesuai kebutuhan bisnis Anda.
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Harga sudah siap online tahun ke-1 (termasuk <strong>.my.id Rp40.000</strong> &amp; Cloudflare Static{' '}
-                <strong>Rp0</strong>). Pembayaran <strong>DP 50% awal</strong>, pelunasan <strong>50%</strong> sebelum live.
+                Harga sudah siap online tahun ke-1 (termasuk <strong>.my.id Rp40.000</strong>, Cloudflare Static{' '}
+                <strong>Rp0</strong>, dan <strong>Logo Simple Gratis</strong>). Pembayaran <strong>DP 50% awal</strong>, pelunasan <strong>50%</strong> sebelum live.
               </p>
             </div>
 
@@ -516,17 +516,17 @@ export function Pricing() {
             ))}
           </div>
 
-          {/* 2. PAKET KHUSUS (5 PAKET) & 3. PERBANDINGAN LENGKAP */}
+          {/* 2. SOLUSI WEBSITE KHUSUS & 3. PERBANDINGAN LENGKAP */}
           <div id="paket-khusus" className="mt-10 border-t border-ink/12 pt-8">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-                5 Paket Khusus &amp; Custom
+                2. Solusi Website Khusus
               </p>
               <h3 className="font-display mt-1 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
-                Portofolio, Kost &amp; Rental, Menu QR, Booking WA Lite, dan Custom App.
+                Website Portofolio, Kost &amp; Rental, Menu QR, Booking via WhatsApp, dan Aplikasi Web Custom.
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Paket spesialis dengan batasan jelas. Add-on opsional (seperti SEO Advanced Rp150.000 atau Web Care) hanya ditambahkan bila dibutuhkan.
+                Solusi khusus dengan batasan jelas (termasuk Logo Simple Gratis). Tambahan opsional (seperti Optimasi SEO On-Page Lanjutan Rp150.000 atau Perawatan Website) hanya ditambahkan bila dibutuhkan.
               </p>
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -551,8 +551,8 @@ export function Pricing() {
                   <th className="px-3 py-2.5 font-bold">Website Mini</th>
                   <th className="px-3 py-2.5 font-bold">Menu QR / Booking WA</th>
                   <th className="px-3 py-2.5 font-bold">Profil / Katalog / Rental / Portofolio</th>
-                  <th className="px-3 py-2.5 font-bold">Digital Lengkap</th>
-                  <th className="px-3 py-2.5 font-bold">Custom App</th>
+                  <th className="px-3 py-2.5 font-bold">Profil &amp; Galeri Proyek</th>
+                  <th className="px-3 py-2.5 font-bold">Aplikasi Web Custom</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line text-ink">
@@ -623,7 +623,7 @@ export function Pricing() {
                 Bandingkan paket atau hitung estimasi tahun pertama.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Dari <strong>Website Mini Rp199.999</strong> hingga <strong>Digital Lengkap Rp699.999</strong>, dengan DP 50% dari total investasi tahun pertama.
+                Dari <strong>Website Mini Rp199.999</strong> hingga <strong>Website Profil &amp; Galeri Proyek Rp699.999</strong>, dengan DP 50% dari total investasi tahun pertama.
               </p>
             </div>
 
@@ -807,7 +807,7 @@ export function Pricing() {
                       </p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {pricingAddons
-                          .filter((addon) => essentialAddonIds.has(addon.id))
+                          .filter((addon) => essentialAddonIds.has(addon.id) && addon.id !== 'ADD_LOGO_SIMPLE')
                           .map((addon) => {
                           if (addon.id === 'ADD_BRANCH_PAGE') {
                             const activeBranch = branchCount > 0;

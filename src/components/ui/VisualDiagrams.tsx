@@ -56,7 +56,7 @@ export function StaticVsCustomDiagram({ lang = 'en' }: { readonly lang?: Diagram
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 font-display text-base font-bold text-white">
               <Database size={20} weight="bold" className="text-[#e7c37e]" aria-hidden="true" />
-              {isEn ? 'Custom Business Web Application' : 'Aplikasi Web Custom (Database)'}
+              {isEn ? 'Custom Web Application' : 'Aplikasi Web Custom (Database)'}
             </span>
             <span className="rounded-full border border-[#e7c37e]/45 px-2.5 py-0.5 text-[11px] font-bold text-[#e7c37e]">
               {isEn ? 'From $2,499' : 'Mulai Rp1.939.999'}

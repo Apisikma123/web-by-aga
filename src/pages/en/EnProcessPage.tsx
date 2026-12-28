@@ -190,7 +190,7 @@ export default function EnProcessPage() {
                 <div className="mt-2 space-y-1 border-t border-line pt-2 text-[11px] leading-relaxed text-ink-muted">
                   <p className="font-bold text-accent">SAMPLE ONLY · PLACEHOLDER EXAMPLE (NOT A SIGNED CLIENT CONTRACT)</p>
                   <p><strong>Client:</strong> [Your Business Name] · <strong>Goal:</strong> [Clear service overview &amp; quote inquiries]</p>
-                  <p><strong>Package:</strong> Business Growth Website ($749, max 5 static pages, up to 12 projects, Schema.org)</p>
+                  <p><strong>Package:</strong> Multi-Page Business Website ($749, max 5 static pages, up to 12 projects, Schema.org)</p>
                   <p><strong>Outside package:</strong> Client-registered domain, static hosting, custom DB/login workflows</p>
                   <p><strong>Milestones &amp; Handover:</strong> $375 deposit upon scope sign-off · $374 balance after staging preview (3 minor revisions) -&gt; source code handover + 14-day scope bug warranty.</p>
                 </div>

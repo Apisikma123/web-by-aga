@@ -485,7 +485,7 @@ export default function LaundryDemo() {
           </div>
         </section>
 
-        {/* Results, Work Documentation & Pin Maps + QR (Benefit Paket Digital Lengkap) */}
+        {/* Results, Work Documentation & Pin Lokasi Google Maps + QR Code (Benefit Website Profil & Galeri Proyek) */}
         <section id="jaminan" className="py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             <div className="min-w-0 space-y-4">

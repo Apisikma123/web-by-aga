@@ -50,23 +50,23 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '01',
     title: 'Business Websites',
     shortTitle: 'Business Websites',
-    startingPriceBadge: 'Introductory Starting: Launch $349 / Growth $749',
+    startingPriceBadge: 'Introductory Starting: One-Page $349 / Multi-Page $749',
     startingPriceDetail:
-      'Business Launch ($349) covers 1 responsive landing page (max 6 sections), core service info, contact CTA, basic technical SEO, and 2 minor revisions. Business Growth ($749) covers max 5 pages, company profile & showcase (max 12 projects), 3 minor revisions, and full source handover.',
+      'One-Page Business Website ($349) covers 1 responsive landing page (max 6 sections), core service info, contact CTA, basic technical SEO, and 2 minor revisions. Multi-Page Business Website ($749) covers max 5 pages, company profile & showcase (max 12 projects), 3 minor revisions, and full source handover.',
     scopeGrowthRule:
       'Extra pages, additional languages, or structural changes after staging approval are quoted transparently via a written Change Request before work starts.',
     referenceLink: {
       label: 'Launch Interactive Contractor Demo',
       to: '/en/demos/contractor',
     },
-    seoTitle: 'Small Business & Company Website Development | Web by Aga',
+    seoTitle: 'Business & Company Website Development | Web by Aga',
     seoDescription:
-      'Single-page ($349 Launch) and multi-page ($749 Growth) websites for small businesses, startups, cafes, clinics & service brands (remote USD).',
+      'One-page ($349) and multi-page ($749) business websites for solo owners, growing companies, startups, cafes, clinics & service brands (remote USD).',
     schemaName: 'Business Website Development',
     summary:
       'Company profiles, solo business sites, and multi-page company websites built around what you offer, for businesses across all industries.',
     headline: 'Clear websites for solo owners, growing companies, and service brands.',
-    lead: 'Buyers check your website before reaching out. I plan and build fast, readable single-page ($349 Launch) or multi-page ($749 Growth) websites that explain what you offer, where you operate, and how to contact you.',
+    lead: 'Buyers check your website before reaching out. I plan and build fast, readable one-page ($349) or multi-page ($749) business websites that explain what you offer, where you operate, and how to contact you.',
     image: '/images/demos/contractor/hero.webp',
     imageAlt: 'Concept demonstration visual for a multi-page business website',
     imageCaption: 'Concept Demonstration · Sample Data · Not a Commercial Client Project.',
@@ -151,11 +151,11 @@ export const enServices: readonly EnServiceSpec[] = [
     faqs: [
       {
         q: 'Who are Business Websites built for?',
-        a: 'Business Launch ($349) fits any solo owner, consultant, shop, cafe, or trade needing one crisp landing page. Business Growth ($749) serves any growing company, studio, retail brand, or contractor needing up to 5 structured routes.',
+        a: 'One-Page Business Website ($349) fits any solo owner, consultant, shop, cafe, or trade needing one crisp landing page. Multi-Page Business Website ($749) serves any growing company, studio, retail brand, or contractor needing up to 5 structured routes.',
       },
       {
-        q: 'What is included in Business Launch ($349) vs Business Growth ($749)?',
-        a: 'Launch covers 1 structured landing page (max 6 sections) and 2 minor revisions for essential business positioning. Growth expands up to 5 pages, showcase cards (max 12 projects), Schema/Open Graph metadata, 3 minor revisions, and full source handover.',
+        q: 'What is included in One-Page ($349) vs Multi-Page Business Website ($749)?',
+        a: 'One-Page Business Website covers 1 structured landing page (max 6 sections) and 2 minor revisions for essential business positioning. Multi-Page Business Website expands up to 5 pages, showcase cards (max 12 projects), Schema/Open Graph metadata, 3 minor revisions, and full source handover.',
       },
       {
         q: 'What happens if I need more pages later?',
@@ -171,9 +171,9 @@ export const enServices: readonly EnServiceSpec[] = [
     shortTitle: 'Industrial Catalogs',
     startingPriceBadge: 'Introductory Starting: $1,099',
     startingPriceDetail:
-      'Industrial Catalog & RFQ ($1,099 introductory starting price) covers a searchable catalog seeded up to 25 SKUs across max 5 categories, keyword search, category filters, technical spec view, multi-item RFQ brief builder, and 3 minor revision rounds.',
+      'B2B Product Catalog Website ($1,099 introductory starting price) covers a searchable catalog seeded up to 25 SKUs across max 5 categories, keyword search, category filters, technical spec view, multi-item Request for Quotation (RFQ) brief sent via WhatsApp, and 3 minor revision rounds.',
     scopeGrowthRule:
-      'Additional SKU batches beyond 25 items are quoted per CSV batch; live ERP inventory sync or self-service admin CMS login quotes under Custom Business Web Applications.',
+      'Additional SKU batches beyond 25 items are quoted per CSV batch; live ERP inventory sync or self-service admin CMS login quotes under Custom Web Application.',
     referenceLink: {
       label: 'Launch Interactive Industrial Catalog Demo',
       to: '/en/demos/industrial-catalog',
@@ -220,7 +220,7 @@ export const enServices: readonly EnServiceSpec[] = [
     ],
     exclusions: [
       'ERP stock synchronization, online card checkout, or unlimited SKU import',
-      'Self-service admin CRUD panels (available via Custom Business Web Applications)',
+      'Self-service admin CRUD panels (available via Custom Web Application)',
       'Manual extraction/copywriting from unorganized multi-hundred-page PDFs unless scoped separately',
     ],
     optionalAddOns: [
@@ -273,7 +273,7 @@ export const enServices: readonly EnServiceSpec[] = [
       },
       {
         q: 'Can my team update product items or exceed 25 SKUs?',
-        a: 'Yes. Extra SKU batches from CSV can be quoted separately, or if internal staff need a login dashboard to manage larger inventory independently, I scope a Custom Business Web Application.',
+        a: 'Yes. Extra SKU batches from CSV can be quoted separately, or if internal staff need a login dashboard to manage larger inventory independently, I scope a Custom Web Application.',
       },
       {
         q: 'Have you built a real B2B supplier catalog?',
@@ -291,7 +291,7 @@ export const enServices: readonly EnServiceSpec[] = [
     startingPriceDetail:
       'Equipment Rental ($999 introductory starting price) covers a fleet directory up to 20 rental units across max 4 categories, equipment capacity and spec cards, rental terms, availability inquiry brief builder, and 3 minor revision rounds.',
     scopeGrowthRule:
-      'Extra unit imports beyond 20 machines are quoted separately; automated calendar locking and real-time dispatch control require Custom Business Web Application scope.',
+      'Extra unit imports beyond 20 machines are quoted separately; automated calendar locking and real-time dispatch control require Custom Web Application scope.',
     referenceLink: {
       label: 'Launch Interactive Equipment Rental Demo',
       to: '/en/demos/equipment-rental',
@@ -391,7 +391,7 @@ export const enServices: readonly EnServiceSpec[] = [
       },
       {
         q: 'Does an equipment rental website include automatic calendar slot locking?',
-        a: 'No. The $999 tier routes structured availability inquiries to your dispatch team for manual confirmation. Automatic inventory locking requires a Custom Business Web Application.',
+        a: 'No. The $999 tier routes structured availability inquiries to your dispatch team for manual confirmation. Automatic inventory locking requires a Custom Web Application.',
       },
     ],
   },
@@ -399,21 +399,21 @@ export const enServices: readonly EnServiceSpec[] = [
     slug: 'custom-business-web-applications',
     path: '/en/services/custom-business-web-applications',
     number: '04',
-    title: 'Custom Business Web Applications',
+    title: 'Custom Web Application',
     shortTitle: 'Custom Web Apps',
     startingPriceBadge: 'Custom SOW Quote: From $2,499',
     startingPriceDetail:
-      'Custom Business Web Application (From $2,499) is quoted strictly from a written Functional Specification & SOW. Minimum MVP floor covers 1 core workflow, role-based auth (max 2 roles), relational SQL DB (max 4 entities), 2 spec sign-offs, and 2 UAT passes.',
+      'Custom Web Application (From $2,499) is quoted strictly from a written Functional Specification & SOW. Minimum MVP floor covers 1 core workflow, role-based auth (max 2 roles), relational SQL DB (max 4 entities), 2 spec sign-offs, and 2 UAT passes.',
     scopeGrowthRule:
       'No unlimited features or integrations: additional workflows, admin modules, or external API bridges expand strictly through separate written quotations.',
     referenceLink: {
       label: 'Inspect Verified Institutional App Case Study (Wilmar Buku)',
       to: '/en/work',
     },
-    seoTitle: 'Custom Business Web Application Development | Web by Aga',
+    seoTitle: 'Custom Web Application Development | Web by Aga',
     seoDescription:
       'Custom web applications scoped by Functional Specification and SOW (from $2,499): authentication, relational SQL databases, admin workflows, and reporting.',
-    schemaName: 'Custom Business Web Application Development',
+    schemaName: 'Custom Web Application Development',
     summary:
       'Tailored portals, internal operational dashboards, database systems, and custom booking workflows built when static websites are not enough.',
     headline: 'Custom web applications for real operational workflows and structured data.',

@@ -38,7 +38,7 @@ const serviceOptions = [
   { value: 'industrial-product-catalogs', label: 'Retail, Fashion or Industrial Product Catalog ($749-$1,099 · Max 25 SKUs)' },
   { value: 'equipment-rental-websites', label: 'Equipment / Fleet Rental Directory ($999 · Manual Confirmation)' },
   { value: 'ecommerce-store', label: 'Ecommerce / Online Store (Custom SOW Quotation · From $2,499)' },
-  { value: 'custom-business-web-applications', label: 'Custom Business Web Application (Custom Functional Spec · From $2,499)' },
+  { value: 'custom-business-web-applications', label: 'Custom Web Application (Custom Functional Spec · From $2,499)' },
   { value: 'unsure', label: 'Other Industry / Not Sure Yet (Recommend Architecture)' },
 ] as const;
 
@@ -654,7 +654,7 @@ export default function EnInquiryPage() {
                               <span className="block font-bold">{addon.name}</span>
                               <span className={`block text-[11px] tabular-nums ${checked ? 'text-lime' : 'text-ink-muted'}`}>
                                 {includedInService
-                                  ? 'Included in Industrial Catalog & RFQ'
+                                  ? 'Included in B2B Product Catalog Website'
                                   : `${addon.priceLabel} (${addon.unitOrCap})`}
                               </span>
                             </span>
@@ -665,7 +665,7 @@ export default function EnInquiryPage() {
                     {values.selectedAddons.includes('us-extra-page') &&
                       (values.service === 'landing-campaign' || values.service === 'business-websites') && (
                         <p className="mt-2 rounded-xl border border-forest/20 bg-mist px-3.5 py-2 text-xs leading-relaxed text-ink">
-                          <strong>Package comparison:</strong> If your scope reaches 5 total pages, Business Growth ($749, max 5 pages) costs less than Business Launch ($349) + 4 Additional Standard Pages ($849 total).
+                          <strong>Multi-Page Projects (2–5 Pages):</strong> One-Page Business Website ($349) stays strictly 1 landing route and cannot be expanded with $125 Additional Website Page add-ons; multi-page navigation starts on Multi-Page Business Website ($749, max 5 pages).
                         </p>
                       )}
                   </div>

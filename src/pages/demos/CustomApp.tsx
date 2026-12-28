@@ -166,7 +166,7 @@ export default function CustomAppDemo() {
   const [newMin, setNewMin] = useState('20');
 
   useEffect(() => {
-    document.title = 'AgaOps Portal | Demo Custom Web Application | Web by Aga';
+    document.title = 'AgaOps Portal | Demo Aplikasi Web Custom | Web by Aga';
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -400,7 +400,7 @@ export default function CustomAppDemo() {
   };
 
   const waReportMessage = [
-    'Halo Web by Aga, saya baru mencoba demo AgaOps Portal dan tertarik membuat Custom Web Application serupa.',
+    'Halo Web by Aga, saya baru mencoba demo AgaOps Portal dan tertarik membuat Aplikasi Web Custom serupa.',
     `Simulasi omzet tercatat: Rp${totalOrderValue.toLocaleString('id-ID')} (${orders.length} transaksi, ${lowStocks.length} stok menipis).`,
   ].join('\n');
 
@@ -644,7 +644,7 @@ export default function CustomAppDemo() {
 
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#ECEEF1] font-sans text-[#16171A]">
-      <DemoBar title="AgaOps Portal (Custom Web Application)" />
+      <DemoBar title="AgaOps Portal (Aplikasi Web Custom)" />
 
       {/* Live Feedback Toast */}
       {toast && (
@@ -1626,7 +1626,7 @@ export default function CustomAppDemo() {
                   <div className="flex flex-col justify-between rounded-[22px] bg-[#16171A] p-6 text-white lg:col-span-5">
                     <div>
                       <span className="inline-flex rounded-full bg-[#EF5A29] px-3 py-1 text-[11px] font-bold">
-                        Custom Web Application
+                        Aplikasi Web Custom
                       </span>
                       <h3 className="font-display mt-4 text-2xl font-bold leading-snug">
                         Butuh dashboard operasional sesuai alur bisnis Anda?

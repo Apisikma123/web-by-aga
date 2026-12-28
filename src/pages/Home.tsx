@@ -124,13 +124,13 @@ const idPackageGuides = [
   },
   {
     id: 'profil',
-    need: 'Perkenalkan usaha & layanan (Profil Usaha)',
+    need: 'Perkenalkan usaha & layanan (Website Profil Usaha)',
     pkgId: 'PKG_PROFIL_USAHA',
-    pkgName: 'Profil Usaha',
+    pkgName: 'Website Profil Usaha',
     price: 'Rp489.999',
     dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
     summary: 'Cocok untuk CV, PT, kontraktor, atau usaha jasa yang butuh 1 halaman profil profesional (maks. 6 layanan, keunggulan kerja, & kontak WA).',
-    limit: 'Ketat 1 halaman profil usaha; tanpa galeri 15 proyek, form booking, atau Pin Maps + QR.',
+    limit: 'Ketat 1 halaman profil usaha; tanpa galeri 15 proyek, form pengajuan jadwal, atau Pin Lokasi Google Maps + QR Code.',
     demoTo: '/demo/contractor',
     demoLabel: 'Lihat Demo Kontraktor',
   },
@@ -138,7 +138,7 @@ const idPackageGuides = [
     id: 'katalog',
     need: 'Punya produk & butuh katalog bisa dicari',
     pkgId: 'PKG_KATALOG_PRODUK',
-    pkgName: 'Katalog Produk',
+    pkgName: 'Website Katalog Produk',
     price: 'Rp489.999',
     dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
     summary: 'Cocok untuk supplier, distributor, dan retail dengan maks. 20 produk berfoto, pencarian/filter kategori, dan pesan langsung per item ke WA.',
@@ -150,7 +150,7 @@ const idPackageGuides = [
     id: 'rental',
     need: 'Sewakan kendaraan, alat, kost, atau unit',
     pkgId: 'PKG_KOST_RENTAL',
-    pkgName: 'Kost & Rental',
+    pkgName: 'Website Kost & Rental',
     price: 'Rp489.999',
     dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
     summary: 'Cocok untuk rental alat berat, mobil, genset, atau kost hingga 20 unit dengan status ketersediaan, syarat sewa, dan tombol tanya unit via WA.',
@@ -162,7 +162,7 @@ const idPackageGuides = [
     id: 'booking',
     need: 'Pelanggan ajukan booking lewat WhatsApp',
     pkgId: 'PKG_BOOKING_LITE',
-    pkgName: 'Booking WhatsApp Lite',
+    pkgName: 'Website Booking via WhatsApp',
     price: 'Rp389.999',
     dp: 'DP 50% Rp195.000 · Lunas Rp194.999',
     summary: 'Cocok untuk bengkel, klinik, salon, atau jasa servis (maks. 8 layanan) agar calon pelanggan memilih jadwal & layanan lalu kirim format WA terstruktur.',
@@ -186,11 +186,11 @@ const idPackageGuides = [
     id: 'lengkap',
     need: 'Website bisnis lebih luas + galeri proyek',
     pkgId: 'PKG_DIGITAL_LENGKAP',
-    pkgName: 'Paket Digital Lengkap',
+    pkgName: 'Website Profil & Galeri Proyek',
     price: 'Rp699.999',
     dp: 'DP 50% Rp350.000 · Lunas Rp349.999',
-    summary: 'Cocok untuk bisnis mapan yang butuh struktur multi-bagian, galeri maks. 15 proyek, Pin Maps + QR Code, Favicon/OG, Logo Pro Rp0, & 4x revisi minor.',
-    limit: 'Belum termasuk SEO Advanced (+Rp150.000) atau Form Booking WA (+Rp200.000).',
+    summary: 'Cocok untuk bisnis mapan yang butuh struktur multi-bagian, galeri maks. 15 proyek, Pin Lokasi Google Maps + QR Code, Favicon/OG, Logo Pro Rp0, & 4x revisi minor.',
+    limit: 'Belum termasuk Optimasi SEO On-Page Lanjutan (+Rp150.000) atau Form Pengajuan Jadwal via WhatsApp (+Rp200.000).',
     demoTo: '/demo/lengkap',
     demoLabel: 'Lihat Demo Lengkap',
   },
@@ -198,7 +198,7 @@ const idPackageGuides = [
     id: 'custom',
     need: 'Butuh database, login, atau sistem khusus',
     pkgId: 'PKG_CUSTOM_APP',
-    pkgName: 'Custom Web Application',
+    pkgName: 'Aplikasi Web Custom',
     price: 'Mulai Rp1.939.999 Thn-1',
     dp: 'DP mulai Rp970.000 · Lunas Rp969.999 (SOW)',
     summary: 'Cocok untuk sistem login staf/pelanggan, database SQL, booking anti-bentrok, atau portal operasional (termasuk Server Pro cPanel Rp400.000/thn).',
@@ -505,7 +505,7 @@ export function Home() {
           <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
               <strong className="text-ink">Butuh login, database, atau sistem booking anti-bentrok?</strong> Tersedia{' '}
-              <strong className="text-forest">Custom Web Application</strong> mulai Rp1.939.999 tahun pertama (jasa mulai Rp1.499.999 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
+              <strong className="text-forest">Aplikasi Web Custom</strong> mulai Rp1.939.999 tahun pertama (jasa mulai Rp1.499.999 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
             </p>
             <Link
               to="/harga-pembuatan-website"

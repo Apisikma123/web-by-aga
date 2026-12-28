@@ -154,10 +154,10 @@ export function computeEstimate(input: CalculatorInput): CalculatorResult {
   if (pkg.requiresBackend) {
     if (hosting && !hosting.supportsBackend) {
       backendWarning =
-        'Paket Custom Web Application membutuhkan server pendukung backend & database aktif (minimal Server Pro cPanel atau server khusus Anda sendiri).';
+        'Paket Aplikasi Web Custom membutuhkan server pendukung backend & database aktif (minimal Server Pro cPanel atau server khusus Anda sendiri).';
     } else {
       backendWarning =
-        'Custom Web Application memerlukan proses backend & database aktif, sehingga opsi statis/tanpa backend tidak tersedia kecuali memakai infrastruktur pendukung sendiri.';
+        'Aplikasi Web Custom memerlukan proses backend & database aktif, sehingga opsi statis/tanpa backend tidak tersedia kecuali memakai infrastruktur pendukung sendiri.';
     }
   }
 
