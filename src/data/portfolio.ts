@@ -581,6 +581,8 @@ export interface RealProject {
   readonly projectType: PortfolioClassification;
   readonly publicationStatus: PublicationStatus;
   readonly location?: string;
+  readonly buildOrigin?: string;
+  readonly relevance?: string;
   readonly businessContext?: string;
   readonly initialNeed?: string;
   readonly challenge?: string;
@@ -605,6 +607,8 @@ export const realProjects: readonly RealProject[] = [
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
     location: 'Semarang, Jawa Tengah',
+    buildOrigin: 'Dibangun dari awal',
+    relevance: 'Jasa panggilan lokal, cleaning service, perawatan rumah/kantor, dan UMKM berbasis area kota.',
     businessContext: 'Penyedia jasa cleaning service hunian & komersial di Semarang.',
     initialNeed: 'Merangkum jenis layanan bersih-bersih, wilayah pengerjaan Semarang, dan jalur pemesanan langsung ke WhatsApp.',
     challenge: 'Calon pelanggan lokal sering membuka halaman dari HP dan membutuhkan rincian cakupan area serta tombol order cepat tanpa formulir rumit.',
@@ -626,6 +630,8 @@ export const realProjects: readonly RealProject[] = [
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
     location: 'DKI Jakarta',
+    buildOrigin: 'Dibangun dari awal',
+    relevance: 'Teknisi panggilan, bengkel, servis AC/listrik, dan jasa darurat per wilayah kota.',
     businessContext: 'Layanan teknisi panggilan perbaikan dispenser & perangkat teknik di DKI Jakarta.',
     initialNeed: 'Mempermudah pelanggan memahami kendala teknis yang ditangani dan menghubungi teknisi sesuai wilayah Jakarta.',
     challenge: 'Pelanggan yang mencari servis darurat di HP perlu mengetahui jenis kerusakan yang ditangani serta jangkauan wilayah 5 kota administrasi Jakarta.',
@@ -647,6 +653,8 @@ export const realProjects: readonly RealProject[] = [
     publicationStatus: 'PUBLIC',
     status: 'Proyek Klien',
     location: 'Medan, Sumatera Utara',
+    buildOrigin: 'Perbaikan & lanjutan website yang ada',
+    relevance: 'Supplier industri, distributor B2B, dan toko material yang sudah punya domain/website lama.',
     businessContext: 'Supplier logam dan material stainless steel industri B2B.',
     initialNeed: 'Memperbarui tampilan profil perusahaan PT serta menata katalog produk dan kontak bisnis B2B.',
     challenge: 'Website lama perusahaan terhenti pengerjaannya dari pengembang sebelumnya tanpa serah terima katalog material logam yang terstruktur dan aset gambar masih berat.',
@@ -668,6 +676,8 @@ export const realProjects: readonly RealProject[] = [
     publicationStatus: BKJ_PUBLIC_LISTING_ENABLED ? 'PUBLIC' : 'INTERNAL_ONLY',
     status: 'Proyek Klien',
     location: 'Kepulauan Riau',
+    buildOrigin: 'Dibangun dari awal (portal + CMS custom)',
+    relevance: 'Perusahaan grup, logistik, pelayaran, atau bisnis B2B yang butuh CMS anak usaha & bilingual.',
     businessContext: 'Logistik maritim, keagenan kapal, dan jasa bongkar muat (PT Bintang Kepri Jaya).',
     initialNeed:
       'Membangun portal perusahaan terpadu beserta CMS untuk mengelola profil induk, anak usaha, layanan maritim, dan publikasi berita korporat.',
@@ -698,6 +708,8 @@ export const realProjects: readonly RealProject[] = [
     publicationStatus: 'PUBLIC',
     status: 'Proyek Institusi / Akademik (PKL)',
     location: 'Deli Serdang, Sumatera Utara (.ac.id)',
+    buildOrigin: 'Proyek institusi / akademik (non-komersial)',
+    relevance: 'Referensi teknis bagi organisasi atau usaha yang butuh login akun, database, dan ekspor laporan PDF.',
     businessContext: 'Portal program donasi buku perpustakaan pada institusi pendidikan Politeknik Wilmar Bisnis Indonesia (.ac.id), dikerjakan dalam konteks proyek akademik / PKL.',
     initialNeed: 'Membangun aplikasi web dengan autentikasi Google, pengelolaan data real-time, dan unduh laporan.',
     challenge: 'Pencatatan donasi buku manual menyulitkan pelacakan status penerimaan secara seketika dan pembuatan sertifikat/laporan donatur.',

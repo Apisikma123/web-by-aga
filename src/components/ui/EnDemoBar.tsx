@@ -60,6 +60,15 @@ export function EnDemoBar({ title, servicePath, serviceSlug, tone = 'prima' }: E
     trackEvent('demo_open', { label: title, service: serviceSlug });
   }, [title, serviceSlug]);
 
+  const contextualCtaLabel =
+    serviceSlug === 'industrial-product-catalogs'
+      ? 'Discuss Your Product Catalog'
+      : serviceSlug === 'equipment-rental-websites'
+        ? 'Discuss Your Rental Website'
+        : serviceSlug === 'custom-business-web-applications'
+          ? 'Discuss Your Custom Web App'
+          : 'Discuss Your Business Website';
+
   return (
     <div
       role="region"
@@ -92,8 +101,8 @@ export function EnDemoBar({ title, servicePath, serviceSlug, tone = 'prima' }: E
             to={`/en/inquiry?service=${serviceSlug}`}
             className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-bold transition-base ${s.cta}`}
           >
-            <span className="sm:hidden">Quote</span>
-            <span className="hidden sm:inline">Request This Architecture</span>
+            <span className="sm:hidden">Discuss</span>
+            <span className="hidden sm:inline">{contextualCtaLabel}</span>
             <ArrowRight size={14} weight="bold" aria-hidden="true" />
           </Link>
         </div>

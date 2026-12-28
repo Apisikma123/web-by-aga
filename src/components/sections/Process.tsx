@@ -114,6 +114,48 @@ export function Process() {
 
             <details className="mt-5 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
               <summary className="cursor-pointer font-display text-sm font-bold text-lime">
+                Yang Anda Terima Sebelum Membayar DP 50%
+              </summary>
+              <div className="mt-3 space-y-3 border-t border-white/12 pt-3 text-xs leading-relaxed text-white/85">
+                <p>
+                  Sebelum transfer uang muka (DP 50%), Anda menerima ringkasan penawaran &amp; scope tertulis yang memuat:
+                </p>
+                <ul className="grid gap-1.5 sm:grid-cols-2">
+                  {[
+                    'Paket yang dipilih & tujuan proyek',
+                    'Jumlah halaman & fitur termasuk',
+                    'Batas produk, jasa, atau unit',
+                    'Hal yang tidak termasuk (eksklusi)',
+                    'Biaya domain, hosting & tambahan (jika ada)',
+                    'Batas putaran revisi minor',
+                    'Estimasi jadwal pengerjaan tertulis',
+                    'Nominal DP 50%, pelunasan 50%, & alur serah terima',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-1.5">
+                      <CheckCircle className="mt-0.5 size-3.5 shrink-0 text-lime" weight="bold" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <details className="rounded-xl border border-white/15 bg-[#041217]/75 p-3">
+                  <summary className="cursor-pointer font-semibold text-lime">
+                    Lihat Contoh Ringkasan Penawaran (Sampel Placeholder)
+                  </summary>
+                  <div className="mt-2 space-y-1 border-t border-white/10 pt-2 text-[11px] text-white/80">
+                    <p className="font-bold text-[#e7c37e]">CONTOH SAMPEL · BUKAN PERJANJIAN KLIEN NYATA</p>
+                    <p><strong>Klien:</strong> [Nama Usaha Anda] · <strong>Kota:</strong> [Wilayah Layanan]</p>
+                    <p><strong>Paket:</strong> Profil Usaha (1 halaman, maks. 6 layanan teks, tombol WA, Logo Simple Rp0)</p>
+                    <p><strong>Tidak termasuk:</strong> Galeri proyek, form booking, SEO Advanced, login/database</p>
+                    <p><strong>Investasi Thn-1:</strong> Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000 + Cloudflare Static Rp0)</p>
+                    <p><strong>Pembayaran:</strong> DP 50% Rp245.000 sebelum mulai · Pelunasan Rp244.999 sebelum live (2x revisi minor)</p>
+                    <p><strong>Jadwal &amp; Serah Terima:</strong> Disepakati tertulis setelah materi diterima; preview staging -&gt; lunas -&gt; domain &amp; source code diserahkan + garansi bug 14 hari.</p>
+                  </div>
+                </details>
+              </div>
+            </details>
+
+            <details className="mt-3 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
+              <summary className="cursor-pointer font-display text-sm font-bold text-lime">
                 Ketentuan Pembayaran, Revisi &amp; Serah Terima
               </summary>
               <ul className="mt-3 space-y-2.5 border-t border-white/12 pt-3">

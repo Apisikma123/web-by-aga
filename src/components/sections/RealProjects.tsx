@@ -81,9 +81,16 @@ export function RealProjects() {
               {item.category}
               {item.location ? ` · ${item.location}` : ''}
             </span>
-            <span className="rounded-full bg-mist px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-forest">
-              {item.status}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {item.buildOrigin && (
+                <span className="rounded-full border border-ink/14 bg-paper px-2.5 py-0.5 text-[10px] font-semibold text-ink">
+                  {item.buildOrigin}
+                </span>
+              )}
+              <span className="rounded-full bg-mist px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-forest">
+                {item.status}
+              </span>
+            </div>
           </div>
 
           <h3 className="font-display mt-3 text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
@@ -91,21 +98,27 @@ export function RealProjects() {
           </h3>
           {item.businessContext && (
             <p className="mt-1 text-xs font-semibold leading-snug text-forest sm:text-[13px]">
-              Industri: {item.businessContext}
+              Konteks bisnis: {item.businessContext}
             </p>
           )}
 
           <dl className="mt-3 space-y-2 text-xs leading-relaxed text-ink-muted">
             {(item.challenge || item.initialNeed) && (
               <div>
-                <dt className="inline font-bold text-ink">Permasalahan: </dt>
+                <dt className="inline font-bold text-ink">Masalah awal: </dt>
                 <dd className="inline">{item.challenge ?? item.initialNeed}</dd>
               </div>
             )}
             {item.solution && (
               <div>
-                <dt className="inline font-bold text-ink">Solusi yang dibuat: </dt>
+                <dt className="inline font-bold text-ink">Pekerjaan yang dilakukan: </dt>
                 <dd className="inline">{item.solution}</dd>
+              </div>
+            )}
+            {item.relevance && (
+              <div>
+                <dt className="inline font-bold text-ink">Cocok untuk bisnis: </dt>
+                <dd className="inline">{item.relevance}</dd>
               </div>
             )}
           </dl>

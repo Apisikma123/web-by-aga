@@ -116,6 +116,8 @@ export interface EnCaseStudy {
   readonly id: string;
   readonly title: string;
   readonly classification: EnProjectClassification;
+  readonly buildOrigin: string;
+  readonly relevance: string;
   readonly sector: string;
   readonly location: string;
   readonly clientNeed: string;
@@ -138,6 +140,8 @@ const enAllVerifiedProjects: readonly EnCaseStudy[] = [
     id: 'waja-mulia-indah',
     title: 'PT. Waja Mulia Indah',
     classification: 'Commercial Client',
+    buildOrigin: 'Existing website continued & improved',
+    relevance: 'Industrial suppliers, B2B distributors, and companies with a stalled website needing cleanup and catalog structure.',
     sector: 'B2B Metal & Industrial Material Supplier',
     location: 'Medan, Indonesia',
     clientNeed:
@@ -169,6 +173,8 @@ const enAllVerifiedProjects: readonly EnCaseStudy[] = [
     id: 'fastclean',
     title: 'Fastclean Cleaning Service',
     classification: 'Commercial Client',
+    buildOrigin: 'Built from scratch',
+    relevance: 'Local service providers, cleaning companies, and field trades targeting mobile-first local inquiries.',
     sector: 'Commercial & Residential Cleaning',
     location: 'Semarang, Indonesia',
     clientNeed:
@@ -200,6 +206,8 @@ const enAllVerifiedProjects: readonly EnCaseStudy[] = [
     id: 'pratama-tehnik',
     title: 'Pratama Tehnik Service',
     classification: 'Commercial Client',
+    buildOrigin: 'Built from scratch',
+    relevance: 'Repair technicians, appliance services, and local trades needing clear symptom & area coverage.',
     sector: 'Field Technical Repair Service',
     location: 'Jakarta, Indonesia',
     clientNeed:
@@ -231,6 +239,8 @@ const enAllVerifiedProjects: readonly EnCaseStudy[] = [
     id: 'bkj',
     title: 'BKJ Group (PT Bintang Kepri Jaya)',
     classification: 'Commercial Client',
+    buildOrigin: 'Built from scratch (custom portal + CMS)',
+    relevance: 'Corporate groups, maritime/logistics firms, and multi-division businesses needing role-based CMS & bilingual content.',
     sector: 'Maritime Logistics, Shipping Agency & Stevedoring',
     location: 'Riau Islands, Indonesia',
     clientNeed:
@@ -262,6 +272,8 @@ const enAllVerifiedProjects: readonly EnCaseStudy[] = [
     id: 'wilmarbuku',
     title: 'Wilmar Buku',
     classification: 'Institutional / Academic Project',
+    buildOrigin: 'Institutional / academic project (non-commercial)',
+    relevance: 'Technical reference for organizations needing Google login, database workflows, and PDF report exports.',
     sector: 'Academic Library Portal (.ac.id)',
     location: 'Deli Serdang, Indonesia (.ac.id)',
     clientNeed:

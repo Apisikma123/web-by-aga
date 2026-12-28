@@ -7,27 +7,27 @@ import { IPhoneDeviceShell } from './DeviceFrames';
 import { WhatsAppLink } from './WhatsAppLink';
 
 const demoNav = [
-  { label: 'Katering · Nusantara', path: '/demo/catering' },
-  { label: 'Menu QR · Kopi', path: '/demo/menu-qr' },
-  { label: 'Kargo & Logistik', path: '/demo/cargo' },
-  { label: 'Rental Alat Berat', path: '/demo/alat-berat' },
-  { label: 'Katalog Teknik B2B', path: '/demo/industrial-catalog' },
-  { label: 'Teknik · LokaServis', path: '/demo/servis' },
-  { label: 'Laundry · BersihKilo', path: '/demo/laundry' },
-  { label: 'Bengkel · Garasi', path: '/demo/bengkel' },
-  { label: 'Barber & Salon', path: '/demo/salon' },
-  { label: 'Pet Care · Paw', path: '/demo/petcare' },
-  { label: 'Cetak & Jahit', path: '/demo/percetakan' },
-  { label: 'Mini · Florist', path: '/demo/mini' },
-  { label: 'Kontraktor', path: '/demo/contractor' },
-  { label: 'Klinik Gigi', path: '/demo/booking' },
-  { label: 'Katalog · Rotan', path: '/demo/catalog' },
-  { label: 'Kost & Rental', path: '/demo/rental' },
-  { label: 'Foto · Kala', path: '/demo/photography' },
-  { label: 'Interior · Teduh', path: '/demo/interior' },
-  { label: 'WO · Sekar', path: '/demo/wedding' },
-  { label: 'B2B · PT. Gulali', path: '/demo/lengkap' },
-  { label: 'App · AgaOps', path: '/demo/custom-app' },
+  { label: 'Katering · Nusantara', path: '/demo/catering', cta: 'Diskusikan Website Katalog Produk Anda' },
+  { label: 'Menu QR · Kopi', path: '/demo/menu-qr', cta: 'Diskusikan Menu Digital QR Anda' },
+  { label: 'Kargo & Logistik', path: '/demo/cargo', cta: 'Diskusikan Website Profil Usaha Anda' },
+  { label: 'Rental Alat Berat', path: '/demo/alat-berat', cta: 'Diskusikan Website Rental Anda' },
+  { label: 'Katalog Teknik B2B', path: '/demo/industrial-catalog', cta: 'Diskusikan Website Katalog Produk Anda' },
+  { label: 'Teknik · LokaServis', path: '/demo/servis', cta: 'Diskusikan Website Jasa Anda' },
+  { label: 'Laundry · BersihKilo', path: '/demo/laundry', cta: 'Diskusikan Website Jasa Anda' },
+  { label: 'Bengkel · Garasi', path: '/demo/bengkel', cta: 'Diskusikan Website Jasa Anda' },
+  { label: 'Barber & Salon', path: '/demo/salon', cta: 'Diskusikan Website Jasa Anda' },
+  { label: 'Pet Care · Paw', path: '/demo/petcare', cta: 'Diskusikan Website Jasa Anda' },
+  { label: 'Cetak & Jahit', path: '/demo/percetakan', cta: 'Diskusikan Website Katalog Produk Anda' },
+  { label: 'Mini · Florist', path: '/demo/mini', cta: 'Diskusikan Website Profil Usaha Anda' },
+  { label: 'Kontraktor', path: '/demo/contractor', cta: 'Diskusikan Website Profil Usaha Anda' },
+  { label: 'Klinik Gigi', path: '/demo/booking', cta: 'Diskusikan Website Jasa Anda' },
+  { label: 'Katalog · Rotan', path: '/demo/catalog', cta: 'Diskusikan Website Katalog Produk Anda' },
+  { label: 'Kost & Rental', path: '/demo/rental', cta: 'Diskusikan Website Rental Anda' },
+  { label: 'Foto · Kala', path: '/demo/photography', cta: 'Diskusikan Website Profil Usaha Anda' },
+  { label: 'Interior · Teduh', path: '/demo/interior', cta: 'Diskusikan Website Profil Usaha Anda' },
+  { label: 'WO · Sekar', path: '/demo/wedding', cta: 'Diskusikan Website Profil Usaha Anda' },
+  { label: 'B2B · PT. Gulali', path: '/demo/lengkap', cta: 'Diskusikan Website Profil Usaha Anda' },
+  { label: 'App · AgaOps', path: '/demo/custom-app', cta: 'Diskusikan Aplikasi Web Custom Anda' },
 ] as const;
 
 interface DemoBarProps {
@@ -46,6 +46,8 @@ export function DemoBar({ title }: DemoBarProps) {
 
   const isShotMode = searchParams.get('shot') === '1';
   const currentIdx = demoNav.findIndex((item) => item.path === pathname);
+  const currentDemo = currentIdx >= 0 ? demoNav[currentIdx] : undefined;
+  const contextualCta = currentDemo?.cta ?? 'Diskusikan Website Usaha Anda';
   const prevDemo = demoNav[currentIdx >= 0 ? (currentIdx - 1 + demoNav.length) % demoNav.length : demoNav.length - 1] ?? demoNav[0];
   const nextDemo = demoNav[currentIdx >= 0 ? (currentIdx + 1) % demoNav.length : 0] ?? demoNav[0];
 
@@ -163,11 +165,13 @@ export function DemoBar({ title }: DemoBarProps) {
 
             <WhatsAppLink
               previewOnEmpty
-              message={waMessages.demo(title)}
+              message={waMessages.demo(title, currentDemo?.label)}
+              trackLabel={`Demo CTA: ${contextualCta}`}
+              trackLocation={pathname}
               className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap rounded-lg bg-[#e7c37e] px-2.5 text-[11px] font-semibold text-[#06181e] transition-colors hover:bg-[#f0d195] focus-visible:outline-2 focus-visible:outline-white sm:min-h-9 sm:px-3.5 sm:text-xs"
             >
-              <span className="hidden sm:inline">Pesan Konsep Serupa</span>
-              <span className="sm:hidden">Pesan</span>
+              <span className="hidden sm:inline">{contextualCta}</span>
+              <span className="sm:hidden">Diskusikan</span>
             </WhatsAppLink>
           </div>
         </div>

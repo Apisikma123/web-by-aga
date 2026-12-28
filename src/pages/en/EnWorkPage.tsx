@@ -137,6 +137,10 @@ export default function EnWorkPage() {
                           <dd className="inline text-ink-muted">{proj.clientNeed}</dd>
                         </div>
                         <div>
+                          <dt className="inline font-bold text-ink">Origin: </dt>
+                          <dd className="inline text-ink-muted">{proj.buildOrigin}</dd>
+                        </div>
+                        <div>
                           <dt className="inline font-bold text-ink">Problem addressed: </dt>
                           <dd className="inline text-ink-muted">{proj.challenge}</dd>
                         </div>
@@ -147,6 +151,10 @@ export default function EnWorkPage() {
                         <div>
                           <dt className="inline font-bold text-ink">What the website includes: </dt>
                           <dd className="inline text-ink-muted">{proj.deliverables.join(' · ')}.</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-bold text-ink">Relevant for: </dt>
+                          <dd className="inline text-ink-muted">{proj.relevance}</dd>
                         </div>
                       </dl>
 

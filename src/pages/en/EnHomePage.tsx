@@ -376,7 +376,7 @@ export default function EnHomePage() {
               <div className="flex flex-col justify-between gap-6 lg:col-span-5">
                 <div>
                   <p className="font-mono text-xs font-semibold text-accent">
-                    {activeCommercial.classification} · {activeCommercial.domainLabel}
+                    {activeCommercial.classification} · {activeCommercial.buildOrigin} · {activeCommercial.domainLabel}
                   </p>
                   <h3 className="font-display mt-2 text-2xl font-bold text-ink sm:text-3xl">
                     {activeCommercial.title}
@@ -384,7 +384,10 @@ export default function EnHomePage() {
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                     {activeCommercial.clientNeed} {activeCommercial.workCompleted}
                   </p>
-                  <p className="mt-3 text-xs font-semibold text-forest">
+                  <p className="mt-2 text-xs text-ink-muted">
+                    <strong className="text-ink">Relevant for:</strong> {activeCommercial.relevance}
+                  </p>
+                  <p className="mt-2.5 text-xs font-semibold text-forest">
                     {activeCommercial.sector} · {activeCommercial.stack.join(' · ')}
                   </p>
                 </div>

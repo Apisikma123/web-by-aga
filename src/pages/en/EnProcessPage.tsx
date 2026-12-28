@@ -158,6 +158,44 @@ export default function EnProcessPage() {
                 </li>
               ))}
             </ol>
+
+            <div className="mt-6 rounded-2xl border border-forest/20 bg-mist p-5">
+              <h3 className="font-display text-base font-bold text-ink">
+                What You Receive Before Paying the Deposit
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                Before any 50% deposit is transferred, you receive a written quotation &amp; SOW summary covering:
+              </p>
+              <ul className="mt-3 grid gap-1.5 text-xs text-ink sm:grid-cols-2">
+                {[
+                  'Selected package & project objective',
+                  'Page count & included features',
+                  'Product, service, or unit limits',
+                  'Explicit scope exclusions',
+                  'Domain, hosting & optional fees',
+                  'Included minor revision rounds',
+                  'Estimated schedule after materials',
+                  '50/50 payment, preview & handover steps',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-1.5">
+                    <CheckCircle size={14} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <details className="mt-3 rounded-xl border border-line bg-white p-3">
+                <summary className="cursor-pointer text-xs font-bold text-forest hover:text-accent">
+                  View Sample Written Scope &amp; Quotation (Placeholder Only)
+                </summary>
+                <div className="mt-2 space-y-1 border-t border-line pt-2 text-[11px] leading-relaxed text-ink-muted">
+                  <p className="font-bold text-accent">SAMPLE ONLY · PLACEHOLDER EXAMPLE (NOT A SIGNED CLIENT CONTRACT)</p>
+                  <p><strong>Client:</strong> [Your Business Name] · <strong>Goal:</strong> [Clear service overview &amp; quote inquiries]</p>
+                  <p><strong>Package:</strong> Business Growth Website ($749, max 5 static pages, up to 12 projects, Schema.org)</p>
+                  <p><strong>Outside package:</strong> Client-registered domain, static hosting, custom DB/login workflows</p>
+                  <p><strong>Milestones &amp; Handover:</strong> $375 deposit upon scope sign-off · $374 balance after staging preview (3 minor revisions) -&gt; source code handover + 14-day scope bug warranty.</p>
+                </div>
+              </details>
+            </div>
           </div>
 
           <div className="lg:col-span-6">

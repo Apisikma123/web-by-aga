@@ -60,8 +60,8 @@ export const waMessages = {
   package: (name: string, price: string) =>
     `Halo Aga, saya tertarik dengan paket ${name} ${price}. Saya ingin konsultasi mengenai website untuk bisnis saya.`,
   estimate: (summary: string) => summary,
-  demo: (title: string) =>
-    `Halo Aga, saya sudah melihat demo ${title} dan ingin konsultasi pembuatan website dengan konsep serupa untuk usaha saya.`,
+  demo: (title: string, topic?: string) =>
+    `Halo Aga, saya sudah melihat contoh demo ${title}${topic ? ` (${topic})` : ''} dan ingin berdiskusi apakah konsep serupa cocok untuk website usaha saya.`,
 };
 
 export function buildWhatsAppUrl(message: string): string | null {
