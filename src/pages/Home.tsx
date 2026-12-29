@@ -329,10 +329,10 @@ export function Home() {
       </section>
 
       {/* GOOGLE BUSINESS PROFILE SECTION (RINGKAS) */}
-      <section id="google-business" className="border-b border-line bg-mist py-10 sm:py-12">
+      <section id="google-business" className="overflow-x-clip border-b border-line bg-mist py-10 sm:py-12">
         <Container>
-          <div className="grid gap-6 rounded-2xl border border-forest/15 bg-white p-6 shadow-soft lg:grid-cols-12 lg:items-center lg:p-8">
-            <div className="lg:col-span-7">
+          <div className="grid gap-6 rounded-2xl border border-forest/15 bg-white p-5 shadow-soft sm:p-6 lg:grid-cols-12 lg:items-center lg:p-8">
+            <div className="min-w-0 lg:col-span-7">
               <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
                 <MapPin className="size-3.5" weight="bold" aria-hidden="true" />
                 Google Business Profile · Rp150.000 — sekali bayar
@@ -352,7 +352,7 @@ export function Home() {
                       location: 'id-home-gbp',
                     })
                   }
-                  className={btn('forest', 'min-h-11 px-5 text-xs font-bold')}
+                  className={btn('forest', 'min-h-11 !whitespace-normal px-5 text-center text-xs font-bold')}
                 >
                   Lihat Layanan Google Business Profile
                   <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -369,7 +369,7 @@ export function Home() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-line bg-paper p-4 sm:p-5 lg:col-span-5">
+            <div className="min-w-0 rounded-xl border border-line bg-paper p-4 sm:p-5 lg:col-span-5">
               <p className="text-xs font-bold uppercase tracking-wider text-forest">Cakupan Penyiapan</p>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink">
                 {[
