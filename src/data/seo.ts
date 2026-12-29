@@ -197,7 +197,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogLocale: 'id_ID',
     ogImage: OG_ID_GUIDES_PATH,
     ogImageAlt: ID_OG_ALT,
-    title: 'Privacy Notice | Web by Aga',
+    title: 'Pemberitahuan Privasi | Web by Aga',
     description:
       'Pemberitahuan privasi Web by Aga: penyusunan ringkasan proyek lokal di browser, pengalihan manual ke WhatsApp, log hosting Vercel, dan permintaan data.',
     robots: INDEX_ROBOTS,
@@ -205,7 +205,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogType: 'website',
     breadcrumbs: [
       { name: 'Beranda', path: '/id' },
-      { name: 'Privacy Notice', path: '/id/privacy' },
+      { name: 'Pemberitahuan Privasi', path: '/id/privacy' },
     ],
   },
   ...guideArticles.map(
