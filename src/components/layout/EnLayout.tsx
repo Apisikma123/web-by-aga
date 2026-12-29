@@ -5,7 +5,6 @@ import { hasWhatsAppConfigured, PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/
 import { enNavLinks, enSite, enWaMessages } from '../../data/en/site';
 import { enServices } from '../../data/en/services';
 import { useDisclosure } from '../../hooks/useDisclosure';
-import { GoogleReviewRequestCard } from '../ui/BusinessQrCard';
 import { Container } from '../ui/Container';
 import { ConsentBanner } from '../ui/ConsentBanner';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
@@ -278,16 +277,6 @@ export function EnLayout() {
               </li>
             </ul>
           </div>
-        </Container>
-
-        <Container className="pb-10">
-          <GoogleReviewRequestCard
-            businessName={enSite.brand}
-            reviewUrl={enSite.googleReviewUrl}
-            lang="en"
-            tone="dark"
-            location="en-footer-review"
-          />
         </Container>
 
         <div className="border-t border-white/10">

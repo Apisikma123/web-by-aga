@@ -2,7 +2,9 @@ import { ArrowUpRight, Buildings, Check, GraduationCap } from '@phosphor-icons/r
 import { useState } from 'react';
 import { trackEvent } from '../../lib/analytics';
 import { Link } from 'react-router-dom';
+import { siteConfig } from '../../config/site';
 import { realProjects } from '../../data/portfolio';
+import { GoogleReviewRequestCard } from '../ui/BusinessQrCard';
 import { Container } from '../ui/Container';
 import { PhoneFrame } from '../ui/DeviceFrames';
 
@@ -237,6 +239,16 @@ export function RealProjects() {
             </div>
           </div>
         )}
+
+        <div className="mt-8 border-t border-ink/12 pt-6">
+          <GoogleReviewRequestCard
+            businessName={siteConfig.name}
+            reviewUrl={siteConfig.googleReviewUrl}
+            lang="id"
+            tone="light"
+            location="id-portfolio-review"
+          />
+        </div>
       </Container>
     </section>
   );

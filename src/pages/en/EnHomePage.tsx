@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Hero } from '../../components/sections/Hero';
+import { GoogleReviewRequestCard } from '../../components/ui/BusinessQrCard';
 import { BrowserFrame, PhoneFrame } from '../../components/ui/DeviceFrames';
 import { Container } from '../../components/ui/Container';
 import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
@@ -572,6 +573,16 @@ export default function EnHomePage() {
               </div>
             </div>
           )}
+
+          <div className="mt-8 border-t border-line pt-6">
+            <GoogleReviewRequestCard
+              businessName={enSite.brand}
+              reviewUrl={enSite.googleReviewUrl}
+              lang="en"
+              tone="light"
+              location="en-portfolio-review"
+            />
+          </div>
         </Container>
       </section>
 
