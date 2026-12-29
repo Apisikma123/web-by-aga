@@ -132,6 +132,24 @@ interface GoogleReviewRequestCardProps {
   readonly reviewUrl?: string;
   readonly isPreview?: boolean;
   readonly location?: string;
+  readonly lang?: 'id' | 'en';
+  readonly tone?: 'light' | 'dark';
+}
+
+function isValidDirectGoogleReviewUrl(url?: string): url is string {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!/^https:\/\//i.test(trimmed)) return false;
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    // Reject generic Google Search URLs and unverified share.google links as direct review URLs
+    if (host === 'share.google') return false;
+    if (host.includes('google.') && parsed.pathname === '/search') return false;
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function GoogleReviewRequestCard({
@@ -139,28 +157,69 @@ export function GoogleReviewRequestCard({
   reviewUrl,
   isPreview = false,
   location = 'google-review-card',
+  lang = 'id',
+  tone = 'light',
 }: GoogleReviewRequestCardProps) {
   const [showQr, setShowQr] = useState(false);
-  const validUrl = reviewUrl && /^https:\/\//i.test(reviewUrl.trim()) ? reviewUrl.trim() : '';
+  const validUrl = isValidDirectGoogleReviewUrl(reviewUrl) ? reviewUrl.trim() : '';
+  const isEn = lang === 'en';
+  const isDark = tone === 'dark';
 
   if (!validUrl) {
     if (!isPreview) return null;
     return (
-      <div className="rounded-xl border border-dashed border-ink/25 bg-paper p-3.5 text-xs text-ink-muted">
-        <p className="font-semibold text-ink">Pratinjau Internal — Tautan Ulasan Google Belum Diisi</p>
+      <div
+        className={`rounded-xl border border-dashed p-3.5 text-xs ${
+          isDark
+            ? 'border-white/25 bg-white/5 text-white/80'
+            : 'border-ink/25 bg-paper text-ink-muted'
+        }`}
+      >
+        <p className={`font-semibold ${isDark ? 'text-white' : 'text-ink'}`}>
+          {isEn
+            ? 'Internal Preview — Official Google Review URL Required'
+            : 'Pratinjau Internal — Tautan Ulasan Google Belum Diisi'}
+        </p>
         <p className="mt-1 leading-relaxed">
-          Minta pemilik bisnis mengisi URL ulasan resmi dari akun Google Business Profile sebelum website dipublikasikan.
+          {isEn
+            ? 'Ask the business owner for their verified Google Business Profile review link before publishing.'
+            : 'Minta pemilik bisnis mengisi URL ulasan resmi dari akun Google Business Profile sebelum website dipublikasikan.'}
         </p>
       </div>
     );
   }
 
+  const copy = isEn
+    ? {
+        heading: 'Share Your Experience on Google',
+        desc:
+          businessName === 'Web by Aga'
+            ? 'Have you worked with Web by Aga? Share your honest experience through our official Google review link.'
+            : `Have you used ${businessName}'s services? Share your honest experience through our official Google review link.`,
+        cta: 'Write a Google Review',
+        qrShow: 'Google Review QR',
+        qrHide: 'Hide QR Code',
+        qrCaption: 'Scan to open the official Google review link.',
+      }
+    : {
+        heading: `Bagikan Pengalaman Anda di Google`,
+        desc: `Pernah bekerja sama dengan ${businessName}? Bagikan pengalaman jujur Anda melalui tautan ulasan Google resmi berikut.`,
+        cta: 'Tulis Ulasan di Google',
+        qrShow: 'QR Code Ulasan',
+        qrHide: 'Tutup QR Ulasan',
+        qrCaption: 'Pindai untuk membuka tautan ulasan Google resmi.',
+      };
+
   return (
-    <div className="rounded-xl border border-forest/20 bg-paper p-4 text-xs text-ink">
-      <p className="font-bold text-ink">Minta Ulasan Google ({businessName})</p>
-      <p className="mt-1 leading-relaxed text-ink-muted">
-        Pernah menggunakan layanan kami? Bagikan pengalaman jujur Anda melalui tautan ulasan Google resmi berikut.
-      </p>
+    <div
+      className={`rounded-xl border p-4 text-xs ${
+        isDark
+          ? 'border-white/15 bg-white/[0.05] text-white'
+          : 'border-forest/20 bg-paper text-ink'
+      }`}
+    >
+      <p className={`font-bold ${isDark ? 'text-white' : 'text-ink'}`}>{copy.heading}</p>
+      <p className={`mt-1 leading-relaxed ${isDark ? 'text-white/75' : 'text-ink-muted'}`}>{copy.desc}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <a
           href={validUrl}
@@ -172,9 +231,13 @@ export function GoogleReviewRequestCard({
               location,
             })
           }
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+          className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-base ${
+            isDark
+              ? 'bg-[#e7c37e] text-[#06181e] hover:bg-white'
+              : 'bg-forest text-white hover:bg-forest-soft'
+          }`}
         >
-          Tulis Ulasan di Google
+          {copy.cta}
           <ArrowSquareOut className="size-3.5" aria-hidden="true" />
         </a>
         <button
@@ -189,17 +252,25 @@ export function GoogleReviewRequestCard({
               });
             }
           }}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-forest/25 bg-white px-3.5 text-xs font-semibold text-forest transition-base hover:border-forest"
+          className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-base ${
+            isDark
+              ? 'border-white/25 bg-white/8 text-white hover:border-[#e7c37e]'
+              : 'border-forest/25 bg-white text-forest hover:border-forest'
+          }`}
         >
           <QrCode className="size-3.5" aria-hidden="true" />
-          {showQr ? 'Tutup QR Ulasan' : 'QR Code Ulasan'}
+          {showQr ? copy.qrHide : copy.qrShow}
         </button>
       </div>
       {showQr && (
-        <div className="mt-3 flex items-center gap-3 rounded-xl border border-line bg-white p-3">
-          <RealQrCode url={validUrl} label={`Ulasan Google ${businessName}`} color="#06181e" />
-          <div className="min-w-0 text-[11px] leading-relaxed text-ink-muted">
-            <p className="font-semibold text-ink">Pindai untuk membuka tautan ulasan Google resmi.</p>
+        <div
+          className={`mt-3 flex items-center gap-3 rounded-xl border p-3 ${
+            isDark ? 'border-white/15 bg-[#041217] text-white/80' : 'border-line bg-white text-ink-muted'
+          }`}
+        >
+          <RealQrCode url={validUrl} label={`${copy.heading} — ${businessName}`} color="#06181e" />
+          <div className="min-w-0 text-[11px] leading-relaxed">
+            <p className={`font-semibold ${isDark ? 'text-white' : 'text-ink'}`}>{copy.qrCaption}</p>
             <p className="mt-0.5 truncate font-mono text-[10px]">{validUrl}</p>
           </div>
         </div>

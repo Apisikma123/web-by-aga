@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PUBLIC_LEGAL_PAGES_ENABLED, siteConfig, waMessages } from '../../config/site';
 import { openConsentPreferences } from '../../lib/analytics';
 import { guideArticles } from '../../data/guides';
+import { GoogleReviewRequestCard } from '../ui/BusinessQrCard';
 import { Container } from '../ui/Container';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
@@ -149,6 +150,16 @@ export function Footer() {
             )}
           </ul>
         </div>
+      </Container>
+
+      <Container className="pb-10">
+        <GoogleReviewRequestCard
+          businessName={siteConfig.name}
+          reviewUrl={siteConfig.googleReviewUrl}
+          lang="id"
+          tone="dark"
+          location="id-footer-review"
+        />
       </Container>
 
       <div className="border-t border-white/10">

@@ -196,9 +196,10 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     name: 'Google Business Profile Setup',
     priceLabel: '$125',
     unitOrCap: 'per location',
-    summary: 'Configures categories, service areas, hours, descriptions, and listing structure for one location.',
+    summary:
+      'Configures business category, service area, opening hours, and business description for one location, assists with verification steps, and sets up an official Google review link and scannable QR code when supplied or available from your verified Business Profile.',
     guardrail:
-      'Not included in base website tiers. Verification stays subject to Google policies with no ranking guarantees.',
+      'Google Business Profile registration itself is free; verification is controlled by Google. No ranking or search-position guarantee is made. This service is different from adding a Google Maps location link to a website and is not included in base website tiers.',
   },
   {
     id: 'us-local-seo',

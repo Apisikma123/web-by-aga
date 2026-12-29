@@ -3,13 +3,12 @@ import { ArrowUpRight, Check, Globe, Plus } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { Pricing } from '../components/sections/Pricing';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
-import { GoogleReviewRequestCard } from '../components/ui/BusinessQrCard';
 import { Container } from '../components/ui/Container';
 import { Icon3DBadge } from '../components/ui/Icon3DBadge';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { pricingFaqs } from '../data/content';
-import { PUBLIC_LEGAL_PAGES_ENABLED, siteConfig, waMessages } from '../config/site';
+import { PUBLIC_LEGAL_PAGES_ENABLED, waMessages } from '../config/site';
 import {
   costComparisonRows,
   domainHostingOptions,
@@ -219,16 +218,6 @@ export default function PricingOverviewPage() {
                     <p className="mt-1 text-xs leading-relaxed text-ink-muted">{a.description}</p>
                     {a.note && (
                       <p className="mt-1 text-[11px] leading-relaxed text-forest/90">{a.note}</p>
-                    )}
-                    {a.id === 'ADD_GMAPS_SETUP' && (
-                      <div className="mt-3">
-                        <GoogleReviewRequestCard
-                          businessName="Web by Aga"
-                          reviewUrl={siteConfig.googleBusinessUrl}
-                          isPreview
-                          location="id-pricing-gbp"
-                        />
-                      </div>
                     )}
                   </div>
                 ))}

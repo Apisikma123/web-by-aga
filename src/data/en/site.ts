@@ -9,6 +9,7 @@ export const enSite = {
     "I'm Muhammad Aga Putra, an independent web developer based in Indonesia. I work directly with business owners to plan and build websites that clearly present what they offer and make it easier for customers to get in touch.",
   instagramUrl: siteConfig.instagramUrl,
   googleBusinessUrl: siteConfig.googleBusinessUrl,
+  googleReviewUrl: siteConfig.googleReviewUrl,
   portfolioUrl: siteConfig.portfolioUrl,
   githubUrl: 'https://github.com/Apisikma123',
   baseLocation: 'Indonesia (remote async collaboration, UTC+7)',
@@ -108,6 +109,8 @@ export const enWaMessages = {
     'Hello Aga, I visited the Web by Aga website and would like to discuss a web development project for my business.',
   service: (serviceName: string) =>
     `Hello Aga, I would like to discuss ${serviceName} for my business.`,
+  googleBusiness:
+    'Hello Aga, I would like to discuss Google Business Profile Setup ($125 per location) and Google review link/QR options for my business.',
 } as const;
 
 export type EnProjectClassification = 'Commercial Client' | 'Institutional / Academic Project';

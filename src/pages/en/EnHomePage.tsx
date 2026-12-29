@@ -6,8 +6,10 @@ import {
   Compass,
   Flask,
   GraduationCap,
+  MapPin,
   Plus,
   ShieldCheck,
+  WhatsappLogo,
 } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -18,10 +20,11 @@ import { Container } from '../../components/ui/Container';
 import { EnSolutionGrid } from '../../components/ui/EnSolutionGrid';
 import { Reveal } from '../../components/ui/MotionPrimitives';
 import { StaticVsCustomDiagram, WorkflowProcessDiagram } from '../../components/ui/VisualDiagrams';
+import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { enPricingTiers } from '../../data/en/pricing';
 import { businessGoals } from '../../data/en/goals';
 import { enServices } from '../../data/en/services';
-import { enConceptDemos, enHomeFaqs, enSite, enVerifiedProjects } from '../../data/en/site';
+import { enConceptDemos, enHomeFaqs, enSite, enVerifiedProjects, enWaMessages } from '../../data/en/site';
 import { trackEvent } from '../../lib/analytics';
 
 type PortfolioTab = 'commercial' | 'institutional';
@@ -268,6 +271,68 @@ export default function EnHomePage() {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+
+          <div id="google-business" className="mb-14 rounded-2xl border border-forest/15 bg-mist/60 p-5 shadow-soft sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="min-w-0 lg:col-span-7">
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                  <MapPin size={14} weight="bold" aria-hidden="true" />
+                  GOOGLE BUSINESS PROFILE SETUP · $125 per location — one-time setup
+                </p>
+                <h2 className="font-display mt-2 text-balance text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+                  Help Customers Find Your Business on Google
+                </h2>
+                <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
+                  Set up your Google Business Profile with clear business information so customers can find your business, location, opening hours, and services on Google Search and Maps.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    to="/en/pricing#google-business-profile"
+                    onClick={() =>
+                      trackEvent('google_business_cta_click', {
+                        label: 'Explore Google Business Profile Setup',
+                        location: 'en-home-gbp',
+                      })
+                    }
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 text-center text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                  >
+                    Explore Google Business Profile Setup
+                    <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                  </Link>
+                  <WhatsAppLink
+                    message={enWaMessages.googleBusiness}
+                    trackLabel="EN Google Business Profile WA CTA"
+                    trackLocation="en-home-gbp"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-forest/25 bg-white px-5 py-2.5 text-center text-xs font-bold text-forest transition-base hover:border-forest"
+                  >
+                    <WhatsappLogo size={15} weight="bold" aria-hidden="true" />
+                    Discuss Your Business Setup
+                  </WhatsAppLink>
+                </div>
+              </div>
+
+              <div className="min-w-0 rounded-xl border border-line bg-white p-4 sm:p-5 lg:col-span-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-forest">Included Setup Scope</p>
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink">
+                  {[
+                    'Business name and category setup.',
+                    'Business location and service area information.',
+                    'Opening hours and business description.',
+                    'Assistance with the Google verification process.',
+                    'Google review link and scannable QR code, when the official owner-provided review URL is available.',
+                  ].map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-2">
+                      <CheckCircle size={15} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 border-t border-line pt-2.5 text-[11px] leading-relaxed text-ink-muted">
+                  Google does not charge a registration fee. Verification and search visibility are subject to Google&apos;s policies. No ranking, position, or customer-volume guarantees.
+                </p>
+              </div>
             </div>
           </div>
 

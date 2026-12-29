@@ -13,7 +13,8 @@ import {
   ShieldCheck,
   Truck,
 } from '@phosphor-icons/react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -36,6 +37,20 @@ import { trackEvent } from '../../lib/analytics';
 
 export default function EnPricingPage() {
   const meta = getRouteSeo('/en/pricing');
+  const location = useLocation();
+  const [addonsOpen, setAddonsOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#google-business-profile'
+  );
+
+  useEffect(() => {
+    if (location.hash === '#google-business-profile') {
+      setAddonsOpen(true);
+      const el = document.getElementById('google-business-profile');
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+    }
+  }, [location.hash]);
 
   return (
     <div className="bg-paper text-ink">
@@ -181,7 +196,11 @@ export default function EnPricingPage() {
             </p>
           </div>
 
-          <details className="mt-8 rounded-2xl border border-line bg-paper p-5 sm:p-6">
+          <details
+            open={addonsOpen}
+            onToggle={(e) => setAddonsOpen((e.currentTarget as HTMLDetailsElement).open)}
+            className="mt-8 rounded-2xl border border-line bg-paper p-5 sm:p-6"
+          >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-base font-bold text-ink sm:text-lg">
               <span className="inline-flex items-center gap-3">
                 <Icon3DBadge icon={Plus} tone="petrol" size="sm" />
@@ -195,7 +214,10 @@ export default function EnPricingPage() {
               {enPricingAddons.map((addon) => (
                 <article
                   key={addon.id}
-                  className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 sm:p-6"
+                  id={addon.id === 'us-gbp-setup' ? 'google-business-profile' : undefined}
+                  className={`flex flex-col justify-between rounded-2xl border border-line bg-white p-5 sm:p-6 ${
+                    addon.id === 'us-gbp-setup' ? 'scroll-mt-24' : ''
+                  }`}
                 >
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
