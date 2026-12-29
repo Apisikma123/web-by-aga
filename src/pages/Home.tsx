@@ -2,10 +2,7 @@ import {
   ArrowUpRight,
   Buildings,
   Check,
-  Code,
   MapPin,
-  Stack,
-  ChatText,
   Plus,
   ShieldCheck,
   ShoppingBag,
@@ -14,6 +11,7 @@ import {
 } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BeforeAfterComparison } from '../components/sections/BeforeAfterComparison';
 import { FinalCta } from '../components/sections/FinalCta';
 import { Hero } from '../components/sections/Hero';
 import { Process } from '../components/sections/Process';
@@ -31,26 +29,38 @@ import { formatRupiah, pricingPackages } from '../data/pricing';
 import { trackEvent } from '../lib/analytics';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
 
-const directBenefits = [
-  {
-    icon: ChatText,
-    title: 'Admin Capek Jawab Pertanyaan Berulang',
-    detail: 'Daftar layanan, area kerja, spesifikasi, dan cara pesan dirangkum rapi di 1 tautan sebelum calon pelanggan chat WhatsApp.',
-  },
+const problemCards = [
   {
     icon: ShieldCheck,
-    title: 'Bukti Kerja & Kredibilitas Lebih Meyakinkan',
-    detail: 'Tampilkan profil badan usaha, dokumentasi proyek nyata, dan domain sendiri agar calon klien cepat percaya sebelum menghubungi.',
+    category: 'Jasa Panggilan & Teknisi',
+    question: 'Calon pelanggan belum tahu layanan, wilayah kerja, dan cara menghubungi teknisi?',
+    solution: 'Website merangkum jenis servis, jangkauan area kota, dan tombol WhatsApp langsung di layar pertama HP.',
+    to: '/jasa-website-umkm',
+    cta: 'Lihat solusi jasa lokal',
   },
   {
-    icon: Stack,
-    title: 'Katalog PDF Berat atau Info Tercecer',
-    detail: 'Ganti brosur PDF berat atau tautan bio seadanya dengan halaman produk & unit yang nyaman dicari lewat HP.',
+    icon: ShoppingBag,
+    category: 'Supplier & Distributor',
+    question: 'Pembeli masih harus meminta PDF dan bertanya kode produk satu per satu?',
+    solution: 'Katalog web berfilter kategori dan pencarian SKU membuat pembeli cek spesifikasi lalu kirim permintaan langsung ke WhatsApp.',
+    to: '/jasa-website-katalog-produk',
+    cta: 'Lihat solusi katalog',
   },
   {
-    icon: Code,
-    title: 'Alur Inquiry WhatsApp Lebih Tertata',
-    detail: 'Calon pelanggan datang dengan konteks layanan atau produk yang jelas. Dikerjakan langsung oleh developer hingga serah terima penuh.',
+    icon: Buildings,
+    category: 'Kontraktor & MEP',
+    question: 'Calon klien belum bisa melihat spesialisasi dan dokumentasi proyek Anda?',
+    solution: 'Company profile rapi menyajikan bidang keahlian, galeri hasil kerja nyata, dan alur jadwal survei yang meyakinkan.',
+    to: '/jasa-website-company-profile',
+    cta: 'Lihat solusi company profile',
+  },
+  {
+    icon: Truck,
+    category: 'Rental Armada & Alat Berat',
+    question: 'Penyewa kesulitan membandingkan unit, kapasitas, dan persyaratan sewa?',
+    solution: 'Halaman daftar unit menampilkan kapasitas kerja, syarat sewa, dan tombol cek ketersediaan unit langsung via WhatsApp.',
+    to: '/panduan/website-rental-alat-berat-armada',
+    cta: 'Lihat solusi rental',
   },
 ] as const;
 
@@ -246,18 +256,42 @@ export function Home() {
 
   return (
     <div className="bg-paper text-ink">
-      {/* 1. HERO: PESAN BISNIS LANGSUNG DIMENGERTI */}
+      {/* 1. HERO: COMMERCIAL KEYWORD + BUSINESS PROBLEM SOLVER + ONE TAP TO CONTACT */}
       <Hero
-        eyebrow="Web by Aga · Solusi Website Bisnis & UMKM"
-        titleLead="Website yang membuat usaha Anda"
-        titleAccent="lebih jelas, tepercaya, dan mudah dihubungi."
-        subtitle={`Menjelaskan layanan, merapikan katalog produk, dan menata alur inquiry WhatsApp. Dikerjakan langsung oleh developer mulai ${standardBundlePriceLabel(miniBundle)} (skema 50/50).`}
-        primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
+        eyebrow="Web by Aga · Jasa Website Bisnis Indonesia"
+        titleLead="Jasa Pembuatan Website untuk Usaha dan Bisnis"
+        titleAccent="yang lebih jelas, tepercaya, dan mudah dihubungi."
+        subtitle={`Pembuatan website profil usaha, website UMKM, company profile, katalog produk, landing page bisnis, hingga aplikasi web custom. Dikerjakan langsung oleh developer mulai ${standardBundlePriceLabel(miniBundle)} (skema 50/50).`}
+        primaryAction={
+          <WhatsAppLink
+            message={waMessages.general}
+            trackLabel="ID Hero Konsultasi WhatsApp"
+            trackLocation="id-hero"
+            className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e7c37e] px-7 text-sm font-bold text-[#06181e] transition-base hover:bg-white active:scale-[0.98]"
+          >
+            <WhatsappLogo size={18} weight="fill" aria-hidden="true" className="shrink-0" />
+            Konsultasi via WhatsApp
+          </WhatsAppLink>
+        }
+        secondaryCta={
+          <Link
+            to="/id#harga"
+            onClick={() =>
+              trackEvent('pricing_cta_click', {
+                label: 'ID Hero Lihat Harga Paket',
+                location: 'id-hero',
+              })
+            }
+            className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-[#82c9d6]/45 bg-[#071e26]/85 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/75 hover:bg-[#0c2d38] active:scale-[0.98]"
+          >
+            Lihat Harga Paket
+          </Link>
+        }
         marketNotice={
           <Link
             to="/en"
             hrefLang="en"
-            className="inline-flex items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
+            className="inline-flex min-h-11 items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
           >
             Looking for our international English website? Visit Web by Aga English
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -265,31 +299,49 @@ export function Home() {
         }
       />
 
-      {/* 2. MASALAH NYATA PEMILIK USAHA */}
+      {/* 2. NAMES THE PROBLEM — MASALAH NYATA BERDASARKAN KATEGORI USAHA */}
       <section id="kendala" className="border-b border-line bg-mist py-12 sm:py-16">
         <Container>
           <div className="max-w-2xl">
             <h2 className="font-display text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-              Masalah nyata pemilik usaha yang diselesaikan website terstruktur.
+              Masalah nyata yang sering menghambat calon pelanggan menghubungi usaha Anda.
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Bukan sekadar pajangan online — website dirancang agar calon pelanggan paham penawaran Anda sebelum menekan tombol WhatsApp.
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              Web by Aga merancang website sebagai pemecah masalah komunikasi bisnis — bukan sekadar pajangan online. Bidang usaha lain di luar 4 contoh utama ini juga tetap dilayani.
             </p>
           </div>
 
-          <Reveal className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {directBenefits.map((item) => {
+          <Reveal className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {problemCards.map((item) => {
               const Icon = item.icon;
               return (
                 <article
-                  key={item.title}
-                  className="rounded-2xl border border-line bg-white p-5 shadow-soft"
+                  key={item.category}
+                  className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-soft"
                 >
-                  <span className="grid size-10 place-items-center rounded-xl bg-mist text-forest">
-                    <Icon size={20} weight="bold" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-display mt-3.5 text-base font-bold text-ink">{item.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mist text-forest">
+                        <Icon size={20} weight="bold" aria-hidden="true" />
+                      </span>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-accent">
+                        {item.category}
+                      </p>
+                    </div>
+                    <h3 className="font-display mt-3.5 text-base font-bold leading-snug text-ink">
+                      &ldquo;{item.question}&rdquo;
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                      {item.solution}
+                    </p>
+                  </div>
+                  <Link
+                    to={item.to}
+                    className="mt-4 inline-flex min-h-11 items-center gap-1 border-t border-line pt-3 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                  >
+                    {item.cta}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
                 </article>
               );
             })}
@@ -354,12 +406,15 @@ export function Home() {
                 {niche}
               </span>
             ))}
-            <Link to="/demo" className="ml-auto font-bold text-forest underline decoration-forest/35 hover:text-accent">
+            <Link to="/demo" className="ml-auto inline-flex min-h-11 items-center font-bold text-forest underline decoration-forest/35 hover:text-accent">
               Jelajahi 21 Demo per Bidang
             </Link>
           </div>
         </Container>
       </section>
+
+      {/* BEFORE & AFTER: PERUBAHAN ALUR INFORMASI BISNIS */}
+      <BeforeAfterComparison lang="id" />
 
       {/* 4. BUKTI PROYEK KLIEN KOMERSIAL & INSTITUSI */}
       <RealProjects />
@@ -708,6 +763,32 @@ export function Home() {
                 <p className="pb-4 pr-8 text-xs leading-relaxed text-ink-muted sm:text-sm">{f.a}</p>
               </details>
             ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-line bg-mist/60 p-4 sm:p-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-accent">
+              Panduan &amp; Layanan Terkait
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-forest">
+              <Link to="/jasa-website-umkm" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Jasa Website UMKM
+              </Link>
+              <Link to="/jasa-website-company-profile" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Jasa Website Company Profile
+              </Link>
+              <Link to="/jasa-website-katalog-produk" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Jasa Website Katalog Produk
+              </Link>
+              <Link to="/jasa-landing-page" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Jasa Landing Page Bisnis
+              </Link>
+              <Link to="/panduan/biaya-pembuatan-website-umkm" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Panduan Biaya Website Usaha
+              </Link>
+              <Link to="/panduan/website-mini-vs-company-profile" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Website Mini vs Company Profile
+              </Link>
+            </div>
           </div>
         </Container>
       </section>

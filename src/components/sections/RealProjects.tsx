@@ -149,7 +149,7 @@ export function RealProjects() {
         </div>
 
         {item.liveUrl && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-3.5">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-ink/10 pt-3.5">
             <a
               href={item.liveUrl}
               target="_blank"
@@ -160,14 +160,14 @@ export function RealProjects() {
                   location: 'id-real-projects',
                 })
               }
-              className="inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 transition-base hover:text-accent hover:decoration-accent"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-bold text-white transition-base hover:bg-forest-soft"
             >
               Kunjungi Website Live
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <Link
               to="/tentang"
-              className="inline-flex min-h-10 items-center text-[11px] font-semibold text-ink-muted hover:text-forest"
+              className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-ink-muted hover:text-forest"
             >
               Detail Studi Kasus →
             </Link>
@@ -257,6 +257,7 @@ export function RealProjects() {
           <GoogleReviewRequestCard
             businessName={siteConfig.name}
             reviewUrl={siteConfig.googleReviewUrl}
+            profileUrl={siteConfig.googleBusinessUrl}
             lang="id"
             tone="light"
             location="id-portfolio-review"

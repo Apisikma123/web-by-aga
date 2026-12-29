@@ -30,7 +30,7 @@ const serviceLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-forest pb-[env(safe-area-inset-bottom)] text-white">
+    <footer className="bg-forest pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-white lg:pb-[env(safe-area-inset-bottom)]">
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_0.9fr]">
         <div className="space-y-4">
           <Logo light />

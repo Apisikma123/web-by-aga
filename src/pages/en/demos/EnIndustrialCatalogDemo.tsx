@@ -1334,7 +1334,7 @@ export default function EnIndustrialCatalogDemo() {
                 Need a searchable B2B catalog structured like this for your supply business?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
-                Built by Web by Aga with up to 25 SKUs, category filters, technical spec sheets, and WhatsApp RFQ routing starting at $1,099.
+                Built by Web by Aga with up to 25 SKUs, category filters, technical spec sheets, and WhatsApp RFQ routing starting at $1,100.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

@@ -15,6 +15,7 @@ export interface ServicePageSpec {
   readonly h1: string;
   readonly lead: string;
   readonly directAnswer: string;
+  readonly problemsSolved: readonly string[];
   readonly idealFor: readonly {
     readonly title: string;
     readonly detail: string;
@@ -38,15 +39,20 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-website-umkm',
     navLabel: 'Website UMKM',
-    seoTitle: 'Jasa Pembuatan Website UMKM Mulai Rp200.000 | Web by Aga',
+    seoTitle: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp200.000 | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website UMKM siap online mulai Rp200.000 (sudah termasuk domain .my.id & Cloudflare Rp0). Responsif di HP, tombol WhatsApp, jasa 1x bayar.',
-    serviceSchemaName: 'Jasa Pembuatan Website UMKM',
-    eyebrow: 'Solusi Digital untuk UMKM Indonesia',
-    h1: 'Jasa Pembuatan Website UMKM Siap Online Mulai Rp200.000.',
-    lead: 'Website resmi untuk usaha kecil, teknisi, kuliner, hingga jasa lokal agar pelanggan cepat paham layanan Anda dan langsung klik WhatsApp.',
+      'Jasa pembuatan website UMKM & usaha kecil siap online mulai Rp200.000 (sudah termasuk domain .my.id & Cloudflare Rp0). Responsif di HP, tombol WhatsApp, jasa 1x bayar.',
+    serviceSchemaName: 'Jasa Pembuatan Website UMKM & Usaha Kecil',
+    eyebrow: 'Jasa Website untuk Usaha Kecil & UMKM',
+    h1: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp200.000.',
+    lead: 'Website resmi untuk usaha kecil, teknisi panggilan, kuliner, hingga jasa lokal agar pelanggan cepat paham layanan Anda dan langsung klik WhatsApp.',
     directAnswer:
       'Paket Website Mini Rp200.000 siap online tahun pertama (jasa Rp99.000 + Pin Lokasi Google Maps + QR Code Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, tanpa SEO). Tersedia juga Menu QR Rp290.000, Booking WA Lite Rp390.000, Website Profil Usaha Rp490.000, Katalog Rp490.000, Paket Digital Lengkap Rp700.000, dan Aplikasi Web Custom mulai Rp1.940.000 (skema bayar 50/50).',
+    problemsSolved: [
+      'Admin lelah mengetik ulang daftar layanan, tarif awal, dan wilayah kerja di chat WhatsApp.',
+      'Calon pelanggan yang mencari jasa di HP tidak menemukan tautan resmi selain akun media sosial atau Linktree.',
+      'Pemilik usaha kecil ragu membuat website karena khawatir terkena biaya langganan bulanan tinggi.',
+    ],
     idealFor: [
       {
         title: 'Teknisi & Jasa Panggilan Lokal',
@@ -83,7 +89,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       'Serah terima source code / file website setelah pelunasan 100%',
     ],
     demoSlugs: ['mini', 'menu-qr', 'servis', 'laundry'],
-    clientProjectIds: ['fastclean', 'pratama-tehnik'],
+    clientProjectIds: ['fastclean', 'pratama-tehnik', 'alisha-travel'],
     relatedLinks: [
       { label: 'Bandingkan Harga Semua Paket', to: '/harga-pembuatan-website' },
       { label: 'Rincian Website Mini Rp200.000', to: '/panduan/website-mini' },
@@ -118,15 +124,20 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-website-company-profile',
     navLabel: 'Company Profile',
-    seoTitle: 'Jasa Website Company Profile & Website Profil Usaha | Web by Aga',
+    seoTitle: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website company profile dan profil usaha CV/PT mulai Rp490.000 hingga Rp700.000. Tampilkan layanan, galeri proyek, & kontak WhatsApp B2B.',
-    serviceSchemaName: 'Jasa Website Company Profile & Website Profil Usaha',
-    eyebrow: 'Profil Perusahaan, Kontraktor & B2B',
-    h1: 'Jasa Website Company Profile & Website Profil Usaha Profesional.',
-    lead: 'Profil resmi PT, CV, kontraktor, supplier, dan distributor agar calon klien bisnis cepat memeriksa kapabilitas, portofolio proyek, dan kontak Anda.',
+      'Jasa pembuatan website company profile dan profil perusahaan CV/PT mulai Rp490.000 hingga Rp700.000. Tampilkan spesialisasi, galeri proyek, & kontak WhatsApp B2B.',
+    serviceSchemaName: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan',
+    eyebrow: 'Website Profil Perusahaan, Kontraktor & B2B',
+    h1: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan Profesional.',
+    lead: 'Profil resmi PT, CV, kontraktor, supplier, dan distributor agar calon klien bisnis cepat memeriksa kapabilitas, dokumentasi proyek, dan kontak Anda.',
     directAnswer:
       'Website Profil Usaha mulai Rp490.000 tahun pertama (1 halaman formal, jasa Rp450.000 + .my.id Rp40.000 + Cloudflare Static Rp0). Butuh multi-bagian, galeri maks. 15 proyek, Pin Lokasi Google Maps + QR Code, Favicon, Open Graph, Logo Pro (Rp0), dan 4x revisi minor? Pilih Website Profil & Galeri Proyek Rp700.000.',
+    problemsSolved: [
+      'Calon klien perusahaan atau bagian procurement tidak dapat memeriksa spesialisasi dan dokumentasi proyek Anda secara mandiri.',
+      'Proposal PDF berat atau sulit dibaca di ponsel ketika dikirim lewat WhatsApp.',
+      'Website lama perusahaan lambat, tidak terurus vendor sebelumnya, atau belum mencerminkan kapasitas usaha saat ini.',
+    ],
     idealFor: [
       {
         title: 'Kontraktor Sipil, MEP & Renovasi',
@@ -162,7 +173,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       'Opsi Penambahan Bahasa Kedua (Rp200.000) untuk kebutuhan B2B',
     ],
     demoSlugs: ['lengkap', 'contractor', 'cargo', 'interior'],
-    clientProjectIds: ['waja-mulia-indah', 'bkj', 'wilmarbuku'],
+    clientProjectIds: ['bkj', 'waja-mulia-indah'],
     relatedLinks: [
       { label: 'Checklist Company Profile Kontraktor & B2B', to: '/panduan/company-profile-kontraktor-b2b' },
       { label: 'Beda Landing Page vs Company Profile & Website Lama', to: '/panduan/perbedaan-landing-page-vs-company-profile' },
@@ -196,15 +207,20 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-website-katalog-produk',
     navLabel: 'Website Katalog Produk',
-    seoTitle: 'Jasa Pembuatan Website Katalog Produk Online | Web by Aga',
+    seoTitle: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website katalog produk online mulai Rp490.000. Dilengkapi filter kategori, pencarian SKU, spesifikasi barang, dan order otomatis ke WhatsApp.',
-    serviceSchemaName: 'Jasa Pembuatan Website Katalog Produk Online',
-    eyebrow: 'Etalase Digital B2B & Retail',
-    h1: 'Jasa Pembuatan Website Katalog Produk Online Terhubung WhatsApp.',
+      'Jasa pembuatan website katalog produk & katalog bisnis mulai Rp490.000. Dilengkapi filter kategori, pencarian SKU, spesifikasi barang, dan order otomatis ke WhatsApp.',
+    serviceSchemaName: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis',
+    eyebrow: 'Website Katalog Bisnis, Supplier & Rental',
+    h1: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis Terhubung WhatsApp.',
     lead: 'Etalase web berfilter kategori dan pencarian SKU, lengkap spesifikasi teknis dan tombol order yang otomatis mengisi nama produk ke WhatsApp.',
     directAnswer:
       'Paket Website Katalog Produk Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000 + Cloudflare Static Rp0, DP Rp245.000 & pelunasan Rp245.000) untuk input awal maks. 20 produk. Tersedia pula Website Kost & Rental Rp490.000 dan Aplikasi Web Custom mulai Rp1.940.000 untuk toko online database penuh.',
+    problemsSolved: [
+      'Pembeli harus meminta file PDF katalog dan menanyakan kode produk atau spesifikasi satu per satu di WhatsApp.',
+      'Penyewa unit alat berat, armada, atau kost kesulitan membandingkan kapasitas, tarif, dan syarat sewa.',
+      'Biaya potongan marketplace tinggi padahal transaksi B2B atau grosir tetap diselesaikan lewat negosiasi WhatsApp.',
+    ],
     idealFor: [
       {
         title: 'Supplier & Distributor Alat Teknik, Safety & Material',
@@ -240,7 +256,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       'Kepemilikan penuh source code dan file website setelah pelunasan',
     ],
     demoSlugs: ['industrial-catalog', 'catalog', 'percetakan', 'alat-berat'],
-    clientProjectIds: ['waja-mulia-indah'],
+    clientProjectIds: ['waja-mulia-indah', 'alisha-travel'],
     relatedLinks: [
       { label: 'Beda Katalog Produk vs Toko Online', to: '/panduan/katalog-produk-vs-toko-online' },
       { label: 'Panduan Website Rental Alat Berat & Armada', to: '/panduan/website-rental-alat-berat-armada' },
@@ -272,15 +288,20 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-landing-page',
     navLabel: 'Landing Page',
-    seoTitle: 'Jasa Pembuatan Landing Page Bisnis & WhatsApp | Web by Aga',
+    seoTitle: 'Jasa Pembuatan Landing Page Bisnis Terhubung WhatsApp | Web by Aga',
     seoDescription:
-      'Jasa pembuatan landing page bisnis & WhatsApp mulai Rp200.000 hingga Rp700.000. Struktur jelas menjelaskan penawaran & mengarahkan klik ke WhatsApp.',
+      'Jasa pembuatan landing page bisnis terhubung WhatsApp mulai Rp200.000 hingga Rp700.000. Struktur jelas menjelaskan penawaran & mengarahkan klik ke WhatsApp.',
     serviceSchemaName: 'Jasa Pembuatan Landing Page Bisnis',
-    eyebrow: 'Halaman Penawaran Terfokus',
+    eyebrow: 'Halaman Penawaran Terfokus untuk Konversi WhatsApp',
     h1: 'Jasa Pembuatan Landing Page Bisnis yang Langsung Mengarah ke WhatsApp.',
     lead: 'Satu halaman fokus untuk kampanye iklan atau layanan utama agar pengunjung cepat paham penawaran dan langsung klik ke WhatsApp.',
     directAnswer:
       'Mulai Rp200.000 (Website Mini 1 halaman), Rp390.000 (Website Booking via WhatsApp dengan form layanan, tanggal & jam), hingga Rp700.000 (Website Profil & Galeri Proyek dengan galeri proyek, Favicon, Open Graph, dan 4x revisi minor).',
+    problemsSolved: [
+      'Pengunjung iklan atau profil media sosial langsung masuk ke chat mentah tanpa memahami rincian layanan dan syarat.',
+      'Website berhalaman banyak justru membuat pengunjung dari HP bingung mencari tombol kontak atau form jadwal.',
+      'Penawaran jasa tunggal butuh halaman cepat dan terfokus tanpa biaya pengembangan website besar.',
+    ],
     idealFor: [
       {
         title: 'Landing Page Penawaran Jasa Utama',

@@ -444,7 +444,7 @@ export default function EnRestaurantBistroDemo() {
             <div className="rounded-2xl border border-[#DFD2C0] bg-white p-5">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#A14228]">Built By Web by Aga</p>
               <p className="mt-1.5 text-sm font-bold">Adaptable F&amp;B Template</p>
-              <p className="mt-1 text-xs text-[#5A3E33]">Fits cafes, bakeries, restaurants &amp; catering brands starting from $349 (One-Page Business Website).</p>
+              <p className="mt-1 text-xs text-[#5A3E33]">Fits cafes, bakeries, restaurants &amp; catering brands starting from $350 (One-Page Business Website).</p>
             </div>
           </div>
         </section>

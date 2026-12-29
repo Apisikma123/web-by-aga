@@ -70,7 +70,7 @@ export default function EnPricingPage() {
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Starting Prices, Exclusions &amp; Manual Milestone Billing:</strong> Listed USD figures ($349 to $1,099) are starting package fees for fixed-scope static websites, and From $2,499 is the minimum for a bounded custom MVP in a written SOW. <strong>Domain registration, hosting/VPS, client copy/photos, and third-party tool fees are billed separately outside package fees.</strong> Final scope, 50/50 payment milestones, and handover terms are confirmed in writing before kickoff (no automatic card checkout).
+              <strong>Starting Prices, Exclusions &amp; Manual Milestone Billing:</strong> Listed USD figures ($350 to $1,100) are starting package fees for fixed-scope static websites, and From $2,500 is the minimum for a bounded custom MVP in a written SOW. <strong>Domain registration, hosting/VPS, client copy/photos, and third-party tool fees are billed separately outside package fees.</strong> Final scope, 50/50 payment milestones, and handover terms are confirmed in writing before kickoff (no automatic card checkout).
             </p>
           </div>
 
@@ -244,7 +244,7 @@ export default function EnPricingPage() {
           <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/20 bg-mist p-5 sm:flex-row sm:items-center">
             <div className="max-w-3xl space-y-1.5 text-xs leading-relaxed text-ink sm:text-sm">
               <p>
-                <strong>Multi-Page Projects (2–5 Pages):</strong> One-Page Business Website ($349) stays strictly 1 landing route and cannot be expanded with $125 Additional Website Page add-ons. Projects needing multi-page navigation start on <strong>Multi-Page Business Website ($749, max 5 pages)</strong>; Additional Website Page ($125/page) applies only beyond included multi-page limits.
+                <strong>Multi-Page Projects (2–5 Pages):</strong> One-Page Business Website ($350) stays strictly 1 landing route and cannot be expanded with $125 Additional Website Page add-ons. Projects needing multi-page navigation start on <strong>Multi-Page Business Website ($750, max 5 pages)</strong>; Additional Website Page ($125/page) applies only beyond included multi-page limits.
               </p>
               <p>
                 <strong>Custom-Scoped Requests:</strong> {enAddonQuotationScopeNote}
@@ -314,8 +314,8 @@ export default function EnPricingPage() {
               <thead>
                 <tr className="border-b border-line bg-forest text-white">
                   <th className="px-5 py-3.5 font-bold">Aspect</th>
-                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages ($349-$1,099)</th>
-                  <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,499)</th>
+                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages ($350-$1,100)</th>
+                  <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,500)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

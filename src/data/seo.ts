@@ -68,9 +68,9 @@ const homeMeta: SeoRouteMeta = {
   ogLocale: 'id_ID',
   ogImage: OG_IMAGE_PATH,
   ogImageAlt: ID_OG_ALT,
-  title: 'Web by Aga | Jasa Pembuatan Website Bisnis & Solusi Digital',
+  title: 'Jasa Pembuatan Website Usaha & Bisnis Indonesia | Web by Aga',
   description:
-    'Jasa pembuatan website bisnis dan perusahaan, katalog produk, serta aplikasi web oleh Muhammad Aga Putra. Solusi sesuai kendala usaha, mulai Rp200.000.',
+    'Jasa pembuatan website usaha dan bisnis di Indonesia oleh Muhammad Aga Putra: profil usaha, website UMKM, company profile, katalog produk, landing page, hingga aplikasi web custom mulai Rp200.000.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
@@ -108,9 +108,9 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogLocale: 'id_ID',
     ogImage: OG_ID_PRICING_PATH,
     ogImageAlt: 'Web by Aga: Daftar Harga & Paket Pembuatan Website Transparan',
-    title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
+    title: 'Harga & Biaya Pembuatan Website Usaha & UMKM | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Website Profil Usaha Rp490.000, Website Katalog Produk Rp490.000, Website Profil & Galeri Proyek Rp700.000, bayar 50/50.',
+      'Daftar harga dan biaya pembuatan website usaha & UMKM Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Produk Rp490.000, Paket Digital Lengkap Rp700.000, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -259,7 +259,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: EN_OG_ALT,
     title: 'Web by Aga | Business Website & Custom Web Application Development',
     description:
-      'Business Website & Custom Web Application Development operated directly by Muhammad Aga Putra in Indonesia ($349+ USD, remote).',
+      'Business Website & Custom Web Application Development operated directly by Muhammad Aga Putra in Indonesia ($350+ USD, remote).',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -292,7 +292,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Clear USD Scope, Starting Packages & Handover Terms',
     title: 'USD Pricing & Included Scope | Web by Aga',
     description:
-      'Clear USD starting prices from $349 (One-Page Business Website) to $1,099 (B2B Product Catalog Website) and Custom Web Applications from $2,499 — scope confirmed in writing before starting.',
+      'Clear USD starting prices from $350 (One-Page Business Website) to $1,100 (B2B Product Catalog Website) and Custom Web Applications from $2,500 — scope confirmed in writing before starting.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -650,7 +650,7 @@ function makeEnglishOrganizationEntity(origin: string) {
       'Equipment Rental Websites',
       'Custom Web Applications',
     ],
-    priceRange: '$349 - $2,499+',
+    priceRange: '$350 - $2,500+',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Business Website Starting Packages (USD)',

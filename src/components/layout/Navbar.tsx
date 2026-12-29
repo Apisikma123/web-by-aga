@@ -141,7 +141,7 @@ export function Navbar() {
       />
 
       <Container className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
-        <Link to="/id" onClick={(e) => handleNavClick('/id', e)}>
+        <Link to="/id" onClick={(e) => handleNavClick('/id', e)} className="inline-flex min-h-11 items-center">
           <Logo light />
         </Link>
 

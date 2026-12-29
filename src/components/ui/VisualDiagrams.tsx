@@ -28,7 +28,7 @@ export function StaticVsCustomDiagram({ lang = 'en' }: { readonly lang?: Diagram
               {isEn ? 'Static Business Website' : 'Website Profil & Katalog Statis'}
             </span>
             <span className="rounded-full bg-forest px-2.5 py-0.5 text-[11px] font-bold text-[#e7c37e]">
-              {isEn ? '$349 - $1,099' : 'Rp200.000 - Rp700.000'}
+              {isEn ? '$350 - $1,100' : 'Rp200.000 - Rp700.000'}
             </span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
@@ -59,7 +59,7 @@ export function StaticVsCustomDiagram({ lang = 'en' }: { readonly lang?: Diagram
               {isEn ? 'Custom Web Application' : 'Aplikasi Web Custom (Database)'}
             </span>
             <span className="rounded-full border border-[#e7c37e]/45 px-2.5 py-0.5 text-[11px] font-bold text-[#e7c37e]">
-              {isEn ? 'From $2,499' : 'Mulai Rp1.940.000'}
+              {isEn ? 'From $2,500' : 'Mulai Rp1.940.000'}
             </span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-[13px]">

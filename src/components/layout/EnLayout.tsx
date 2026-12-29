@@ -8,6 +8,7 @@ import { useDisclosure } from '../../hooks/useDisclosure';
 import { Container } from '../ui/Container';
 import { ConsentBanner } from '../ui/ConsentBanner';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { MobileStickyBar } from '../ui/MobileStickyBar';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 import { openConsentPreferences } from '../../lib/analytics';
 import { Logo } from './Navbar';
@@ -33,7 +34,7 @@ export function EnLayout() {
 
       <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/92 pt-[env(safe-area-inset-top)] text-white backdrop-blur-md">
         <Container className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
-          <Link to="/en" aria-label="Web by Aga international home">
+          <Link to="/en" aria-label="Web by Aga international home" className="inline-flex min-h-11 items-center">
             <Logo light />
           </Link>
 
@@ -139,7 +140,7 @@ export function EnLayout() {
         <Outlet />
       </main>
 
-      <footer className="bg-[#06181e] pb-[env(safe-area-inset-bottom)] text-white">
+      <footer className="bg-[#06181e] pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-white lg:pb-[env(safe-area-inset-bottom)]">
         <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-4">
             <Logo light />
@@ -307,6 +308,7 @@ export function EnLayout() {
           </Container>
         </div>
       </footer>
+      <MobileStickyBar lang="en" />
       <ConsentBanner lang="en" />
     </div>
   );

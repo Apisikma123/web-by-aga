@@ -54,7 +54,7 @@ export default function PricingOverviewPage() {
             Daftar Harga Resmi &amp; Transparan
           </p>
           <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
-            Harga &amp; Biaya Pembuatan Website Transparan Mulai Rp200.000.
+            Harga &amp; Biaya Pembuatan Website Usaha &amp; UMKM Mulai Rp200.000.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Fokus pada 4 paket utama (Website Mini Rp200.000, Website Profil Usaha Rp490.000, Website Katalog Produk Rp490.000, dan Website Profil &amp; Galeri Proyek Rp700.000) dengan skema 50/50, solusi khusus, serta kalkulator transparan.

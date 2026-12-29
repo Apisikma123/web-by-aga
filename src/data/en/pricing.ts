@@ -22,9 +22,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-launch',
     name: 'One-Page Business Website',
     serviceSlug: 'business-websites',
-    startingPrice: '$349',
+    startingPrice: '$350',
     depositAmount: '$175',
-    balanceAmount: '$174',
+    balanceAmount: '$175',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'Any business needing a clear, focused single-page website: solo owners, consultants, cafes, clinics, or local services.',
@@ -38,7 +38,7 @@ export const enPricingTiers: readonly EnPricingTier[] = [
       '2 consolidated minor revision rounds during staging review',
     ],
     boundaries: [
-      'Strict 1-page limit: cannot be extended via $125 Additional Website Page add-ons (multi-page sites start on Multi-Page Business Website at $749)',
+      'Strict 1-page limit: cannot be extended via $125 Additional Website Page add-ons (multi-page sites start on Multi-Page Business Website at $750)',
       'No searchable catalog, user login, or database workflow',
       'Domain, hosting, and client copy/photos supplied outside package fee',
     ],
@@ -47,9 +47,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-growth',
     name: 'Multi-Page Business Website',
     serviceSlug: 'business-websites',
-    startingPrice: '$749',
+    startingPrice: '$750',
     depositAmount: '$375',
-    balanceAmount: '$374',
+    balanceAmount: '$375',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'Any business needing a multi-page website: growing companies, studios, retail brands, professional firms, and contractors.',
@@ -72,9 +72,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-catalog',
     name: 'B2B Product Catalog Website',
     serviceSlug: 'industrial-product-catalogs',
-    startingPrice: '$1,099',
+    startingPrice: '$1,100',
     depositAmount: '$550',
-    balanceAmount: '$549',
+    balanceAmount: '$550',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'B2B industrial distributors, metal suppliers, PPE vendors, and spare-parts wholesalers.',
@@ -97,9 +97,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-rental',
     name: 'Equipment Rental Website',
     serviceSlug: 'equipment-rental-websites',
-    startingPrice: '$999',
+    startingPrice: '$1,000',
     depositAmount: '$500',
-    balanceAmount: '$499',
+    balanceAmount: '$500',
     priceStatus: 'Introductory Starting Price',
     modelType: 'Fixed-Scope Package',
     idealFor: 'Heavy equipment rental, generator hire, scaffolding suppliers, and commercial fleet operators.',
@@ -122,9 +122,9 @@ export const enPricingTiers: readonly EnPricingTier[] = [
     id: 'en-custom-app',
     name: 'Custom Web Application',
     serviceSlug: 'custom-business-web-applications',
-    startingPrice: 'From $2,499',
+    startingPrice: 'From $2,500',
     depositAmount: '$1,250',
-    balanceAmount: '$1,249',
+    balanceAmount: '$1,250',
     priceStatus: 'Custom Written Quotation',
     modelType: 'Custom SOW Quotation',
     idealFor: 'Businesses requiring user logins, relational SQL databases, live booking locks, or internal operational portals.',
@@ -161,7 +161,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     unitOrCap: 'per page',
     summary: 'Adds a responsive static page following the established layout and navigation structure.',
     guardrail:
-      'Applies solely to expanding multi-page tiers (Multi-Page Business Website, B2B Product Catalog Website, Equipment Rental Website, Custom Web Application) beyond their included page limits. One-Page Business Website ($349) stays strictly 1 landing route.',
+      'Applies solely to expanding multi-page tiers (Multi-Page Business Website, B2B Product Catalog Website, Equipment Rental Website, Custom Web Application) beyond their included page limits. One-Page Business Website ($350) stays strictly 1 landing route.',
   },
   {
     id: 'us-catalog-entry',
@@ -180,7 +180,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     summary:
       'Conditional service/product fields, validation masks, itemized quantity summaries, and structured WhatsApp/copy brief output (beyond a basic name/contact/message CTA).',
     guardrail:
-      'Already included inside B2B Product Catalog Website ($1,099) and never sold twice there. Database-stored submissions or booking locks require Custom Web Application.',
+      'Already included inside B2B Product Catalog Website ($1,100) and never sold twice there. Database-stored submissions or booking locks require Custom Web Application.',
   },
   {
     id: 'us-booking-embed',
@@ -189,7 +189,7 @@ export const enPricingAddons: readonly EnPricingAddon[] = [
     unitOrCap: 'external tool connection',
     summary: 'Connects an external client-owned scheduling platform (e.g., Calendly or Cal.com) into your website flow.',
     guardrail:
-      'Connects external Client-billed schedulers only (distinct from standard contact inquiry CTAs); custom DB anti-double-booking logic requires Custom Web Application ($2,499+).',
+      'Connects external Client-billed schedulers only (distinct from standard contact inquiry CTAs); custom DB anti-double-booking logic requires Custom Web Application ($2,500+).',
   },
   {
     id: 'us-gbp-setup',
@@ -278,8 +278,8 @@ export const enPricingCostSeparation = [
 export const enPricingComparison = [
   {
     dimension: 'Starting Pricing Model',
-    fixed: 'Clear starting prices ($349-$1,099) confirmed in writing after brief review.',
-    custom: 'Custom SOW quotation starting from $2,499 after written Functional Specification.',
+    fixed: 'Clear starting prices ($350-$1,100) confirmed in writing after brief review.',
+    custom: 'Custom SOW quotation starting from $2,500 after written Functional Specification.',
   },
   {
     dimension: 'Hosting Architecture',

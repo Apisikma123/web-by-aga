@@ -13,6 +13,7 @@ export interface HeroProps {
   readonly titleAccent?: string;
   readonly subtitle?: string;
   readonly primaryCta?: { readonly label: string; readonly to: string };
+  readonly primaryAction?: ReactNode;
   readonly secondaryCta?: ReactNode;
   readonly marketNotice?: ReactNode;
   readonly highlights?: readonly string[];
@@ -38,6 +39,7 @@ export function Hero({
   titleAccent = 'Pelanggan Lebih Mudah Memahami Layanan Anda.',
   subtitle = 'Profil usaha, jasa panggilan, katalog produk, rental & portofolio, hingga aplikasi web custom. Paket siap online mulai Rp200.000.',
   primaryCta = { label: 'Lihat Harga Paket', to: '/id#harga' },
+  primaryAction,
   secondaryCta,
   marketNotice,
   highlights,
@@ -508,22 +510,25 @@ export function Hero({
             </p>
 
             <div className="mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
-              <Link
-                to={primaryCta.to}
-                onClick={() =>
-                  trackEvent('primary_cta_click', {
-                    label: primaryCta.label,
-                    location: 'hero',
-                  })
-                }
-                className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
-              >
-                {primaryCta.label}
-              </Link>
+              {primaryAction ?? (
+                <Link
+                  to={primaryCta.to}
+                  onClick={() =>
+                    trackEvent('primary_cta_click', {
+                      label: primaryCta.label,
+                      location: 'hero',
+                    })
+                  }
+                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-white px-7 text-sm font-semibold text-[#06181e] transition-base hover:bg-[#e7c37e] active:scale-[0.98]"
+                >
+                  {primaryCta.label}
+                </Link>
+              )}
               {secondaryCta ?? (
                 <WhatsAppLink
                   message={waMessages.general}
                   trackLabel="Hero Konsultasi via WhatsApp"
+                  trackLocation="hero"
                   className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#82c9d6]/45 bg-[#071e26]/85 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/75 hover:bg-[#0c2d38] active:scale-[0.98]"
                 >
                   <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0" />

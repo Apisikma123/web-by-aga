@@ -130,6 +130,7 @@ export function BusinessQrCard({
 interface GoogleReviewRequestCardProps {
   readonly businessName: string;
   readonly reviewUrl?: string;
+  readonly profileUrl?: string;
   readonly isPreview?: boolean;
   readonly location?: string;
   readonly lang?: 'id' | 'en';
@@ -155,6 +156,7 @@ function isValidDirectGoogleReviewUrl(url?: string): url is string {
 export function GoogleReviewRequestCard({
   businessName,
   reviewUrl,
+  profileUrl,
   isPreview = false,
   location = 'google-review-card',
   lang = 'id',
@@ -231,7 +233,7 @@ export function GoogleReviewRequestCard({
               location,
             })
           }
-          className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-base ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-base ${
             isDark
               ? 'bg-[#e7c37e] text-[#06181e] hover:bg-white'
               : 'bg-forest text-white hover:bg-forest-soft'
@@ -240,6 +242,21 @@ export function GoogleReviewRequestCard({
           {copy.cta}
           <ArrowSquareOut className="size-3.5" aria-hidden="true" />
         </a>
+        {profileUrl && (
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-base ${
+              isDark
+                ? 'border-white/25 bg-white/8 text-white hover:border-[#e7c37e]'
+                : 'border-forest/25 bg-white text-forest hover:border-forest'
+            }`}
+          >
+            {isEn ? 'View Google Profile' : 'Lihat Profil Google'}
+            <ArrowSquareOut className="size-3.5" aria-hidden="true" />
+          </a>
+        )}
         <button
           type="button"
           onClick={() => {
@@ -252,7 +269,7 @@ export function GoogleReviewRequestCard({
               });
             }
           }}
-          className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-base ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-base ${
             isDark
               ? 'border-white/25 bg-white/8 text-white hover:border-[#e7c37e]'
               : 'border-forest/25 bg-white text-forest hover:border-forest'

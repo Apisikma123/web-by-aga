@@ -173,7 +173,7 @@ function PackageCard({
           <button
             type="button"
             onClick={() => onSelectForCalculator(pkg.id)}
-            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold underline transition-base ${
+            className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap px-2 text-xs font-semibold underline transition-base ${
               featured
                 ? 'text-lime decoration-lime/40 hover:text-white'
                 : 'text-forest decoration-forest/35 hover:text-accent'

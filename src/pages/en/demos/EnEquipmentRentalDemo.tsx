@@ -921,7 +921,7 @@ export default function EnEquipmentRentalDemo() {
                 Want an equipment rental website like this for your fleet?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-white/80">
-                Built by Web by Aga with up to 20 machinery units, capacity filters, spec sheets, and WhatsApp dispatch inquiries starting at $999.
+                Built by Web by Aga with up to 20 machinery units, capacity filters, spec sheets, and WhatsApp dispatch inquiries starting at $1,000.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

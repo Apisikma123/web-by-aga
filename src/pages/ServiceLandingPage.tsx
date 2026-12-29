@@ -25,6 +25,7 @@ import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 const idealForIcons = [Storefront, Briefcase, Compass, Devices];
 import { btn } from '../components/ui/button';
 import { siteConfig } from '../config/site';
+import { processSteps } from '../data/content';
 import { portfolioItems, realProjects } from '../data/portfolio';
 import { formatRupiah, priceLabel, pricingPackages } from '../data/pricing';
 import { getRouteSeo } from '../data/seo';
@@ -98,25 +99,41 @@ export default function ServiceLandingPage() {
         </Container>
       </section>
 
-      {/* TARGET USE CASES */}
+      {/* PROBLEMS SOLVED & TARGET USE CASES */}
       <section className="border-b border-line bg-paper py-10 sm:py-14">
-        <Container>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Cocok untuk Jenis Usaha Berikut
-          </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {spec.idealFor.map((item, idx) => {
-              const IdealIcon = idealForIcons[idx % idealForIcons.length] ?? Storefront;
-              return (
-                <article key={item.title} className="rounded-2xl border border-line bg-white p-5 shadow-xs">
-                  <h3 className="font-display flex items-center gap-2 text-base font-bold text-ink">
-                    <IdealIcon className="size-4.5 shrink-0 text-forest" weight="duotone" aria-hidden="true" />
-                    <span>{item.title}</span>
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
-                </article>
-              );
-            })}
+        <Container className="space-y-8">
+          <div className="rounded-2xl border border-forest/18 bg-mist/70 p-5 sm:p-6">
+            <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+              Masalah Usaha yang Diselesaikan
+            </h2>
+            <ul className="mt-3.5 grid gap-3 md:grid-cols-3">
+              {spec.problemsSolved.map((prob) => (
+                <li key={prob} className="flex items-start gap-2.5 rounded-xl border border-line bg-white p-4 text-xs leading-relaxed text-ink sm:text-[13px]">
+                  <Check className="mt-0.5 size-4 shrink-0 text-forest" weight="bold" aria-hidden="true" />
+                  <span>{prob}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Cocok untuk Jenis Usaha Berikut
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {spec.idealFor.map((item, idx) => {
+                const IdealIcon = idealForIcons[idx % idealForIcons.length] ?? Storefront;
+                return (
+                  <article key={item.title} className="rounded-2xl border border-line bg-white p-5 shadow-xs">
+                    <h3 className="font-display flex items-center gap-2 text-base font-bold text-ink">
+                      <IdealIcon className="size-4.5 shrink-0 text-forest" weight="duotone" aria-hidden="true" />
+                      <span>{item.title}</span>
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-[13px]">{item.detail}</p>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </Container>
       </section>
@@ -322,27 +339,107 @@ export default function ServiceLandingPage() {
           </div>
 
           {clients.length > 0 && (
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {clients.map((c) => (
-                <article key={c.id} className="rounded-2xl border border-forest/20 bg-white p-5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-forest">{c.status}</p>
-                  <h3 className="font-display mt-1 text-lg font-bold text-ink">{c.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">{c.summary}</p>
-                  {c.liveUrl && (
-                    <a
-                      href={c.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex min-h-11 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
-                    >
-                      Kunjungi {c.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </article>
-              ))}
+            <div className="mt-8 border-t border-line pt-7">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h3 className="font-display text-xl font-bold text-ink">
+                    Proyek Klien Komersial Nyata ({clients.length})
+                  </h3>
+                  <p className="text-xs text-ink-muted">
+                    Domain aktif yang dikerjakan langsung oleh {siteConfig.owner}, terpisah dari demo konsep di atas.
+                  </p>
+                </div>
+                <Link
+                  to="/tentang"
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                >
+                  Lihat seluruh studi kasus
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {clients.map((c) => (
+                  <article key={c.id} className="flex flex-col justify-between rounded-2xl border border-forest/20 bg-white p-5 shadow-xs">
+                    <div>
+                      <div className="overflow-hidden rounded-xl border border-line bg-mist">
+                        <img
+                          src={c.image}
+                          alt={`Tampilan website klien ${c.title}`}
+                          width={1200}
+                          height={750}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[16/10] w-full object-cover object-top"
+                        />
+                      </div>
+                      <p className="mt-3 text-[11px] font-bold uppercase tracking-wider text-forest">
+                        {c.status}{c.location ? ` · ${c.location}` : ''}
+                      </p>
+                      <h4 className="font-display mt-1 text-lg font-bold text-ink">{c.title}</h4>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                        <strong className="text-ink">Kebutuhan &amp; solusi:</strong> {c.solution ?? c.summary}
+                      </p>
+                      {c.outcome && (
+                        <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                          <strong className="text-ink">Hasil terverifikasi:</strong> {c.outcome}
+                        </p>
+                      )}
+                    </div>
+                    {c.liveUrl && (
+                      <a
+                        href={c.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('portfolio_case_click', {
+                            label: c.title,
+                            location: `service-${spec.path}`,
+                          })
+                        }
+                        className="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start rounded-full bg-forest px-4 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+                      >
+                        Kunjungi {c.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </article>
+                ))}
+              </div>
             </div>
           )}
+
+          {/* PROCESS & DIRECT DEVELOPER OWNERSHIP */}
+          <div className="mt-8 rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 className="font-display text-xl font-bold text-ink">
+                  Alur Pengerjaan &amp; Pengembang Langsung
+                </h3>
+                <p className="mt-1 text-xs text-ink-muted">
+                  Dikerjakan langsung oleh{' '}
+                  <Link to="/tentang" className="font-semibold text-forest underline decoration-forest/35 hover:text-accent">
+                    {siteConfig.owner}
+                  </Link>{' '}
+                  tanpa perantara — mulai dari diskusi kebutuhan hingga serah terima domain &amp; source code.
+                </p>
+              </div>
+              <Link
+                to="/id/inquiry"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              >
+                Atau susun Project Brief dulu
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {processSteps.map((step) => (
+                <li key={step.title} className="rounded-xl border border-line bg-paper p-3.5 text-xs">
+                  <p className="font-bold text-forest">{step.title}</p>
+                  <p className="mt-1 leading-relaxed text-ink-muted">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Container>
       </section>
 

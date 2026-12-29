@@ -234,15 +234,31 @@ export default function AboutPage() {
                 </div>
 
                 {proj.liveUrl && (
-                  <a
-                    href={proj.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
-                  >
-                    Buka Website Aktif ({proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')})
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </a>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                    >
+                      Buka Website Aktif ({proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')})
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                    <Link
+                      to={
+                        proj.id === 'waja-mulia-indah'
+                          ? '/jasa-website-katalog-produk'
+                          : proj.id === 'bkj'
+                            ? '/jasa-website-company-profile'
+                            : proj.id === 'alisha-travel'
+                              ? '/jasa-landing-page'
+                              : '/jasa-website-umkm'
+                      }
+                      className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-forest"
+                    >
+                      Layanan Serupa →
+                    </Link>
+                  </div>
                 )}
               </article>
             ))}

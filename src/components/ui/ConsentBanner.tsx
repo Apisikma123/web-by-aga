@@ -43,31 +43,31 @@ export function ConsentBanner({ lang }: ConsentBannerProps) {
   return (
     <aside
       aria-label={isEn ? 'Analytics privacy consent' : 'Persetujuan privasi analytics'}
-      className="fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-xl rounded-2xl border border-[#79c2cf]/30 bg-[#06181e]/96 p-4 text-white shadow-float backdrop-blur-md sm:bottom-4 sm:left-auto sm:right-4"
+      className="fixed bottom-2.5 left-2.5 right-2.5 z-50 mx-auto max-w-xl rounded-2xl border border-[#79c2cf]/30 bg-[#06181e]/96 p-3 text-white shadow-float backdrop-blur-md sm:bottom-4 sm:left-auto sm:right-4 sm:p-4"
     >
-      <p className="text-xs font-bold text-[#e7c37e]">
-        {isEn ? 'Analytics Privacy Choice' : 'Pilihan Privasi Analytics'}
-      </p>
-      <p className="mt-1 text-xs leading-relaxed text-white/85">
+      <p className="text-[11px] leading-snug text-white/90 sm:text-xs sm:leading-relaxed">
+        <strong className="text-[#e7c37e]">
+          {isEn ? 'Analytics Privacy: ' : 'Privasi Analytics: '}
+        </strong>
         {isEn
-          ? 'By default, optional analytics stay off. Accept Analytics to help measure page visits and button clicks (no names, emails, phone numbers, or brief text sent). '
-          : 'Secara default, analytics opsional dalam kondisi nonaktif. Pilih Terima Analytics untuk membantu mengukur kunjungan dan klik tombol (tanpa nama, nomor HP, email, atau isi brief). '}
+          ? 'Optional analytics stay off by default (no personal data sent). '
+          : 'Analytics opsional nonaktif secara default (tanpa data pribadi). '}
         <Link to={privacyPath} className="font-semibold text-[#e7c37e] underline hover:text-white">
           {isEn ? 'Privacy Notice' : 'Pemberitahuan Privasi'}
         </Link>
       </p>
-      <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+      <div className="mt-2.5 flex items-center justify-end gap-2">
         <button
           type="button"
           onClick={() => setAnalyticsConsent('rejected')}
-          className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/25 bg-white/6 px-3.5 text-xs font-semibold text-white transition-base hover:border-white/50 hover:bg-white/12"
+          className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/25 bg-white/6 px-3.5 text-xs font-semibold text-white transition-base hover:border-white/50 hover:bg-white/12"
         >
-          {isEn ? 'Reject Analytics' : 'Tolak Analytics'}
+          {isEn ? 'Reject' : 'Tolak'}
         </button>
         <button
           type="button"
           onClick={() => setAnalyticsConsent('accepted')}
-          className="inline-flex min-h-9 items-center justify-center rounded-full bg-[#e7c37e] px-4 text-xs font-bold text-[#06181e] transition-base hover:bg-white"
+          className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#e7c37e] px-4 text-xs font-bold text-[#06181e] transition-base hover:bg-white"
         >
           {isEn ? 'Accept Analytics' : 'Terima Analytics'}
         </button>

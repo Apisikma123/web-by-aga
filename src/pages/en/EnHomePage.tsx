@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BeforeAfterComparison } from '../../components/sections/BeforeAfterComparison';
 import { EnContactBand } from '../../components/sections/EnContactBand';
 import { Hero } from '../../components/sections/Hero';
 import { GoogleReviewRequestCard } from '../../components/ui/BusinessQrCard';
@@ -70,21 +71,32 @@ export default function EnHomePage() {
         titleLead="A website that makes your business"
         titleAccent="easier to understand, trust, and contact."
         subtitle={enSite.subheadline}
-        primaryCta={{ label: 'Explore Solutions', to: '/en#solutions' }}
-        secondaryCta={
+        primaryAction={
           <Link
             to="/en/inquiry"
             onClick={() => trackEvent('primary_cta_click', { label: 'Request a Project Quote', location: 'en-hero' })}
-            className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-[#82c9d6]/45 bg-[#071e26]/85 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/75 hover:bg-[#0c2d38] active:scale-[0.98]"
+            className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e7c37e] px-7 text-sm font-bold text-[#06181e] transition-base hover:bg-white active:scale-[0.98]"
           >
             Request a Project Quote
+            <ArrowRight size={16} weight="bold" aria-hidden="true" />
           </Link>
+        }
+        secondaryCta={
+          <WhatsAppLink
+            message={enWaMessages.general}
+            trackLabel="EN Hero Direct WhatsApp"
+            trackLocation="en-hero"
+            className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#82c9d6]/45 bg-[#071e26]/85 px-7 text-sm font-semibold text-white transition-base hover:border-[#e7c37e]/75 hover:bg-[#0c2d38] active:scale-[0.98]"
+          >
+            <WhatsappLogo size={16} weight="fill" aria-hidden="true" className="shrink-0 text-[#e7c37e]" />
+            Chat on WhatsApp
+          </WhatsAppLink>
         }
         marketNotice={
           <Link
             to="/id"
             hrefLang="id"
-            className="inline-flex items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
+            className="inline-flex min-h-11 items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
           >
             Usaha di Indonesia? Buka Web by Aga versi Bahasa Indonesia
             <ArrowUpRight size={14} aria-hidden="true" />
@@ -376,6 +388,9 @@ export default function EnHomePage() {
         </Container>
       </section>
 
+      {/* BEFORE & AFTER: STRUCTURED BUSINESS INFORMATION */}
+      <BeforeAfterComparison lang="en" />
+
       {/* 4. SELECTED PORTFOLIO WITH DESKTOP + MOBILE LIVE CAPTURES (MATCHING REF 03) */}
       <section className="border-b border-line bg-mist py-14 sm:py-20">
         <Container>
@@ -490,6 +505,12 @@ export default function EnHomePage() {
                     href={activeCommercial.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('portfolio_case_click', {
+                        label: activeCommercial.title,
+                        location: 'en-home-commercial',
+                      })
+                    }
                     className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
                   >
                     Visit {activeCommercial.domainLabel}
@@ -579,6 +600,7 @@ export default function EnHomePage() {
             <GoogleReviewRequestCard
               businessName={enSite.brand}
               reviewUrl={enSite.googleReviewUrl}
+              profileUrl={enSite.googleBusinessUrl}
               lang="en"
               tone="light"
               location="en-portfolio-review"
@@ -759,7 +781,7 @@ export default function EnHomePage() {
             <p>USD figures are starting package fees (domain, hosting, content &amp; third-party fees excluded). Final scope and manual 50/50 milestones are confirmed in writing before kickoff.</p>
             <Link
               to="/en/pricing"
-              className="inline-flex items-center gap-1 font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              className="inline-flex min-h-11 items-center gap-1 font-bold text-forest underline decoration-forest/35 hover:text-accent"
             >
               See full scope &amp; exclusions breakdown
               <ArrowUpRight size={14} weight="bold" aria-hidden="true" />

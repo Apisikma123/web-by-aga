@@ -31,8 +31,8 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
     : 'text-ink-muted hover:text-forest';
 
   const pillSize = compact
-    ? 'min-h-9 px-2.5 whitespace-nowrap rounded-full'
-    : 'min-h-10 w-full justify-between px-3 py-1.5 rounded-lg text-left';
+    ? 'min-h-10 min-w-10 px-2.5 whitespace-nowrap rounded-full'
+    : 'min-h-11 w-full justify-between px-3 py-1.5 rounded-lg text-left';
 
   const idText = compact ? 'ID' : 'Bahasa Indonesia (/id)';
   const enText = compact ? 'EN' : 'English — International (/en)';

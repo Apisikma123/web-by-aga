@@ -27,11 +27,11 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - **Add-On Opsional:** Optimasi SEO On-Page Lanjutan Rp150.000, Form Pengajuan Jadwal via WhatsApp Rp200.000, Halaman Cabang atau Divisi Tambahan Rp250.000/divisi, Penyiapan Profil Bisnis Google Rp150.000, Pin Lokasi Google Maps + QR Code Rp61.000, Bilingual ID-EN Rp200.000, Update Konten Tambahan Rp30.000/putaran, Perawatan Website Rp85.000/bln (6 poin/bln), Care Plus Rp150.000/bln (15 poin + 1 banner/bln).
 
 ## International Starting Packages (USD — Global Market)
-- **One-Page Business Website:** From $349 (DP $175, balance $174; 1 landing page max 6 sections, core hierarchy, contact CTA, technical SEO baseline, 2 minor revisions).
-- **Multi-Page Business Website:** From $749 (DP $375, balance $374; max 5 static pages, up to 12 portfolio projects, Schema.org & Open Graph, 3 minor revisions, source handover).
-- **Equipment Rental Website:** From $999 (DP $500, balance $499; max 20 units across 4 categories, spec cards, terms & WhatsApp inquiry flow).
-- **B2B Product Catalog Website:** From $1,099 (DP $550, balance $549; max 25 SKUs across 5 categories, search/filter, spec sheets & RFQ brief builder).
-- **Custom Web Application:** From $2,499 (DP $1,250, balance $1,249; scoped via written Functional Specification & SOW; auth, relational SQL DB, live booking/workflow logic).
+- **One-Page Business Website:** From $350 (DP $175, balance $175; 1 landing page max 6 sections, core hierarchy, contact CTA, technical SEO baseline, 2 minor revisions).
+- **Multi-Page Business Website:** From $750 (DP $375, balance $375; max 5 static pages, up to 12 portfolio projects, Schema.org & Open Graph, 3 minor revisions, source handover).
+- **Equipment Rental Website:** From $1,000 (DP $500, balance $500; max 20 units across 4 categories, spec cards, terms & WhatsApp inquiry flow).
+- **B2B Product Catalog Website:** From $1,100 (DP $550, balance $550; max 25 SKUs across 5 categories, search/filter, spec sheets & RFQ brief builder).
+- **Custom Web Application:** From $2,500 (DP $1,250, balance $1,250; scoped via written Functional Specification & SOW; auth, relational SQL DB, live booking/workflow logic).
 
 ## Halaman Resmi Utama (Indonesia & International)
 - Beranda Indonesia (ID / IDR): https://web-by-aga.vercel.app/id
