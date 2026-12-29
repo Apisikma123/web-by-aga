@@ -45,6 +45,7 @@ export interface SeoRouteMeta {
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1';
 const DEMO_ROBOTS = 'noindex, follow';
+const LEGAL_ROBOTS = 'noindex, follow';
 const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 const ID_OG_ALT = 'Web by Aga: Solusi Website Bisnis & UMKM Indonesia';
@@ -69,7 +70,7 @@ const homeMeta: SeoRouteMeta = {
   ogImageAlt: ID_OG_ALT,
   title: 'Web by Aga | Jasa Pembuatan Website Bisnis & Solusi Digital',
   description:
-    'Jasa pembuatan website bisnis dan perusahaan, katalog produk, serta aplikasi web oleh Muhammad Aga Putra. Solusi sesuai kendala usaha, mulai Rp199.999.',
+    'Jasa pembuatan website bisnis dan perusahaan, katalog produk, serta aplikasi web oleh Muhammad Aga Putra. Solusi sesuai kendala usaha, mulai Rp200.000.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
@@ -109,7 +110,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Daftar Harga & Paket Pembuatan Website Transparan',
     title: 'Harga & Biaya Pembuatan Website Transparan | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp199.999, Website Profil Usaha Rp489.999, Website Katalog Produk Rp489.999, Website Profil & Galeri Proyek Rp699.999, bayar 50/50.',
+      'Daftar harga dan biaya pembuatan website Web by Aga: Website Mini Rp200.000, Website Profil Usaha Rp490.000, Website Katalog Produk Rp490.000, Website Profil & Galeri Proyek Rp700.000, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -134,6 +135,24 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     breadcrumbs: [
       { name: 'Beranda', path: '/id' },
       { name: 'Tentang Web by Aga', path: '/tentang' },
+    ],
+  },
+  {
+    path: '/demo',
+    outFile: 'demo/index.html',
+    lang: 'id',
+    ogLocale: 'id_ID',
+    ogImage: OG_ID_SERVICES_PATH,
+    ogImageAlt: 'Katalog 21 Demo Konsep Website Usaha | Web by Aga',
+    title: 'Katalog 21 Demo Konsep Website Usaha | Web by Aga',
+    description:
+      'Jelajahi 21 contoh demo konsep website interaktif untuk kontraktor, teknisi panggilan, supplier B2B, rental alat berat, katalog produk, kuliner, klinik, dan UMKM.',
+    robots: INDEX_ROBOTS,
+    sitemapPriority: '0.8',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Beranda', path: '/id' },
+      { name: 'Katalog Demo Konsep', path: '/demo' },
     ],
   },
   {
@@ -182,8 +201,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     title: 'Syarat Layanan | Web by Aga',
     description:
       'Ketentuan penggunaan situs web-by-aga.vercel.app: status demo konsep, hak cipta konten, kalkulator harga, layanan Web Care, dan konsultasi non-mengikat.',
-    robots: INDEX_ROBOTS,
-    sitemapPriority: '0.4',
+    robots: LEGAL_ROBOTS,
+    sitemapPriority: null,
     ogType: 'website',
     breadcrumbs: [
       { name: 'Beranda', path: '/id' },
@@ -200,8 +219,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     title: 'Pemberitahuan Privasi | Web by Aga',
     description:
       'Pemberitahuan privasi Web by Aga: penyusunan ringkasan proyek lokal di browser, pengalihan manual ke WhatsApp, log hosting Vercel, dan permintaan data.',
-    robots: INDEX_ROBOTS,
-    sitemapPriority: '0.4',
+    robots: LEGAL_ROBOTS,
+    sitemapPriority: null,
     ogType: 'website',
     breadcrumbs: [
       { name: 'Beranda', path: '/id' },
@@ -232,8 +251,8 @@ const staticCorePages: readonly SeoRouteMeta[] = [
 
 const englishCorePages: readonly SeoRouteMeta[] = [
   {
-    path: '/',
-    outFile: 'index.html',
+    path: '/en',
+    outFile: 'en/index.html',
     lang: 'en',
     ogLocale: 'en_US',
     ogImage: OG_IMAGE_EN_PATH,
@@ -244,7 +263,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
-    breadcrumbs: [{ name: 'Home', path: '/' }],
+    breadcrumbs: [{ name: 'Home', path: '/en' }],
   },
   {
     path: '/en/work',
@@ -260,7 +279,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'Work & Portfolio', path: '/en/work' },
     ],
   },
@@ -278,7 +297,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'Pricing', path: '/en/pricing' },
     ],
   },
@@ -296,7 +315,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'Process & Trust', path: '/en/process' },
     ],
   },
@@ -314,7 +333,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'Project Inquiry', path: '/en/inquiry' },
     ],
   },
@@ -328,11 +347,11 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     title: 'Terms of Service | Web by Aga',
     description:
       'Website terms of use for web-by-aga.vercel.app covering concept demos, intellectual property, pricing calculators, and non-binding inquiries.',
-    robots: INDEX_ROBOTS,
-    sitemapPriority: '0.4',
+    robots: LEGAL_ROBOTS,
+    sitemapPriority: null,
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'Terms of Service', path: '/en/terms' },
     ],
   },
@@ -346,11 +365,11 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     title: 'Privacy Notice | Web by Aga',
     description:
       'Privacy notice explaining factual data handling on Web by Aga: browser-only brief preparation, manual WhatsApp handoff, Vercel logs, and GA4 status.',
-    robots: INDEX_ROBOTS,
-    sitemapPriority: '0.4',
+    robots: LEGAL_ROBOTS,
+    sitemapPriority: null,
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'Privacy Notice', path: '/en/privacy' },
     ],
   },
@@ -368,7 +387,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
       sitemapPriority: null,
       ogType: 'website',
       breadcrumbs: [
-        { name: 'Home', path: '/' },
+        { name: 'Home', path: '/en' },
         { name: 'Work', path: '/en/work' },
         { name: demo.title, path: demo.demoPath },
       ],
@@ -388,7 +407,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'About', path: '/en/about' },
     ],
   },
@@ -406,7 +425,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/' },
+      { name: 'Home', path: '/en' },
       { name: 'Services', path: '/en/services' },
     ],
   },
@@ -424,7 +443,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
       sitemapPriority: '0.9',
       ogType: 'website',
       breadcrumbs: [
-        { name: 'Home', path: '/' },
+        { name: 'Home', path: '/en' },
         { name: 'Services', path: '/en/services' },
         { name: sp.title, path: sp.path },
       ],
@@ -446,6 +465,7 @@ const demoRoutes: readonly SeoRouteMeta[] = portfolioItems.map((item) => ({
   ogType: 'website',
   breadcrumbs: [
     { name: 'Beranda', path: '/id' },
+    { name: 'Katalog Demo Konsep', path: '/demo' },
     { name: `Demo ${item.brand}`, path: item.demoPath },
   ],
 }));
@@ -477,7 +497,7 @@ export const enNotFoundMeta: SeoRouteMeta = {
   robots: NOINDEX_ROBOTS,
   sitemapPriority: null,
   ogType: 'website',
-  breadcrumbs: [{ name: 'Home', path: '/' }],
+  breadcrumbs: [{ name: 'Home', path: '/en' }],
 };
 
 const LEGAL_ROUTE_PATHS = new Set(['/id/terms', '/id/privacy', '/en/terms', '/en/privacy']);
@@ -533,7 +553,7 @@ function makeOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'Penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp199.999.',
+      'Penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -565,7 +585,7 @@ function makeOrganizationEntity(origin: string) {
       'Landing Page Bisnis',
       'Aplikasi Web Custom',
     ],
-    priceRange: 'Rp199.999 - Rp1.939.999',
+    priceRange: 'Rp200.000 - Rp1.940.000',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Paket Jasa Pembuatan Website UMKM & Bisnis',
@@ -588,7 +608,7 @@ function makeEnglishOrganizationEntity(origin: string) {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${origin}/#organization`,
     name: BRAND_NAME,
-    url: `${origin}/`,
+    url: `${origin}/en`,
     sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL, PORTFOLIO_URL],
     logo: {
       '@type': 'ImageObject',
@@ -671,7 +691,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     {
       '@type': 'WebSite',
       '@id': `${cleanOrigin}/en#website`,
-      url: `${cleanOrigin}/`,
+      url: `${cleanOrigin}/en`,
       name: BRAND_NAME,
       inLanguage: 'en',
       description:
@@ -681,7 +701,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     makeEnglishOrganizationEntity(cleanOrigin),
   ];
 
-  if (cleanPath === '/') {
+  if (cleanPath === '/en') {
     graph.push({
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
@@ -839,7 +859,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
       name: BRAND_NAME,
       inLanguage: 'id-ID',
       description:
-        'Solusi website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp199.999.',
+        'Solusi website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
       publisher: { '@id': `${cleanOrigin}/#organization` },
     },
     makeOrganizationEntity(cleanOrigin),
@@ -952,7 +972,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   }
 
-  if (cleanPath === '/panduan') {
+  if (cleanPath === '/panduan' || cleanPath === '/demo') {
     graph.push({
       '@type': 'CollectionPage',
       '@id': `${pageUrl}#webpage`,

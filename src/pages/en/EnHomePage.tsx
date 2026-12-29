@@ -70,7 +70,7 @@ export default function EnHomePage() {
         titleLead="A website that makes your business"
         titleAccent="easier to understand, trust, and contact."
         subtitle={enSite.subheadline}
-        primaryCta={{ label: 'Explore Solutions', to: '/#solutions' }}
+        primaryCta={{ label: 'Explore Solutions', to: '/en#solutions' }}
         secondaryCta={
           <Link
             to="/en/inquiry"
@@ -83,9 +83,10 @@ export default function EnHomePage() {
         marketNotice={
           <Link
             to="/id"
+            hrefLang="id"
             className="inline-flex items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
           >
-            Usaha di Indonesia? Lihat Paket UMKM mulai Rp199.999 (IDR)
+            Usaha di Indonesia? Buka Web by Aga versi Bahasa Indonesia
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         }

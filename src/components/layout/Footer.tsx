@@ -40,7 +40,7 @@ export function Footer() {
           <p className="text-xs font-semibold tracking-wide text-lime/90">{siteConfig.tagline}</p>
           <div className="pt-1">
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/65">
-              Pilih Pasar &amp; Mata Uang
+              Pilih Bahasa
             </p>
             <LanguageSwitcher dark />
           </div>
@@ -75,7 +75,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/id#contoh" className={linkClass}>
+              <Link to="/demo" className={linkClass}>
                 21 Demo Konsep Usaha
               </Link>
             </li>
@@ -137,7 +137,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link to="/id/privacy" className={linkClass}>
-                    Privacy Notice
+                    Pemberitahuan Privasi
                   </Link>
                 </li>
                 <li>
@@ -156,7 +156,7 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name} · Jasa Website UMKM &amp; Bisnis Indonesia.
           </p>
-          <p>Contoh demo terpisah dari proyek klien nyata; harga transparan mulai Rp199.999.</p>
+          <p>Contoh demo terpisah dari proyek klien nyata; harga transparan mulai Rp200.000.</p>
         </Container>
       </div>
     </footer>

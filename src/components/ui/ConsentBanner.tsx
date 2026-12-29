@@ -51,9 +51,9 @@ export function ConsentBanner({ lang }: ConsentBannerProps) {
       <p className="mt-1 text-xs leading-relaxed text-white/85">
         {isEn
           ? 'By default, optional analytics stay off. Accept Analytics to help measure page visits and button clicks (no names, emails, phone numbers, or brief text sent). '
-          : 'Secara default, analytics opsional dalam kondisi nonaktif. Pilih Accept Analytics untuk membantu mengukur kunjungan dan klik tombol (tanpa nama, nomor HP, email, atau isi brief). '}
+          : 'Secara default, analytics opsional dalam kondisi nonaktif. Pilih Terima Analytics untuk membantu mengukur kunjungan dan klik tombol (tanpa nama, nomor HP, email, atau isi brief). '}
         <Link to={privacyPath} className="font-semibold text-[#e7c37e] underline hover:text-white">
-          {isEn ? 'Privacy Notice' : 'Privacy Notice'}
+          {isEn ? 'Privacy Notice' : 'Pemberitahuan Privasi'}
         </Link>
       </p>
       <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
@@ -69,7 +69,7 @@ export function ConsentBanner({ lang }: ConsentBannerProps) {
           onClick={() => setAnalyticsConsent('accepted')}
           className="inline-flex min-h-9 items-center justify-center rounded-full bg-[#e7c37e] px-4 text-xs font-bold text-[#06181e] transition-base hover:bg-white"
         >
-          Accept Analytics
+          {isEn ? 'Accept Analytics' : 'Terima Analytics'}
         </button>
       </div>
     </aside>

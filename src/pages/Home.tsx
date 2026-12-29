@@ -1,81 +1,104 @@
-import { ArrowUpRight, Buildings, Check, Code, MapPin, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck, WhatsappLogo } from '@phosphor-icons/react';
+import {
+  ArrowUpRight,
+  Buildings,
+  Check,
+  Code,
+  MapPin,
+  Stack,
+  ChatText,
+  Plus,
+  ShieldCheck,
+  ShoppingBag,
+  Truck,
+  WhatsappLogo,
+} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
 import { Hero } from '../components/sections/Hero';
-import { Portfolio } from '../components/sections/Portfolio';
 import { Process } from '../components/sections/Process';
 import { RealProjects } from '../components/sections/RealProjects';
 import { Container } from '../components/ui/Container';
+import { BrowserFrame, PhoneFrame } from '../components/ui/DeviceFrames';
 import { Reveal } from '../components/ui/MotionPrimitives';
 import { StaticVsCustomDiagram } from '../components/ui/VisualDiagrams';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { waMessages } from '../config/site';
-import { trackEvent } from '../lib/analytics';
 import { faqs } from '../data/content';
+import { portfolioItems } from '../data/portfolio';
 import { formatRupiah, pricingPackages } from '../data/pricing';
+import { trackEvent } from '../lib/analytics';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
 
 const directBenefits = [
   {
     icon: ChatText,
     title: 'Admin Capek Jawab Pertanyaan Berulang',
-    detail: 'Daftar layanan, area kerja, dan cara pesan dirangkum rapi di 1 tautan sebelum calon pelanggan chat WhatsApp.',
+    detail: 'Daftar layanan, area kerja, spesifikasi, dan cara pesan dirangkum rapi di 1 tautan sebelum calon pelanggan chat WhatsApp.',
   },
   {
     icon: ShieldCheck,
-    title: 'Takut Biaya Bulanan Tersembunyi',
-    detail: 'Semua paket statis pakai Cloudflare Static Rp0 dengan skema 50/50 & rincian harga disepakati tertulis.',
+    title: 'Bukti Kerja & Kredibilitas Lebih Meyakinkan',
+    detail: 'Tampilkan profil badan usaha, dokumentasi proyek nyata, dan domain sendiri agar calon klien cepat percaya sebelum menghubungi.',
   },
   {
     icon: Stack,
     title: 'Katalog PDF Berat atau Info Tercecer',
-    detail: 'Ganti brosur PDF berat atau tautan bio seadanya dengan halaman produk & proyek yang nyaman dibuka di HP.',
+    detail: 'Ganti brosur PDF berat atau tautan bio seadanya dengan halaman produk & unit yang nyaman dicari lewat HP.',
   },
   {
     icon: Code,
-    title: 'Komunikasi Langsung & Aset Milik Anda',
-    detail: 'Dikerjakan langsung oleh developer dari awal hingga domain & source code diserahkan penuh (garansi bug 14 hari).',
+    title: 'Alur Inquiry WhatsApp Lebih Tertata',
+    detail: 'Calon pelanggan datang dengan konteks layanan atau produk yang jelas. Dikerjakan langsung oleh developer hingga serah terima penuh.',
   },
 ] as const;
 
+const miniBundle = getStandardBundle('PKG_WEB_MINI');
+const menuBundle = getStandardBundle('PKG_MENU_DIGITAL');
+const bookingBundle = getStandardBundle('PKG_BOOKING_LITE');
+const profilBundle = getStandardBundle('PKG_PROFIL_USAHA');
+const katalogBundle = getStandardBundle('PKG_KATALOG_PRODUK');
+const rentalBundle = getStandardBundle('PKG_KOST_RENTAL');
+const lengkapBundle = getStandardBundle('PKG_DIGITAL_LENGKAP');
+const customBundle = getStandardBundle('PKG_CUSTOM_APP');
+
 const coreSolutions = [
   {
-    icon: Buildings,
-    name: 'Profil Usaha & Company Profile',
-    detail: 'Profil resmi CV/PT, layanan utama, galeri proyek, & kontak WhatsApp B2B.',
-    priceHint: 'Profil Usaha Rp489.999 · Digital Lengkap Rp699.999',
-    to: '/jasa-website-company-profile',
-  },
-  {
-    icon: ShoppingBag,
-    name: 'Katalog Produk & Supplier',
-    detail: 'Etalase kategori barang, pencarian SKU, spesifikasi, & order/RFQ ke WhatsApp.',
-    priceHint: 'Katalog Produk Rp489.999 · Menu QR Rp289.999',
-    to: '/jasa-website-katalog-produk',
-  },
-  {
-    icon: Truck,
-    name: 'Rental Armada & Jasa Lokal',
-    detail: 'Halaman ringkas jasa panggilan, booking jadwal WA, atau katalog armada & kost.',
-    priceHint: 'Mini Rp199.999 · Booking Rp389.999 · Rental Rp489.999',
+    icon: ShieldCheck,
+    name: 'Jasa Panggilan & Teknisi',
+    detail: 'Halaman ringkas untuk servis AC, listrik, CCTV, pompa air, cleaning, dan bengkel agar area kerja & tombol WA langsung jelas.',
+    priceHint: `Mini ${standardBundlePriceLabel(miniBundle)} · Booking WA ${standardBundlePriceLabel(bookingBundle)}`,
     to: '/jasa-website-umkm',
   },
   {
-    icon: Code,
-    name: 'Aplikasi Web Custom',
-    detail: 'Sistem login admin, database SQL, booking anti-bentrok, atau dashboard operasional.',
-    priceHint: 'Mulai Rp1.939.999 Thn-1 (Server Pro cPanel)',
-    to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
+    icon: ShoppingBag,
+    name: 'Supplier & Distributor B2B',
+    detail: 'Katalog produk berfilter kategori, pencarian SKU, spesifikasi teknis, & tombol permintaan penawaran (RFQ) ke WhatsApp.',
+    priceHint: `Katalog Produk ${standardBundlePriceLabel(katalogBundle)} · Menu QR ${standardBundlePriceLabel(menuBundle)}`,
+    to: '/jasa-website-katalog-produk',
+  },
+  {
+    icon: Buildings,
+    name: 'Kontraktor, MEP & Company Profile',
+    detail: 'Profil resmi CV/PT, spesialisasi pekerjaan, galeri dokumentasi proyek, dan alur jadwal survei B2B.',
+    priceHint: `Profil Usaha ${standardBundlePriceLabel(profilBundle)} · Digital Lengkap ${standardBundlePriceLabel(lengkapBundle)}`,
+    to: '/jasa-website-company-profile',
+  },
+  {
+    icon: Truck,
+    name: 'Rental Armada, Alat Berat & Custom',
+    detail: 'Katalog unit sewa dengan spesifikasi kapasitas, syarat sewa, cek ketersediaan WA, hingga sistem aplikasi web custom.',
+    priceHint: `Rental ${standardBundlePriceLabel(rentalBundle)} · Custom ${standardBundlePriceLabel(customBundle)}`,
+    to: '/jasa-landing-page',
   },
 ] as const;
 
 const supportedSecondaryNiches = [
-  'Kontraktor & MEP',
-  'Bengkel & Jasa Teknis',
   'Katering & Kuliner',
   'Klinik & Salon',
+  'Interior & Furniture',
+  'Percetakan & Konveksi',
   'Laundry & UMKM Lokal',
 ] as const;
 
@@ -85,9 +108,25 @@ const corePackageIds = [
   'PKG_KATALOG_PRODUK',
   'PKG_DIGITAL_LENGKAP',
 ] as const;
+
 const homePackages = corePackageIds
   .map((id) => pricingPackages.find((p) => p.id === id))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const packageById = new Map(pricingPackages.map((p) => [p.id, p]));
+
+const featuredDemoSlugs = [
+  'servis',
+  'industrial-catalog',
+  'contractor',
+  'alat-berat',
+  'mini',
+  'lengkap',
+] as const;
+
+const featuredDemos = featuredDemoSlugs
+  .map((slug) => portfolioItems.find((item) => item.slug === slug))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 const paymentSummaryCards = [
   {
@@ -96,15 +135,15 @@ const paymentSummaryCards = [
   },
   {
     title: 'Revisi Minor Gratis',
-    detail: 'Termasuk 2 putaran revisi minor untuk paket standar (4 putaran untuk Digital Lengkap) agar isi halaman sesuai usaha Anda.',
+    detail: 'Termasuk 2 putaran revisi minor untuk paket standar (4 putaran untuk Paket Digital Lengkap) agar isi halaman sesuai usaha Anda.',
   },
   {
     title: 'Domain & Source Code Milik Klien',
-    detail: 'Domain terdaftar resmi dan seluruh source code diserahkan penuh setelah pelunasan 100% tanpa iuran bulanan wajib.',
+    detail: 'Domain terdaftar resmi atas nama usaha Anda dan seluruh source code diserahkan penuh setelah pelunasan 100% tanpa iuran bulanan wajib.',
   },
   {
     title: 'Garansi Bug Teknis 14 Hari',
-    detail: 'Garansi perbaikan bug teknis gratis selama 14 hari kalender setelah serah terima untuk fitur yang disepakati.',
+    detail: 'Garansi perbaikan bug teknis gratis selama 14 hari kalender setelah serah terima untuk fitur yang disepakati tertulis.',
   },
 ] as const;
 
@@ -116,132 +155,126 @@ const idPackageGuides = [
     need: 'Baru mulai info usaha ringkas + WA',
     pkgId: 'PKG_WEB_MINI',
     pkgName: 'Website Mini',
-    price: 'Rp199.999',
-    dp: 'DP 50% Rp100.000 · Lunas Rp99.999',
-    summary: 'Cocok untuk usaha jasa lokal & UMKM pemula yang butuh 1 halaman ringkas (maks. 5 layanan teks), tombol WA, Pin Maps + QR Code, & .my.id thn-1.',
+    price: standardBundlePriceLabel(miniBundle),
+    dp: `DP 50% ${formatRupiah(miniBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(miniBundle.finalPaymentAmount)}`,
+    summary: 'Cocok untuk usaha jasa lokal, teknisi panggilan & UMKM pemula yang butuh 1 halaman ringkas (maks. 5 layanan teks), tombol WA, Pin Maps + QR Code, & .my.id thn-1.',
     limit: 'Tanpa galeri proyek, katalog filter, form booking, atau SEO lanjutan.',
     demoTo: '/demo/mini',
-    demoLabel: 'Lihat Demo Mini',
   },
   {
     id: 'profil',
-    need: 'Perkenalkan usaha & layanan (Website Profil Usaha)',
+    need: 'Perkenalkan usaha & layanan (Company Profile)',
     pkgId: 'PKG_PROFIL_USAHA',
     pkgName: 'Website Profil Usaha',
-    price: 'Rp489.999',
-    dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
+    price: standardBundlePriceLabel(profilBundle),
+    dp: `DP 50% ${formatRupiah(profilBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(profilBundle.finalPaymentAmount)}`,
     summary: 'Cocok untuk CV, PT, kontraktor, atau usaha jasa yang butuh 1 halaman profil profesional (maks. 6 layanan, keunggulan kerja, & kontak WA).',
     limit: 'Ketat 1 halaman profil usaha; tanpa galeri 15 proyek, form pengajuan jadwal, atau Pin Lokasi Google Maps + QR Code.',
     demoTo: '/demo/contractor',
-    demoLabel: 'Lihat Demo Kontraktor',
   },
   {
     id: 'katalog',
     need: 'Punya produk & butuh katalog bisa dicari',
     pkgId: 'PKG_KATALOG_PRODUK',
     pkgName: 'Website Katalog Produk',
-    price: 'Rp489.999',
-    dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
+    price: standardBundlePriceLabel(katalogBundle),
+    dp: `DP 50% ${formatRupiah(katalogBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(katalogBundle.finalPaymentAmount)}`,
     summary: 'Cocok untuk supplier, distributor, dan retail dengan maks. 20 produk berfoto, pencarian/filter kategori, dan pesan langsung per item ke WA.',
     limit: 'Bukan keranjang checkout pembayaran otomatis atau sinkronisasi stok gudang.',
     demoTo: '/demo/industrial-catalog',
-    demoLabel: 'Lihat Demo Katalog',
   },
   {
     id: 'rental',
-    need: 'Sewakan kendaraan, alat, kost, atau unit',
+    need: 'Sewakan kendaraan, alat berat, kost, atau unit',
     pkgId: 'PKG_KOST_RENTAL',
     pkgName: 'Website Kost & Rental',
-    price: 'Rp489.999',
-    dp: 'DP 50% Rp245.000 · Lunas Rp244.999',
-    summary: 'Cocok untuk rental alat berat, mobil, genset, atau kost hingga 20 unit dengan status ketersediaan, syarat sewa, dan tombol tanya unit via WA.',
+    price: standardBundlePriceLabel(rentalBundle),
+    dp: `DP 50% ${formatRupiah(rentalBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(rentalBundle.finalPaymentAmount)}`,
+    summary: 'Cocok untuk rental alat berat, mobil, genset, atau kost hingga 20 unit dengan spesifikasi, tarif, syarat sewa, dan tombol tanya unit via WA.',
     limit: 'Tanpa kunci kalender/slot otomatis di database atau pembayaran online.',
-    demoTo: '/demo/rental',
-    demoLabel: 'Lihat Demo Rental',
+    demoTo: '/demo/alat-berat',
   },
   {
     id: 'booking',
-    need: 'Pelanggan ajukan booking lewat WhatsApp',
+    need: 'Pelanggan ajukan jadwal lewat WhatsApp',
     pkgId: 'PKG_BOOKING_LITE',
     pkgName: 'Website Booking via WhatsApp',
-    price: 'Rp389.999',
-    dp: 'DP 50% Rp195.000 · Lunas Rp194.999',
+    price: standardBundlePriceLabel(bookingBundle),
+    dp: `DP 50% ${formatRupiah(bookingBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(bookingBundle.finalPaymentAmount)}`,
     summary: 'Cocok untuk bengkel, klinik, salon, atau jasa servis (maks. 8 layanan) agar calon pelanggan memilih jadwal & layanan lalu kirim format WA terstruktur.',
     limit: 'Form WhatsApp statis tanpa kunci slot otomatis anti-bentrok di database.',
     demoTo: '/demo/booking',
-    demoLabel: 'Lihat Demo Booking',
   },
   {
     id: 'menu-qr',
     need: 'Butuh menu digital & akses QR meja',
-    pkgId: 'PKG_MENU_QR',
+    pkgId: 'PKG_MENU_DIGITAL',
     pkgName: 'Menu Digital + QR',
-    price: 'Rp289.999',
-    dp: 'DP 50% Rp145.000 · Lunas Rp144.999',
-    summary: 'Cocok untuk kafe, restoran, & katering (maks. 25 menu dengan filter kategori, label best-seller/habis, dan QR Code siap cetak di meja).',
+    price: standardBundlePriceLabel(menuBundle),
+    dp: `DP 50% ${formatRupiah(menuBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(menuBundle.finalPaymentAmount)}`,
+    summary: 'Cocok untuk kafe, restoran, & katering (maks. 25 menu dengan filter kategori dan QR Code siap cetak di meja).',
     limit: 'Bukan aplikasi kasir (POS), kitchen display, atau pembayaran QRIS otomatis.',
     demoTo: '/demo/menu-qr',
-    demoLabel: 'Lihat Demo Menu QR',
   },
   {
     id: 'lengkap',
     need: 'Website bisnis lebih luas + galeri proyek',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     pkgName: 'Website Profil & Galeri Proyek',
-    price: 'Rp699.999',
-    dp: 'DP 50% Rp350.000 · Lunas Rp349.999',
+    price: standardBundlePriceLabel(lengkapBundle),
+    dp: `DP 50% ${formatRupiah(lengkapBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(lengkapBundle.finalPaymentAmount)}`,
     summary: 'Cocok untuk bisnis mapan yang butuh struktur multi-bagian, galeri maks. 15 proyek, Pin Lokasi Google Maps + QR Code, Favicon/OG, Logo Pro Rp0, & 4x revisi minor.',
     limit: 'Belum termasuk Optimasi SEO On-Page Lanjutan (+Rp150.000) atau Form Pengajuan Jadwal via WhatsApp (+Rp200.000).',
     demoTo: '/demo/lengkap',
-    demoLabel: 'Lihat Demo Lengkap',
   },
   {
     id: 'custom',
     need: 'Butuh database, login, atau sistem khusus',
     pkgId: 'PKG_CUSTOM_APP',
     pkgName: 'Aplikasi Web Custom',
-    price: 'Mulai Rp1.939.999 Thn-1',
-    dp: 'DP mulai Rp970.000 · Lunas Rp969.999 (SOW)',
+    price: `${standardBundlePriceLabel(customBundle)} Thn-1`,
+    dp: `DP mulai ${formatRupiah(customBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(customBundle.finalPaymentAmount)} (SOW)`,
     summary: 'Cocok untuk sistem login staf/pelanggan, database SQL, booking anti-bentrok, atau portal operasional (termasuk Server Pro cPanel Rp400.000/thn).',
     limit: 'Wajib diskusi kebutuhan dan rincian tertulis (SOW) sebelum penawaran final.',
     demoTo: '/demo/custom-app',
-    demoLabel: 'Lihat Demo Aplikasi Custom',
   },
 ] as const;
 
 export function Home() {
   const [selectedGuideId, setSelectedGuideId] = useState<string>(idPackageGuides[0].id);
   const activeGuide = idPackageGuides.find((g) => g.id === selectedGuideId) ?? idPackageGuides[0];
+
   return (
     <div className="bg-paper text-ink">
-      {/* 1. CLEAR INDONESIAN HERO */}
+      {/* 1. HERO: PESAN BISNIS LANGSUNG DIMENGERTI */}
       <Hero
-        eyebrow="Web by Aga"
+        eyebrow="Web by Aga · Solusi Website Bisnis & UMKM"
         titleLead="Website yang membuat usaha Anda"
-        titleAccent="lebih mudah dipahami dan dihubungi."
-        subtitle="Ditangani langsung oleh pengembang dari diskusi awal sampai online. Paket siap pakai mulai Rp199.999 dengan skema 50/50."
+        titleAccent="lebih jelas, tepercaya, dan mudah dihubungi."
+        subtitle={`Menjelaskan layanan, merapikan katalog produk, dan menata alur inquiry WhatsApp. Dikerjakan langsung oleh developer mulai ${standardBundlePriceLabel(miniBundle)} (skema 50/50).`}
         primaryCta={{ label: 'Lihat Harga Paket', to: '/id#harga' }}
         marketNotice={
           <Link
-            to="/"
+            to="/en"
+            hrefLang="en"
             className="inline-flex items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
           >
-            Looking for English / USD international business quotes? View International Studio
+            Looking for our international English website? Visit Web by Aga English
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         }
       />
 
-      {/* 2. MASALAH BISNIS & SOLUSI WEB BY AGA */}
+      {/* 2. MASALAH NYATA PEMILIK USAHA */}
       <section id="kendala" className="border-b border-line bg-mist py-12 sm:py-16">
         <Container>
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-              Masalah Bisnis &amp; Solusi Web by Aga
-            </p>
-            <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-              Kenapa usaha perlu website yang jelas, bukan sekadar brosur online.
+            <h2 className="font-display text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+              Masalah nyata pemilik usaha yang diselesaikan website terstruktur.
             </h2>
+            <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              Bukan sekadar pajangan online — website dirancang agar calon pelanggan paham penawaran Anda sebelum menekan tombol WhatsApp.
+            </p>
           </div>
 
           <Reveal className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -264,16 +297,16 @@ export function Home() {
         </Container>
       </section>
 
-      {/* 3. MAIN WEBSITE SOLUTIONS */}
+      {/* 3. SOLUSI WEBSITE BERDASARKAN KEBUTUHAN */}
       <section id="solusi" className="border-b border-line bg-paper py-12 sm:py-16">
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-                Solusi Website Utama
+                Solusi Website Berdasarkan Kebutuhan
               </p>
               <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
-                Pilih format website yang paling sesuai dengan jenis usaha Anda.
+                Pilih format website yang paling cocok untuk alur usaha Anda.
               </h2>
             </div>
             <Link
@@ -315,95 +348,29 @@ export function Home() {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-mist/60 px-4 py-3 text-xs text-ink-muted">
-            <span className="font-bold text-ink">Bidang lain tetap dilayani:</span>
+            <span className="font-bold text-ink">Bidang usaha lain tetap dilayani:</span>
             {supportedSecondaryNiches.map((niche) => (
               <span key={niche} className="rounded-full border border-line bg-white px-2.5 py-0.5 font-medium text-ink">
                 {niche}
               </span>
             ))}
-            <Link to="/#contoh" className="ml-auto font-bold text-forest underline decoration-forest/35 hover:text-accent">
-              Lihat Demo per Bidang
+            <Link to="/demo" className="ml-auto font-bold text-forest underline decoration-forest/35 hover:text-accent">
+              Jelajahi 21 Demo per Bidang
             </Link>
           </div>
         </Container>
       </section>
 
-      {/* GOOGLE BUSINESS PROFILE SECTION (RINGKAS) */}
-      <section id="google-business" className="overflow-x-clip border-b border-line bg-mist py-10 sm:py-12">
-        <Container>
-          <div className="grid gap-6 rounded-2xl border border-forest/15 bg-white p-5 shadow-soft sm:p-6 lg:grid-cols-12 lg:items-center lg:p-8">
-            <div className="min-w-0 lg:col-span-7">
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-                <MapPin className="size-3.5" weight="bold" aria-hidden="true" />
-                Google Business Profile · Rp150.000 — sekali bayar
-              </p>
-              <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-ink sm:text-3xl">
-                Ingin Usaha Anda Lebih Mudah Ditemukan di Google?
-              </h2>
-              <p className="mt-2.5 max-w-[62ch] text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Lengkapi informasi usaha melalui Google Business Profile agar calon pelanggan lebih mudah menemukan nama bisnis, lokasi, jam operasional, dan informasi layanan Anda di Google Search dan Maps.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  to="/harga-pembuatan-website#google-business-profile"
-                  onClick={() =>
-                    trackEvent('google_business_cta_click', {
-                      label: 'Lihat Layanan Google Business Profile',
-                      location: 'id-home-gbp',
-                    })
-                  }
-                  className={btn('forest', 'min-h-11 !whitespace-normal px-5 text-center text-xs font-bold')}
-                >
-                  Lihat Layanan Google Business Profile
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
-                <WhatsAppLink
-                  message={waMessages.googleBusiness}
-                  trackLabel="Google Business Profile WA CTA"
-                  trackLocation="id-home-gbp"
-                  className={btn('outline', 'min-h-11 px-5 text-xs font-bold')}
-                >
-                  <WhatsappLogo className="size-4" weight="bold" aria-hidden="true" />
-                  Konsultasi via WhatsApp
-                </WhatsAppLink>
-              </div>
-            </div>
-
-            <div className="min-w-0 rounded-xl border border-line bg-paper p-4 sm:p-5 lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-forest">Cakupan Penyiapan</p>
-              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink">
-                {[
-                  'Penyiapan nama dan kategori bisnis.',
-                  'Informasi alamat dan jam operasional.',
-                  'Deskripsi usaha.',
-                  'Bantuan proses penyiapan profil.',
-                  'Tautan dan QR Code untuk meminta ulasan Google, jika tersedia dari akun pemilik bisnis.',
-                ].map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-forest" weight="bold" aria-hidden="true" />
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 border-t border-line pt-2.5 text-[11px] leading-relaxed text-ink-muted">
-                Biaya Rp150.000 adalah jasa pengerjaan sekali bayar (Google tidak mengenakan biaya pendaftaran). Verifikasi mengikuti ketentuan Google; tidak menjanjikan peringkat tertentu.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 4. BUKTI PEKERJAAN NYATA (DIPRIORITASKAN) & DEMO KONSEP */}
+      {/* 4. BUKTI PROYEK KLIEN KOMERSIAL & INSTITUSI */}
       <RealProjects />
-      <Portfolio />
 
-      {/* 6. PACKAGE PRICE OVERVIEW (PRESERVING SINGLE SOURCE OF TRUTH) */}
+      {/* 5. PAKET DAN HARGA RESMI */}
       <section id="harga" className="border-b border-line bg-mist py-12 sm:py-16">
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-                Ringkasan Harga Paket Resmi
+                Paket &amp; Harga Resmi
               </p>
               <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
                 Investasi tahun pertama transparan, tanpa biaya bulanan wajib.
@@ -416,7 +383,7 @@ export function Home() {
               to="/harga-pembuatan-website#kalkulator"
               className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
             >
-              Lihat 9 Paket &amp; Kalkulator
+              Buka 9 Paket &amp; Kalkulator
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
@@ -430,13 +397,13 @@ export function Home() {
             ))}
           </ul>
 
-          {/* Problem-oriented recommendation helper for non-technical UMKM owners */}
+          {/* Problem-oriented recommendation helper */}
           <div className="mt-7 rounded-2xl border border-forest/18 bg-white p-5 shadow-soft sm:p-6">
             <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
               Bingung pilih paket? Mulai dari kebutuhan usaha Anda
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-              Tidak perlu paham istilah teknis. Pilih kondisi usaha yang paling dekat di bawah untuk melihat paket rekomendasi dan estimasi DP 50%.
+              Pilih kondisi usaha yang paling dekat di bawah untuk melihat paket rekomendasi dan estimasi DP 50%.
             </p>
             <div role="tablist" aria-label="Pilih kebutuhan usaha" className="mt-4 flex flex-wrap gap-2">
               {idPackageGuides.map((g) => {
@@ -526,7 +493,7 @@ export function Home() {
                       {standardBundlePriceLabel(bundle)}
                     </p>
                     <p className={`mt-1 text-xs font-medium tabular-nums ${isFeatured ? 'text-white/80' : 'text-ink-muted'}`}>
-                      DP 50%: {formatRupiah(bundle.initialUpfrontTotal)} + Lunas {formatRupiah(bundle.finalPaymentAmount)}
+                      DP 50%: {formatRupiah(bundle.initialUpfrontTotal)} + Pelunasan {formatRupiah(bundle.finalPaymentAmount)}
                     </p>
                     <p className={`mt-2.5 text-xs leading-relaxed ${isFeatured ? 'text-white/85' : 'text-ink-muted'}`}>
                       <strong className={isFeatured ? 'text-[#e7c37e]' : 'text-ink'}>Cocok untuk:</strong> {pkg.targetNiche}
@@ -568,26 +535,147 @@ export function Home() {
             <StaticVsCustomDiagram lang="id" />
           </div>
 
-          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
-              <strong className="text-ink">Butuh login, database, atau sistem booking anti-bentrok?</strong> Tersedia{' '}
-              <strong className="text-forest">Aplikasi Web Custom</strong> mulai Rp1.939.999 tahun pertama (jasa mulai Rp1.499.999 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
+          <div className="mt-5 grid gap-4 lg:grid-cols-2">
+            <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center">
+              <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
+                <strong className="text-ink">Butuh login, database, atau booking anti-bentrok?</strong> Tersedia{' '}
+                <strong className="text-forest">Aplikasi Web Custom</strong> mulai {formatRupiah(customBundle.firstYearTotal)} tahun pertama (jasa mulai Rp1.500.000 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
+              </p>
+              <Link
+                to="/harga-pembuatan-website"
+                className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              >
+                Bandingkan 9 paket
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div id="google-business" className="flex flex-col justify-between gap-3 rounded-2xl border border-forest/15 bg-white p-5 sm:flex-row sm:items-center">
+              <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
+                <span className="inline-flex items-center gap-1 font-bold text-ink">
+                  <MapPin className="size-3.5 text-forest" weight="bold" aria-hidden="true" />
+                  Penyiapan Profil Bisnis Google (Rp150.000 · sekali bayar):
+                </span>{' '}
+                bantuan setup profil Google Search/Maps + tautan &amp; QR ulasan Google.
+              </p>
+              <Link
+                to="/harga-pembuatan-website#google-business-profile"
+                onClick={() =>
+                  trackEvent('google_business_cta_click', {
+                    label: 'Lihat Layanan Google Business Profile',
+                    location: 'id-home-gbp',
+                  })
+                }
+                className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+              >
+                Lihat rincian
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. DEMO UNGGULAN BERDASARKAN KATEGORI (6 PILIHAN + KATALOG LENGKAP DI /demo) */}
+      <section id="contoh" className="overflow-x-clip border-b border-white/10 bg-[#071920] py-12 text-white sm:py-16">
+        <Container>
+          <div className="flex flex-col gap-4 border-b border-white/12 pb-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#e7c37e]">
+                Demo Unggulan per Kategori · Data Contoh
+              </p>
+              <h2 className="font-display mt-1.5 text-balance text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl">
+                Contoh struktur website sesuai sektor bisnis Anda.
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-white/78 sm:text-sm">
+                Enam demo pilihan dari segmen jasa panggilan, supplier B2B, kontraktor, rental alat berat, website mini, dan company profile. Semua demo bersifat contoh konsep, terpisah dari{' '}
+                <a href="#proyek" className="font-semibold text-[#e7c37e] underline hover:text-white">
+                  proyek klien nyata
+                </a>
+                .
+              </p>
+            </div>
+
+            <Link
+              to="/demo"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-base hover:bg-[#f0d195]"
+            >
+              Lihat Semua {portfolioItems.length} Demo Konsep
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredDemos.map((item, idx) => {
+              const pkg = packageById.get(item.packageId);
+              const bundle = pkg ? getStandardBundle(pkg.id) : null;
+              return (
+                <article
+                  key={item.slug}
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/14 transition-transform duration-300 hover:-translate-y-0.5 ${item.tone}`}
+                >
+                  <div className="flex flex-col gap-2 p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center rounded-md border border-current/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider opacity-95">
+                            DEMO KONSEP
+                          </span>
+                          <span className="text-[11px] font-medium opacity-80">{item.category}</span>
+                        </div>
+                        <h3 className="font-display mt-2 text-lg font-bold tracking-[-0.02em]">{item.name}</h3>
+                        {pkg && bundle && (
+                          <p className="mt-0.5 text-xs font-medium opacity-85">
+                            {pkg.name} · <span className="font-semibold tabular-nums">{standardBundlePriceLabel(bundle)}</span>
+                          </p>
+                        )}
+                      </div>
+                      <Link
+                        to={item.previewUrl}
+                        className="inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-3.5 text-xs font-semibold text-[#06181e] transition-colors after:absolute after:inset-0 hover:bg-[#e7c37e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c37e]"
+                      >
+                        Buka Demo
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                        <span className="sr-only">{item.name}</span>
+                      </Link>
+                    </div>
+                    <p className="line-clamp-2 text-xs leading-relaxed opacity-90">{item.summary}</p>
+                  </div>
+
+                  <div className="relative mt-auto px-5 pt-1">
+                    <div className="relative mx-auto max-w-[360px] pb-4 transition-transform duration-300 group-hover:-translate-y-1">
+                      <div className="w-[82%]">
+                        <BrowserFrame src={item.desktopImage} alt={`Tampilan desktop demo ${item.brand}`} eager={idx < 3} />
+                      </div>
+                      <div className="absolute bottom-2.5 right-0 w-[22%]">
+                        <PhoneFrame src={item.mobileImage} alt={`Tampilan mobile demo ${item.brand}`} eager={idx < 3} />
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
+            <p className="text-xs leading-relaxed text-white/75">
+              Cari demo katering, klinik, bengkel, laundry, salon, interior, cargo, atau aplikasi custom? Seluruh {portfolioItems.length} demo tersedia lengkap dengan pencarian dan filter sektor.
             </p>
             <Link
-              to="/harga-pembuatan-website"
-              className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent sm:text-sm"
+              to="/demo"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-xs font-bold text-[#e7c37e] underline decoration-[#e7c37e]/45 hover:text-white"
             >
-              Bandingkan semua paket
-              <ArrowUpRight className="size-4" aria-hidden="true" />
+              Buka Katalog Lengkap {portfolioItems.length} Demo
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
           </div>
         </Container>
       </section>
 
-      {/* 7. SIMPLE WORK PROCESS */}
+      {/* 7. PROSES PENGERJAAN & PERLINDUNGAN KLIEN */}
       <Process />
 
-      {/* 8. SHORT FAQ */}
+      {/* 8. FAQ RINGKAS */}
       <section id="faq" className="border-b border-line bg-paper py-12 sm:py-14">
         <Container className="max-w-4xl">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -624,7 +712,7 @@ export function Home() {
         </Container>
       </section>
 
-      {/* 10. WHATSAPP CTA */}
+      {/* 9. CTA WHATSAPP */}
       <FinalCta />
     </div>
   );

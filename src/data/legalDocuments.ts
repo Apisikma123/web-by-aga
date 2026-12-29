@@ -32,8 +32,8 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
     key: 'id-privacy',
     path: '/id/privacy',
     lang: 'id',
-    eyebrow: 'Web by Aga · Privacy Notice',
-    title: 'Web by Aga — Privacy Notice',
+    eyebrow: 'Web by Aga · Pemberitahuan Privasi',
+    title: 'Pemberitahuan Privasi — Web by Aga',
     lead: 'Pemberitahuan ini menjelaskan bagaimana informasi pengunjung dan calon pelanggan ditangani ketika menggunakan website Web by Aga.',
     scopeBadge: 'Terakhir diperbarui: 27 Desember 2026',
     scopeNotice:
@@ -229,7 +229,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
       },
     ],
     relatedLinks: [
-      { label: 'Privacy Notice (/id/privacy)', to: '/id/privacy' },
+      { label: 'Pemberitahuan Privasi (/id/privacy)', to: '/id/privacy' },
       { label: 'Daftar Harga & Kalkulator', to: '/harga-pembuatan-website' },
       { label: 'Form Ringkasan Proyek (/id/inquiry)', to: '/id/inquiry' },
       { label: 'Terms of Service (English)', to: '/en/terms' },
@@ -324,7 +324,7 @@ export const legalDocuments: Readonly<Record<LegalDocKey, LegalDocSpec>> = {
       { label: 'Terms of Service (/en/terms)', to: '/en/terms' },
       { label: 'Project Brief Builder (/en/inquiry)', to: '/en/inquiry' },
       { label: 'Services Overview (/en/services)', to: '/en/services' },
-      { label: 'Privacy Notice (Indonesia)', to: '/id/privacy' },
+      { label: 'Pemberitahuan Privasi (Indonesia)', to: '/id/privacy' },
     ],
     inquiryCta: {
       label: 'Prepare a Project Brief',

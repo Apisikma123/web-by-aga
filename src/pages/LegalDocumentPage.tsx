@@ -135,7 +135,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
                 <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
                   {isEn
                     ? 'By default, optional analytics collection is off until you choose Accept Analytics. You can update or change your choice in this browser at any time.'
-                    : 'Secara default, pengumpulan analytics opsional tidak aktif sebelum Anda memilih Accept Analytics. Pilihan ini tersimpan di browser dan dapat diubah kapan saja.'}
+                    : 'Secara default, pengumpulan analytics opsional tidak aktif sebelum Anda memilih Terima Analytics. Pilihan ini tersimpan di browser dan dapat diubah kapan saja.'}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white p-4">
                   <div className="text-xs">
@@ -152,7 +152,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
                       {consentState === 'accepted'
                         ? isEn
                           ? 'Accepted (Analytics enabled)'
-                          : 'Accept Analytics (Analytics diizinkan)'
+                          : 'Terima Analytics (Analytics diizinkan)'
                         : consentState === 'rejected'
                           ? isEn
                             ? 'Rejected (Analytics disabled)'
@@ -183,7 +183,7 @@ export default function LegalDocumentPage({ docKey }: { readonly docKey: LegalDo
                           : 'border-forest/30 bg-paper text-forest hover:bg-forest hover:text-white'
                       }`}
                     >
-                      Accept Analytics
+                      {isEn ? 'Accept Analytics' : 'Terima Analytics'}
                     </button>
                   </div>
                 </div>

@@ -110,6 +110,14 @@ for (const route of routes) {
 }
 
 if (siteUrl) {
+  const rootRedirectHtml = template
+    .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, (_, a, b) => `${a}noindex, follow${b}`)
+    .replace(
+      '</head>',
+      `    <link rel="canonical" href="${siteUrl}/id" />\n  </head>`
+    );
+  writeFileSync(join(distDir, 'index.html'), rootRedirectHtml, 'utf8');
+
   const today = new Date().toISOString().slice(0, 10);
   const indexableRoutes = routes.filter((r) => r.sitemapPriority !== null);
   const urlEntries = indexableRoutes

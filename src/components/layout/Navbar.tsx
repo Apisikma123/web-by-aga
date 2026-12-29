@@ -222,7 +222,7 @@ export function Navbar() {
             </ul>
           </nav>
           <div className="mt-4 space-y-2 border-t border-[#79c2cf]/15 pt-4">
-            <span className="block text-xs font-semibold text-white/75">Pasar &amp; Mata Uang (Penawaran Berbeda)</span>
+            <span className="block text-xs font-semibold text-white/75">Pilih Bahasa</span>
             <LanguageSwitcher dark onSwitch={menu.close} />
           </div>
           <WhatsAppLink

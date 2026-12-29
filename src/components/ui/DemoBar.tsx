@@ -87,7 +87,7 @@ export function DemoBar({ title }: DemoBarProps) {
       >
         <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-2.5 sm:gap-3 sm:px-8">
           <Link
-            to="/id#contoh"
+            to="/demo"
             className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md px-1 text-xs font-medium text-white/90 transition-colors hover:text-[#e7c37e] focus-visible:outline-2 focus-visible:outline-[#e7c37e] sm:gap-1.5 sm:text-sm"
           >
             <ArrowLeft className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
@@ -182,7 +182,7 @@ export function DemoBar({ title }: DemoBarProps) {
             </p>
             <div className="flex shrink-0 items-center gap-3 font-semibold text-[#e7c37e]">
               <Link to="/harga-pembuatan-website" className="underline decoration-[#e7c37e]/45 hover:text-white">
-                Harga Resmi (Mulai Rp199.999)
+                Harga Resmi (Mulai Rp200.000)
               </Link>
               <Link to="/jasa-website-umkm" className="underline decoration-[#e7c37e]/45 hover:text-white">
                 Jasa Website UMKM

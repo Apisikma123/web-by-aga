@@ -117,13 +117,26 @@ export function RealProjects() {
                 <dd className="inline">{item.solution}</dd>
               </div>
             )}
-            {item.relevance && (
+            {item.outcome && (
               <div>
-                <dt className="inline font-bold text-ink">Cocok untuk bisnis: </dt>
-                <dd className="inline">{item.relevance}</dd>
+                <dt className="inline font-bold text-ink">Hasil terverifikasi: </dt>
+                <dd className="inline">{item.outcome}</dd>
               </div>
             )}
           </dl>
+
+          {item.techStack && item.techStack.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {item.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-line bg-mist px-2.5 py-0.5 text-[10px] font-semibold text-forest"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
 
           <ul className="mt-3.5 space-y-1.5 border-t border-ink/10 pt-3 text-xs text-ink">
             {item.features.map((feat) => (

@@ -34,23 +34,23 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
     ? 'min-h-9 px-2.5 whitespace-nowrap rounded-full'
     : 'min-h-10 w-full justify-between px-3 py-1.5 rounded-lg text-left';
 
-  const idText = compact ? 'ID · IDR' : 'Indonesia — Paket UMKM (IDR)';
-  const enText = compact ? 'EN · USD' : 'International — Business Websites (USD)';
+  const idText = compact ? 'ID' : 'Bahasa Indonesia (/id)';
+  const enText = compact ? 'EN' : 'English — International (/en)';
 
   return (
     <div
       role="group"
       aria-label={
         current === 'en'
-          ? 'Market & currency switcher: International (USD) or Indonesia (IDR)'
-          : 'Pilih pasar & mata uang: Indonesia (IDR) atau International (USD)'
+          ? 'Language switcher: English or Bahasa Indonesia'
+          : 'Pilih bahasa: Bahasa Indonesia atau English'
       }
       className={containerClass}
     >
       {current === 'id' ? (
         <span
           aria-current="true"
-          title="Indonesia — Paket UMKM (IDR)"
+          title="Bahasa Indonesia"
           className={`inline-flex items-center justify-center ${pillSize} ${activeClass}`}
         >
           {idText}
@@ -58,17 +58,17 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
       ) : (
         <Link
           to={idTarget}
-          hrefLang="id-ID"
+          hrefLang="id"
           onClick={() => {
             trackEvent('language_switch', {
-              label: 'Switch to ID · IDR',
+              label: 'Switch to ID',
               location: dark ? 'navbar' : 'footer',
               targetMarket: 'ID_IDR',
             });
             onSwitch?.();
           }}
-          title="Indonesia — Paket UMKM (IDR)"
-          aria-label="Indonesia — Paket UMKM (IDR)"
+          title="Bahasa Indonesia"
+          aria-label="Bahasa Indonesia"
           className={`inline-flex items-center justify-center transition-base ${pillSize} ${inactiveClass}`}
         >
           {idText}
@@ -78,7 +78,7 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
       {current === 'en' ? (
         <span
           aria-current="true"
-          title="International — Business Websites (USD)"
+          title="English (International)"
           className={`inline-flex items-center justify-center ${pillSize} ${activeClass}`}
         >
           {enText}
@@ -89,14 +89,14 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
           hrefLang="en"
           onClick={() => {
             trackEvent('language_switch', {
-              label: 'Switch to EN · USD',
+              label: 'Switch to EN',
               location: dark ? 'navbar' : 'footer',
               targetMarket: 'EN_USD',
             });
             onSwitch?.();
           }}
-          title="International — Business Websites (USD)"
-          aria-label="International — Business Websites (USD)"
+          title="English (International)"
+          aria-label="English (International)"
           className={`inline-flex items-center justify-center transition-base ${pillSize} ${inactiveClass}`}
         >
           {enText}

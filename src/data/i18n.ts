@@ -14,39 +14,45 @@ export interface HreflangLink {
 
 /**
  * Genuine 1-to-1 reciprocal equivalents used for BOTH language switching and hreflang tags
- * (per Google Search Central multilingual guidelines: reciprocal only).
+ * (per Google Search Central multilingual guidelines: reciprocal indexable pages only).
  */
 export const RECIPROCAL_ROUTE_PAIRS: readonly RouteLocalePair[] = [
-  { idPath: '/id', enPath: '/' },
+  { idPath: '/id', enPath: '/en' },
   { idPath: '/harga-pembuatan-website', enPath: '/en/pricing' },
   { idPath: '/tentang', enPath: '/en/about' },
   { idPath: '/jasa-website-company-profile', enPath: '/en/services/business-websites' },
   { idPath: '/jasa-website-katalog-produk', enPath: '/en/services/industrial-product-catalogs' },
   { idPath: '/id/inquiry', enPath: '/en/inquiry' },
-  ...(PUBLIC_LEGAL_PAGES_ENABLED
-    ? [
-        { idPath: '/id/terms', enPath: '/en/terms' },
-        { idPath: '/id/privacy', enPath: '/en/privacy' },
-      ]
-    : []),
 ];
 
+const NOINDEX_OR_REDIRECT_PATHS = new Set([
+  '/',
+  '/404',
+  '/en/404',
+  ...(PUBLIC_LEGAL_PAGES_ENABLED ? ['/id/terms', '/id/privacy', '/en/terms', '/en/privacy'] : []),
+]);
+
 /**
- * Contextual switcher fallbacks for routes without a 1-to-1 translated counterpart.
+ * Contextual switcher fallbacks for routes without a 1-to-1 indexable translated counterpart.
  * Used for LanguageSwitcher navigation only (never emitted as hreflang alternates).
  */
 const ID_TO_EN_SWITCH_FALLBACK: Readonly<Record<string, string>> = {
   '/jasa-website-umkm': '/en/services/business-websites',
   '/jasa-landing-page': '/en/services/business-websites',
   '/panduan': '/en/process',
+  '/demo': '/en/work',
+  '/id/privacy': '/en/privacy',
+  '/id/terms': '/en/terms',
 };
 
 const EN_TO_ID_SWITCH_FALLBACK: Readonly<Record<string, string>> = {
   '/en/services': '/jasa-website-umkm',
   '/en/services/equipment-rental-websites': '/jasa-website-company-profile',
   '/en/services/custom-business-web-applications': '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
-  '/en/work': '/tentang',
+  '/en/work': '/demo',
   '/en/process': '/id#proses',
+  '/en/privacy': '/id/privacy',
+  '/en/terms': '/id/terms',
 };
 
 export function normalizePathname(pathname: string): string {
@@ -56,7 +62,7 @@ export function normalizePathname(pathname: string): string {
 
 export function isEnglishPath(pathname: string): boolean {
   const clean = normalizePathname(pathname);
-  return clean === '/' || clean === '/en' || clean.startsWith('/en/');
+  return clean === '/en' || clean.startsWith('/en/');
 }
 
 export function getLocaleFromPath(pathname: string): SiteLocale {
@@ -73,19 +79,23 @@ export function getAlternatePath(pathname: string, targetLocale: SiteLocale): st
     if (pair) return pair.enPath;
     if (clean.startsWith('/demo/')) return '/en/work';
     if (clean.startsWith('/panduan/')) return '/en/process';
-    return ID_TO_EN_SWITCH_FALLBACK[clean] ?? '/';
+    return ID_TO_EN_SWITCH_FALLBACK[clean] ?? '/en';
   }
 
   const pair = RECIPROCAL_ROUTE_PAIRS.find((p) => p.enPath === clean);
   if (pair) return pair.idPath;
-  if (clean.startsWith('/en/demos/')) return '/id#contoh';
+  if (clean.startsWith('/en/demos/')) return '/demo';
   return EN_TO_ID_SWITCH_FALLBACK[clean] ?? '/id';
 }
 
 export function getHreflangLinks(pathname: string): readonly HreflangLink[] {
   const clean = normalizePathname(pathname);
 
-  if (clean === '/404' || clean === '/en/404' || clean.startsWith('/demo/') || clean.startsWith('/en/demos/')) {
+  if (
+    NOINDEX_OR_REDIRECT_PATHS.has(clean) ||
+    clean.startsWith('/demo/') ||
+    clean.startsWith('/en/demos/')
+  ) {
     return [];
   }
 
@@ -94,15 +104,12 @@ export function getHreflangLinks(pathname: string): readonly HreflangLink[] {
     return [
       { hrefLang: 'id', path: pair.idPath },
       { hrefLang: 'en', path: pair.enPath },
-      { hrefLang: 'x-default', path: pair.enPath },
+      { hrefLang: 'x-default', path: pair.idPath },
     ];
   }
 
   if (isEnglishPath(clean)) {
-    return [
-      { hrefLang: 'en', path: clean },
-      { hrefLang: 'x-default', path: clean },
-    ];
+    return [{ hrefLang: 'en', path: clean }];
   }
 
   return [{ hrefLang: 'id', path: clean }];

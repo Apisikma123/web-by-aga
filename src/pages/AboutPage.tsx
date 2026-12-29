@@ -22,6 +22,8 @@ import { getRouteSeo } from '../data/seo';
 const publicProjects = realProjects.filter(
   (p) => p.projectType === 'CLIENT_PROJECT' && p.publicationStatus === 'PUBLIC' && Boolean(p.liveUrl)
 );
+const commercialProjects = publicProjects.filter((p) => p.id !== 'wilmarbuku');
+const institutionalProjects = publicProjects.filter((p) => p.id === 'wilmarbuku');
 
 export default function AboutPage() {
   const meta = getRouteSeo('/tentang');
@@ -54,7 +56,7 @@ export default function AboutPage() {
               >
                 porto-aga.vercel.app
               </a>
-              ). Paket siap online mulai Rp199.999 dengan biaya jasa sekali bayar, kepemilikan domain atas nama usaha klien, serta serah terima file website setelah pelunasan.
+              ). Paket siap online mulai Rp200.000 dengan biaya jasa sekali bayar, kepemilikan domain atas nama usaha klien, serta serah terima file website setelah pelunasan.
             </p>
           </div>
         </Container>
@@ -152,14 +154,17 @@ export default function AboutPage() {
       <section className="border-b border-line bg-mist py-10 sm:py-14">
         <Container>
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Studi Kasus Proyek Klien Aktif Terverifikasi
+            Studi Kasus Proyek Klien Komersial &amp; Institusi
           </h2>
           <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
-            Hanya menampilkan proyek klien nyata yang berstatus publik dengan tautan aktif dan dapat diverifikasi langsung.
+            Proyek klien komersial ({commercialProjects.length}) dan proyek institusi/akademik ({institutionalProjects.length}) ditampilkan terpisah dengan tautan aktif yang dapat diperiksa langsung.
           </p>
 
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {publicProjects.map((proj) => (
+          <h3 className="mt-6 text-xs font-bold uppercase tracking-wider text-forest">
+            Proyek Komersial Nyata ({commercialProjects.length})
+          </h3>
+          <div className="mt-3 grid gap-6 md:grid-cols-2">
+            {commercialProjects.map((proj) => (
               <article key={proj.id} className="flex flex-col justify-between rounded-2xl border border-line bg-white p-5 shadow-soft">
                 <div>
                   <div className="overflow-hidden rounded-xl border border-line bg-mist">
@@ -177,7 +182,7 @@ export default function AboutPage() {
                     {proj.category} · {proj.status}
                     {proj.location ? ` · ${proj.location}` : ''}
                   </p>
-                  <h3 className="font-display mt-1 text-xl font-bold text-ink">{proj.title}</h3>
+                  <h4 className="font-display mt-1 text-xl font-bold text-ink">{proj.title}</h4>
                   {proj.businessContext && (
                     <p className="mt-1 text-xs font-semibold text-ink">{proj.businessContext}</p>
                   )}
@@ -242,6 +247,84 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
+
+          {institutionalProjects.length > 0 && (
+            <div className="mt-8 border-t border-line pt-6">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-accent">
+                Proyek Institusi / Akademik Terpisah ({institutionalProjects.length})
+              </h3>
+              <p className="mt-1 text-xs text-ink-muted">
+                Non-komersial (.ac.id) — dipisahkan dari proyek klien komersial berbayar.
+              </p>
+              <div className="mt-3 grid gap-6">
+                {institutionalProjects.map((proj) => (
+                  <article key={proj.id} className="grid gap-5 rounded-2xl border border-forest/20 bg-white p-5 shadow-soft md:grid-cols-12">
+                    <div className="overflow-hidden rounded-xl border border-line bg-mist md:col-span-5">
+                      <img
+                        src={proj.image}
+                        alt={`Tampilan proyek institusi ${proj.title}`}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/10] h-full w-full object-cover object-top"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between md:col-span-7">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-accent">
+                          {proj.category} · {proj.status}
+                          {proj.location ? ` · ${proj.location}` : ''}
+                        </p>
+                        <h4 className="font-display mt-1 text-xl font-bold text-ink">{proj.title}</h4>
+                        {proj.businessContext && (
+                          <p className="mt-1 text-xs font-semibold text-ink">{proj.businessContext}</p>
+                        )}
+                        {proj.challenge && (
+                          <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                            <strong className="text-ink">Tantangan:</strong> {proj.challenge}
+                          </p>
+                        )}
+                        {proj.solution && (
+                          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                            <strong className="text-ink">Solusi:</strong> {proj.solution}
+                          </p>
+                        )}
+                        {proj.outcome && (
+                          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                            <strong className="text-ink">Hasil terverifikasi:</strong> {proj.outcome}
+                          </p>
+                        )}
+                        {proj.techStack && proj.techStack.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {proj.techStack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-full border border-line bg-mist px-2.5 py-0.5 text-[11px] font-semibold text-forest"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      {proj.liveUrl && (
+                        <a
+                          href={proj.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-forest underline decoration-forest/35 hover:text-accent"
+                        >
+                          Buka Portal Institusi ({proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')})
+                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </Container>
       </section>
 
@@ -272,7 +355,7 @@ export default function AboutPage() {
               <p className="text-[11px] font-bold uppercase tracking-wider text-accent">Portal &amp; Aplikasi Khusus (.ac.id)</p>
               <h3 className="font-display mt-1.5 text-lg font-bold text-ink">Pemisahan Statis vs Sistem Database</h3>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                Pengerjaan sistem terstruktur seperti portal donasi buku Wilmar Bisnis Indonesia (WBI) menegaskan perlunya memisahkan paket website statis (mulai Rp199.999) dari sistem berdatabase dan login admin (Aplikasi Web Custom di Server Pro cPanel).
+                Pengerjaan sistem terstruktur seperti portal donasi buku Wilmar Bisnis Indonesia (WBI) menegaskan perlunya memisahkan paket website statis (mulai Rp200.000) dari sistem berdatabase dan login admin (Aplikasi Web Custom di Server Pro cPanel).
               </p>
             </article>
           </div>
@@ -281,10 +364,10 @@ export default function AboutPage() {
             <h3 className="font-display text-base font-bold text-ink">Pemisahan Brand Web by Aga vs Portfolio Personal Founder</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
               Web by Aga (
-              <a href="https://web-by-aga.vercel.app/" className="font-semibold text-forest underline decoration-forest/35">
-                web-by-aga.vercel.app
+              <a href="https://web-by-aga.vercel.app/id" className="font-semibold text-forest underline decoration-forest/35">
+                web-by-aga.vercel.app/id
               </a>
-              ) menyediakan pengembangan website dan aplikasi web bisnis dengan total biaya siap online tahun pertama mulai Rp199.999 untuk Website Mini, Website Profil Usaha Rp489.999, Website Katalog Produk Rp489.999, hingga Website Profil &amp; Galeri Proyek Rp699.999 (serta Aplikasi Web Custom mulai Rp1.939.999). Sementara{' '}
+              ) menyediakan pengembangan website dan aplikasi web bisnis dengan total biaya siap online tahun pertama mulai Rp200.000 untuk Website Mini, Website Profil Usaha Rp490.000, Website Katalog Produk Rp490.000, hingga Website Profil &amp; Galeri Proyek Rp700.000 (serta Aplikasi Web Custom mulai Rp1.940.000). Sementara{' '}
               <a
                 href={siteConfig.portfolioUrl}
                 target="_blank"
@@ -313,7 +396,7 @@ export default function AboutPage() {
           <div>
             <h2 className="font-display text-2xl font-bold text-white">Ingin Melihat Pilihan Paket Layanan?</h2>
             <p className="mt-1 text-xs text-white/80 sm:text-sm">
-              Bandingkan paket Website Mini Rp199.999, Profil Usaha Rp489.999, Katalog Rp489.999, hingga Digital Lengkap Rp699.999.
+              Bandingkan paket Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Rp490.000, hingga Paket Digital Lengkap Rp700.000.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

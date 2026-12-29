@@ -81,21 +81,21 @@ const essentialAddonIds = new Set([
 /** Panduan faktual tiap paket utama (DP 50% dari total paket tahun pertama; selisih Digital Lengkap Rp210.000 tanpa double-count). */
 const valueCueByPackage: Record<string, string> = {
   PKG_WEB_MINI:
-    'Bundling siap online Rp199.999 (DP 50% Rp100.000 awal, pelunasan Rp99.999 sebelum live): sudah termasuk jasa, Pin Maps & QR, Domain .my.id thn-1 & Cloudflare Rp0.',
+    'Bundling siap online Rp200.000 (DP 50% Rp100.000 awal, pelunasan Rp100.000 sebelum live): sudah termasuk jasa Rp99.000, Pin Maps & QR Rp61.000, Domain .my.id thn-1 Rp40.000 & Cloudflare Rp0.',
   PKG_PROFIL_USAHA:
-    'Pembanding inti (Business) Rp489.999 (DP 50% Rp245.000, sisa Rp244.999): cocok bila butuh 1 halaman profil perusahaan lengkap tanpa galeri proyek & Maps/QR.',
+    'Pembanding inti (Business) Rp490.000 (DP 50% Rp245.000, pelunasan Rp245.000): cocok bila butuh 1 halaman profil perusahaan lengkap tanpa galeri proyek & Maps/QR.',
   PKG_DIGITAL_LENGKAP:
-    'Recommended Rp699.999 (DP 50% Rp350.000, sisa Rp349.999): tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor.',
+    'Recommended Rp700.000 (DP 50% Rp350.000, pelunasan Rp350.000): tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor.',
 };
 
-/** 3 Preset Utama di Kalkulator: Entry (Mini Rp199.999) · Anchor (Profil Usaha Rp489.999) · Recommended (Digital Lengkap Rp699.999). */
+/** 3 Preset Utama di Kalkulator: Entry (Mini Rp200.000) · Anchor (Profil Usaha Rp490.000) · Recommended (Digital Lengkap Rp700.000). */
 const quickPresets = [
   {
     id: 'preset-entry',
     label: 'Entry · Website Mini',
-    priceTag: 'Rp199.999',
+    priceTag: 'Rp200.000',
     sub: '1 halaman profil ringkas + Pin Maps & QR + domain .my.id',
-    note: 'DP 50% awal Rp100.000 · Pelunasan Rp99.999 · Thn 2+ Rp60.000/thn',
+    note: 'DP 50% awal Rp100.000 · Pelunasan Rp100.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_WEB_MINI',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -105,9 +105,9 @@ const quickPresets = [
   {
     id: 'preset-business',
     label: 'Anchor · Profil Usaha',
-    priceTag: 'Rp489.999',
+    priceTag: 'Rp490.000',
     sub: '1 halaman profil usaha lengkap + maks. 6 layanan + domain .my.id',
-    note: 'DP 50% Rp245.000 · Pelunasan Rp244.999 · Thn 2+ Rp60.000/thn',
+    note: 'DP 50% Rp245.000 · Pelunasan Rp245.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_PROFIL_USAHA',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -117,9 +117,9 @@ const quickPresets = [
   {
     id: 'preset-recommended',
     label: 'Recommended · Digital Lengkap',
-    priceTag: 'Rp699.999',
+    priceTag: 'Rp700.000',
     sub: 'Multi-bagian + galeri 15 proyek + Maps/QR, Logo Pro & 4x revisi',
-    note: 'DP 50% Rp350.000 · Pelunasan Rp349.999 · Thn 2+ Rp60.000/thn',
+    note: 'DP 50% Rp350.000 · Pelunasan Rp350.000 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',
@@ -372,7 +372,7 @@ function InfraColumn({
 export function Pricing() {
   const [activeEstimatorTab, setActiveEstimatorTab] = useState<EstimatorTab>('calc');
 
-  // Default minimum paket siap online: Website Mini (Rp98.999) + Maps & QR (Rp61.000) + .my.id (Rp40.000) + Cloudflare (Rp0) = Rp199.999
+  // Default minimum paket siap online: Website Mini (Rp99.000) + Maps & QR (Rp61.000) + .my.id (Rp40.000) + Cloudflare (Rp0) = Rp200.000
   const [pkgId, setPkgId] = useState<string>('PKG_WEB_MINI');
   const [domainId, setDomainId] = useState<string>('DOM_MY_ID');
   const [hostingId, setHostingId] = useState<string>('HOST_FREE');
@@ -554,19 +554,19 @@ export function Pricing() {
               <tbody className="divide-y divide-line text-ink">
                 <tr>
                   <td className="px-3 py-2 font-semibold">Total Thn-1 (.my.id)</td>
-                  <td className="px-3 py-2 font-bold tabular-nums">Rp199.999</td>
-                  <td className="px-3 py-2 font-bold tabular-nums">Rp289.999 / Rp389.999</td>
-                  <td className="px-3 py-2 font-bold tabular-nums">Rp489.999</td>
-                  <td className="px-3 py-2 font-bold text-forest tabular-nums">Rp699.999</td>
-                  <td className="px-3 py-2 font-bold tabular-nums">Mulai Rp1.939.999</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Rp200.000</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Rp290.000 / Rp390.000</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Rp490.000</td>
+                  <td className="px-3 py-2 font-bold text-forest tabular-nums">Rp700.000</td>
+                  <td className="px-3 py-2 font-bold tabular-nums">Mulai Rp1.940.000</td>
                 </tr>
                 <tr>
                   <td className="px-3 py-2 font-semibold">DP 50% / Pelunasan</td>
-                  <td className="px-3 py-2 tabular-nums">Rp100.000 / Rp99.999</td>
-                  <td className="px-3 py-2 tabular-nums">Rp145.000 &amp; Rp144.999 / Rp195.000 &amp; Rp194.999</td>
-                  <td className="px-3 py-2 tabular-nums">Rp245.000 / Rp244.999</td>
-                  <td className="px-3 py-2 tabular-nums">Rp350.000 / Rp349.999</td>
-                  <td className="px-3 py-2 tabular-nums">DP Rp970.000 / Rp969.999 (SOW)</td>
+                  <td className="px-3 py-2 tabular-nums">Rp100.000 / Rp100.000</td>
+                  <td className="px-3 py-2 tabular-nums">Rp145.000 &amp; Rp145.000 / Rp195.000 &amp; Rp195.000</td>
+                  <td className="px-3 py-2 tabular-nums">Rp245.000 / Rp245.000</td>
+                  <td className="px-3 py-2 tabular-nums">Rp350.000 / Rp350.000</td>
+                  <td className="px-3 py-2 tabular-nums">DP Rp970.000 / Rp970.000 (SOW)</td>
                 </tr>
                 <tr>
                   <td className="px-3 py-2 font-semibold">Kapasitas Konten</td>
@@ -619,7 +619,7 @@ export function Pricing() {
                 Bandingkan paket atau hitung estimasi tahun pertama.
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Dari <strong>Website Mini Rp199.999</strong> hingga <strong>Website Profil &amp; Galeri Proyek Rp699.999</strong>, dengan DP 50% dari total investasi tahun pertama.
+                Dari <strong>Website Mini Rp200.000</strong> hingga <strong>Website Profil &amp; Galeri Proyek Rp700.000</strong>, dengan DP 50% dari total investasi tahun pertama.
               </p>
             </div>
 

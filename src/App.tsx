@@ -10,6 +10,7 @@ import {
   normalizeRoutePath,
 } from './data/seo';
 import AboutPage from './pages/AboutPage';
+import DemosCatalogPage from './pages/DemosCatalogPage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesIndexPage from './pages/GuidesIndexPage';
 import { Home } from './pages/Home';
@@ -159,11 +160,9 @@ export function AppRoutes() {
       <ScrollManager />
       <Suspense fallback={<div className="min-h-[100dvh]" />}>
         <Routes>
-          <Route path="/" element={<EnLayout />}>
-            <Route index element={<EnHomePage />} />
-          </Route>
+          <Route path="/" element={<Navigate to="/id" replace />} />
           <Route path="en" element={<EnLayout />}>
-            <Route index element={<Navigate to="/" replace />} />
+            <Route index element={<EnHomePage />} />
             <Route path="work" element={<EnWorkPage />} />
             <Route path="about" element={<EnAboutPage />} />
             <Route path="services" element={<EnServicesPage />} />
@@ -198,6 +197,7 @@ export function AppRoutes() {
             <Route path="jasa-landing-page" element={<ServiceLandingPage />} />
             <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
             <Route path="tentang" element={<AboutPage />} />
+            <Route path="demo" element={<DemosCatalogPage />} />
             <Route path="panduan" element={<GuidesIndexPage />} />
             <Route path="panduan/website-mini-200rb" element={<Navigate to="/panduan/website-mini" replace />} />
             <Route path="panduan/:slug" element={<GuideDetailPage />} />

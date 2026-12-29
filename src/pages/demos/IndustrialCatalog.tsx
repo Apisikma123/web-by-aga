@@ -78,7 +78,7 @@ const sampleProducts: readonly SampleProduct[] = [
     unit: 'Set',
     moqSample: 'Min. order sampel: 3 set proyek',
     specSample: 'Webbing poliester · Pengait double hook untuk ketinggian',
-    priceSample: 540000,
+    priceSample: 525000,
   },
   {
     sku: 'PT-MC-502 (Sampel)',

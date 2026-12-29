@@ -96,7 +96,7 @@ export const enSolutionCategories: readonly EnSolutionCategory[] = [
 ];
 
 export const enNavLinks = [
-  { label: 'Home', to: '/' },
+  { label: 'Home', to: '/en' },
   { label: 'Work', to: '/en/work' },
   { label: 'Services', to: '/en/services' },
   { label: 'Pricing', to: '/en/pricing' },
@@ -280,7 +280,7 @@ const enAllVerifiedProjects: readonly EnCaseStudy[] = [
     sector: 'Motorbike Rental & Local Travel',
     location: 'Pontianak, Indonesia',
     clientNeed:
-      'A clear website for daily, weekly, and monthly motorbike rentals in Pontianak starting from Rp100.000/day with transparent terms and WhatsApp booking.',
+      'A clear website for daily, weekly, and monthly motorbike rentals in Pontianak with transparent local rates, clear terms, and direct WhatsApp booking.',
     purpose:
       'Present rental rates, included gear, clear rental requirements, location details, and direct WhatsApp booking.',
     challenge:

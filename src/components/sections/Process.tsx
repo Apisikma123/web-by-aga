@@ -146,8 +146,8 @@ export function Process() {
                     <p><strong>Klien:</strong> [Nama Usaha Anda] · <strong>Kota:</strong> [Wilayah Layanan]</p>
                     <p><strong>Paket:</strong> Website Profil Usaha (1 halaman, maks. 6 layanan teks, tombol WA, Logo Simple Rp0)</p>
                     <p><strong>Tidak termasuk:</strong> Galeri proyek, form pengajuan jadwal, Optimasi SEO On-Page Lanjutan, login/database</p>
-                    <p><strong>Investasi Thn-1:</strong> Rp489.999 (Jasa Rp449.999 + .my.id Rp40.000 + Cloudflare Static Rp0)</p>
-                    <p><strong>Pembayaran:</strong> DP 50% Rp245.000 sebelum mulai · Pelunasan Rp244.999 sebelum live (2x revisi minor)</p>
+                    <p><strong>Investasi Thn-1:</strong> Rp490.000 (Jasa Rp450.000 + .my.id Rp40.000 + Cloudflare Static Rp0)</p>
+                    <p><strong>Pembayaran:</strong> DP 50% Rp245.000 sebelum mulai · Pelunasan Rp245.000 sebelum live (2x revisi minor)</p>
                     <p><strong>Jadwal &amp; Serah Terima:</strong> Disepakati tertulis setelah materi diterima; preview staging -&gt; lunas -&gt; domain &amp; source code diserahkan + garansi bug 14 hari.</p>
                   </div>
                 </details>

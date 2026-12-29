@@ -36,7 +36,7 @@ export function Hero({
   eyebrow = 'Web by Aga · Solusi Website Usaha Indonesia',
   titleLead = 'Informasi Usaha Lebih Jelas.',
   titleAccent = 'Pelanggan Lebih Mudah Memahami Layanan Anda.',
-  subtitle = 'Profil usaha, jasa panggilan, katalog produk, rental & portofolio, hingga aplikasi web custom. Paket siap online mulai Rp199.999.',
+  subtitle = 'Profil usaha, jasa panggilan, katalog produk, rental & portofolio, hingga aplikasi web custom. Paket siap online mulai Rp200.000.',
   primaryCta = { label: 'Lihat Harga Paket', to: '/id#harga' },
   secondaryCta,
   marketNotice,

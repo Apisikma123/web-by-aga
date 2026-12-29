@@ -54,15 +54,15 @@ export default function PricingOverviewPage() {
             Daftar Harga Resmi &amp; Transparan
           </p>
           <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
-            Harga &amp; Biaya Pembuatan Website Transparan Mulai Rp199.999.
+            Harga &amp; Biaya Pembuatan Website Transparan Mulai Rp200.000.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Fokus pada 4 paket utama (Website Mini Rp199.999, Website Profil Usaha Rp489.999, Website Katalog Produk Rp489.999, dan Website Profil &amp; Galeri Proyek Rp699.999) dengan skema 50/50, solusi khusus, serta kalkulator transparan.
+            Fokus pada 4 paket utama (Website Mini Rp200.000, Website Profil Usaha Rp490.000, Website Katalog Produk Rp490.000, dan Website Profil &amp; Galeri Proyek Rp700.000) dengan skema 50/50, solusi khusus, serta kalkulator transparan.
           </p>
           <div className="mt-6 max-w-3xl rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#e7c37e]">Ringkasan Biaya Resmi Web by Aga</p>
             <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-              Web by Aga menyediakan pengembangan website bisnis dengan total biaya siap online tahun pertama mulai Rp199.999 untuk paket Website Mini. Rincian Mini: jasa Rp98.999 + Pin Lokasi Google Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (belum termasuk Optimasi SEO On-Page Lanjutan). Tersedia Website Profil Usaha Rp489.999, Website Katalog Produk Rp489.999, Website Profil &amp; Galeri Proyek Rp699.999, serta Aplikasi Web Custom mulai Rp1.939.999. Skema pembayaran 50/50 (DP 50% di awal dari total paket tahun pertama, 50% saat selesai sebelum live), perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
+              Web by Aga menyediakan pengembangan website bisnis dengan total biaya siap online tahun pertama mulai Rp200.000 untuk paket Website Mini. Rincian Mini: jasa Rp99.000 + Pin Lokasi Google Maps &amp; QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0 (belum termasuk Optimasi SEO On-Page Lanjutan). Tersedia Website Profil Usaha Rp490.000, Website Katalog Produk Rp490.000, Website Profil &amp; Galeri Proyek Rp700.000, serta Aplikasi Web Custom mulai Rp1.940.000. Skema pembayaran 50/50 (DP 50% di awal dari total paket tahun pertama, 50% saat selesai sebelum live), perpanjangan domain .my.id + DNS tahun ke-2 Rp60.000/tahun, dan source code diserahkan setelah lunas.
             </p>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -94,8 +94,8 @@ export default function PricingOverviewPage() {
             <div className="mt-4 space-y-3 md:hidden">
               <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
                 <p className="font-bold text-ink">1. Paket Siap Online (Sekali Bayar)</p>
-                <p className="mt-1 font-semibold text-forest tabular-nums">Rp199.999 - Rp699.999 (Custom mulai Rp1.939.999)</p>
-                <p className="mt-1 text-ink-muted">Sudah termasuk komponen jasa (Rp98.999 - Rp659.999) &amp; domain .my.id thn-1. DP 50% awal, lunas 50% sebelum live.</p>
+                <p className="mt-1 font-semibold text-forest tabular-nums">Rp200.000 - Rp700.000 (Custom mulai Rp1.940.000)</p>
+                <p className="mt-1 text-ink-muted">Sudah termasuk komponen jasa (Rp99.000 - Rp660.000) &amp; domain .my.id thn-1. DP 50% awal, lunas 50% sebelum live.</p>
               </div>
               <div className="rounded-xl border border-line bg-paper p-3.5 text-xs">
                 <p className="font-bold text-ink">2. Tahunan (Domain &amp; Server)</p>
@@ -122,8 +122,8 @@ export default function PricingOverviewPage() {
                   <tr>
                     <td className="px-4 py-3 font-bold text-ink">Paket Siap Online (Sekali Bayar)</td>
                     <td className="px-4 py-3 text-ink-muted">Desain, penyusunan konten, domain .my.id thn-1 &amp; add-on satu kali</td>
-                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp199.999 - Rp699.999 (Custom mulai Rp1.939.999)</td>
-                    <td className="px-4 py-3 text-ink-muted">Sudah mencakup komponen jasa (Rp98.999 - Rp659.999). DP 50% di awal, pelunasan 50% sebelum live. Source code diserahkan setelah lunas.</td>
+                    <td className="px-4 py-3 font-semibold text-forest tabular-nums">Rp200.000 - Rp700.000 (Custom mulai Rp1.940.000)</td>
+                    <td className="px-4 py-3 text-ink-muted">Sudah mencakup komponen jasa (Rp99.000 - Rp660.000). DP 50% di awal, pelunasan 50% sebelum live. Source code diserahkan setelah lunas.</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-bold text-ink">Tahunan (Domain &amp; Server)</td>

@@ -5,6 +5,7 @@ import { EnLayout } from './components/layout/EnLayout';
 import { RootLayout } from './components/layout/RootLayout';
 import { buildJsonLd, getHreflangLinks, prerenderRoutes } from './data/seo';
 import AboutPage from './pages/AboutPage';
+import DemosCatalogPage from './pages/DemosCatalogPage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import GuidesIndexPage from './pages/GuidesIndexPage';
 import { Home } from './pages/Home';
@@ -58,11 +59,9 @@ export function render(url: string): string {
       <StaticRouter location={url}>
         <Suspense fallback={<div className="min-h-[100dvh]" />}>
           <Routes>
-            <Route path="/" element={<EnLayout />}>
-              <Route index element={<EnHomePage />} />
-            </Route>
+            <Route path="/" element={<Navigate to="/id" replace />} />
             <Route path="en" element={<EnLayout />}>
-              <Route index element={<Navigate to="/" replace />} />
+              <Route index element={<EnHomePage />} />
               <Route path="work" element={<EnWorkPage />} />
               <Route path="about" element={<EnAboutPage />} />
               <Route path="services" element={<EnServicesPage />} />
@@ -99,6 +98,7 @@ export function render(url: string): string {
               <Route path="jasa-landing-page" element={<ServiceLandingPage />} />
               <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
               <Route path="tentang" element={<AboutPage />} />
+              <Route path="demo" element={<DemosCatalogPage />} />
               <Route path="panduan" element={<GuidesIndexPage />} />
               <Route path="panduan/:slug" element={<GuideDetailPage />} />
               <Route path="404" element={<NotFound />} />
