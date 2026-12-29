@@ -234,7 +234,7 @@ const idPackageGuides = [
     price: standardBundlePriceLabel(lengkapBundle),
     dp: `DP 50% ${formatRupiah(lengkapBundle.initialUpfrontTotal)} · Pelunasan ${formatRupiah(lengkapBundle.finalPaymentAmount)}`,
     summary: 'Cocok untuk bisnis mapan yang butuh struktur multi-bagian, galeri maks. 15 proyek, Pin Lokasi Google Maps + QR Code, Favicon/OG, Logo Pro Rp0, & 4x revisi minor.',
-    limit: 'Belum termasuk Optimasi SEO On-Page Lanjutan (+Rp150.000) atau Form Pengajuan Jadwal via WhatsApp (+Rp200.000).',
+    limit: 'Belum termasuk Optimasi SEO On-Page Lanjutan (+Rp149.999) atau Form Pengajuan Jadwal via WhatsApp (+Rp199.999).',
     demoTo: '/demo/lengkap',
   },
   {
@@ -594,7 +594,7 @@ export function Home() {
             <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center">
               <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
                 <strong className="text-ink">Butuh login, database, atau booking anti-bentrok?</strong> Tersedia{' '}
-                <strong className="text-forest">Aplikasi Web Custom</strong> mulai {formatRupiah(customBundle.firstYearTotal)} tahun pertama (jasa mulai Rp1.500.000 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
+                <strong className="text-forest">Aplikasi Web Custom</strong> mulai {formatRupiah(customBundle.firstYearTotal)} tahun pertama (jasa mulai Rp1.499.999 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000).
               </p>
               <Link
                 to="/harga-pembuatan-website"
@@ -609,7 +609,7 @@ export function Home() {
               <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
                 <span className="inline-flex items-center gap-1 font-bold text-ink">
                   <MapPin className="size-3.5 text-forest" weight="bold" aria-hidden="true" />
-                  Penyiapan Profil Bisnis Google (Rp150.000 · sekali bayar):
+                  Penyiapan Profil Bisnis Google (Rp149.999 · sekali bayar):
                 </span>{' '}
                 bantuan setup profil Google Search/Maps + tautan &amp; QR ulasan Google.
               </p>

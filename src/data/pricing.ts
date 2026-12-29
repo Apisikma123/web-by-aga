@@ -61,7 +61,7 @@ export interface DomainHostingItem {
 export const pricingMeta = {
   businessName: 'Web by Aga',
   owner: 'Muhammad Aga Putra',
-  version: '5.2-FINAL-OFFICIAL-ROUNDED',
+  version: '5.3-FINAL-PSYCHOLOGICAL-MINUS1',
   updatedAt: '2026-12-29',
 } as const;
 
@@ -76,10 +76,10 @@ export const paymentTerms = {
 export const revisionTerms = {
   includedMinorRounds: 2,
   digitalLengkapMinorRounds: 4,
-  additionalMinorRevisionFee: 30000,
+  additionalMinorRevisionFee: 29999,
 } as const;
 
-/** Tiga paket utama: Website Mini Rp200.000 · Website Profil Usaha Rp490.000 · Website Profil & Galeri Proyek Rp700.000. */
+/** Tiga paket utama: Website Mini Rp199.999 · Website Profil Usaha Rp489.999 · Website Profil & Galeri Proyek Rp699.999. */
 export const entryPackageIds = ['PKG_WEB_MINI', 'PKG_PROFIL_USAHA', 'PKG_DIGITAL_LENGKAP'] as const;
 
 export const pricingPackages: readonly PricingPackage[] = [
@@ -93,13 +93,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     targetNiche:
       'Website pertama untuk teknisi, tukang panggilan, cleaning, servis AC, listrik, CCTV, pompa air, dan UMKM sederhana',
     summary:
-      'Total siap online Rp200.000 (jasa Rp99.000 + Pin Lokasi Google Maps & QR Rp61.000 + domain .my.id thn-1 Rp40.000 + Cloudflare Static Rp0) — DP 50% awal Rp100.000, pelunasan Rp100.000.',
+      'Total siap online Rp199.999 (jasa Rp99.000 + Pin Lokasi Google Maps & QR Rp60.999 + domain .my.id thn-1 Rp40.000 + Cloudflare Static Rp0) — DP 50% awal Rp100.000, pelunasan Rp99.999.',
     benefit:
       'Website usaha satu halaman untuk menampilkan informasi utama, maks. 5 layanan utama (teks), tombol chat WhatsApp, Pin Lokasi Google Maps + QR Code, Logo Simple gratis, dan 2x revisi minor.',
     scope: [
       'Website usaha 1 halaman untuk informasi utama & maks. 5 layanan (teks ringkas)',
       'Tombol chat langsung ke WhatsApp (tanpa formulir input)',
-      'Pin Lokasi Google Maps + QR Code siap cetak ke web/WA (termasuk bundling Rp200.000; bukan penyiapan/verifikasi Profil Bisnis Google)',
+      'Pin Lokasi Google Maps + QR Code siap cetak ke web/WA (termasuk bundling Rp199.999; bukan penyiapan/verifikasi Profil Bisnis Google)',
       'Logo Simple gratis & 2x revisi minor (maks. 3 poin ubahan ringan/putaran)',
     ],
     limits:
@@ -110,12 +110,12 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Website Profil Usaha',
     tier: 'business',
     tierLabel: 'Company Profile',
-    price: 450000,
+    price: 449999,
     group: 'start',
     targetNiche:
       'CV, PT, kontraktor, perusahaan jasa, bengkel las, dan bisnis yang ingin memiliki profil usaha online lebih profesional',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp244.999.',
     benefit:
       'Website company profile untuk memperkenalkan usaha, keunggulan, layanan esensial, informasi bisnis, WhatsApp, dan 2x revisi minor.',
     scope: [
@@ -125,18 +125,18 @@ export const pricingPackages: readonly PricingPackage[] = [
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
-      'Ketat 1 halaman profil usaha (bukan multi-halaman); tanpa galeri foto proyek, tanpa form booking, tanpa Pin Lokasi Google Maps + QR Code, & tanpa Optimasi SEO On-Page Lanjutan. Butuh profil multi-bagian + galeri maks. 15 proyek + Logo Pro? Pilih Website Profil & Galeri Proyek Rp700.000.',
+      'Ketat 1 halaman profil usaha (bukan multi-halaman); tanpa galeri foto proyek, tanpa form booking, tanpa Pin Lokasi Google Maps + QR Code, & tanpa Optimasi SEO On-Page Lanjutan. Butuh profil multi-bagian + galeri maks. 15 proyek + Logo Pro? Pilih Website Profil & Galeri Proyek Rp699.999.',
   },
   {
     id: 'PKG_PORTOFOLIO',
     name: 'Website Portofolio',
     tier: 'business',
     tierLabel: 'Galeri Proyek',
-    price: 450000,
+    price: 449999,
     group: 'start',
     targetNiche: 'Kontraktor, bengkel las, jasa renovasi, fotografer, dan jasa kreatif',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp244.999.',
     benefit:
       'Website untuk menampilkan karya, proyek, dan hasil pekerjaan per kategori beserta rincian layanan, alur kerja, FAQ, dan tombol WhatsApp.',
     scope: [
@@ -153,11 +153,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Website Katalog Produk',
     tier: 'business',
     tierLabel: 'Hingga 20 Produk',
-    price: 450000,
+    price: 449999,
     group: 'sell',
     targetNiche: 'Supplier, distributor, packaging, kardus custom, konveksi, dan toko B2B',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp244.999.',
     benefit:
       'Katalog produk dengan kategori, pencarian, spesifikasi, dan permintaan melalui WhatsApp berisi nama barang otomatis.',
     scope: [
@@ -174,11 +174,11 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Website Kost & Rental',
     tier: 'business',
     tierLabel: 'Katalog Rental',
-    price: 450000,
+    price: 449999,
     group: 'sell',
     targetNiche: 'Rental scaffolding, alat berat, molen, genset, armada, dan usaha kost',
     summary:
-      'Total siap online Rp490.000 (jasa Rp450.000 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp245.000.',
+      'Total siap online Rp489.999 (jasa Rp449.999 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp245.000, pelunasan Rp244.999.',
     benefit:
       'Website untuk menampilkan properti, kendaraan, alat, atau unit yang disewakan sesuai batas paket lengkap dengan spesifikasi, tarif, syarat sewa, dan tombol WhatsApp.',
     scope: [
@@ -195,14 +195,14 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Website Profil & Galeri Proyek',
     tier: 'recommended',
     tierLabel: 'Profil + Galeri Proyek',
-    price: 660000,
+    price: 659999,
     group: 'complete',
     targetNiche:
       'Perusahaan, kontraktor, supplier, distributor, dan bisnis yang membutuhkan presentasi online lebih lengkap',
     summary:
-      'Total siap online Rp700.000 (jasa Rp660.000 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp350.000, pelunasan Rp350.000.',
+      'Total siap online Rp699.999 (jasa Rp659.999 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp350.000, pelunasan Rp349.999.',
     benefit:
-      'Website profil usaha dengan galeri proyek atau portofolio pekerjaan (selisih Rp210.000 dari Website Profil Usaha Rp490.000 mencakup profil multi-bagian, galeri proyek, Pin Lokasi Google Maps + QR, Favicon, Open Graph, Logo Profesional, dan 4x revisi minor).',
+      'Website profil usaha dengan galeri proyek atau portofolio pekerjaan (selisih Rp210.000 dari Website Profil Usaha Rp489.999 mencakup profil multi-bagian, galeri proyek, Pin Lokasi Google Maps + QR, Favicon, Open Graph, Logo Profesional, dan 4x revisi minor).',
     scope: [
       'Website profil multi-bagian & galeri proyek (input awal maks. 15 proyek)',
       'Pin Lokasi Google Maps + QR Code terpasang siap pakai',
@@ -210,18 +210,18 @@ export const pricingPackages: readonly PricingPackage[] = [
       '4x revisi minor gratis & garansi bug 14 hari',
     ],
     limits:
-      'Input awal maks. 15 proyek; tidak termasuk database, dashboard admin, Form Pengajuan Jadwal via WhatsApp (tersedia add-on), maupun Optimasi SEO On-Page Lanjutan (tersedia add-on Rp150.000).',
+      'Input awal maks. 15 proyek; tidak termasuk database, dashboard admin, Form Pengajuan Jadwal via WhatsApp (tersedia add-on), maupun Optimasi SEO On-Page Lanjutan (tersedia add-on Rp149.999).',
   },
   {
     id: 'PKG_MENU_DIGITAL',
     name: 'Menu Digital + QR',
     tier: 'specialist',
     tierLabel: 'Menu QR',
-    price: 250000,
+    price: 249999,
     group: 'sell',
     targetNiche: 'Restoran, kafe, warung, dan bisnis kuliner',
     summary:
-      'Total siap online Rp290.000 (jasa Rp250.000 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp145.000, pelunasan Rp145.000.',
+      'Total siap online Rp289.999 (jasa Rp249.999 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp145.000, pelunasan Rp144.999.',
     benefit:
       'Menu digital yang dapat diakses melalui QR Code meja siap cetak, lengkap dengan foto, kategori menu, dan pemesanan ke WhatsApp kasir.',
     scope: [
@@ -230,18 +230,18 @@ export const pricingPackages: readonly PricingPackage[] = [
       'Logo Simple gratis & 2x revisi minor',
     ],
     limits:
-      'Batas input awal maks. 25 item menu statis; QR yang didapat adalah QR meja menu (bukan Pin Lokasi Google Maps Rp61.000). Tidak termasuk POS, pembayaran otomatis, atau Optimasi SEO On-Page Lanjutan.',
+      'Batas input awal maks. 25 item menu statis; QR yang didapat adalah QR meja menu (bukan Pin Lokasi Google Maps Rp60.999). Tidak termasuk POS, pembayaran otomatis, atau Optimasi SEO On-Page Lanjutan.',
   },
   {
     id: 'PKG_BOOKING_LITE',
     name: 'Website Booking via WhatsApp',
     tier: 'specialist',
     tierLabel: 'Booking WhatsApp',
-    price: 350000,
+    price: 349999,
     group: 'sell',
     targetNiche: 'Cleaning service, teknisi, servis panggilan, klinik, & usaha jasa berbasis jadwal',
     summary:
-      'Total siap online Rp390.000 (jasa Rp350.000 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp195.000, pelunasan Rp195.000.',
+      'Total siap online Rp389.999 (jasa Rp349.999 + domain .my.id & pengaturan awal Rp40.000 + Cloudflare Static Rp0) — skema bayar 50/50: DP Rp195.000, pelunasan Rp194.999.',
     benefit:
       'Website dengan formulir pengajuan jadwal melalui WhatsApp (1 halaman fokus jasa maks. 8 layanan, pilih tanggal & jam, validasi input, dan rekap ke WhatsApp admin).',
     scope: [
@@ -257,13 +257,13 @@ export const pricingPackages: readonly PricingPackage[] = [
     name: 'Aplikasi Web Custom',
     tier: 'specialist',
     tierLabel: 'Aplikasi Web Custom',
-    price: 1500000,
+    price: 1499999,
     startingFrom: true,
     group: 'custom',
     requiresBackend: true,
     targetNiche: 'Operasional internal, pencatatan order, inventaris, atau alur kerja khusus',
     summary:
-      'Total tahun pertama mulai Rp1.940.000 (jasa mulai Rp1.500.000 + domain .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn) — DP mulai Rp970.000 awal & pelunasan mulai Rp970.000 sebelum live.',
+      'Total tahun pertama mulai Rp1.939.999 (jasa mulai Rp1.499.999 + domain .my.id Rp40.000 + Server Pro cPanel Rp400.000/thn) — DP mulai Rp970.000 awal & pelunasan mulai Rp969.999 sebelum live.',
     benefit:
       'Aplikasi web dengan fungsi dan kebutuhan khusus sesuai scope proyek (database aktif, API backend, dan panel admin sesuai alur operasional usaha Anda).',
     scope: [
@@ -272,7 +272,7 @@ export const pricingPackages: readonly PricingPackage[] = [
       '2x revisi desain awal sesuai spesifikasi & garansi bug 14 hari',
     ],
     limits:
-      'Satu-satunya paket untuk penguncian slot jadwal otomatis (database), login admin, & inventaris real-time. Mulai Rp1.940.000 berlaku untuk modul MVP operasional skala kecil (wajib Server Pro cPanel Rp400.000/thn + .my.id); alur multi-role atau integrasi kompleks disepakati lewat SOW & quotation tertulis.',
+      'Satu-satunya paket untuk penguncian slot jadwal otomatis (database), login admin, & inventaris real-time. Mulai Rp1.939.999 berlaku untuk modul MVP operasional skala kecil (wajib Server Pro cPanel Rp400.000/thn + .my.id); alur multi-role atau integrasi kompleks disepakati lewat SOW & quotation tertulis.',
   },
 ];
 
@@ -385,18 +385,18 @@ export const domainHostingOptions = {
     {
       id: 'BND_MY_ID_FREE',
       name: 'Website Mini (Siap Online Thn Ke-1)',
-      price: 200000,
+      price: 199999,
       billing: 'per tahun',
       description:
-        'Jasa Website Mini Rp99.000 + Pin Maps + QR Rp61.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp100.000 awal, pelunasan Rp100.000 sebelum live).',
+        'Jasa Website Mini Rp99.000 + Pin Maps + QR Rp60.999 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp100.000 awal, pelunasan Rp99.999 sebelum live).',
     },
     {
       id: 'BND_LENGKAP_MYID',
       name: 'Website Profil & Galeri Proyek (Siap Online Thn Ke-1)',
-      price: 700000,
+      price: 699999,
       billing: 'per tahun',
       description:
-        'Jasa Website Profil & Galeri Proyek Rp660.000 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp350.000 awal, pelunasan Rp350.000 sebelum live). Multi-bagian, galeri proyek, Pin Lokasi Google Maps & QR, Favicon, OG & 4x revisi.',
+        'Jasa Website Profil & Galeri Proyek Rp659.999 + Domain .my.id + pengaturan awal Rp40.000 + Cloudflare Static Rp0 (skema 50/50: DP Rp350.000 awal, pelunasan Rp349.999 sebelum live). Multi-bagian, galeri proyek, Pin Lokasi Google Maps & QR, Favicon, OG & 4x revisi.',
     },
     {
       id: 'BND_COM_MAX',
@@ -423,7 +423,7 @@ export const costComparisonRows = [
   },
   {
     component: 'Update Konten Tambahan / Perawatan Website',
-    payment: 'Opsional: Update Konten Rp30.000/putaran · Perawatan Website Rp85.000/bln · Perawatan Website Prioritas Rp150.000/bln',
+    payment: 'Opsional: Update Konten Rp29.999/putaran · Perawatan Website Rp84.999/bln · Perawatan Website Prioritas Rp149.999/bln',
   },
 ] as const;
 
@@ -440,7 +440,7 @@ export const transparencyDetails = [
   },
   {
     title: 'Skema bayar 50% awal, 50% lunas',
-    text: 'Pembayaran dibagi dua tahap yang ringkas: DP 50% dari total paket tahun pertama di awal pengerjaan (contoh Website Mini Rp200.000 -> DP Rp100.000), lalu pelunasan 50% sisanya (Rp100.000) dibayar setelah website selesai sebelum live.',
+    text: 'Pembayaran dibagi dua tahap yang ringkas: DP 50% dari total paket tahun pertama di awal pengerjaan (contoh Website Mini Rp199.999 -> DP Rp100.000), lalu pelunasan 50% sisanya (Rp99.999) dibayar setelah website selesai sebelum live.',
   },
   {
     title: 'Domain tahun kedua & DNS',
@@ -468,27 +468,27 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_PIN_QR_BUNDLE',
     name: 'Pin Lokasi Google Maps + QR Code',
     category: 'identity',
-    price: 61000,
+    price: 60999,
     billing: 'sekali bayar',
     description:
       'Pemasangan titik lokasi usaha di Google Maps (terpisah dari Penyiapan Profil Bisnis Google) plus file QR Code siap cetak yang mengarah ke website atau WhatsApp.',
-    note: 'Sudah termasuk di Website Mini (bundling Rp200.000) dan Website Profil & Galeri Proyek. Tidak dijual ulang untuk kedua paket tersebut.',
+    note: 'Sudah termasuk di Website Mini (bundling Rp199.999) dan Website Profil & Galeri Proyek. Tidak dijual ulang untuk kedua paket tersebut.',
   },
   {
     id: 'ADD_GMAPS_SETUP',
     name: 'Penyiapan Profil Bisnis Google',
     category: 'identity',
-    price: 150000,
+    price: 149999,
     billing: 'sekali bayar',
     description:
       'Jasa pengerjaan penyiapan profil usaha di Google Business Profile (nama bisnis, kategori, alamat, jam operasional, deskripsi) serta opsi tautan & QR permintaan ulasan Google milik pemilik bisnis.',
-    note: 'Biaya Rp150.000 adalah jasa pengerjaan (Google tidak mengenakan biaya pendaftaran profil). Verifikasi tunduk pada ketentuan Google; tidak menjanjikan peringkat, posisi pencarian, atau jumlah pelanggan. Berbeda dari Pin Lokasi Google Maps + QR Code (Rp61.000) yang hanya memasang pin peta & QR pada website.',
+    note: 'Biaya Rp149.999 adalah jasa pengerjaan (Google tidak mengenakan biaya pendaftaran profil). Verifikasi tunduk pada ketentuan Google; tidak menjanjikan peringkat, posisi pencarian, atau jumlah pelanggan. Berbeda dari Pin Lokasi Google Maps + QR Code (Rp60.999) yang hanya memasang pin peta & QR pada website.',
   },
   {
     id: 'ADD_REVISI_EKSTRA',
     name: 'Update Konten Tambahan',
     category: 'features',
-    price: 30000,
+    price: 29999,
     billing: 'per putaran',
     badge: 'Tanpa Langganan',
     description:
@@ -499,29 +499,29 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_FORM_BOOKING',
     name: 'Form Pengajuan Jadwal via WhatsApp',
     category: 'features',
-    price: 200000,
+    price: 199999,
     billing: 'sekali bayar',
     badge: 'Fitur Interaktif',
     description:
       'Penambahan formulir pilih layanan, tanggal, & jam beserta validasi input yang otomatis menyusun rekap pesan pengajuan jadwal ke WhatsApp admin (untuk paket selain Website Booking via WhatsApp).',
-    note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di Website Booking via WhatsApp Rp390.000 sehingga tidak dijual ulang.',
+    note: 'Statis menuju WA (bukan kunci slot otomatis/anti-nabrak). Sudah termasuk di Website Booking via WhatsApp Rp389.999 sehingga tidak dijual ulang.',
   },
   {
     id: 'ADD_BRANCH_PAGE',
     name: 'Halaman Cabang atau Divisi Tambahan',
     category: 'features',
-    price: 250000,
+    price: 249999,
     billing: 'sekali bayar',
     badge: 'Multi-Usaha · Per Divisi',
     description:
       'Tambahan 1 halaman atau bagian khusus untuk anak usaha, cabang kota, atau divisi baru di dalam 1 website (profil singkat, maks. 6 layanan/produk, maks. 5 foto, & tombol WA masing-masing cabang).',
-    note: 'Berlaku per 1 divisi/anak usaha tambahan (misal 3 usaha dalam 1 grup = 1 paket utama + 2x Rp250.000). Jika ingin website & merek terpisah penuh, dihitung per masing-masing paket.',
+    note: 'Berlaku per 1 divisi/anak usaha tambahan (misal 3 usaha dalam 1 grup = 1 paket utama + 2x Rp249.999). Jika ingin website & merek terpisah penuh, dihitung per masing-masing paket.',
   },
   {
     id: 'ADD_THEME_TOGGLE',
     name: 'Pilihan Tema Terang dan Gelap',
     category: 'features',
-    price: 79000,
+    price: 78999,
     billing: 'sekali bayar',
     badge: 'By Request',
     description:
@@ -532,7 +532,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_BILINGUAL_ID_EN',
     name: 'Penambahan Bahasa Kedua',
     category: 'features',
-    price: 200000,
+    price: 199999,
     billing: 'sekali bayar',
     description:
       'Tombol ganti bahasa Indonesia–Inggris untuk profil usaha, layanan utama, tombol WhatsApp, dan menu navigasi halaman.',
@@ -542,7 +542,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_SCROLL_SEQUENCE',
     name: 'Animasi Scroll Berbasis Foto',
     category: 'features',
-    price: 850000,
+    price: 849999,
     billing: 'sekali bayar',
     badge: 'By Request · Teknis Berat',
     description:
@@ -553,7 +553,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_INTERACTIVE_3D',
     name: 'Tampilan Produk 3D Interaktif',
     category: 'features',
-    price: 1200000,
+    price: 1199999,
     billing: 'sekali bayar',
     badge: 'Khusus · By Request',
     description:
@@ -564,18 +564,18 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_SEO_AUTHORITY',
     name: 'Optimasi SEO On-Page Lanjutan',
     category: 'marketing',
-    price: 150000,
+    price: 149999,
     billing: 'sekali bayar',
     badge: 'Optimasi On-Page',
     description:
       'Optimasi SEO on-page & teknis lanjutan (satu kali setup): riset kata kunci layanan relevan di Indonesia, penataan heading H1–H3 & metadata unik, Rich Schema Markup JSON-LD (Organization/Service), canonical tag, serta pengajuan XML sitemap ke Google Search Console.',
-    note: 'Opsional Rp150.000 untuk seluruh paket (paket standar baru memuat struktur dasar agar halaman bisa dibaca browser/crawler tanpa riset keyword & on-page setup). Tidak menjanjikan peringkat #1 Google ataupun jasa konten/SEO bulanan.',
+    note: 'Opsional Rp149.999 untuk seluruh paket (paket standar baru memuat struktur dasar agar halaman bisa dibaca browser/crawler tanpa riset keyword & on-page setup). Tidak menjanjikan peringkat #1 Google ataupun jasa konten/SEO bulanan.',
   },
   {
     id: 'ADD_GOOGLE_ADS',
     name: 'Penyiapan Google Search Ads',
     category: 'marketing',
-    price: 250000,
+    price: 249999,
     billing: 'sekali bayar',
     description:
       'Setup awal 1 kampanye iklan pencarian Google Ads yang mengarah ke website atau tombol WhatsApp usaha Anda.',
@@ -585,7 +585,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_META_ADS',
     name: 'Penyiapan Iklan Instagram & Facebook',
     category: 'marketing',
-    price: 250000,
+    price: 249999,
     billing: 'sekali bayar',
     description:
       'Setup awal 1 kampanye iklan Instagram & Facebook untuk mengarahkan calon pelanggan ke website atau WhatsApp.',
@@ -595,7 +595,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_VIDEO_STORY_1',
     name: 'Video Promosi Storytelling (1 Video)',
     category: 'marketing',
-    price: 25000,
+    price: 24999,
     billing: 'sekali bayar',
     badge: 'Reels / TikTok / FB',
     description:
@@ -606,7 +606,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_VIDEO_STORY_3',
     name: 'Video Promosi Storytelling (3 Video)',
     category: 'marketing',
-    price: 70000,
+    price: 69999,
     billing: 'sekali bayar',
     badge: 'Hemat Rp5rb',
     description:
@@ -617,7 +617,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_VIDEO_STORY_5',
     name: 'Video Promosi Storytelling (5 Video)',
     category: 'marketing',
-    price: 120000,
+    price: 119999,
     billing: 'sekali bayar',
     badge: 'Hemat Rp5rb',
     description:
@@ -628,7 +628,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_VIDEO_STORY_10',
     name: 'Video Promosi Storytelling (10 Video)',
     category: 'marketing',
-    price: 200000,
+    price: 199999,
     billing: 'sekali bayar',
     badge: 'Hemat Rp50rb',
     description:
@@ -639,7 +639,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_SERVER_CARE',
     name: 'Perawatan Website',
     category: 'care',
-    price: 85000,
+    price: 84999,
     billing: 'per bulan',
     badge: 'Bulanan Opsional',
     description:
@@ -650,7 +650,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_SERVER_CARE_PLUS',
     name: 'Perawatan Website Prioritas',
     category: 'care',
-    price: 150000,
+    price: 149999,
     billing: 'per bulan',
     badge: 'Prioritas Hari yang Sama',
     description:
@@ -661,7 +661,7 @@ export const pricingAddons: readonly PricingAddon[] = [
     id: 'ADD_ADS_MGMT',
     name: 'Pengelolaan Iklan',
     category: 'care',
-    price: 600000,
+    price: 599999,
     billing: 'per bulan',
     description:
       'Pemantauan dan penyesuaian berkala 1 platform & 1 kampanye iklan aktif (Google Search Ads atau Instagram & Facebook Ads) beserta 1 ringkasan laporan bulanan.',
@@ -674,9 +674,9 @@ export const pricingPolicies = [
   'Skema pembayaran 50/50: DP 50% dari total investasi tahun pertama dibayar di awal setelah kebutuhan, ruang lingkup, harga & jadwal disepakati tertulis, lalu pelunasan 50% setelah website selesai sebelum live.',
   'Setiap total paket siap online sudah mencakup Domain .my.id + pengaturan awal tahun pertama (Rp40.000) & Cloudflare Static (Rp0), kecuali Custom Web Application yang memakai Server Pro cPanel terpisah (Rp400.000/thn).',
   'Logo Simple gratis untuk semua paket; Website Profil & Galeri Proyek mendapat upgrade bonus Logo Profesional (Rp200.000 menjadi Rp0). Jika sudah memiliki logo sendiri, kami pakai logo Anda dan membantu merapikan ke PNG transparan gratis selama memungkinkan (tanpa potongan harga). Favicon dari logo termasuk pada Website Profil & Galeri Proyek.',
-  'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Website Profil Usaha, dan 5 paket khusus (+ Aplikasi Web Custom awal); 4 putaran khusus Website Profil & Galeri Proyek — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Update Konten Tambahan: Rp30.000 per putaran (2–3 hari kerja).',
-  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Pengajuan Jadwal via WhatsApp Rp200.000, Halaman Cabang atau Divisi Tambahan Rp250.000/divisi, atau Optimasi SEO On-Page Lanjutan Rp150.000) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
-  'Untuk klien dengan 2–3 anak usaha/cabang: dapat memakai 1 website grup + add-on Halaman Cabang atau Divisi Tambahan (Rp250.000 per divisi tambahan), atau membuat website terpisah sesuai paket tiap usaha (subdomain di 1 domain utama gratis konfigurasi DNS di Cloudflare).',
+  'Kuota revisi minor gratis: 2 putaran untuk paket Website Mini, Website Profil Usaha, dan 5 paket khusus (+ Aplikasi Web Custom awal); 4 putaran khusus Website Profil & Galeri Proyek — maksimal 3 poin ubahan teks, foto, atau warna ringan per putaran (bukan tambah halaman atau rombak tata letak). Update Konten Tambahan: Rp29.999 per putaran (2–3 hari kerja).',
+  'Materi awal (teks profil, daftar layanan/harga, dan foto) disiapkan klien sebelum pengerjaan dimulai. Permintaan di luar kuota paket (kelebihan item, Form Pengajuan Jadwal via WhatsApp Rp199.999, Halaman Cabang atau Divisi Tambahan Rp249.999/divisi, atau Optimasi SEO On-Page Lanjutan Rp149.999) dihitung sebagai add-on atau kesepakatan tambahan terpisah.',
+  'Untuk klien dengan 2–3 anak usaha/cabang: dapat memakai 1 website grup + add-on Halaman Cabang atau Divisi Tambahan (Rp249.999 per divisi tambahan), atau membuat website terpisah sesuai paket tiap usaha (subdomain di 1 domain utama gratis konfigurasi DNS di Cloudflare).',
   'Setelah pelunasan selesai, source code/file website diserahkan lengkap dengan garansi perbaikan bug teknis 14 hari kalender. Perpanjangan domain + pengelolaan DNS mulai tahun ke-2 adalah Rp60.000/tahun.',
 ] as const;
 
@@ -690,7 +690,7 @@ export function priceLabel(pkg: PricingPackage): string {
 
 export function downPaymentAmount(pkg: PricingPackage): number {
   const defaultDomainFirstYear = 40000;
-  const miniMandatoryBundle = pkg.id === 'PKG_WEB_MINI' ? 61000 : 0;
+  const miniMandatoryBundle = pkg.id === 'PKG_WEB_MINI' ? 60999 : 0;
   const customMandatoryServer = pkg.requiresBackend ? 400000 : 0;
   const firstYearTotal = pkg.price + miniMandatoryBundle + defaultDomainFirstYear + customMandatoryServer;
   return Math.round(firstYearTotal * (paymentTerms.downPaymentPercent / 100));
@@ -698,7 +698,7 @@ export function downPaymentAmount(pkg: PricingPackage): number {
 
 export function finalPaymentAmount(pkg: PricingPackage): number {
   const defaultDomainFirstYear = 40000;
-  const miniMandatoryBundle = pkg.id === 'PKG_WEB_MINI' ? 61000 : 0;
+  const miniMandatoryBundle = pkg.id === 'PKG_WEB_MINI' ? 60999 : 0;
   const customMandatoryServer = pkg.requiresBackend ? 400000 : 0;
   const firstYearTotal = pkg.price + miniMandatoryBundle + defaultDomainFirstYear + customMandatoryServer;
   return firstYearTotal - downPaymentAmount(pkg);

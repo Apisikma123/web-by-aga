@@ -50,7 +50,7 @@ export function BrandStory() {
               >
                 {siteConfig.owner}
               </a>
-              . Rincian pekerjaan disepakati tertulis sebelum proyek dimulai, dengan investasi 1x bayar mulai Rp200.000 tanpa langganan bulanan wajib.
+              . Rincian pekerjaan disepakati tertulis sebelum proyek dimulai, dengan investasi 1x bayar mulai Rp199.999 tanpa langganan bulanan wajib.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

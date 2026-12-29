@@ -293,26 +293,26 @@ export default function EnHomePage() {
               <div className="min-w-0 lg:col-span-7">
                 <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
                   <MapPin size={14} weight="bold" aria-hidden="true" />
-                  GOOGLE BUSINESS PROFILE SETUP · $125 per location — one-time setup
+                  GOOGLE REVIEWS EMBED &amp; GOOGLE PRESENCE · $59 — one-time setup
                 </p>
                 <h2 className="font-display mt-2 text-balance text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
                   Help Customers Find Your Business on Google
                 </h2>
                 <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
-                  Set up your Google Business Profile with clear business information so customers can find your business, location, opening hours, and services on Google Search and Maps.
+                  Display verified public reviews and clear business details so customers can trust your business, location, opening hours, and services before reaching out.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
-                    to="/en/pricing#google-business-profile"
+                    to="/en/pricing#google-reviews-embed"
                     onClick={() =>
                       trackEvent('google_business_cta_click', {
-                        label: 'Explore Google Business Profile Setup',
+                        label: 'Explore Google Reviews Embed',
                         location: 'en-home-gbp',
                       })
                     }
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 text-center text-xs font-bold text-white transition-base hover:bg-forest-soft"
                   >
-                    Explore Google Business Profile Setup
+                    Explore Optional Add-Ons &amp; Calculator
                     <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                   </Link>
                   <WhatsAppLink

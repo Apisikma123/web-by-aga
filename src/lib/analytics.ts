@@ -14,6 +14,11 @@ export type ConversionEventName =
   | 'language_switch'
   | 'service_page_view'
   | 'pricing_cta_click'
+  | 'pricing_calculator_start'
+  | 'pricing_package_selected'
+  | 'pricing_addon_selected'
+  | 'pricing_estimate_generated'
+  | 'quote_request_started'
   | 'demo_open'
   | 'utm_landing'
   | 'organic_landing'
@@ -40,6 +45,8 @@ export interface AnalyticsEventPayload {
   readonly service?: string;
   readonly action?: string;
   readonly targetMarket?: 'ID_IDR' | 'EN_USD';
+  readonly addon_ids?: readonly string[];
+  readonly calculator_complete?: boolean;
 }
 
 interface UtmAttribution {
@@ -320,6 +327,8 @@ export function trackEvent(eventName: ConversionEventName, details: AnalyticsEve
     cta_label: details.label,
     service_track: details.service,
     brief_action: details.action,
+    addon_ids: details.addon_ids,
+    calculator_complete: details.calculator_complete,
     ...(sessionAttr ?? {}),
     ...(utm ?? {}),
   };

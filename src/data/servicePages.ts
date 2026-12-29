@@ -39,15 +39,15 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-website-umkm',
     navLabel: 'Website UMKM',
-    seoTitle: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp200.000 | Web by Aga',
+    seoTitle: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp199.999 | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website UMKM & usaha kecil siap online mulai Rp200.000 (sudah termasuk domain .my.id & Cloudflare Rp0). Responsif di HP, tombol WhatsApp, jasa 1x bayar.',
+      'Jasa pembuatan website UMKM & usaha kecil siap online mulai Rp199.999 (sudah termasuk domain .my.id & Cloudflare Rp0). Responsif di HP, tombol WhatsApp, jasa 1x bayar.',
     serviceSchemaName: 'Jasa Pembuatan Website UMKM & Usaha Kecil',
     eyebrow: 'Jasa Website untuk Usaha Kecil & UMKM',
-    h1: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp200.000.',
+    h1: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp199.999.',
     lead: 'Website resmi untuk usaha kecil, teknisi panggilan, kuliner, hingga jasa lokal agar pelanggan cepat paham layanan Anda dan langsung klik WhatsApp.',
     directAnswer:
-      'Paket Website Mini Rp200.000 siap online tahun pertama (jasa Rp99.000 + Pin Lokasi Google Maps + QR Code Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0, tanpa SEO). Tersedia juga Menu QR Rp290.000, Booking WA Lite Rp390.000, Website Profil Usaha Rp490.000, Katalog Rp490.000, Paket Digital Lengkap Rp700.000, dan Aplikasi Web Custom mulai Rp1.940.000 (skema bayar 50/50).',
+      'Paket Website Mini Rp199.999 siap online tahun pertama (jasa Rp99.000 + Pin Lokasi Google Maps + QR Code Rp60.999 + domain .my.id Rp40.000 + Cloudflare Static Rp0, tanpa SEO). Tersedia juga Menu QR Rp289.999, Booking WA Lite Rp389.999, Website Profil Usaha Rp489.999, Katalog Rp489.999, Paket Digital Lengkap Rp699.999, dan Aplikasi Web Custom mulai Rp1.939.999 (skema bayar 50/50).',
     problemsSolved: [
       'Admin lelah mengetik ulang daftar layanan, tarif awal, dan wilayah kerja di chat WhatsApp.',
       'Calon pelanggan yang mencari jasa di HP tidak menemukan tautan resmi selain akun media sosial atau Linktree.',
@@ -73,12 +73,12 @@ export const servicePages: readonly ServicePageSpec[] = [
     ],
     packageIds: ['PKG_WEB_MINI', 'PKG_MENU_DIGITAL', 'PKG_BOOKING_LITE', 'PKG_PROFIL_USAHA'],
     comparisonTitle: 'Perbandingan Akun Media Sosial vs Website UMKM Sendiri',
-    comparisonHeaders: ['Faktor', 'Profil Media Sosial', 'Website Mini Web by Aga (Rp200.000)'],
+    comparisonHeaders: ['Faktor', 'Profil Media Sosial', 'Website Mini Web by Aga (Rp199.999)'],
     comparisonRows: [
       ['Alamat Website', 'Berbagi tautan profil media sosial', 'Domain sendiri (.my.id / .com) milik usaha Anda'],
       ['Kejelasan Layanan & Tarif', 'Postingan layanan terpisah di berbagai unggahan', 'Profil ringkas + maks. 5 layanan & lokasi Maps'],
       ['Aksi Calon Pelanggan', 'Perlu tanya daftar harga satu per satu lewat DM', 'Klik tombol langsung buka WhatsApp usaha Anda'],
-      ['Biaya Jasa Pembuatan', 'Gratis untuk akun standar', 'Rp99.000 jasa (1x bayar) + Maps/QR Rp61.000 + .my.id Rp40.000 = Rp200.000'],
+      ['Biaya Jasa Pembuatan', 'Gratis untuk akun standar', 'Rp99.000 jasa (1x bayar) + Maps/QR Rp60.999 + .my.id Rp40.000 = Rp199.999'],
     ],
     deliverables: [
       'Website responsif nyaman dibuka dari HP maupun layar komputer',
@@ -92,19 +92,19 @@ export const servicePages: readonly ServicePageSpec[] = [
     clientProjectIds: ['fastclean', 'pratama-tehnik', 'alisha-travel'],
     relatedLinks: [
       { label: 'Bandingkan Harga Semua Paket', to: '/harga-pembuatan-website' },
-      { label: 'Rincian Website Mini Rp200.000', to: '/panduan/website-mini' },
+      { label: 'Rincian Website Mini Rp199.999', to: '/panduan/website-mini' },
       { label: 'Panduan Website Jasa Panggilan & Teknisi', to: '/panduan/website-jasa-panggilan-teknisi' },
       { label: 'Panduan Biaya Website UMKM', to: '/panduan/biaya-pembuatan-website-umkm' },
       { label: 'Kapan UMKM Butuh Website?', to: '/panduan/kapan-umkm-butuh-website' },
     ],
     faqs: [
       {
-        q: 'Apa saja yang didapat dari paket Website Mini Rp200.000?',
-        a: 'Paket Rp200.000 mencakup jasa pembuatan Website Mini Rp99.000 (1 halaman profil singkat, maks. 5 layanan utama teks, tombol chat WhatsApp, Logo Simple gratis, 2x revisi minor), Pin Lokasi Google Maps + QR Code Rp61.000, Domain .my.id tahun pertama Rp40.000, dan Cloudflare Static Rp0.',
+        q: 'Apa saja yang didapat dari paket Website Mini Rp199.999?',
+        a: 'Paket Rp199.999 mencakup jasa pembuatan Website Mini Rp99.000 (1 halaman profil singkat, maks. 5 layanan utama teks, tombol chat WhatsApp, Logo Simple gratis, 2x revisi minor), Pin Lokasi Google Maps + QR Code Rp60.999, Domain .my.id tahun pertama Rp40.000, dan Cloudflare Static Rp0.',
       },
       {
         q: 'Berapa pembayaran awal untuk memesan Website Mini?',
-        a: 'Dengan skema 50/50, pembayaran awal (DP 50%) adalah Rp100.000 sebelum pengerjaan dimulai, lalu pelunasan sebesar Rp100.000 setelah website selesai sebelum dipublikasikan.',
+        a: 'Dengan skema 50/50, pembayaran awal (DP 50%) adalah Rp100.000 sebelum pengerjaan dimulai, lalu pelunasan sebesar Rp99.999 setelah website selesai sebelum dipublikasikan.',
       },
       {
         q: 'Apakah ada biaya bulanan setelah website online?',
@@ -112,7 +112,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Apakah website bisa langsung masuk halaman 1 Google?',
-        a: 'Tidak ada jasa yang dapat menjamin peringkat #1 Google secara pasti. Semua paket dasar berfokus pada struktur informasi yang rapi dan siap diakses; bila membutuhkan riset keyword dan setup SEO teknis lanjutan, tersedia add-on Optimasi SEO On-Page Lanjutan Rp150.000.',
+        a: 'Tidak ada jasa yang dapat menjamin peringkat #1 Google secara pasti. Semua paket dasar berfokus pada struktur informasi yang rapi dan siap diakses; bila membutuhkan riset keyword dan setup SEO teknis lanjutan, tersedia add-on Optimasi SEO On-Page Lanjutan Rp149.999.',
       },
       {
         q: 'Apakah Web by Aga melayani seluruh wilayah Indonesia?',
@@ -126,13 +126,13 @@ export const servicePages: readonly ServicePageSpec[] = [
     navLabel: 'Company Profile',
     seoTitle: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website company profile dan profil perusahaan CV/PT mulai Rp490.000 hingga Rp700.000. Tampilkan spesialisasi, galeri proyek, & kontak WhatsApp B2B.',
+      'Jasa pembuatan website company profile dan profil perusahaan CV/PT mulai Rp489.999 hingga Rp699.999. Tampilkan spesialisasi, galeri proyek, & kontak WhatsApp B2B.',
     serviceSchemaName: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan',
     eyebrow: 'Website Profil Perusahaan, Kontraktor & B2B',
     h1: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan Profesional.',
     lead: 'Profil resmi PT, CV, kontraktor, supplier, dan distributor agar calon klien bisnis cepat memeriksa kapabilitas, dokumentasi proyek, dan kontak Anda.',
     directAnswer:
-      'Website Profil Usaha mulai Rp490.000 tahun pertama (1 halaman formal, jasa Rp450.000 + .my.id Rp40.000 + Cloudflare Static Rp0). Butuh multi-bagian, galeri maks. 15 proyek, Pin Lokasi Google Maps + QR Code, Favicon, Open Graph, Logo Pro (Rp0), dan 4x revisi minor? Pilih Website Profil & Galeri Proyek Rp700.000.',
+      'Website Profil Usaha mulai Rp489.999 tahun pertama (1 halaman formal, jasa Rp449.999 + .my.id Rp40.000 + Cloudflare Static Rp0). Butuh multi-bagian, galeri maks. 15 proyek, Pin Lokasi Google Maps + QR Code, Favicon, Open Graph, Logo Pro (Rp0), dan 4x revisi minor? Pilih Website Profil & Galeri Proyek Rp699.999.',
     problemsSolved: [
       'Calon klien perusahaan atau bagian procurement tidak dapat memeriksa spesialisasi dan dokumentasi proyek Anda secara mandiri.',
       'Proposal PDF berat atau sulit dibaca di ponsel ketika dikirim lewat WhatsApp.',
@@ -157,8 +157,8 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
     ],
     packageIds: ['PKG_PROFIL_USAHA', 'PKG_PORTOFOLIO', 'PKG_DIGITAL_LENGKAP'],
-    comparisonTitle: 'Memilih Website Profil Usaha (Rp490.000) vs Website Profil & Galeri Proyek (Rp700.000)',
-    comparisonHeaders: ['Komponen', 'Website Profil Usaha (Rp490.000)', 'Website Portofolio (Rp490.000)', 'Website Profil & Galeri Proyek (Rp700.000)'],
+    comparisonTitle: 'Memilih Website Profil Usaha (Rp489.999) vs Website Profil & Galeri Proyek (Rp699.999)',
+    comparisonHeaders: ['Komponen', 'Website Profil Usaha (Rp489.999)', 'Website Portofolio (Rp489.999)', 'Website Profil & Galeri Proyek (Rp699.999)'],
     comparisonRows: [
       ['Struktur Konten', '1 halaman profil perusahaan', 'Galeri proyek + rincian layanan', 'Multi-bagian lengkap + galeri proyek'],
       ['Kapasitas Portofolio', 'Tanpa galeri foto proyek', 'Input awal maks. 12 proyek', 'Input awal maks. 15 proyek'],
@@ -169,8 +169,8 @@ export const servicePages: readonly ServicePageSpec[] = [
       'Struktur informasi perusahaan yang jelas (profil, keunggulan, layanan, kontak)',
       'Dukungan domain bisnis .com (Rp250rb thn-1, perpanjangan Rp280rb/thn), .id (Rp270rb/thn), .co.id (Rp330rb/thn), atau .my.id (Rp40rb thn-1)',
       'Dikerjakan langsung oleh Muhammad Aga Putra tanpa perantara agensi berlapis',
-      'Opsi add-on Halaman Cabang atau Divisi Tambahan Rp250.000 per divisi tambahan',
-      'Opsi Penambahan Bahasa Kedua (Rp200.000) untuk kebutuhan B2B',
+      'Opsi add-on Halaman Cabang atau Divisi Tambahan Rp249.999 per divisi tambahan',
+      'Opsi Penambahan Bahasa Kedua (Rp199.999) untuk kebutuhan B2B',
     ],
     demoSlugs: ['lengkap', 'contractor', 'cargo', 'interior'],
     clientProjectIds: ['bkj', 'waja-mulia-indah'],
@@ -183,7 +183,7 @@ export const servicePages: readonly ServicePageSpec[] = [
     faqs: [
       {
         q: 'Berapa biaya pembuatan website company profile di Web by Aga?',
-        a: 'Paket Website Profil Usaha 1 halaman mulai Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000) dan Website Profil & Galeri Proyek mulai Rp700.000 tahun pertama (jasa Rp660.000 + .my.id Rp40.000). Jika memilih domain .com, biaya domain tahun pertama Rp250.000 (estimasi perpanjangan Rp280.000/tahun).',
+        a: 'Paket Website Profil Usaha 1 halaman mulai Rp489.999 tahun pertama (jasa Rp449.999 + .my.id Rp40.000) dan Website Profil & Galeri Proyek mulai Rp699.999 tahun pertama (jasa Rp659.999 + .my.id Rp40.000). Jika memilih domain .com, biaya domain tahun pertama Rp250.000 (estimasi perpanjangan Rp280.000/tahun).',
       },
       {
         q: 'Bagaimana jika perusahaan sudah punya website lama yang lambat atau terhenti dari pengembang sebelumnya?',
@@ -195,11 +195,11 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Bagaimana jika perusahaan memiliki lebih dari satu divisi atau cabang?',
-        a: 'Anda dapat menambahkan add-on Halaman Cabang atau Divisi Tambahan sebesar Rp250.000 per divisi tambahan di dalam 1 website induk, atau membuat website terpisah per merek.',
+        a: 'Anda dapat menambahkan add-on Halaman Cabang atau Divisi Tambahan sebesar Rp249.999 per divisi tambahan di dalam 1 website induk, atau membuat website terpisah per merek.',
       },
       {
         q: 'Apakah website company profile sudah termasuk email bisnis @namadomain.com?',
-        a: 'Hosting bawaan Cloudflare Static Rp0 tidak termasuk email bisnis dan cPanel. Untuk email @namadomain.com dan akses cPanel, Anda dapat memilih Server Starter cPanel (Rp200.000/thn) atau Server cPanel Medium (Rp350.000/thn).',
+        a: 'Hosting bawaan Cloudflare Static Rp0 tidak termasuk email bisnis dan cPanel. Untuk email @namadomain.com dan akses cPanel, Anda dapat memilih Server Starter cPanel (Rp199.999/thn) atau Server cPanel Medium (Rp349.999/thn).',
       },
     ],
     waMessage: waMessages.contractor,
@@ -209,13 +209,13 @@ export const servicePages: readonly ServicePageSpec[] = [
     navLabel: 'Website Katalog Produk',
     seoTitle: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website katalog produk & katalog bisnis mulai Rp490.000. Dilengkapi filter kategori, pencarian SKU, spesifikasi barang, dan order otomatis ke WhatsApp.',
+      'Jasa pembuatan website katalog produk & katalog bisnis mulai Rp489.999. Dilengkapi filter kategori, pencarian SKU, spesifikasi barang, dan order otomatis ke WhatsApp.',
     serviceSchemaName: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis',
     eyebrow: 'Website Katalog Bisnis, Supplier & Rental',
     h1: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis Terhubung WhatsApp.',
     lead: 'Etalase web berfilter kategori dan pencarian SKU, lengkap spesifikasi teknis dan tombol order yang otomatis mengisi nama produk ke WhatsApp.',
     directAnswer:
-      'Paket Website Katalog Produk Rp490.000 tahun pertama (jasa Rp450.000 + .my.id Rp40.000 + Cloudflare Static Rp0, DP Rp245.000 & pelunasan Rp245.000) untuk input awal maks. 20 produk. Tersedia pula Website Kost & Rental Rp490.000 dan Aplikasi Web Custom mulai Rp1.940.000 untuk toko online database penuh.',
+      'Paket Website Katalog Produk Rp489.999 tahun pertama (jasa Rp449.999 + .my.id Rp40.000 + Cloudflare Static Rp0, DP Rp245.000 & pelunasan Rp244.999) untuk input awal maks. 20 produk. Tersedia pula Website Kost & Rental Rp489.999 dan Aplikasi Web Custom mulai Rp1.939.999 untuk toko online database penuh.',
     problemsSolved: [
       'Pembeli harus meminta file PDF katalog dan menanyakan kode produk atau spesifikasi satu per satu di WhatsApp.',
       'Penyewa unit alat berat, armada, atau kost kesulitan membandingkan kapasitas, tarif, dan syarat sewa.',
@@ -236,12 +236,12 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         title: 'Rental Alat Berat, Armada & Kost',
-        detail: 'Paket Website Kost & Rental Rp490.000 menampilkan spesifikasi unit, tarif harian/bulanan, serta tombol cek ketersediaan via WhatsApp.',
+        detail: 'Paket Website Kost & Rental Rp489.999 menampilkan spesifikasi unit, tarif harian/bulanan, serta tombol cek ketersediaan via WhatsApp.',
       },
     ],
     packageIds: ['PKG_KATALOG_PRODUK', 'PKG_KOST_RENTAL', 'PKG_CUSTOM_APP'],
     comparisonTitle: 'Website Katalog Produk WhatsApp vs Sistem E-Commerce Custom',
-    comparisonHeaders: ['Fitur', 'Website Katalog Produk (Rp490.000)', 'Aplikasi Web Custom (Mulai Rp1.940.000)'],
+    comparisonHeaders: ['Fitur', 'Website Katalog Produk (Rp489.999)', 'Aplikasi Web Custom (Mulai Rp1.939.999)'],
     comparisonRows: [
       ['Kapasitas Awal', 'Input awal maks. 20 produk/unit', 'Menyesuaikan spesifikasi & database'],
       ['Filter & Pencarian Produk', 'Sudah termasuk (kategori, cari barang)', 'Tersedia sesuai rancangan'],
@@ -267,12 +267,12 @@ export const servicePages: readonly ServicePageSpec[] = [
     ],
     faqs: [
       {
-        q: 'Berapa banyak produk yang bisa dimasukkan di paket Website Katalog Produk Rp490.000?',
+        q: 'Berapa banyak produk yang bisa dimasukkan di paket Website Katalog Produk Rp489.999?',
         a: 'Paket Website Katalog Produk mencakup input awal maksimal 20 produk beserta kategori, harga atau keterangan spesifikasi, dan foto yang Anda sediakan.',
       },
       {
-        q: 'Apakah pelanggan bisa langsung bayar otomatis lewat QRIS/Virtual Account di paket Rp490.000?',
-        a: 'Tidak. Paket Website Katalog Produk Rp490.000 adalah etalase statis yang mengarahkan pesanan beserta nama barang ke WhatsApp Anda. Sistem pembayaran otomatis, akun member, atau manajemen stok database masuk ke paket Aplikasi Web Custom.',
+        q: 'Apakah pelanggan bisa langsung bayar otomatis lewat QRIS/Virtual Account di paket Rp489.999?',
+        a: 'Tidak. Paket Website Katalog Produk Rp489.999 adalah etalase statis yang mengarahkan pesanan beserta nama barang ke WhatsApp Anda. Sistem pembayaran otomatis, akun member, atau manajemen stok database masuk ke paket Aplikasi Web Custom.',
       },
       {
         q: 'Apakah cocok untuk produk yang harganya bergantung jumlah pembelian (MOQ)?',
@@ -280,7 +280,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         q: 'Apakah tersedia layanan website toko online dengan checkout dan stok otomatis?',
-        a: 'Untuk etalase katalog produk dengan order langsung ke WhatsApp (tanpa login pembeli & tanpa ongkir otomatis) cukup memakai paket Website Katalog Produk Rp490.000. Jika usaha Anda memerlukan website toko online berdatabase penuh (keranjang belanja, akun member, admin manajemen stok/order, dan backend), tersedia paket Aplikasi Web Custom mulai Rp1.940.000 tahun pertama.',
+        a: 'Untuk etalase katalog produk dengan order langsung ke WhatsApp (tanpa login pembeli & tanpa ongkir otomatis) cukup memakai paket Website Katalog Produk Rp489.999. Jika usaha Anda memerlukan website toko online berdatabase penuh (keranjang belanja, akun member, admin manajemen stok/order, dan backend), tersedia paket Aplikasi Web Custom mulai Rp1.939.999 tahun pertama.',
       },
     ],
     waMessage: waMessages.supplier,
@@ -290,13 +290,13 @@ export const servicePages: readonly ServicePageSpec[] = [
     navLabel: 'Landing Page',
     seoTitle: 'Jasa Pembuatan Landing Page Bisnis Terhubung WhatsApp | Web by Aga',
     seoDescription:
-      'Jasa pembuatan landing page bisnis terhubung WhatsApp mulai Rp200.000 hingga Rp700.000. Struktur jelas menjelaskan penawaran & mengarahkan klik ke WhatsApp.',
+      'Jasa pembuatan landing page bisnis terhubung WhatsApp mulai Rp199.999 hingga Rp699.999. Struktur jelas menjelaskan penawaran & mengarahkan klik ke WhatsApp.',
     serviceSchemaName: 'Jasa Pembuatan Landing Page Bisnis',
     eyebrow: 'Halaman Penawaran Terfokus untuk Konversi WhatsApp',
     h1: 'Jasa Pembuatan Landing Page Bisnis yang Langsung Mengarah ke WhatsApp.',
     lead: 'Satu halaman fokus untuk kampanye iklan atau layanan utama agar pengunjung cepat paham penawaran dan langsung klik ke WhatsApp.',
     directAnswer:
-      'Mulai Rp200.000 (Website Mini 1 halaman), Rp390.000 (Website Booking via WhatsApp dengan form layanan, tanggal & jam), hingga Rp700.000 (Website Profil & Galeri Proyek dengan galeri proyek, Favicon, Open Graph, dan 4x revisi minor).',
+      'Mulai Rp199.999 (Website Mini 1 halaman), Rp389.999 (Website Booking via WhatsApp dengan form layanan, tanggal & jam), hingga Rp699.999 (Website Profil & Galeri Proyek dengan galeri proyek, Favicon, Open Graph, dan 4x revisi minor).',
     problemsSolved: [
       'Pengunjung iklan atau profil media sosial langsung masuk ke chat mentah tanpa memahami rincian layanan dan syarat.',
       'Website berhalaman banyak justru membuat pengunjung dari HP bingung mencari tombol kontak atau form jadwal.',
@@ -309,7 +309,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
       {
         title: 'Jasa Panggilan & Reservasi Jadwal',
-        detail: 'Menggunakan Website Booking via WhatsApp (Rp390.000) agar calon pelanggan memilih jenis layanan, tanggal, dan jam sebelum chat masuk ke admin.',
+        detail: 'Menggunakan Website Booking via WhatsApp (Rp389.999) agar calon pelanggan memilih jenis layanan, tanggal, dan jam sebelum chat masuk ke admin.',
       },
       {
         title: 'Peluncuran Layanan atau Cabang Baru',
@@ -318,17 +318,17 @@ export const servicePages: readonly ServicePageSpec[] = [
     ],
     packageIds: ['PKG_WEB_MINI', 'PKG_BOOKING_LITE', 'PKG_DIGITAL_LENGKAP'],
     comparisonTitle: 'Perbedaan Landing Page vs Company Profile untuk Bisnis Baru',
-    comparisonHeaders: ['Kebutuhan Bisnis', 'Landing Page Fokus (Mini Rp200.000 / Booking WA Rp390.000)', 'Company Profile (Website Profil Usaha Rp490.000 / Lengkap Rp700.000)'],
+    comparisonHeaders: ['Kebutuhan Bisnis', 'Landing Page Fokus (Mini Rp199.999 / Booking WA Rp389.999)', 'Company Profile (Website Profil Usaha Rp489.999 / Lengkap Rp699.999)'],
     comparisonRows: [
       ['Tujuan Utama', 'Fokus 1 penawaran jasa, promo, atau form ke WhatsApp', 'Menjelaskan profil CV/PT, rekam jejak proyek & kredibilitas'],
-      ['Formulir & Alur', 'Tombol WA langsung atau Form tanggal/jam (Rp390.000)', 'Struktur profil + layanan + galeri maks. 15 proyek (Rp700.000)'],
+      ['Formulir & Alur', 'Tombol WA langsung atau Form tanggal/jam (Rp389.999)', 'Struktur profil + layanan + galeri maks. 15 proyek (Rp699.999)'],
       ['Kesesuaian Iklan & B2B', 'Cocok untuk trafik iklan Google/Meta Ads & jasa cepat', 'Cocok untuk proposal tender, purchasing, & klien korporat'],
-      ['Favicon, OG & Revisi', 'Logo Simple · 2x revisi minor (Digital Lengkap Rp700.000)', 'Digital Lengkap mencakup Favicon, OG, Logo Pro Rp0 & 4x revisi'],
+      ['Favicon, OG & Revisi', 'Logo Simple · 2x revisi minor (Digital Lengkap Rp699.999)', 'Digital Lengkap mencakup Favicon, OG, Logo Pro Rp0 & 4x revisi'],
     ],
     deliverables: [
       'Struktur copywriting jelas: penawaran utama, manfaat layanan, FAQ, dan CTA WhatsApp',
       'Desain responsif yang nyaman dibaca pengunjung dari smartphone',
-      'Opsi tambahan Penyiapan Google Search Ads (Rp250.000) atau Penyiapan Iklan Instagram & Facebook (Rp250.000) di luar saldo iklan',
+      'Opsi tambahan Penyiapan Google Search Ads (Rp249.999) atau Penyiapan Iklan Instagram & Facebook (Rp249.999) di luar saldo iklan',
       'Garansi perbaikan bug teknis 14 hari kalender setelah serah terima',
     ],
     demoSlugs: ['mini', 'booking', 'bengkel', 'servis'],
@@ -341,12 +341,12 @@ export const servicePages: readonly ServicePageSpec[] = [
     ],
     faqs: [
       {
-        q: 'Apakah Website Booking via WhatsApp Rp390.000 otomatis mengunci slot jadwal agar tidak bentrok?',
+        q: 'Apakah Website Booking via WhatsApp Rp389.999 otomatis mengunci slot jadwal agar tidak bentrok?',
         a: 'Tidak. Form pada Website Booking via WhatsApp menyusun rincian layanan, tanggal, dan jam pilihan pengunjung lalu mengirimkannya ke WhatsApp admin untuk dikonfirmasi manual. Untuk kunci slot otomatis di database diperlukan Aplikasi Web Custom.',
       },
       {
         q: 'Apakah landing page bisa langsung dipakai untuk iklan Google Ads atau Meta Ads?',
-        a: 'Bisa. Struktur halaman ringan dan memiliki CTA WhatsApp yang jelas. Bila membutuhkan bantuan setup kampanye awal, tersedia add-on Penyiapan Google Search Ads (Rp250.000) dan Penyiapan Iklan Instagram & Facebook (Rp250.000) di luar saldo iklan.',
+        a: 'Bisa. Struktur halaman ringan dan memiliki CTA WhatsApp yang jelas. Bila membutuhkan bantuan setup kampanye awal, tersedia add-on Penyiapan Google Search Ads (Rp249.999) dan Penyiapan Iklan Instagram & Facebook (Rp249.999) di luar saldo iklan.',
       },
       {
         q: 'Berapa lama proses pembuatan landing page?',

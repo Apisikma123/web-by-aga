@@ -17,6 +17,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PUBLIC_LEGAL_PAGES_ENABLED } from '../../config/site';
 import { EnContactBand } from '../../components/sections/EnContactBand';
+import { EnUsdCalculator } from '../../components/sections/EnUsdCalculator';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
 import { Container } from '../../components/ui/Container';
 import { Icon3DBadge } from '../../components/ui/Icon3DBadge';
@@ -26,11 +27,13 @@ const tierIcons = [Browsers, Globe, Package, Truck, Code];
 const separationIcons = [Code, Globe, Coins, Plus, ShieldCheck, Handshake];
 import {
   enAddonQuotationScopeNote,
+  enComplexQuoteItems,
   enPricingAddons,
   enPricingComparison,
   enPricingCostSeparation,
   enPricingFaqs,
   enPricingTiers,
+  enThirdPartyCosts,
 } from '../../data/en/pricing';
 import { getRouteSeo } from '../../data/seo';
 import { trackEvent } from '../../lib/analytics';
@@ -38,14 +41,12 @@ import { trackEvent } from '../../lib/analytics';
 export default function EnPricingPage() {
   const meta = getRouteSeo('/en/pricing');
   const location = useLocation();
-  const [addonsOpen, setAddonsOpen] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#google-business-profile'
-  );
+  const [addonsOpen, setAddonsOpen] = useState(true);
 
   useEffect(() => {
-    if (location.hash === '#google-business-profile') {
+    if (location.hash === '#google-reviews-embed' || location.hash === '#google-business-profile') {
       setAddonsOpen(true);
-      const el = document.getElementById('google-business-profile');
+      const el = document.getElementById('google-reviews-embed');
       if (el) {
         setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
       }
@@ -70,7 +71,7 @@ export default function EnPricingPage() {
           <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-[#e7c37e]/35 bg-white/[0.05] p-4 text-xs leading-relaxed text-white/90">
             <Info size={18} weight="bold" className="mt-0.5 shrink-0 text-[#e7c37e]" aria-hidden="true" />
             <p>
-              <strong>Starting Prices, Exclusions &amp; Manual Milestone Billing:</strong> Listed USD figures ($350 to $1,100) are starting package fees for fixed-scope static websites, and From $2,500 is the minimum for a bounded custom MVP in a written SOW. <strong>Domain registration, hosting/VPS, client copy/photos, and third-party tool fees are billed separately outside package fees.</strong> Final scope, 50/50 payment milestones, and handover terms are confirmed in writing before kickoff (no automatic card checkout).
+              <strong>Starting Prices, Exclusions &amp; Manual Milestone Billing:</strong> Listed USD figures ($349 to $1,099) are starting package fees for fixed-scope static websites, and From $2,499 is the minimum for a bounded custom MVP in a written SOW. <strong>Domain registration, hosting/VPS, client copy/photos, and third-party tool fees are billed separately outside package fees.</strong> Final scope, 50/50 payment milestones, and handover terms are confirmed in writing before kickoff (no automatic card checkout).
             </p>
           </div>
 
@@ -181,6 +182,9 @@ export default function EnPricingPage() {
         </Container>
       </section>
 
+            {/* 2. INTERACTIVE USD CALCULATOR */}
+      <EnUsdCalculator />
+
       {/* FINAL OPTIONAL US ADD-ONS (SCOPED, NO CUSTOM-APP DISGUISE) */}
       <section className="border-b border-line bg-white py-14 sm:py-18">
         <Container>
@@ -192,7 +196,7 @@ export default function EnPricingPage() {
               Optional Add-Ons Within Clear Scope Boundaries
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              Add only what your website actually needs. These items extend fixed-scope packages cleanly without duplicating included features or disguising database-backed software needs as simple add-ons.
+              Add only what your website actually needs. Every optional item below is server-rendered with its exact scope, exclusions, client content requirements, and one-time fee.
             </p>
           </div>
 
@@ -204,7 +208,7 @@ export default function EnPricingPage() {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-base font-bold text-ink sm:text-lg">
               <span className="inline-flex items-center gap-3">
                 <Icon3DBadge icon={Plus} tone="petrol" size="sm" />
-                <span>View Optional Add-Ons &amp; Extensions ({enPricingAddons.length} items)</span>
+                <span>Optional Add-Ons &amp; Extensions ({enPricingAddons.length} items)</span>
               </span>
               <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-forest">
                 Expand / Collapse
@@ -214,9 +218,9 @@ export default function EnPricingPage() {
               {enPricingAddons.map((addon) => (
                 <article
                   key={addon.id}
-                  id={addon.id === 'us-gbp-setup' ? 'google-business-profile' : undefined}
+                  id={addon.id === 'us-google-reviews-embed' ? 'google-reviews-embed' : undefined}
                   className={`flex flex-col justify-between rounded-2xl border border-line bg-white p-5 sm:p-6 ${
-                    addon.id === 'us-gbp-setup' ? 'scroll-mt-24' : ''
+                    addon.id === 'us-google-reviews-embed' ? 'scroll-mt-24' : ''
                   }`}
                 >
                   <div>
@@ -233,18 +237,70 @@ export default function EnPricingPage() {
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-ink sm:text-sm">{addon.summary}</p>
                   </div>
-                  <p className="mt-3 border-t border-line pt-2.5 text-xs leading-relaxed text-ink-muted">
-                    <strong className="text-ink">Scope boundary:</strong> {addon.guardrail}
-                  </p>
+                  <dl className="mt-3 space-y-1 border-t border-line pt-2.5 text-xs leading-relaxed text-ink-muted">
+                    <div>
+                      <dt className="inline font-semibold text-ink">Excluded: </dt>
+                      <dd className="inline">{addon.excluded}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold text-ink">Client content: </dt>
+                      <dd className="inline">{addon.clientContentRequired}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold text-ink">Third-party fees: </dt>
+                      <dd className="inline">{addon.thirdPartyNote}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold text-ink">Scope note: </dt>
+                      <dd className="inline">{addon.guardrail}</dd>
+                    </div>
+                  </dl>
                 </article>
               ))}
             </div>
           </details>
 
+          {/* COMPLEX CUSTOM-QUOTE BOUNDARIES & SEPARATE THIRD-PARTY COSTS */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-paper p-5 sm:p-6">
+              <h3 className="font-display text-lg font-bold text-ink">
+                Scope Boundaries — Request a Custom Quote
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                Complex workflows are never given misleading fixed prices without written technical review:
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-ink">
+                {enComplexQuoteItems.map((item) => (
+                  <li key={item.id} className="border-t border-line/70 pt-2 first:border-t-0 first:pt-0">
+                    <strong className="text-ink">{item.name}:</strong>{' '}
+                    <span className="text-ink-muted">{item.reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-paper p-5 sm:p-6">
+              <h3 className="font-display text-lg font-bold text-ink">
+                Third-Party &amp; Recurring Costs (Shown Separately)
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                No mandatory monthly fees from Web by Aga for standard static packages. External provider costs remain separate and client-owned:
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-ink">
+                {enThirdPartyCosts.map((c) => (
+                  <li key={c.item} className="border-t border-line/70 pt-2 first:border-t-0 first:pt-0">
+                    <strong className="text-ink">{c.item}:</strong>{' '}
+                    <span className="text-ink-muted">{c.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
           <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-forest/20 bg-mist p-5 sm:flex-row sm:items-center">
             <div className="max-w-3xl space-y-1.5 text-xs leading-relaxed text-ink sm:text-sm">
               <p>
-                <strong>Multi-Page Projects (2–5 Pages):</strong> One-Page Business Website ($350) stays strictly 1 landing route and cannot be expanded with $125 Additional Website Page add-ons. Projects needing multi-page navigation start on <strong>Multi-Page Business Website ($750, max 5 pages)</strong>; Additional Website Page ($125/page) applies only beyond included multi-page limits.
+                <strong>Multi-Page Projects (2–5 Pages):</strong> Business Launch ($349) stays strictly 1 landing route and cannot be expanded with $49 Additional Standard Page add-ons. Multi-page navigation starts on <strong>Business Growth ($749, max 5 pages)</strong>; Additional Standard Page ($49/page) applies beyond included limits.
               </p>
               <p>
                 <strong>Custom-Scoped Requests:</strong> {enAddonQuotationScopeNote}
@@ -257,7 +313,7 @@ export default function EnPricingPage() {
               }
               className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-5 text-xs font-bold text-white transition-base hover:bg-forest-soft"
             >
-              Include Add-Ons in Brief
+              Request a Project Quote
               <ArrowRight size={14} weight="bold" aria-hidden="true" />
             </Link>
           </div>
@@ -314,8 +370,8 @@ export default function EnPricingPage() {
               <thead>
                 <tr className="border-b border-line bg-forest text-white">
                   <th className="px-5 py-3.5 font-bold">Aspect</th>
-                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages ($350-$1,100)</th>
-                  <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,500)</th>
+                  <th className="px-5 py-3.5 font-bold">Fixed-Scope Packages ($349-$1,099)</th>
+                  <th className="px-5 py-3.5 font-bold">Custom Web Apps (From $2,499)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

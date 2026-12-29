@@ -741,7 +741,7 @@ export default function EnContractorDemo() {
                 Commission an editorial engineering presence built around your real work.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#C9C2B5]">
-                Built by Web by Aga for contractors, architects, and MEP engineering firms starting at $350 (Launch) or $750 (Growth multi-page portfolio).
+                Built by Web by Aga for contractors, architects, and MEP engineering firms starting at $349 (Launch) or $749 (Growth multi-page portfolio).
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

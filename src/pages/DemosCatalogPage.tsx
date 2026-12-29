@@ -28,7 +28,7 @@ export default function DemosCatalogPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/harga-pembuatan-website" className={btn('lime', 'min-h-11 px-6 text-xs font-bold sm:text-sm')}>
-              Lihat Harga Paket (Mulai Rp200.000)
+              Lihat Harga Paket (Mulai Rp199.999)
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
             <Link

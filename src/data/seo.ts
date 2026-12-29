@@ -70,7 +70,7 @@ const homeMeta: SeoRouteMeta = {
   ogImageAlt: ID_OG_ALT,
   title: 'Jasa Pembuatan Website Usaha & Bisnis Indonesia | Web by Aga',
   description:
-    'Jasa pembuatan website usaha dan bisnis di Indonesia oleh Muhammad Aga Putra: profil usaha, website UMKM, company profile, katalog produk, landing page, hingga aplikasi web custom mulai Rp200.000.',
+    'Jasa pembuatan website usaha dan bisnis di Indonesia oleh Muhammad Aga Putra: profil usaha, website UMKM, company profile, katalog produk, landing page, hingga aplikasi web custom mulai Rp199.999.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
   ogType: 'website',
@@ -110,7 +110,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Daftar Harga & Paket Pembuatan Website Transparan',
     title: 'Harga & Biaya Pembuatan Website Usaha & UMKM | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website usaha & UMKM Web by Aga: Website Mini Rp200.000, Profil Usaha Rp490.000, Katalog Produk Rp490.000, Paket Digital Lengkap Rp700.000, bayar 50/50.',
+      'Daftar harga dan biaya pembuatan website usaha & UMKM Web by Aga: Website Mini Rp199.999, Profil Usaha Rp489.999, Katalog Produk Rp489.999, Paket Digital Lengkap Rp699.999, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -259,7 +259,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: EN_OG_ALT,
     title: 'Web by Aga | Business Website & Custom Web Application Development',
     description:
-      'Business Website & Custom Web Application Development operated directly by Muhammad Aga Putra in Indonesia ($350+ USD, remote).',
+      'Business Website & Custom Web Application Development operated directly by Muhammad Aga Putra in Indonesia ($349+ USD, remote).',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
     ogType: 'website',
@@ -292,7 +292,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Clear USD Scope, Starting Packages & Handover Terms',
     title: 'USD Pricing & Included Scope | Web by Aga',
     description:
-      'Clear USD starting prices from $350 (One-Page Business Website) to $1,100 (B2B Product Catalog Website) and Custom Web Applications from $2,500 — scope confirmed in writing before starting.',
+      'Clear USD starting prices from $349 (One-Page Business Website) to $1,099 (B2B Product Catalog Website) and Custom Web Applications from $2,499 — scope confirmed in writing before starting.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
     ogType: 'website',
@@ -553,7 +553,7 @@ function makeOrganizationEntity(origin: string) {
     },
     image: `${origin}${OG_IMAGE_PATH}`,
     description:
-      'Penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
+      'Penyedia solusi digital dan jasa pembuatan website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp199.999.',
     founder: {
       '@type': 'Person',
       '@id': `${PORTFOLIO_URL}#person`,
@@ -585,7 +585,7 @@ function makeOrganizationEntity(origin: string) {
       'Landing Page Bisnis',
       'Aplikasi Web Custom',
     ],
-    priceRange: 'Rp200.000 - Rp1.940.000',
+    priceRange: 'Rp199.999 - Rp1.939.999',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Paket Jasa Pembuatan Website UMKM & Bisnis',
@@ -650,7 +650,7 @@ function makeEnglishOrganizationEntity(origin: string) {
       'Equipment Rental Websites',
       'Custom Web Applications',
     ],
-    priceRange: '$350 - $2,500+',
+    priceRange: '$349 - $2,499+',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Business Website Starting Packages (USD)',
@@ -859,7 +859,7 @@ export function buildJsonLd(pathname: string, origin = DEFAULT_SITE_URL): string
       name: BRAND_NAME,
       inLanguage: 'id-ID',
       description:
-        'Solusi website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp200.000.',
+        'Solusi website bisnis, profil usaha, katalog produk, dan aplikasi web dikelola langsung oleh Muhammad Aga Putra mulai Rp199.999.',
       publisher: { '@id': `${cleanOrigin}/#organization` },
     },
     makeOrganizationEntity(cleanOrigin),

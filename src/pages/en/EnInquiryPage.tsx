@@ -30,15 +30,15 @@ type FieldKey = keyof InquiryValues;
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 const serviceOptions = [
-  { value: 'business-websites', label: 'Business Presence / Corporate / Service Website ($350 Launch / $750 Growth)' },
-  { value: 'landing-campaign', label: 'Landing Page or Campaign Website ($350 Launch)' },
-  { value: 'restaurant-menu', label: 'Restaurant, Cafe or F&B Menu Website ($350 Launch / $750 Growth)' },
-  { value: 'booking-appointments', label: 'Salon, Clinic or Service Booking Inquiries ($750 Growth / Custom DB)' },
-  { value: 'portfolio-showcase', label: 'Portfolio & Project Showcase Website ($750 Growth)' },
-  { value: 'industrial-product-catalogs', label: 'Retail, Fashion or Industrial Product Catalog ($750-$1,100 · Max 25 SKUs)' },
-  { value: 'equipment-rental-websites', label: 'Equipment / Fleet Rental Directory ($1,000 · Manual Confirmation)' },
-  { value: 'ecommerce-store', label: 'Ecommerce / Online Store (Custom SOW Quotation · From $2,500)' },
-  { value: 'custom-business-web-applications', label: 'Custom Web Application (Custom Functional Spec · From $2,500)' },
+  { value: 'business-websites', label: 'Business Presence / Corporate / Service Website ($349 Launch / $749 Growth)' },
+  { value: 'landing-campaign', label: 'Landing Page or Campaign Website ($349 Launch)' },
+  { value: 'restaurant-menu', label: 'Restaurant, Cafe or F&B Menu Website ($349 Launch / $749 Growth)' },
+  { value: 'booking-appointments', label: 'Salon, Clinic or Service Booking Inquiries ($749 Growth / Custom DB)' },
+  { value: 'portfolio-showcase', label: 'Portfolio & Project Showcase Website ($749 Growth)' },
+  { value: 'industrial-product-catalogs', label: 'Retail, Fashion or Industrial Product Catalog ($749-$1,099 · Max 25 SKUs)' },
+  { value: 'equipment-rental-websites', label: 'Equipment / Fleet Rental Directory ($999 · Manual Confirmation)' },
+  { value: 'ecommerce-store', label: 'Ecommerce / Online Store (Custom SOW Quotation · From $2,499)' },
+  { value: 'custom-business-web-applications', label: 'Custom Web Application (Custom Functional Spec · From $2,499)' },
   { value: 'unsure', label: 'Other Industry / Not Sure Yet (Recommend Architecture)' },
 ] as const;
 
@@ -128,6 +128,10 @@ export default function EnInquiryPage() {
   const meta = getRouteSeo('/en/inquiry');
   const [searchParams] = useSearchParams();
   const initialServiceParam = searchParams.get('service') ?? '';
+  const initialAddonsParam = searchParams.get('addons') ?? '';
+  const initialEstimateParam = searchParams.get('estimate') ?? '';
+  const initialTierParam = searchParams.get('tier') ?? '';
+  const initialComplexParam = searchParams.get('complex') ?? '';
 
   const [values, setValues] = useState<Omit<InquiryValues, 'honeypot'>>({
     name: '',
@@ -149,10 +153,28 @@ export default function EnInquiryPage() {
   const formStartedRef = useRef(false);
 
   useEffect(() => {
-    if (serviceOptions.some((o) => o.value === initialServiceParam)) {
-      setValues((prev) => ({ ...prev, service: initialServiceParam }));
-    }
-  }, [initialServiceParam]);
+    const parsedAddonIds = initialAddonsParam
+      ? initialAddonsParam
+          .split(',')
+          .map((item) => item.split(':')[0] ?? '')
+          .filter((id) => enPricingAddons.some((a) => a.id === id))
+      : [];
+    const prefillNotes: string[] = [];
+    if (initialTierParam) prefillNotes.push(`Selected Package: ${initialTierParam}`);
+    if (initialEstimateParam) prefillNotes.push(`Calculator Estimate: ${initialEstimateParam}`);
+    if (initialComplexParam) prefillNotes.push(`Complex Requirements (Custom quote): ${initialComplexParam}`);
+
+    setValues((prev) => ({
+      ...prev,
+      service: serviceOptions.some((o) => o.value === initialServiceParam) ? initialServiceParam : prev.service,
+      selectedAddons: parsedAddonIds.length > 0 ? parsedAddonIds : prev.selectedAddons,
+      budget: initialEstimateParam || prev.budget,
+      description:
+        prefillNotes.length > 0 && !prev.description
+          ? `${prefillNotes.join(' | ')}\n\nProject details: `
+          : prev.description,
+    }));
+  }, [initialAddonsParam, initialComplexParam, initialEstimateParam, initialServiceParam, initialTierParam]);
 
   const markFormStart = () => {
     if (formStartedRef.current) return;
@@ -164,13 +186,14 @@ export default function EnInquiryPage() {
 
   const setField = (key: keyof Omit<InquiryValues, 'honeypot' | 'selectedAddons'>, val: string) => {
     markFormStart();
-    const isCatalogRfqSelected = val === 'industrial-product-catalogs';
+    const isCatalogOrRentalSelected =
+      val === 'industrial-product-catalogs' || val === 'equipment-rental-websites';
     const nextValues = {
       ...values,
       [key]: val,
       selectedAddons:
-        key === 'service' && isCatalogRfqSelected
-          ? values.selectedAddons.filter((id) => id !== 'us-advanced-form')
+        key === 'service' && isCatalogOrRentalSelected
+          ? values.selectedAddons.filter((id) => id !== 'us-booking-form')
           : values.selectedAddons,
     };
     setValues(nextValues);
@@ -582,7 +605,7 @@ export default function EnInquiryPage() {
                         type="text"
                         value={values.budget}
                         onChange={(e) => setField('budget', e.target.value)}
-                        placeholder="e.g., $750-$1,100 or leave blank"
+                        placeholder="e.g., $749-$1,099 or leave blank"
                         className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
                       />
                     </div>
@@ -665,7 +688,7 @@ export default function EnInquiryPage() {
                     {values.selectedAddons.includes('us-extra-page') &&
                       (values.service === 'landing-campaign' || values.service === 'business-websites') && (
                         <p className="mt-2 rounded-xl border border-forest/20 bg-mist px-3.5 py-2 text-xs leading-relaxed text-ink">
-                          <strong>Multi-Page Projects (2–5 Pages):</strong> One-Page Business Website ($350) stays strictly 1 landing route and cannot be expanded with $125 Additional Website Page add-ons; multi-page navigation starts on Multi-Page Business Website ($750, max 5 pages).
+                          <strong>Multi-Page Projects (2–5 Pages):</strong> Business Launch ($349) stays strictly 1 landing route and cannot be expanded with $49 Additional Standard Page add-ons; multi-page navigation starts on Business Growth ($749, max 5 pages).
                         </p>
                       )}
                   </div>

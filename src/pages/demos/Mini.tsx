@@ -29,7 +29,7 @@ const services: readonly MainService[] = [
     id: 'standing',
     name: 'Standing & Hampers Meja',
     detail: 'Rangkaian vas keramik atau papan ucapan untuk pembukaan toko & acara kantor.',
-    priceLabel: 'Mulai Rp450.000',
+    priceLabel: 'Mulai Rp449.999',
   },
 ];
 

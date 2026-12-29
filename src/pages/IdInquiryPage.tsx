@@ -509,7 +509,7 @@ export default function IdInquiryPage() {
                     type="text"
                     value={values.budget}
                     onChange={(e) => setField('budget', e.target.value)}
-                    placeholder="Contoh: Rp490.000 - Rp700.000"
+                    placeholder="Contoh: Rp489.999 - Rp699.999"
                     className="mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted/75"
                   />
                 </div>
@@ -622,7 +622,7 @@ export default function IdInquiryPage() {
                   <h2 className="font-display text-xl font-bold text-ink">Alur Setelah Anda Mengirim Pesan</h2>
                   <ol className="mt-4 space-y-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
                     <li>
-                      <strong className="text-ink">1. Cek kesesuaian paket:</strong> Kami pastikan apakah paket Rp200.000–Rp700.000 cukup atau butuh penawaran custom.
+                      <strong className="text-ink">1. Cek kesesuaian paket:</strong> Kami pastikan apakah paket Rp199.999–Rp699.999 cukup atau butuh penawaran custom.
                     </li>
                     <li>
                       <strong className="text-ink">2. Rincian tertulis:</strong> Batas fitur, revisi, total harga tahun pertama, dan jadwal disepakati dulu.

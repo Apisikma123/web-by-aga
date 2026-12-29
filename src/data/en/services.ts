@@ -50,23 +50,23 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '01',
     title: 'Business Websites',
     shortTitle: 'Business Websites',
-    startingPriceBadge: 'Introductory Starting: One-Page $350 / Multi-Page $750',
+    startingPriceBadge: 'Introductory Starting: One-Page $349 / Multi-Page $749',
     startingPriceDetail:
-      'One-Page Business Website ($350) covers 1 responsive landing page (max 6 sections), core service info, contact CTA, basic technical SEO, and 2 minor revisions. Multi-Page Business Website ($750) covers max 5 pages, company profile & showcase (max 12 projects), 3 minor revisions, and full source handover.',
+      'One-Page Business Website ($349) covers 1 responsive landing page (max 6 sections), core service info, contact CTA, basic technical SEO, and 2 minor revisions. Multi-Page Business Website ($749) covers max 5 pages, company profile & showcase (max 12 projects), 3 minor revisions, and full source handover.',
     scopeGrowthRule:
       'Extra pages, additional languages, or structural changes after staging approval are quoted transparently via a written Change Request before work starts.',
     referenceLink: {
       label: 'Launch Interactive Contractor Demo',
       to: '/en/demos/contractor',
     },
-    seoTitle: 'Business & Company Website Development | Web by Aga',
+    seoTitle: 'Small Business Website Design & Company Sites | Web by Aga',
     seoDescription:
-      'One-page ($350) and multi-page ($750) business websites for solo owners, growing companies, startups, cafes, clinics & service brands (remote USD).',
-    schemaName: 'Business Website Development',
+      'Small business website design packages: one-page ($349) and multi-page ($749) websites for solo owners, growing companies, cafes, clinics & service brands (remote USD).',
+    schemaName: 'Small Business Website Design',
     summary:
       'Company profiles, solo business sites, and multi-page company websites built around what you offer, for businesses across all industries.',
     headline: 'Clear websites for solo owners, growing companies, and service brands.',
-    lead: 'Buyers check your website before reaching out. I plan and build fast, readable one-page ($350) or multi-page ($750) business websites that explain what you offer, where you operate, and how to contact you.',
+    lead: 'Buyers check your website before reaching out. I plan and build fast, readable one-page ($349) or multi-page ($749) business websites that explain what you offer, where you operate, and how to contact you.',
     image: '/images/demos/contractor/hero.webp',
     imageAlt: 'Concept demonstration visual for a multi-page business website',
     imageCaption: 'Concept Demonstration · Sample Data · Not a Commercial Client Project.',
@@ -151,10 +151,10 @@ export const enServices: readonly EnServiceSpec[] = [
     faqs: [
       {
         q: 'Who are Business Websites built for?',
-        a: 'One-Page Business Website ($350) fits any solo owner, consultant, shop, cafe, or trade needing one crisp landing page. Multi-Page Business Website ($750) serves any growing company, studio, retail brand, or contractor needing up to 5 structured routes.',
+        a: 'One-Page Business Website ($349) fits any solo owner, consultant, shop, cafe, or trade needing one crisp landing page. Multi-Page Business Website ($749) serves any growing company, studio, retail brand, or contractor needing up to 5 structured routes.',
       },
       {
-        q: 'What is included in One-Page ($350) vs Multi-Page Business Website ($750)?',
+        q: 'What is included in One-Page ($349) vs Multi-Page Business Website ($749)?',
         a: 'One-Page Business Website covers 1 structured landing page (max 6 sections) and 2 minor revisions for essential business positioning. Multi-Page Business Website expands up to 5 pages, showcase cards (max 12 projects), Schema/Open Graph metadata, 3 minor revisions, and full source handover.',
       },
       {
@@ -169,9 +169,9 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '02',
     title: 'Industrial Product Catalogs',
     shortTitle: 'Industrial Catalogs',
-    startingPriceBadge: 'Introductory Starting: $1,100',
+    startingPriceBadge: 'Introductory Starting: $1,099',
     startingPriceDetail:
-      'B2B Product Catalog Website ($1,100 introductory starting price) covers a searchable catalog seeded up to 25 SKUs across max 5 categories, keyword search, category filters, technical spec view, multi-item Request for Quotation (RFQ) brief sent via WhatsApp, and 3 minor revision rounds.',
+      'B2B Product Catalog Website ($1,099 introductory starting price) covers a searchable catalog seeded up to 25 SKUs across max 5 categories, keyword search, category filters, technical spec view, multi-item Request for Quotation (RFQ) brief sent via WhatsApp, and 3 minor revision rounds.',
     scopeGrowthRule:
       'Additional SKU batches beyond 25 items are quoted per CSV batch; live ERP inventory sync or self-service admin CMS login quotes under Custom Web Application.',
     referenceLink: {
@@ -180,7 +180,7 @@ export const enServices: readonly EnServiceSpec[] = [
     },
     seoTitle: 'Industrial Product Catalog Website Development | Web by Aga',
     seoDescription:
-      'Searchable B2B product catalog websites for suppliers and distributors ($1,100 starting tier: max 25 SKUs, specs, category filters & RFQ inquiry flow).',
+      'Searchable B2B product catalog websites for suppliers and distributors ($1,099 starting tier: max 25 SKUs, specs, category filters & RFQ inquiry flow).',
     schemaName: 'Industrial Product Catalog Web Development',
     summary:
       'Searchable digital catalogs replacing heavy PDFs with structured SKU specs, category filters, and direct RFQ inquiry flows.',
@@ -269,7 +269,7 @@ export const enServices: readonly EnServiceSpec[] = [
     faqs: [
       {
         q: 'What is the difference between a product catalog site and a retail e-commerce store?',
-        a: 'A B2B product catalog focuses on technical specifications, category discovery, and RFQ requests where pricing depends on volume, delivery terms, or custom specs. Retail checkout carts and ERP sync are excluded from the $1,100 static catalog tier.',
+        a: 'A B2B product catalog focuses on technical specifications, category discovery, and RFQ requests where pricing depends on volume, delivery terms, or custom specs. Retail checkout carts and ERP sync are excluded from the $1,099 static catalog tier.',
       },
       {
         q: 'Can my team update product items or exceed 25 SKUs?',
@@ -287,9 +287,9 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '03',
     title: 'Equipment Rental Websites',
     shortTitle: 'Equipment Rental',
-    startingPriceBadge: 'Introductory Starting: $1,000',
+    startingPriceBadge: 'Introductory Starting: $999',
     startingPriceDetail:
-      'Equipment Rental ($1,000 introductory starting price) covers a fleet directory up to 20 rental units across max 4 categories, equipment capacity and spec cards, rental terms, availability inquiry brief builder, and 3 minor revision rounds.',
+      'Equipment Rental ($999 introductory starting price) covers a fleet directory up to 20 rental units across max 4 categories, equipment capacity and spec cards, rental terms, availability inquiry brief builder, and 3 minor revision rounds.',
     scopeGrowthRule:
       'Extra unit imports beyond 20 machines are quoted separately; automated calendar locking and real-time dispatch control require Custom Web Application scope.',
     referenceLink: {
@@ -298,7 +298,7 @@ export const enServices: readonly EnServiceSpec[] = [
     },
     seoTitle: 'Equipment Rental & Fleet Website Development | Web by Aga',
     seoDescription:
-      'Websites for heavy equipment rental and fleet operators ($1,000 starting tier: max 20 units, spec cards, rental terms & availability inquiry brief).',
+      'Websites for heavy equipment rental and fleet operators ($999 starting tier: max 20 units, spec cards, rental terms & availability inquiry brief).',
     schemaName: 'Equipment Rental Website Development',
     summary:
       'Fleet and machinery showcase sites presenting unit capacities, operating specs, rental terms, and fast availability checks.',
@@ -391,7 +391,7 @@ export const enServices: readonly EnServiceSpec[] = [
       },
       {
         q: 'Does an equipment rental website include automatic calendar slot locking?',
-        a: 'No. The $1,000 tier routes structured availability inquiries to your dispatch team for manual confirmation. Automatic inventory locking requires a Custom Web Application.',
+        a: 'No. The $999 tier routes structured availability inquiries to your dispatch team for manual confirmation. Automatic inventory locking requires a Custom Web Application.',
       },
     ],
   },
@@ -401,9 +401,9 @@ export const enServices: readonly EnServiceSpec[] = [
     number: '04',
     title: 'Custom Web Application',
     shortTitle: 'Custom Web Apps',
-    startingPriceBadge: 'Custom SOW Quote: From $2,500',
+    startingPriceBadge: 'Custom SOW Quote: From $2,499',
     startingPriceDetail:
-      'Custom Web Application (From $2,500) is quoted strictly from a written Functional Specification & SOW. Minimum MVP floor covers 1 core workflow, role-based auth (max 2 roles), relational SQL DB (max 4 entities), 2 spec sign-offs, and 2 UAT passes.',
+      'Custom Web Application (From $2,499) is quoted strictly from a written Functional Specification & SOW. Minimum MVP floor covers 1 core workflow, role-based auth (max 2 roles), relational SQL DB (max 4 entities), 2 spec sign-offs, and 2 UAT passes.',
     scopeGrowthRule:
       'No unlimited features or integrations: additional workflows, admin modules, or external API bridges expand strictly through separate written quotations.',
     referenceLink: {
@@ -412,7 +412,7 @@ export const enServices: readonly EnServiceSpec[] = [
     },
     seoTitle: 'Custom Web Application Development | Web by Aga',
     seoDescription:
-      'Custom web applications scoped by Functional Specification and SOW (from $2,500): authentication, relational SQL databases, admin workflows, and reporting.',
+      'Custom web applications scoped by Functional Specification and SOW (from $2,499): authentication, relational SQL databases, admin workflows, and reporting.',
     schemaName: 'Custom Web Application Development',
     summary:
       'Tailored portals, internal operational dashboards, database systems, and custom booking workflows built when static websites are not enough.',

@@ -239,7 +239,7 @@ export default function ServiceLandingPage() {
                   Tanpa Bulanan Wajib
                 </p>
                 <p className="mt-1 text-ink-muted">
-                  Tidak ada kewajiban langganan bulanan. Update Konten Tambahan Rp30.000/putaran, Perawatan Website Rp85.000/bln, atau Perawatan Website Prioritas Rp150.000/bln hanya opsional.
+                  Tidak ada kewajiban langganan bulanan. Update Konten Tambahan Rp29.999/putaran, Perawatan Website Rp84.999/bln, atau Perawatan Website Prioritas Rp149.999/bln hanya opsional.
                 </p>
               </div>
               <div>

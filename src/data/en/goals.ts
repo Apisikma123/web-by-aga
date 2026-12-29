@@ -20,7 +20,7 @@ export const businessGoals: readonly BusinessGoalOption[] = [
     id: 'presence',
     goal: 'Establish a credible online presence',
     serviceName: 'One-Page Business Website',
-    startingPrice: '$350',
+    startingPrice: '$349',
     problem:
       'Prospects cannot quickly understand your core business offer, service area, or how to contact you.',
     solutionSummary:
@@ -49,11 +49,11 @@ export const businessGoals: readonly BusinessGoalOption[] = [
     id: 'growth',
     goal: 'Explain company services, capabilities & completed work',
     serviceName: 'Multi-Page Business Website',
-    startingPrice: '$750',
+    startingPrice: '$749',
     problem:
       'A single one-page site forces multiple service lines, company credentials, and completed project evidence into one crowded scroll, leaving B2B or high-value buyers without dedicated proof pages.',
     solutionSummary:
-      'Choose Multi-Page Business Website ($750) when you need separate static routes for each core service, detailed company background, and up to twelve completed project case entries so prospects can evaluate capability depth before inquiring.',
+      'Choose Multi-Page Business Website ($749) when you need separate static routes for each core service, detailed company background, and up to twelve completed project case entries so prospects can evaluate capability depth before inquiring.',
     customerOutcome:
       'Buyers navigate directly to the service they need, review up to twelve completed projects, and submit a structured quote inquiry.',
     includedFeatures: [
@@ -79,7 +79,7 @@ export const businessGoals: readonly BusinessGoalOption[] = [
     id: 'catalog',
     goal: 'Show searchable products & collect quote requests',
     serviceName: 'B2B Product Catalog Website',
-    startingPrice: '$1,100',
+    startingPrice: '$1,099',
     problem:
       'Buyers lose time requesting heavy PDFs, checking SKU specs, and typing model numbers manually.',
     solutionSummary:
@@ -108,7 +108,7 @@ export const businessGoals: readonly BusinessGoalOption[] = [
     id: 'rental',
     goal: 'Showcase equipment fleet, rental terms & availability inquiries',
     serviceName: 'Equipment Rental Website',
-    startingPrice: '$1,000',
+    startingPrice: '$999',
     problem:
       'Renters repeatedly message to ask for unit capacities, technical specs, minimum hire periods, and availability.',
     solutionSummary:
@@ -137,7 +137,7 @@ export const businessGoals: readonly BusinessGoalOption[] = [
     id: 'custom',
     goal: 'Manage user accounts, live bookings & custom workflows',
     serviceName: 'Custom Web Application',
-    startingPrice: 'From $2,500',
+    startingPrice: 'From $2,499',
     problem:
       'Static websites cannot support staff/customer logins, live database state, conflict-free booking locks, or internal operational portals.',
     solutionSummary:
@@ -151,8 +151,8 @@ export const businessGoals: readonly BusinessGoalOption[] = [
       'Operational dashboards, database-backed workflows, booking locks, or inventory workflows (when included in approved SOW)',
     ],
     scopeBoundaries: [
-      'From $2,500 is the minimum starting price for a strictly bounded custom MVP only',
-      'Not every listed capability is included at $2,500; complex workflows require a separate written quotation',
+      'From $2,499 is the minimum starting price for a strictly bounded custom MVP only',
+      'Not every listed capability is included at $2,499; complex workflows require a separate written quotation',
     ],
     ctaHref: '/en/inquiry?service=custom-business-web-applications',
     ctaService: 'custom-business-web-applications',

@@ -249,7 +249,7 @@ record('robots_txt', robotsOk, robotsOk ? 'Allow / + valid sitemap URL' : robots
 
 // 6. Stale prices across src/, index.html, public/llms.txt, AND dist/
 const staleRe =
-  /199\.999|489\.999|699\.999|540\.000|98\.999|449\.999|659\.999|289\.999|389\.999|1\.939\.999|1\.499\.999|244\.999|349\.999|99\.999|144\.999|194\.999|969\.999|249\.999/;
+  /Rp\s*(?:290\.000|390\.000|490\.000|700\.000|1\.940\.000|450\.000|660\.000)|\$(?:350|750|1,000|1,100|2,500)\b|540\.000/;
 const staleHits = [];
 for (const abs of [
   ...walkFiles(join(repo, 'src'), /\.(ts|tsx)$/),

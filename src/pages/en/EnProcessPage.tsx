@@ -190,7 +190,7 @@ export default function EnProcessPage() {
                 <div className="mt-2 space-y-1 border-t border-line pt-2 text-[11px] leading-relaxed text-ink-muted">
                   <p className="font-bold text-accent">SAMPLE ONLY · PLACEHOLDER EXAMPLE (NOT A SIGNED CLIENT CONTRACT)</p>
                   <p><strong>Client:</strong> [Your Business Name] · <strong>Goal:</strong> [Clear service overview &amp; quote inquiries]</p>
-                  <p><strong>Package:</strong> Multi-Page Business Website ($750, max 5 static pages, up to 12 projects, Schema.org)</p>
+                  <p><strong>Package:</strong> Multi-Page Business Website ($749, max 5 static pages, up to 12 projects, Schema.org)</p>
                   <p><strong>Outside package:</strong> Client-registered domain, static hosting, custom DB/login workflows</p>
                   <p><strong>Milestones &amp; Handover:</strong> $375 deposit upon scope sign-off · $375 balance after staging preview (3 minor revisions) -&gt; source code handover + 14-day scope bug warranty.</p>
                 </div>
@@ -255,7 +255,7 @@ export default function EnProcessPage() {
               { q: 'Who provides the service?', a: 'Web by Aga, an independent studio led directly by Muhammad Aga Putra in Indonesia (UTC+7). No anonymous outsourcing.' },
               { q: 'Which businesses can be served?', a: 'Solo owners, startups, SMBs, F&B, retail, consultants, contractors, suppliers, and rental operators via remote collaboration, subject to written scope fit.' },
               { q: 'What website can I get?', a: 'Static business sites, menus, retail/B2B catalogs, rental directories, portfolios, or custom database web apps scoped in writing.' },
-              { q: 'What does it cost?', a: 'Introductory USD starting tiers: $350 Launch, $750 Growth, $1,000 Rental, $1,100 Catalog & RFQ, or Custom Apps from $2,500.' },
+              { q: 'What does it cost?', a: 'Introductory USD starting tiers: $349 Launch, $749 Growth, $999 Rental, $1,099 Catalog & RFQ, or Custom Apps from $2,499.' },
               { q: 'What is included and excluded?', a: 'Each SOW lists exact page, SKU, unit, and revision caps. Excluded items (live DB lock, payment gateways, ERP sync) require a separate quote.' },
               { q: 'What happens after inquiry?', a: 'I review your WhatsApp brief, check scope fit and materials, and return a written quotation and SOW proposal.' },
               { q: 'When does development begin?', a: 'Strictly after written scope approval, receipt of required content/assets, and verified initial milestone payment.' },

@@ -45,7 +45,7 @@ export const GENERATED_DESIGN_REFERENCES = [
     id: 'ref-05-pricing',
     title: 'Section 5 of 6: Service Pricing & Scope Clarity Visual Reference',
     artifactFilename: 'web_by_aga_section_5_pricing_1798037870152.jpg',
-    purpose: 'Asymmetric comparison: 4 fixed-scope Mist cards ($350-$1,100) paired with highlighted Custom Web App panel (From $2,500).',
+    purpose: 'Asymmetric comparison: 4 fixed-scope Mist cards ($349-$1,099) paired with highlighted Custom Web App panel (From $2,499).',
   },
   {
     id: 'ref-06-inquiry',
