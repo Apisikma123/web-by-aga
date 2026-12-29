@@ -12,14 +12,14 @@ import { pricingPackages } from '../../data/pricing';
 import { getStandardBundle, standardBundlePriceLabel } from '../../lib/calculator';
 import { Container } from '../ui/Container';
 import { BrowserFrame, PhoneFrame } from '../ui/DeviceFrames';
+import { SnapCarousel } from '../ui/SnapCarousel';
 import { WhatsAppLink } from '../ui/WhatsAppLink';
 
 type SectorFilter = 'all' | BusinessSectorId;
 
 const packageById = new Map(pricingPackages.map((p) => [p.id, p]));
-const featuredDemoSlugs = new Set(['catering', 'servis', 'contractor', 'industrial-catalog', 'alat-berat', 'mini']);
 
-function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
+function DemoCard({ item, idx, className = '' }: { item: PortfolioItem; idx: number; className?: string }) {
   const pkg = packageById.get(item.packageId);
   const bundle = pkg ? getStandardBundle(pkg.id) : null;
   const eager = idx < 3;
@@ -27,7 +27,7 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
   return (
     <article
       data-demo-idx={idx}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/14 transition-transform duration-300 hover:-translate-y-0.5 ${item.tone}`}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/14 transition-transform duration-300 hover:-translate-y-0.5 ${item.tone} ${className}`}
     >
       <div className="flex flex-col gap-2.5 p-5">
         <div className="flex items-start justify-between gap-3">
@@ -84,7 +84,6 @@ function DemoCard({ item, idx }: { item: PortfolioItem; idx: number }) {
 export function Portfolio() {
   const [sector, setSector] = useState<SectorFilter>('all');
   const [query, setQuery] = useState('');
-  const [showAllDemos, setShowAllDemos] = useState(false);
 
   const normalizedQuery = query.trim().toLowerCase();
   const filteredItems = portfolioItems.filter((item) => {
@@ -99,11 +98,6 @@ export function Portfolio() {
       item.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
     );
   });
-
-  const isCollapsedDefault = sector === 'all' && !normalizedQuery && !showAllDemos;
-  const visibleItems = isCollapsedDefault
-    ? filteredItems.filter((item) => featuredDemoSlugs.has(item.slug))
-    : filteredItems;
 
   const activeSector = businessSectors.find((s) => s.id === sector);
 
@@ -123,7 +117,7 @@ export function Portfolio() {
                 Semua demo konsep website untuk berbagai bidang usaha.
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-white/78 sm:text-sm">
-                Tersedia <strong>{portfolioItems.length} Demo Konsep</strong> dengan data contoh (6 unggulan ditampilkan lebih dulu, klik <strong>Lihat Semua {portfolioItems.length} Demo</strong> atau gunakan filter). Seluruh demo terpisah dari{' '}
+                Tersedia <strong>{portfolioItems.length} Demo Konsep</strong> dengan data contoh (geser carousel ke samping atau gunakan filter bidang usaha). Seluruh demo terpisah dari{' '}
                 <a href="#proyek" className="font-semibold text-[#e7c37e] underline hover:text-white">
                   Proyek Klien Nyata
                 </a>{' '}
@@ -194,7 +188,7 @@ export function Portfolio() {
           <div className="mt-3 flex flex-col gap-2 text-xs text-white/78 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-3xl leading-relaxed">
               <span data-testid="portfolio-visible-count" className="font-semibold text-white">
-                Menampilkan {visibleItems.length} dari {filteredItems.length} demo{filteredItems.length !== portfolioItems.length ? ` (total ${portfolioItems.length} demo)` : ''}.
+                Menampilkan {filteredItems.length} dari {portfolioItems.length} demo.
               </span>{' '}
               {activeSector ? (
                 <>
@@ -216,7 +210,7 @@ export function Portfolio() {
           </div>
         </div>
 
-        {visibleItems.length === 0 ? (
+        {filteredItems.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-dashed border-white/25 bg-white/[0.04] p-8 text-center">
             <p className="font-display text-lg font-bold text-white">
               Tidak ada demo yang cocok dengan &ldquo;{query}&rdquo;
@@ -236,25 +230,23 @@ export function Portfolio() {
             </button>
           </div>
         ) : (
-          <>
-            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {visibleItems.map((item, i) => (
-                <DemoCard key={item.slug} item={item} idx={i} />
+          <div className="mt-6">
+            <SnapCarousel
+              label="Katalog demo konsep website"
+              count={filteredItems.length}
+              resetKey={`${sector}-${normalizedQuery}`}
+              dark
+            >
+              {filteredItems.map((item, i) => (
+                <DemoCard
+                  key={item.slug}
+                  item={item}
+                  idx={i}
+                  className="w-[88%] shrink-0 snap-start sm:w-[68%] md:w-[calc(50%-8px)] xl:w-[calc(33.333%-11px)]"
+                />
               ))}
-            </div>
-
-            {sector === 'all' && !normalizedQuery && (
-              <div className="mt-6 flex flex-col items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowAllDemos((prev) => !prev)}
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e7c37e] bg-[#e7c37e] px-5 text-xs font-bold text-[#06181e] transition-colors hover:bg-[#f0d195] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
-                >
-                  {showAllDemos ? 'Tampilkan 6 Demo Unggulan' : `Lihat Semua ${portfolioItems.length} Demo Konsep`}
-                </button>
-              </div>
-            )}
-          </>
+            </SnapCarousel>
+          </div>
         )}
 
         <p
