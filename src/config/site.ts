@@ -57,6 +57,8 @@ export const waMessages = {
   contractor: 'Halo Aga, saya ingin mendiskusikan Website Profil Perusahaan dan portofolio proyek untuk bisnis kontraktor kami.',
   technical: 'Halo Aga, saya ingin membuat website untuk menampilkan layanan jasa teknis dan area pengerjaan kami.',
   logistics: 'Halo Aga, saya ingin mengembangkan profil digital untuk perusahaan logistik/rental armada kami.',
+  googleBusiness:
+    'Halo Aga, saya ingin konsultasi mengenai layanan Penyiapan Profil Bisnis Google (Rp150.000) dan tautan/QR ulasan Google untuk usaha saya.',
   package: (name: string, price: string) =>
     `Halo Aga, saya tertarik dengan paket ${name} ${price}. Saya ingin konsultasi mengenai website untuk bisnis saya.`,
   estimate: (summary: string) => summary,

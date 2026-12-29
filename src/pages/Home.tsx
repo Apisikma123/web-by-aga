@@ -1,4 +1,4 @@
-import { ArrowUpRight, Buildings, Check, Code, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck, WhatsappLogo } from '@phosphor-icons/react';
+import { ArrowUpRight, Buildings, Check, Code, MapPin, Stack, ChatText, Plus, ShieldCheck, ShoppingBag, Truck, WhatsappLogo } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FinalCta } from '../components/sections/FinalCta';
@@ -12,6 +12,7 @@ import { StaticVsCustomDiagram } from '../components/ui/VisualDiagrams';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
 import { waMessages } from '../config/site';
+import { trackEvent } from '../lib/analytics';
 import { faqs } from '../data/content';
 import { formatRupiah, pricingPackages } from '../data/pricing';
 import { getStandardBundle, standardBundlePriceLabel } from '../lib/calculator';
@@ -323,6 +324,71 @@ export function Home() {
             <Link to="/#contoh" className="ml-auto font-bold text-forest underline decoration-forest/35 hover:text-accent">
               Lihat Demo per Bidang
             </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* GOOGLE BUSINESS PROFILE SECTION (RINGKAS) */}
+      <section id="google-business" className="border-b border-line bg-mist py-10 sm:py-12">
+        <Container>
+          <div className="grid gap-6 rounded-2xl border border-forest/15 bg-white p-6 shadow-soft lg:grid-cols-12 lg:items-center lg:p-8">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
+                <MapPin className="size-3.5" weight="bold" aria-hidden="true" />
+                Google Business Profile · Rp150.000 — sekali bayar
+              </p>
+              <h2 className="font-display mt-2 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-ink sm:text-3xl">
+                Ingin Usaha Anda Lebih Mudah Ditemukan di Google?
+              </h2>
+              <p className="mt-2.5 max-w-[62ch] text-xs leading-relaxed text-ink-muted sm:text-sm">
+                Lengkapi informasi usaha melalui Google Business Profile agar calon pelanggan lebih mudah menemukan nama bisnis, lokasi, jam operasional, dan informasi layanan Anda di Google Search dan Maps.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  to="/harga-pembuatan-website#google-business-profile"
+                  onClick={() =>
+                    trackEvent('google_business_cta_click', {
+                      label: 'Lihat Layanan Google Business Profile',
+                      location: 'id-home-gbp',
+                    })
+                  }
+                  className={btn('forest', 'min-h-11 px-5 text-xs font-bold')}
+                >
+                  Lihat Layanan Google Business Profile
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+                <WhatsAppLink
+                  message={waMessages.googleBusiness}
+                  trackLabel="Google Business Profile WA CTA"
+                  trackLocation="id-home-gbp"
+                  className={btn('outline', 'min-h-11 px-5 text-xs font-bold')}
+                >
+                  <WhatsappLogo className="size-4" weight="bold" aria-hidden="true" />
+                  Konsultasi via WhatsApp
+                </WhatsAppLink>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line bg-paper p-4 sm:p-5 lg:col-span-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-forest">Cakupan Penyiapan</p>
+              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink">
+                {[
+                  'Penyiapan nama dan kategori bisnis.',
+                  'Informasi alamat dan jam operasional.',
+                  'Deskripsi usaha.',
+                  'Bantuan proses penyiapan profil.',
+                  'Tautan dan QR Code untuk meminta ulasan Google, jika tersedia dari akun pemilik bisnis.',
+                ].map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-forest" weight="bold" aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 border-t border-line pt-2.5 text-[11px] leading-relaxed text-ink-muted">
+                Biaya Rp150.000 adalah jasa pengerjaan sekali bayar (Google tidak mengenakan biaya pendaftaran). Verifikasi mengikuti ketentuan Google; tidak menjanjikan peringkat tertentu.
+              </p>
+            </div>
           </div>
         </Container>
       </section>

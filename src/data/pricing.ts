@@ -481,8 +481,8 @@ export const pricingAddons: readonly PricingAddon[] = [
     price: 150000,
     billing: 'sekali bayar',
     description:
-      'Jasa pengerjaan penyiapan profil bisnis di Google Business Profile (nama usaha, kategori, alamat, deskripsi, jam operasional) agar siap tampil di Google & Maps.',
-    note: 'Biaya merupakan jasa pengerjaan, bukan biaya pendaftaran Google (Google gratis). Verifikasi mengikuti ketentuan Google & tidak menjanjikan peringkat tertentu.',
+      'Jasa pengerjaan penyiapan profil usaha di Google Business Profile (nama bisnis, kategori, alamat, jam operasional, deskripsi) serta opsi tautan & QR permintaan ulasan Google milik pemilik bisnis.',
+    note: 'Biaya Rp150.000 adalah jasa pengerjaan (Google tidak mengenakan biaya pendaftaran profil). Verifikasi tunduk pada ketentuan Google; tidak menjanjikan peringkat, posisi pencarian, atau jumlah pelanggan. Berbeda dari Pin Lokasi Google Maps + QR Code (Rp61.000) yang hanya memasang pin peta & QR pada website.',
   },
   {
     id: 'ADD_REVISI_EKSTRA',

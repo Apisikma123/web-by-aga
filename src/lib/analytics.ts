@@ -19,7 +19,10 @@ export type ConversionEventName =
   | 'organic_landing'
   | 'inquiry_form_start'
   | 'inquiry_submission_success'
-  | 'brief_copied_or_downloaded';
+  | 'brief_copied_or_downloaded'
+  | 'google_business_cta_click'
+  | 'google_review_link_click'
+  | 'google_review_qr_view';
 
 export type AnalyticsConsentState = 'accepted' | 'rejected' | 'unset';
 

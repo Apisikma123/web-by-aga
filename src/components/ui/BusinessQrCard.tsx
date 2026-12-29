@@ -1,4 +1,7 @@
-import { ArrowSquareOut } from '@phosphor-icons/react';
+import { useEffect, useState } from 'react';
+import { ArrowSquareOut, QrCode } from '@phosphor-icons/react';
+import QRCode from 'qrcode';
+import { trackEvent } from '../../lib/analytics';
 
 interface BusinessQrCardProps {
   readonly businessName: string;
@@ -41,34 +44,46 @@ const accents = {
   },
 } as const;
 
-function BusinessQrSvg({ seed, color }: { seed: string; color: string }) {
-  const hash = Array.from(seed).reduce((acc, ch, i) => acc + ch.charCodeAt(0) * (i + 7), 19);
-  const cells: { x: number; y: number }[] = [];
-  for (let r = 0; r < 11; r++) {
-    for (let c = 0; c < 11; c++) {
-      const inFinder = (r < 3 && c < 3) || (r < 3 && c > 7) || (r > 7 && c < 3);
-      if (!inFinder && ((r * 13 + c * 7 + hash) % 5 === 0 || (r * 3 + c * 11 + hash) % 7 === 0)) {
-        cells.push({ x: c * 8 + 6, y: r * 8 + 6 });
-      }
-    }
+function RealQrCode({ url, label, color }: { url: string; label: string; color: string }) {
+  const [dataUrl, setDataUrl] = useState<string>('');
+
+  useEffect(() => {
+    let active = true;
+    QRCode.toDataURL(url, {
+      width: 192,
+      margin: 1,
+      color: { dark: color, light: '#FFFFFF' },
+    })
+      .then((res) => {
+        if (active) setDataUrl(res);
+      })
+      .catch(() => {
+        if (active) setDataUrl('');
+      });
+    return () => {
+      active = false;
+    };
+  }, [url, color]);
+
+  if (!dataUrl) {
+    return (
+      <div
+        className="grid size-20 shrink-0 place-items-center rounded-lg border border-black/10 bg-white text-black/40 sm:size-24"
+        aria-label={`QR Code ${label}`}
+      >
+        <QrCode className="size-8" aria-hidden="true" />
+      </div>
+    );
   }
+
   return (
-    <svg
-      viewBox="0 0 100 100"
-      className="size-20 shrink-0 rounded-lg border border-black/10 bg-white p-1.5 sm:size-24"
-      role="img"
-      aria-label={`QR Code ${seed}`}
-    >
-      <rect x="6" y="6" width="22" height="22" rx="2" fill="none" stroke={color} strokeWidth="4" />
-      <rect x="13" y="13" width="8" height="8" fill={color} />
-      <rect x="72" y="6" width="22" height="22" rx="2" fill="none" stroke={color} strokeWidth="4" />
-      <rect x="79" y="13" width="8" height="8" fill={color} />
-      <rect x="6" y="72" width="22" height="22" rx="2" fill="none" stroke={color} strokeWidth="4" />
-      <rect x="13" y="79" width="8" height="8" fill={color} />
-      {cells.map((p) => (
-        <rect key={`${p.x}-${p.y}`} x={p.x} y={p.y} width="6" height="6" rx="1" fill={color} />
-      ))}
-    </svg>
+    <img
+      src={dataUrl}
+      alt={`QR Code ${label}`}
+      width={96}
+      height={96}
+      className="size-20 shrink-0 rounded-lg border border-black/10 bg-white p-1 sm:size-24"
+    />
   );
 }
 
@@ -85,7 +100,7 @@ export function BusinessQrCard({
   return (
     <div className={`min-w-0 rounded-2xl border ${compact ? 'p-4' : 'p-5'} ${t.wrap}`}>
       <div className="flex items-start gap-3.5 sm:gap-4">
-        <BusinessQrSvg seed={businessName} color={t.qr} />
+        <RealQrCode url={mapUrl} label={businessName} color={t.qr} />
         <div className="min-w-0 flex-1">
           <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${t.pill}`}>
             Pin Maps &amp; QR Usaha
@@ -108,6 +123,87 @@ export function BusinessQrCard({
           <ArrowSquareOut className="size-3.5" aria-hidden="true" />
         </a>
       </div>
+    </div>
+  );
+}
+
+interface GoogleReviewRequestCardProps {
+  readonly businessName: string;
+  readonly reviewUrl?: string;
+  readonly isPreview?: boolean;
+  readonly location?: string;
+}
+
+export function GoogleReviewRequestCard({
+  businessName,
+  reviewUrl,
+  isPreview = false,
+  location = 'google-review-card',
+}: GoogleReviewRequestCardProps) {
+  const [showQr, setShowQr] = useState(false);
+  const validUrl = reviewUrl && /^https:\/\//i.test(reviewUrl.trim()) ? reviewUrl.trim() : '';
+
+  if (!validUrl) {
+    if (!isPreview) return null;
+    return (
+      <div className="rounded-xl border border-dashed border-ink/25 bg-paper p-3.5 text-xs text-ink-muted">
+        <p className="font-semibold text-ink">Pratinjau Internal — Tautan Ulasan Google Belum Diisi</p>
+        <p className="mt-1 leading-relaxed">
+          Minta pemilik bisnis mengisi URL ulasan resmi dari akun Google Business Profile sebelum website dipublikasikan.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-forest/20 bg-paper p-4 text-xs text-ink">
+      <p className="font-bold text-ink">Minta Ulasan Google ({businessName})</p>
+      <p className="mt-1 leading-relaxed text-ink-muted">
+        Pernah menggunakan layanan kami? Bagikan pengalaman jujur Anda melalui tautan ulasan Google resmi berikut.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <a
+          href={validUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent('google_review_link_click', {
+              label: businessName,
+              location,
+            })
+          }
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-bold text-white transition-base hover:bg-forest-soft"
+        >
+          Tulis Ulasan di Google
+          <ArrowSquareOut className="size-3.5" aria-hidden="true" />
+        </a>
+        <button
+          type="button"
+          onClick={() => {
+            const next = !showQr;
+            setShowQr(next);
+            if (next) {
+              trackEvent('google_review_qr_view', {
+                label: businessName,
+                location,
+              });
+            }
+          }}
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-forest/25 bg-white px-3.5 text-xs font-semibold text-forest transition-base hover:border-forest"
+        >
+          <QrCode className="size-3.5" aria-hidden="true" />
+          {showQr ? 'Tutup QR Ulasan' : 'QR Code Ulasan'}
+        </button>
+      </div>
+      {showQr && (
+        <div className="mt-3 flex items-center gap-3 rounded-xl border border-line bg-white p-3">
+          <RealQrCode url={validUrl} label={`Ulasan Google ${businessName}`} color="#06181e" />
+          <div className="min-w-0 text-[11px] leading-relaxed text-ink-muted">
+            <p className="font-semibold text-ink">Pindai untuk membuka tautan ulasan Google resmi.</p>
+            <p className="mt-0.5 truncate font-mono text-[10px]">{validUrl}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
