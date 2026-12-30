@@ -258,6 +258,7 @@ export function RealProjects() {
             businessName={siteConfig.name}
             reviewUrl={siteConfig.googleReviewUrl}
             profileUrl={siteConfig.googleBusinessUrl}
+            serviceArea="Melayani Seluruh Indonesia & Global (Remote · UTC+7)"
             lang="id"
             tone="light"
             location="id-portfolio-review"

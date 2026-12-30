@@ -600,6 +600,7 @@ export default function EnHomePage() {
               businessName={enSite.brand}
               reviewUrl={enSite.googleReviewUrl}
               profileUrl={enSite.googleBusinessUrl}
+              serviceArea="Serving Indonesia & Global Clients (Remote · UTC+7)"
               lang="en"
               tone="light"
               location="en-portfolio-review"

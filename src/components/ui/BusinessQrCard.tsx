@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowSquareOut, QrCode } from '@phosphor-icons/react';
+import { ArrowSquareOut, MapPin, QrCode } from '@phosphor-icons/react';
 import QRCode from 'qrcode';
 import { trackEvent } from '../../lib/analytics';
 
@@ -131,6 +131,7 @@ interface GoogleReviewRequestCardProps {
   readonly businessName: string;
   readonly reviewUrl?: string;
   readonly profileUrl?: string;
+  readonly serviceArea?: string;
   readonly isPreview?: boolean;
   readonly location?: string;
   readonly lang?: 'id' | 'en';
@@ -157,6 +158,7 @@ export function GoogleReviewRequestCard({
   businessName,
   reviewUrl,
   profileUrl,
+  serviceArea,
   isPreview = false,
   location = 'google-review-card',
   lang = 'id',
@@ -220,7 +222,19 @@ export function GoogleReviewRequestCard({
           : 'border-forest/20 bg-paper text-ink'
       }`}
     >
-      <p className={`font-bold ${isDark ? 'text-white' : 'text-ink'}`}>{copy.heading}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className={`font-bold ${isDark ? 'text-white' : 'text-ink'}`}>{copy.heading}</p>
+        {serviceArea && (
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+              isDark ? 'bg-white/10 text-[#e7c37e]' : 'bg-mist text-forest'
+            }`}
+          >
+            <MapPin className="size-3.5 shrink-0" weight="fill" aria-hidden="true" />
+            <span>{serviceArea}</span>
+          </span>
+        )}
+      </div>
       <p className={`mt-1 leading-relaxed ${isDark ? 'text-white/75' : 'text-ink-muted'}`}>{copy.desc}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <a
@@ -253,7 +267,8 @@ export function GoogleReviewRequestCard({
                 : 'border-forest/25 bg-white text-forest hover:border-forest'
             }`}
           >
-            {isEn ? 'View Google Profile' : 'Lihat Profil Google'}
+            <MapPin className="size-3.5 shrink-0" weight="fill" aria-hidden="true" />
+            {isEn ? 'Google Business & Maps Pin' : 'Pin Google Bisnis & Maps'}
             <ArrowSquareOut className="size-3.5" aria-hidden="true" />
           </a>
         )}
