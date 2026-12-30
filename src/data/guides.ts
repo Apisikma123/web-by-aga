@@ -297,7 +297,7 @@ export const guideArticles: readonly GuideArticle[] = [
             ['.my.id + pengaturan awal', 'Rp40.000', 'Rp60.000/tahun', 'Termasuk pengelolaan DNS & pengingat masa aktif'],
             ['.com', 'Rp250.000', 'Rp280.000/tahun', 'Ekstensi komersial umum tanpa syarat dokumen'],
             ['.id', 'Rp270.000', 'Rp300.000/tahun', 'Identitas resmi Indonesia singkat'],
-            ['.co.id', 'Rp330.000', 'Rp349.999/tahun', 'Khusus badan usaha PT/CV berdokumen resmi'],
+            ['.co.id', 'Rp330.000', 'Rp350.000/tahun', 'Khusus badan usaha PT/CV berdokumen resmi'],
           ],
         },
       },
@@ -305,7 +305,14 @@ export const guideArticles: readonly GuideArticle[] = [
         heading: '2. Cloudflare Static Rp0 vs Hosting cPanel Berbayar',
         paragraphs: [
           'Website profil usaha, katalog statis, menu QR, dan landing page tidak memerlukan server PHP atau database MySQL yang berat. Hosting di Cloudflare Static Rp0 memberikan SSL HTTPS dan kecepatan tinggi tanpa sewa server tahunan, dengan catatan tidak menyertakan cPanel maupun akun email @namadomain.com.',
-          'Jika usaha Anda membutuhkan email domain bisnis resmi atau aplikasi berbasis database seperti Aplikasi Web Custom, baru diperlukan Server Starter/Medium cPanel (Rp199.999–Rp349.999/thn) atau Server Pro cPanel (Rp400.000/thn).',
+          'Jika usaha Anda membutuhkan email domain bisnis resmi atau aplikasi berbasis database seperti Aplikasi Web Custom, baru diperlukan Server Starter/Medium cPanel (Rp200.000–Rp350.000/thn) atau Server Pro cPanel (Rp400.000/thn).',
+        ],
+      },
+      {
+        heading: '3. Contoh Nyata: Kapan Static Cukup vs Kapan Perlu Server Backend',
+        paragraphs: [
+          'Di proyek nyata Web by Aga, website jasa seperti Fastclean Cleaning Service (fastclean.my.id — Next.js di Cloudflare Pages tanpa biaya server bulanan) dan Pratama Tehnik Service (pratama-tehnik.com) berjalan ringan untuk menyajikan informasi layanan, wilayah kerja, dan tombol WhatsApp langsung.',
+          'Sebaliknya, sistem dengan CMS admin, login pengguna, atau database relasional — seperti portal grup & CMS anak usaha BKJ Group (bkjgrup.com — Laravel + MySQL) serta portal donasi buku institusi Wilmar Buku (donasi-buku.wbi.ac.id — Laravel + MySQL + Google OAuth) — membutuhkan server backend dan database terpisah.',
         ],
       },
     ],
@@ -407,6 +414,13 @@ export const guideArticles: readonly GuideArticle[] = [
         paragraphs: [
           'Meskipun .my.id dapat dipakai untuk memulai, perusahaan berbentuk CV atau PT sering memilih domain .com (Rp250.000 thn-1, perpanjangan Rp280.000/thn) atau .co.id (Rp330.000 thn-1 dengan dokumen legalitas) agar terlihat lebih formal pada kop surat dan penawaran tender.',
           'Untuk kebutuhan multi-divisi atau grup usaha dengan beberapa anak perusahaan, Web by Aga menyediakan Website Profil & Galeri Proyek Rp699.999 ditambah add-on Halaman Cabang atau Divisi Tambahan Rp249.999 per divisi dengan nomor WhatsApp masing-masing.',
+        ],
+      },
+      {
+        heading: '3. Pelajaran dari Implementasi Proyek B2B Nyata',
+        paragraphs: [
+          'Pada proyek PT. Waja Mulia Indah (wajamedan.com — pembaruan profil PT dan modul katalog material logam) serta BKJ Group / PT Bintang Kepri Jaya (bkjgrup.com — portal grup usaha logistik maritim dan profil anak usaha dengan dukungan ID/EN), struktur yang dibangun memisahkan profil perusahaan, daftar layanan/material, dan jalur kontak langsung.',
+          'Pemisahan tersebut memudahkan calon mitra kerja memeriksa spesialisasi dan cakupan layanan perusahaan sebelum menghubungi admin atau sales melalui WhatsApp.',
         ],
       },
     ],

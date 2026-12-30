@@ -6,7 +6,7 @@ export const enSite = {
   positioning: 'Independent Web Studio operated by Muhammad Aga Putra, based in Indonesia.',
   headline: 'A website that makes your business easier to understand.',
   subheadline:
-    "I'm Muhammad Aga Putra, an independent web developer based in Indonesia. I work directly with business owners to plan and build websites that clearly present what they offer and make it easier for customers to get in touch.",
+    "I'm Muhammad Aga Putra, an independent web developer based in Indonesia. I work directly with business owners worldwide to build small business websites, contractor portfolios, industrial product catalogs, equipment rental directories, and custom web apps — starting at $349 for the one-page Business Launch package, with written scope, 50/50 milestones, and source code handover on Business Growth, Equipment Rental, Industrial Catalog, and Custom Web Application packages.",
   instagramUrl: siteConfig.instagramUrl,
   googleBusinessUrl: siteConfig.googleBusinessUrl,
   googleReviewUrl: siteConfig.googleReviewUrl,

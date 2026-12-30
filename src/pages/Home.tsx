@@ -261,7 +261,7 @@ export function Home() {
         eyebrow="Web by Aga · Jasa Website Bisnis Indonesia"
         titleLead="Jasa Pembuatan Website untuk Usaha dan Bisnis"
         titleAccent="yang lebih jelas, tepercaya, dan mudah dihubungi."
-        subtitle={`Pembuatan website profil usaha, website UMKM, company profile, katalog produk, landing page bisnis, hingga aplikasi web custom. Dikerjakan langsung oleh developer mulai ${standardBundlePriceLabel(miniBundle)} (skema 50/50).`}
+        subtitle={`Pembuatan Website Mini (1 halaman), Profil Usaha, Company Profile, Katalog Produk, Landing Page, Website Rental, hingga Aplikasi Web Custom. Dikerjakan langsung oleh developer — paket Website Mini mulai ${standardBundlePriceLabel(miniBundle)} siap online (skema 50/50).`}
         primaryAction={
           <WhatsAppLink
             message={waMessages.general}

@@ -35,7 +35,7 @@ const forbiddenPatterns = [
 
 // Tight context-based whitelist for external / non-charm costs (Server Starter, Logo Pro valuation, .com+Server Max bundle)
 const allowedContexts = [
-  /Server Starter cPanel[^<]{0,30}Rp\s*200\.000/i,
+  /Server Starter(?:\/Medium)? cPanel[^<]{0,30}Rp\s*200\.000/i,
   /Logo Profesional[^<]{0,25}Rp\s*200\.000/i,
   /Rp\s*200\.000\s+(?:jadi|menjadi)\s+Rp0/i,
   /Domain\s+\.com\s*\+\s*Server\s+Bisnis\s+Max[^<]{0,35}Rp\s*700\.000/i,
