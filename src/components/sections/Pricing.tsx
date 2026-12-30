@@ -204,7 +204,7 @@ function PackageCard({
           </p>
           <p className={`text-[11px] leading-relaxed ${featured ? 'text-white/75' : 'text-ink-muted'}`}>
             <strong className={featured ? 'text-lime' : 'text-ink'}>Termasuk:</strong>{' '}
-            {pkg.requiresBackend ? 'Jasa + Server Pro Rp400rb + .my.id Rp40rb' : pkg.id === 'PKG_WEB_MINI' ? 'Jasa + Maps/QR Rp61rb + .my.id Rp40rb' : 'Jasa + .my.id Rp40rb (Cloudflare Rp0)'}
+            {pkg.requiresBackend ? 'Jasa + Server Pro Rp400rb + .my.id Rp40rb' : pkg.id === 'PKG_WEB_MINI' ? 'Jasa + Maps/QR Rp60.999 + .my.id Rp40rb' : 'Jasa + .my.id Rp40rb (Cloudflare Rp0)'}
             {' · '}
             <strong>Thn-2+:</strong> {pkg.requiresBackend ? 'Domain + Server Pro' : 'Rp60.000/thn'}
           </p>
