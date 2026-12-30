@@ -22,7 +22,7 @@ import { Reveal } from '../components/ui/MotionPrimitives';
 import { StaticVsCustomDiagram } from '../components/ui/VisualDiagrams';
 import { WhatsAppLink } from '../components/ui/WhatsAppLink';
 import { btn } from '../components/ui/button';
-import { waMessages } from '../config/site';
+import { siteConfig, waMessages } from '../config/site';
 import { faqs } from '../data/content';
 import { portfolioItems } from '../data/portfolio';
 import { formatRupiah, pricingPackages } from '../data/pricing';
@@ -302,6 +302,21 @@ export function Home() {
       {/* 2. NAMES THE PROBLEM — MASALAH NYATA BERDASARKAN KATEGORI USAHA */}
       <section id="kendala" className="border-b border-line bg-mist py-12 sm:py-16">
         <Container>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-forest/20 bg-white px-4 py-3 text-xs shadow-soft">
+            <span className="inline-flex items-center gap-2 font-semibold text-ink">
+              <MapPin size={16} weight="fill" className="shrink-0 text-accent" aria-hidden="true" />
+              <span>Melayani Seluruh Indonesia &amp; Global (Remote · UTC+7)</span>
+            </span>
+            <a
+              href={siteConfig.googleBusinessUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-forest/25 bg-mist px-3.5 font-bold text-forest transition-base hover:border-forest hover:bg-forest hover:text-white"
+            >
+              <span>Buka Pin Google Bisnis &amp; Maps</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
           <div className="max-w-2xl">
             <h2 className="font-display text-balance text-2xl font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
               Masalah nyata yang sering menghambat calon pelanggan menghubungi usaha Anda.

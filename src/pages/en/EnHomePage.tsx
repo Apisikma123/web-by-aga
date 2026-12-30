@@ -129,6 +129,21 @@ export default function EnHomePage() {
               <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
             </Link>
           </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-forest/20 bg-white px-4 py-3 text-xs">
+            <span className="inline-flex items-center gap-2 font-semibold text-ink">
+              <MapPin size={16} weight="fill" className="shrink-0 text-accent" aria-hidden="true" />
+              <span>Serving Indonesia &amp; Global Clients (Remote · UTC+7)</span>
+            </span>
+            <a
+              href={enSite.googleBusinessUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-forest/25 bg-mist px-3.5 font-bold text-forest transition-base hover:border-forest hover:bg-forest hover:text-white"
+            >
+              <span>Open Google Business &amp; Maps Pin</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </Container>
       </section>
 

@@ -115,7 +115,7 @@ export function Footer() {
                 className={`inline-flex items-center gap-2 ${linkClass}`}
               >
                 <MapPin className="size-4 shrink-0 text-[#e7c37e]" aria-hidden="true" />
-                <span>Google Bisnis</span>
+                <span>Pin Google Bisnis &amp; Maps (Indonesia &amp; Global)</span>
               </a>
             </li>
             <li>
