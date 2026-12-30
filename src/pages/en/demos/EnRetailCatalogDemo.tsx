@@ -12,7 +12,9 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { DemoProofSection, DemoTopCallStrip } from '../../../components/ui/DemoConversionKit';
 import { EnDemoBar } from '../../../components/ui/EnDemoBar';
+import { demoConversion } from '../../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../../config/site';
 
 type RetailCategory = 'All' | 'Bags & Wearables' | 'Home Objects' | 'Gift Sets';
@@ -234,6 +236,7 @@ export default function EnRetailCatalogDemo() {
         serviceSlug="industrial-product-catalogs"
         tone="soraia"
       />
+      <DemoTopCallStrip config={demoConversion['en-retail-catalog']} />
 
       {/* BOUTIQUE LOOKBOOK HEADER */}
       <header className="sticky top-0 z-30 border-b border-[#E5E0D6] bg-[#FBFBF9]/95 backdrop-blur-sm">
@@ -269,7 +272,7 @@ export default function EnRetailCatalogDemo() {
                 Retail &amp; Fashion Catalog · Concept Demo
               </p>
               <h1 className="font-display mt-3 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.025em] sm:text-5xl">
-                Woven accessories &amp; objects for everyday living.
+                Looking for handcrafted home pieces ready to ship today? Order direct.
               </h1>
               <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#57544D] sm:text-base">
                 A clean storefront catalog built for fashion brands, craft makers, and retail shops that want fast mobile browsing and direct WhatsApp orders without heavy retail checkout overhead.
@@ -277,13 +280,13 @@ export default function EnRetailCatalogDemo() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#collection"
-                  className="inline-flex min-h-12 items-center justify-center bg-[#161614] px-6 text-xs font-bold uppercase tracking-wider text-[#FBFBF9] hover:bg-[#4B594B]"
+                  className="inline-flex min-h-12 items-center justify-center bg-[#161614] px-6 text-sm font-bold uppercase tracking-wider text-[#FBFBF9] hover:bg-[#4B594B]"
                 >
                   Shop Collection
                 </a>
                 <a
                   href="#inquiry-bag"
-                  className="inline-flex min-h-12 items-center justify-center border border-[#C9C2B5] px-6 text-xs font-bold uppercase tracking-wider text-[#161614] hover:border-[#161614]"
+                  className="inline-flex min-h-12 items-center justify-center border border-[#C9C2B5] px-6 text-sm font-bold uppercase tracking-wider text-[#161614] hover:border-[#161614]"
                 >
                   Inquiry Bag ({totalCount})
                 </a>
@@ -568,6 +571,8 @@ export default function EnRetailCatalogDemo() {
           </div>
         </div>
       )}
+
+      <DemoProofSection config={demoConversion['en-retail-catalog']} />
 
       <footer className="border-t border-[#E5E0D6] bg-[#161614] py-8 text-[#D6D0C4]">
         <div className="mx-auto flex max-w-[82rem] flex-col gap-3 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

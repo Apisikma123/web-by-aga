@@ -14,7 +14,9 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { DemoProofSection, DemoTopCallStrip } from '../../../components/ui/DemoConversionKit';
 import { EnDemoBar } from '../../../components/ui/EnDemoBar';
+import { demoConversion } from '../../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../../config/site';
 
 type FleetCategory = 'All' | 'Excavators' | 'Forklifts' | 'Cranes' | 'Loaders';
@@ -302,6 +304,7 @@ export default function EnEquipmentRentalDemo() {
         serviceSlug="equipment-rental-websites"
         tone="apex"
       />
+      <DemoTopCallStrip config={demoConversion['en-equipment-rental']} />
 
       {/* INDEPENDENT APEX HEAVY INDUSTRIAL HEADER */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#121417]/95 text-white backdrop-blur-sm">
@@ -364,7 +367,7 @@ export default function EnEquipmentRentalDemo() {
           <div className="relative mx-auto max-w-[82rem] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="max-w-2xl">
               <h1 className="font-archivo text-balance text-4xl font-black uppercase leading-[1.02] tracking-[-0.02em] text-white sm:text-6xl">
-                Heavy Equipment Built for Commercial Sites.
+                Site work stalled waiting on equipment? Ready to mobilize today.
               </h1>
               <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-white/85 sm:text-base">
                 Excavators, mobile cranes, forklifts, and wheel loaders with transparent operating specs, lowbed mobilization options, and direct dispatch availability checks.
@@ -944,6 +947,8 @@ export default function EnEquipmentRentalDemo() {
       </main>
 
       {/* INDEPENDENT APEX CHARCOAL FOOTER */}
+      <DemoProofSection config={demoConversion['en-equipment-rental']} />
+
       <footer className="border-t border-white/10 bg-[#0B0D10] py-8 text-xs text-white/65">
         <div className="mx-auto flex max-w-[82rem] flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p className="font-archivo font-black uppercase tracking-wider text-white">APEX HEAVY FLEET RENTAL</p>

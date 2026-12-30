@@ -21,7 +21,12 @@ export type DemoSlug =
   | 'rental'
   | 'salon'
   | 'servis'
-  | 'wedding';
+  | 'wedding'
+  | 'en-contractor'
+  | 'en-equipment-rental'
+  | 'en-industrial-catalog'
+  | 'en-restaurant-bistro'
+  | 'en-retail-catalog';
 
 export const demoConversion: Record<DemoSlug, DemoConversionConfig> = {
   'alat-berat': {
@@ -1052,6 +1057,272 @@ export const demoConversion: Record<DemoSlug, DemoConversionConfig> = {
         quote: 'Orang tua kami sangat senang karena alur acara adat tertib dan tidak ada momen yang terburu-buru.',
         name: 'Nugroho & Dinda',
         role: 'Pasangan Pengantin, Yogyakarta',
+      },
+    ],
+  },
+
+  'en-contractor': {
+    lang: 'en',
+    theme: 'light',
+    radius: 'none',
+    stripSurface: 'border-[#D5CFC3] bg-[#F7F5F0] text-[#181817]',
+    sectionSurface: 'border-[#D5CFC3] bg-[#EFECE5] text-[#181817]',
+    cardSurface: 'border-[#D5CFC3] bg-[#F7F5F0] text-[#181817]',
+    primaryBtn: 'bg-[#181817] text-[#F7F5F0] hover:bg-[#3A3733]',
+    secondaryBtn: 'border border-[#181817]/35 bg-white text-[#181817] hover:border-[#181817]',
+    accentText: 'text-[#78654C]',
+    problemLine: 'Build schedule slipping or MEP scope unclear? Book a site walkthrough today.',
+    waMessage: 'Hi Pilar Civil & MEP (Demo), we need a commercial site assessment and scope timeline. Can we talk today?',
+    proofHeading: 'Completed Site Jobs & Client Reviews',
+    jobs: [
+      {
+        image: '/images/demos/en-pilar/proj-structural.webp',
+        alt: 'Completed steel and concrete commercial warehouse structural frame',
+        title: 'Commercial Warehouse Structural Upgrade',
+        location: 'Industrial Zone, West Java',
+        detail: 'Foundation reinforcement, steel roof truss installation, and weekly progress logs signed by site engineers.',
+      },
+      {
+        image: '/images/demos/en-pilar/proj-mep.webp',
+        alt: 'Clean electrical switchgear and mechanical piping room',
+        title: 'Switchgear & Chilled-Water MEP Retrofit',
+        location: 'Commercial Office Tower',
+        detail: 'Upgraded main power distribution and HVAC chilled lines with phased weekend shutdowns.',
+      },
+      {
+        image: '/images/demos/en-pilar/proj-fitout.webp',
+        alt: 'Finished modern commercial interior workspace fit-out',
+        title: 'Turnkey 1,400 sqm Office Interior Fit-Out',
+        location: 'Central Business District',
+        detail: 'Delivered architectural partitions, acoustic ceilings, and lighting ready for handover on schedule.',
+      },
+    ],
+    beforeAfter: {
+      title: 'Before & After: Commercial Facility Power & Drainage Upgrade',
+      before: 'Recurring panel trips halted equipment and poor roof drainage caused leaks across storage bays.',
+      after: 'Re-balanced 3-phase switchgear, sealed structural deck, and delivered as-built drawings on handover.',
+      result: 'Zero unplanned facility downtime over the following quarter.',
+    },
+    reviews: [
+      {
+        quote: 'Weekly photo progress reports and transparent bill-of-quantities kept our budget aligned from week one.',
+        name: 'Daniel Tan',
+        role: 'Operations Director, Logistics Hub',
+      },
+      {
+        quote: 'Their MEP crew completed the weekend switchgear cutover ahead of Monday morning startup.',
+        name: 'Rachel Lim',
+        role: 'Facility Manager, Commercial Office',
+      },
+    ],
+  },
+
+  'en-equipment-rental': {
+    lang: 'en',
+    theme: 'dark',
+    radius: 'none',
+    stripSurface: 'border-white/12 bg-[#0B0D10] text-white',
+    sectionSurface: 'border-white/10 bg-[#121417] text-white',
+    cardSurface: 'border-white/12 bg-[#1A1D22] text-white',
+    primaryBtn: 'bg-[#F5B81D] text-[#121417] hover:bg-[#E0A30B]',
+    secondaryBtn: 'border border-white/25 bg-white/8 text-white hover:border-[#F5B81D]',
+    accentText: 'text-[#F5B81D]',
+    problemLine: 'Site stalled waiting on heavy equipment? Dispatch yard ready to mobilize today.',
+    waMessage: 'Hi Apex Heavy Fleet (Demo), we need heavy equipment availability and lowbed mobilization for our site today.',
+    proofHeading: 'Real Fleet Dispatches & Contractor Reviews',
+    jobs: [
+      {
+        image: '/images/demos/en-apex/unit-excavator.webp',
+        alt: '20-ton hydraulic excavator operating on earthworks job site',
+        title: '20-Ton Excavator Mobilization for Site Clearing',
+        location: 'Port Expansion Corridor',
+        detail: 'Pre-inspected hydraulic lines, certified operator, and lowbed drop-off before 07:00 shift start.',
+      },
+      {
+        image: '/images/demos/en-apex/unit-crane.webp',
+        alt: 'Mobile crane lifting structural steel beam on site',
+        title: '25-Ton Mobile Crane Steel Erection Lift',
+        location: 'Industrial Park',
+        detail: 'Load chart verified prior to dispatch with rigger coordination and daily hour logs.',
+      },
+      {
+        image: '/images/demos/en-apex/unit-forklift.webp',
+        alt: 'Heavy duty forklift handling industrial warehouse pallets',
+        title: '5-Ton Forklift Fleet for Plant Shutdown Unloading',
+        location: 'Manufacturing Yard',
+        detail: 'Same-day yard dispatch kept container unloading ahead of demurrage deadlines.',
+      },
+    ],
+    beforeAfter: {
+      title: 'Before & After: Urgent Replacement for Downed Site Excavator',
+      before: 'A contractor faced two days of idle earthworks crew after another vendor failed to supply a spare unit.',
+      after: 'Apex dispatched a serviced 20-ton excavator on lowbed within 6 hours with full operator credentials.',
+      result: 'Earthworks milestone recovered on schedule with zero crew standby penalty.',
+    },
+    reviews: [
+      {
+        quote: 'Every machine arrived fueled, inspected, and with clean operator paperwork. Zero gate delays.',
+        name: 'Marcus Chen',
+        role: 'Project Superintendent, Civil Works',
+      },
+      {
+        quote: 'Fast phone dispatch when we needed an extra forklift for container unloading. Clear daily rates.',
+        name: 'Steven Alvarez',
+        role: 'Plant Logistics Lead',
+      },
+    ],
+  },
+
+  'en-industrial-catalog': {
+    lang: 'en',
+    theme: 'light',
+    radius: 'md',
+    stripSurface: 'border-[#DCE2EA] bg-white text-[#111827]',
+    sectionSurface: 'border-[#DCE2EA] bg-[#F3F5F8] text-[#111827]',
+    cardSurface: 'border-[#DCE2EA] bg-white text-[#111827]',
+    primaryBtn: 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF]',
+    secondaryBtn: 'border border-[#CBD5E1] bg-[#EFF6FF] text-[#1D4ED8] hover:border-[#1D4ED8]',
+    accentText: 'text-[#1D4ED8]',
+    problemLine: 'Low on industrial valves, MRO tools, or PPE? Confirm SKUs & get a quote today.',
+    waMessage: 'Hi Prima Industrial Supply (Demo), we need stock confirmation and B2B pricing for our RFQ list today.',
+    proofHeading: 'Verified B2B Deliveries & Buyer Reviews',
+    jobs: [
+      {
+        image: '/images/demos/en-prima/dispatch-logistics.webp',
+        alt: 'Palletized industrial valves and tools staged for warehouse dispatch',
+        title: 'Consolidated Valve & Flange Batch for Plant Maintenance',
+        location: 'Regional Industrial Estate',
+        detail: 'Matched exact PN16 SKU specs and delivered palletized with material certificates.',
+      },
+      {
+        image: '/images/demos/en-prima/cat-ppe.webp',
+        alt: 'Certified industrial safety helmets, gloves, and PPE gear',
+        title: '200-Crew Safety PPE Restock Order',
+        location: 'EPC Contractor Warehouse',
+        detail: 'Sorted by crew size with batch labels ready for immediate site distribution.',
+      },
+      {
+        image: '/images/demos/en-prima/cat-electrical.webp',
+        alt: 'Industrial electrical enclosures and breaker components',
+        title: 'IP65 Enclosures & Panel Breaker Replenishment',
+        location: 'Manufacturing Facility',
+        detail: 'Same-day confirmation from online SKU shortlist cut procurement turnaround in half.',
+      },
+    ],
+    beforeAfter: {
+      title: 'Before & After: Multi-SKU RFQ Turnaround',
+      before: 'Buyers spent hours chasing PDF brochures and correcting mismatched part numbers over chat.',
+      after: 'Procurement selects exact SKUs in the web catalog and sends one structured RFQ list in seconds.',
+      result: 'Formal quotation returned same afternoon with zero SKU mismatch on delivery.',
+    },
+    reviews: [
+      {
+        quote: 'Having SKU specs and stock notes visible online saved our purchasing team hours every single week.',
+        name: 'Hannah Brooks',
+        role: 'Procurement Specialist, Industrial Manufacturing',
+      },
+      {
+        quote: 'Reliable PPE and MRO deliveries with accurate packing lists ready for warehouse receiving.',
+        name: 'Kenji Sato',
+        role: 'Maintenance Planner, Processing Plant',
+      },
+    ],
+  },
+
+  'en-restaurant-bistro': {
+    lang: 'en',
+    theme: 'light',
+    radius: 'full',
+    stripSurface: 'border-[#E3D7C7] bg-[#FAF5EE] text-[#261813]',
+    sectionSurface: 'border-[#E3D7C7] bg-[#F4ECE1] text-[#261813]',
+    cardSurface: 'border-[#E3D7C7] bg-[#FAF5EE] text-[#261813]',
+    primaryBtn: 'bg-[#A14228] text-[#FAF5EE] hover:bg-[#8A3720]',
+    secondaryBtn: 'border border-[#261813]/25 bg-white text-[#261813] hover:border-[#A14228]',
+    accentText: 'text-[#A14228]',
+    problemLine: 'Skip slow queues or book a table for tonight? Tap to call or message staff now.',
+    waMessage: 'Hi Saffron & Hearth Bistro (Demo), I would like to reserve a table or place a takeaway inquiry today.',
+    proofHeading: 'Fresh From Our Kitchen & Guest Reviews',
+    jobs: [
+      {
+        image: '/images/demos/menu-qr/croissant-matcha.webp',
+        alt: 'Fresh morning croissants and iced matcha served at the bistro',
+        title: 'Morning Bake Croissants & Single-Origin Espresso',
+        location: 'Baked Fresh Daily',
+        detail: 'Served straight from the oven with clear allergen tags and zero-wait mobile ordering.',
+      },
+      {
+        image: '/images/demos/lengkap/aren-hero.webp',
+        alt: 'Signature palm sugar cold brew and plated seasonal dishes',
+        title: 'Group Table Pre-Orders & Office Coffee Boxes',
+        location: 'Dine-In & Takeaway',
+        detail: 'Guests confirm group dishes ahead via WhatsApp so plates arrive together hot.',
+      },
+    ],
+    beforeAfter: {
+      title: 'Before & After: Peak Lunch Ordering & Table Bookings',
+      before: 'Guests squinted at zoomed PDF menus and waited 15 minutes just to flag down staff for orders.',
+      after: 'Readable thumb-sized mobile menu lets diners shortlist plates and confirm tables in one tap.',
+      result: 'Faster table turns and happier lunch crowds without hiring extra front-desk staff.',
+    },
+    reviews: [
+      {
+        quote: 'Ordered our team lunch pastries from the phone menu in two minutes and everything was warm on arrival.',
+        name: 'Claire Bennett',
+        role: 'Regular Guest, Downtown',
+      },
+      {
+        quote: 'Easy table booking by WhatsApp and the sourdough croissants are genuinely flaky every morning.',
+        name: 'David Patel',
+        role: 'Weekend Diner',
+      },
+    ],
+  },
+
+  'en-retail-catalog': {
+    lang: 'en',
+    theme: 'light',
+    radius: 'none',
+    stripSurface: 'border-[#E5E0D6] bg-[#FBFBF9] text-[#161614]',
+    sectionSurface: 'border-[#E5E0D6] bg-[#F2EEE7] text-[#161614]',
+    cardSurface: 'border-[#E5E0D6] bg-[#FBFBF9] text-[#161614]',
+    primaryBtn: 'bg-[#161614] text-[#FBFBF9] hover:bg-[#4B594B]',
+    secondaryBtn: 'border border-[#C9C2B5] bg-white text-[#161614] hover:border-[#161614]',
+    accentText: 'text-[#4B594B]',
+    problemLine: 'Need handcrafted home pieces ready to ship today? Call or ask stock directly.',
+    waMessage: 'Hi Soraia Artisan Goods (Demo), I would like to check ready stock and shipping options for an order today.',
+    proofHeading: 'Shipped Orders & Customer Reviews',
+    jobs: [
+      {
+        image: '/images/demos/catalog/hero.webp',
+        alt: 'Handwoven rattan decor pieces styled in a bright living room',
+        title: 'Boutique Hospitality Decor Order (45 Pieces)',
+        location: 'Regional Dispatch',
+        detail: 'Matched natural weave tones across lamps, trays, and baskets packed in reinforced cartons.',
+      },
+      {
+        image: '/images/demos/catalog/basket.webp',
+        alt: 'Close-up of tightly woven artisan rattan storage basket',
+        title: 'Direct Retail & Gift Orders with Pre-Ship Photo Check',
+        location: 'Worldwide & Local Courier',
+        detail: 'Every buyer receives a real packing photo on WhatsApp before the courier picks up.',
+      },
+    ],
+    beforeAfter: {
+      title: 'Before & After: Direct Mobile Storefront Inquiries',
+      before: 'Shoppers scrolled endlessly through social feeds asking for prices and dimensions item by item.',
+      after: 'Clean mobile catalog displays dimensions, finishes, and sends a complete inquiry bag in one tap.',
+      result: 'Higher order completion with far fewer repetitive price-check messages.',
+    },
+    reviews: [
+      {
+        quote: 'Dimensions were accurate, weave quality is tight, and the pre-shipment photo gave total peace of mind.',
+        name: 'Elena Morales',
+        role: 'Interior Stylist',
+      },
+      {
+        quote: 'Ordered three pendant lamps via the inquiry bag on mobile. Smooth communication from start to delivery.',
+        name: 'Olivia Grant',
+        role: 'Boutique Cafe Owner',
       },
     ],
   },

@@ -11,7 +11,9 @@ import {
   WhatsappLogo,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { DemoProofSection, DemoTopCallStrip } from '../../../components/ui/DemoConversionKit';
 import { EnDemoBar } from '../../../components/ui/EnDemoBar';
+import { demoConversion } from '../../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../../config/site';
 
 type BistroCategory = 'All' | 'Morning Bakery' | 'Small Plates & Mains' | 'Coffee & Drinks';
@@ -216,6 +218,7 @@ export default function EnRestaurantBistroDemo() {
         serviceSlug="business-websites"
         tone="bistro"
       />
+      <DemoTopCallStrip config={demoConversion['en-restaurant-bistro']} />
 
       {/* CULINARY EDITORIAL HEADER */}
       <header className="sticky top-0 z-30 border-b border-[#E3D7C7] bg-[#FAF5EE]/95 backdrop-blur-sm">
@@ -257,7 +260,7 @@ export default function EnRestaurantBistroDemo() {
                 Neighborhood Cafe &amp; Kitchen · Concept Demo
               </p>
               <h1 className="font-display mt-3 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-                Warm pastries, slow coffee, and effortless menu browsing on mobile.
+                Tired of slow queues and pinched PDF menus? Order fresh plates in seconds.
               </h1>
               <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-[#E7D8C9] sm:text-base">
                 Browse seasonal plates and espresso drinks without pinched PDFs, shortlist takeaway items, or send a manual table inquiry straight to staff on WhatsApp.
@@ -265,13 +268,13 @@ export default function EnRestaurantBistroDemo() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#menu"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#E28A6D] px-6 text-xs font-bold text-[#261813] transition-base hover:bg-[#F0A085] sm:text-sm"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#E28A6D] px-6 text-sm font-bold text-[#261813] transition-base hover:bg-[#F0A085]"
                 >
                   Explore Today&apos;s Menu
                 </a>
                 <a
                   href="#order-inquiry"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#FAF5EE]/30 px-6 text-xs font-semibold text-[#FAF5EE] transition-base hover:border-[#E28A6D] sm:text-sm"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#FAF5EE]/30 px-6 text-sm font-semibold text-[#FAF5EE] transition-base hover:border-[#E28A6D]"
                 >
                   Request a Table
                 </a>
@@ -637,6 +640,8 @@ export default function EnRestaurantBistroDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion['en-restaurant-bistro']} />
 
       <footer className="border-t border-[#E3D7C7] bg-[#261813] py-8 text-[#D8C5B3]">
         <div className="mx-auto flex max-w-[78rem] flex-col gap-3 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

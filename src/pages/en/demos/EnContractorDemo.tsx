@@ -8,7 +8,9 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { DemoProofSection, DemoTopCallStrip } from '../../../components/ui/DemoConversionKit';
 import { EnDemoBar } from '../../../components/ui/EnDemoBar';
+import { demoConversion } from '../../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../../config/site';
 
 type DisciplineFilter = 'All' | 'Structural' | 'MEP' | 'Commercial Fit-Out';
@@ -304,6 +306,7 @@ export default function EnContractorDemo() {
         serviceSlug="business-websites"
         tone="pilar"
       />
+      <DemoTopCallStrip config={demoConversion['en-contractor']} />
 
       {/* INDEPENDENT EDITORIAL ARCHITECTURAL HEADER (PAUL CONRAD / AWW-INSPIRED) */}
       <header className="sticky top-0 z-30 border-b border-[#D5CFC3] bg-[#EFECE4]/95 backdrop-blur-sm">
@@ -342,8 +345,8 @@ export default function EnContractorDemo() {
           <div className="mx-auto max-w-[82rem] px-4 sm:px-6 lg:px-8">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h1 className="font-archivo text-balance text-[2.25rem] font-black uppercase leading-[0.96] tracking-[-0.03em] text-[#181817] sm:text-6xl lg:text-[5.25rem]">
-                  Civil, Structural &amp; MEP Engineering.
+                <h1 className="font-archivo text-balance text-[2.25rem] font-black uppercase leading-[0.96] tracking-[-0.03em] text-[#181817] sm:text-6xl lg:text-[4.5rem]">
+                  Delayed build schedules or hidden overruns? Structured scope, on-time delivery.
                 </h1>
               </div>
               <div className="lg:col-span-4 lg:pb-1">
@@ -353,14 +356,14 @@ export default function EnContractorDemo() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
                     href="#site-assessment"
-                    className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap bg-[#181817] px-6 text-xs font-semibold uppercase tracking-[0.08em] text-[#F7F5F0] transition-base hover:bg-[#3A3733]"
+                    className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap bg-[#181817] px-6 text-sm font-semibold uppercase tracking-[0.06em] text-[#F7F5F0] transition-base hover:bg-[#3A3733]"
                   >
                     Request a Site Assessment
-                    <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                    <ArrowRight size={15} weight="bold" aria-hidden="true" />
                   </a>
                   <a
                     href="#projects"
-                    className="inline-flex min-h-12 items-center gap-1.5 whitespace-nowrap border border-[#181817]/35 px-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#181817] transition-base hover:border-[#181817]"
+                    className="inline-flex min-h-12 items-center gap-1.5 whitespace-nowrap border border-[#181817]/35 px-5 text-sm font-semibold uppercase tracking-[0.06em] text-[#181817] transition-base hover:border-[#181817]"
                   >
                     Explore Selected Projects
                   </a>
@@ -764,6 +767,8 @@ export default function EnContractorDemo() {
       </main>
 
       {/* MONOGRAPH ARCHITECTURAL FOOTER (PAUL CONRAD INSPIRED) */}
+      <DemoProofSection config={demoConversion['en-contractor']} />
+
       <footer className="overflow-hidden border-t border-white/10 bg-[#111110] pt-10 text-xs text-[#A39D92]">
         <div className="mx-auto max-w-[82rem] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end">

@@ -19,7 +19,9 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
+import { DemoProofSection, DemoTopCallStrip } from '../../../components/ui/DemoConversionKit';
 import { EnDemoBar } from '../../../components/ui/EnDemoBar';
+import { demoConversion } from '../../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../../config/site';
 
 type PrimaCategory = 'All' | 'Mechanical' | 'Electrical' | 'Industrial Tools' | 'Safety PPE';
@@ -463,6 +465,7 @@ export default function EnIndustrialCatalogDemo() {
         serviceSlug="industrial-product-catalogs"
         tone="prima"
       />
+      <DemoTopCallStrip config={demoConversion['en-industrial-catalog']} />
 
       {/* INDEPENDENT PRIMA BRAND HEADER */}
       <header className="sticky top-0 z-30 border-b border-[#DCE2EA] bg-white/95 backdrop-blur-sm">
@@ -518,7 +521,7 @@ export default function EnIndustrialCatalogDemo() {
           <div className="mx-auto grid max-w-[82rem] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
             <div className="lg:col-span-6">
               <h1 className="font-display text-balance text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#111827] sm:text-5xl">
-                Industrial components structured for direct B2B quotation.
+                Running low on valves, MRO tools, or PPE? Check SKUs &amp; request a quote today.
               </h1>
               <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-[#4B5563] sm:text-base">
                 Search mechanical valves, electrical enclosures, MRO tools, and safety PPE by SKU or material spec. Shortlist multiple line items and dispatch one clean RFQ brief to sales.
@@ -1357,6 +1360,8 @@ export default function EnIndustrialCatalogDemo() {
       </main>
 
       {/* INDEPENDENT PRIMA FOOTER */}
+      <DemoProofSection config={demoConversion['en-industrial-catalog']} />
+
       <footer className="border-t border-[#1F2937] bg-[#0B111C] py-8 text-xs text-[#9CA3AF]">
         <div className="mx-auto flex max-w-[82rem] flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p className="font-semibold text-white">PRIMA INDUSTRIAL SUPPLY</p>

@@ -1,4 +1,12 @@
-import { ArrowRight, CheckCircle, PhoneCall, Star, WhatsappLogo } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  CheckCircle,
+  MapPin,
+  PhoneCall,
+  Star,
+  WarningCircle,
+  WhatsappLogo,
+} from '@phosphor-icons/react';
 import { buildWhatsAppUrl } from '../../config/site';
 import { WhatsAppLink } from './WhatsAppLink';
 
@@ -24,6 +32,7 @@ export interface DemoNamedReview {
 }
 
 export interface DemoConversionConfig {
+  readonly lang?: 'id' | 'en';
   readonly theme: 'dark' | 'light';
   readonly radius: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
   readonly stripSurface: string;
@@ -50,6 +59,31 @@ const radiusMap: Record<DemoConversionConfig['radius'], { btn: string; card: str
   full: { btn: 'rounded-full', card: 'rounded-2xl' },
 };
 
+const copyMap = {
+  id: {
+    callShort: 'Telepon',
+    waShort: 'WhatsApp',
+    callFull: 'Telepon Sekarang',
+    waFull: 'Chat WhatsApp',
+    proofSub:
+      'Contoh struktur bukti kerja nyata, perbandingan sebelum & sesudah, serta ulasan pelanggan bernama (data simulasi demo).',
+    beforeLabel: 'Sebelum',
+    afterLabel: 'Sesudah',
+    ratingAria: 'Rating 5 dari 5',
+  },
+  en: {
+    callShort: 'Call Now',
+    waShort: 'WhatsApp',
+    callFull: 'Call Direct Today',
+    waFull: 'Chat on WhatsApp',
+    proofSub:
+      'Illustrative structure for real job photos, before & after outcomes, and named client reviews (concept sample data).',
+    beforeLabel: 'Before',
+    afterLabel: 'After',
+    ratingAria: 'Rated 5 out of 5',
+  },
+} as const;
+
 function resolveDemoTelHref(): string {
   const waUrl = buildWhatsAppUrl('halo');
   const match = waUrl?.match(/wa\.me\/(\d+)/);
@@ -58,34 +92,35 @@ function resolveDemoTelHref(): string {
 
 export function DemoTopCallStrip({ config }: { readonly config: DemoConversionConfig }) {
   const r = radiusMap[config.radius];
+  const c = copyMap[config.lang ?? 'id'];
   const telHref = resolveDemoTelHref();
 
   return (
     <div
       data-demo-top-call="true"
-      className={`border-b ${config.stripSurface}`}
+      className={`overflow-x-clip border-b ${config.stripSurface}`}
     >
       <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8">
-        <p className="text-[15px] font-semibold leading-snug sm:text-base">
+        <p className="min-w-0 text-sm font-semibold leading-snug sm:text-base">
           {config.problemLine}
         </p>
 
-        <div className="grid shrink-0 grid-cols-2 gap-2.5 sm:flex sm:items-center">
+        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5">
           <a
             href={telHref}
-            className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap px-4 text-[15px] font-bold transition-base active:scale-[0.98] sm:px-5 ${r.btn} ${config.primaryBtn}`}
+            className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap px-3.5 text-sm font-bold transition-base active:scale-[0.98] sm:px-5 sm:text-[15px] ${r.btn} ${config.primaryBtn}`}
           >
-            <PhoneCall size={19} weight="fill" aria-hidden="true" className="shrink-0" />
-            <span>Telepon</span>
+            <PhoneCall size={18} weight="fill" aria-hidden="true" className="shrink-0" />
+            <span>{c.callShort}</span>
           </a>
 
           <WhatsAppLink
             previewOnEmpty
             message={config.waMessage}
-            className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap px-4 text-[15px] font-bold transition-base active:scale-[0.98] sm:px-5 ${r.btn} ${config.secondaryBtn}`}
+            className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap px-3.5 text-sm font-bold transition-base active:scale-[0.98] sm:px-5 sm:text-[15px] ${r.btn} ${config.secondaryBtn}`}
           >
-            <WhatsappLogo size={19} weight="fill" aria-hidden="true" className="shrink-0" />
-            <span>WhatsApp</span>
+            <WhatsappLogo size={18} weight="fill" aria-hidden="true" className="shrink-0" />
+            <span>{c.waShort}</span>
           </WhatsAppLink>
         </div>
       </div>
@@ -95,6 +130,7 @@ export function DemoTopCallStrip({ config }: { readonly config: DemoConversionCo
 
 export function DemoProofSection({ config }: { readonly config: DemoConversionConfig }) {
   const r = radiusMap[config.radius];
+  const c = copyMap[config.lang ?? 'id'];
   const telHref = resolveDemoTelHref();
   const isDark = config.theme === 'dark';
   const mutedText = isDark ? 'text-white/75' : 'text-[#475569]';
@@ -109,7 +145,7 @@ export function DemoProofSection({ config }: { readonly config: DemoConversionCo
     <section
       id="bukti-kerja"
       aria-labelledby="demo-proof-heading"
-      className={`border-t ${config.sectionSurface} py-14 sm:py-16`}
+      className={`overflow-x-clip border-t ${config.sectionSurface} py-12 sm:py-16`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="max-w-2xl">
@@ -120,13 +156,13 @@ export function DemoProofSection({ config }: { readonly config: DemoConversionCo
             {config.proofHeading}
           </h2>
           <p className={`mt-2.5 text-[15px] leading-relaxed sm:text-base ${mutedText}`}>
-            Contoh struktur bukti kerja nyata, perbandingan sebelum &amp; sesudah, serta ulasan pelanggan bernama (data simulasi demo).
+            {c.proofSub}
           </p>
         </div>
 
-        {/* 1. Foto Pekerjaan Nyata */}
+        {/* 1. Real Job Photos */}
         <div
-          className={`mt-8 grid gap-5 ${
+          className={`mt-7 grid gap-4 sm:mt-8 sm:gap-5 ${
             config.compact
               ? 'grid-cols-1 lg:grid-cols-12'
               : visibleJobs.length === 2
@@ -137,7 +173,7 @@ export function DemoProofSection({ config }: { readonly config: DemoConversionCo
           {visibleJobs.map((job) => (
             <article
               key={job.title}
-              className={`overflow-hidden border ${r.card} ${config.cardSurface} ${
+              className={`min-w-0 overflow-hidden border ${r.card} ${config.cardSurface} ${
                 config.compact ? 'lg:col-span-7' : ''
               }`}
             >
@@ -149,37 +185,46 @@ export function DemoProofSection({ config }: { readonly config: DemoConversionCo
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="p-5">
-                <p className={`text-xs font-bold ${config.accentText}`}>{job.location}</p>
-                <h3 className="mt-1 text-lg font-bold leading-snug">{job.title}</h3>
+              <div className="p-4 sm:p-5">
+                <p className={`inline-flex items-center gap-1.5 text-xs font-bold ${config.accentText}`}>
+                  <MapPin size={14} weight="fill" aria-hidden="true" className="shrink-0" />
+                  <span>{job.location}</span>
+                </p>
+                <h3 className="mt-1.5 text-lg font-bold leading-snug">{job.title}</h3>
                 <p className={`mt-2 text-[15px] leading-relaxed ${mutedText}`}>{job.detail}</p>
               </div>
             </article>
           ))}
 
           {config.compact && (
-            <div className={`flex flex-col justify-between gap-5 border p-5 sm:p-6 lg:col-span-5 ${r.card} ${config.cardSurface}`}>
+            <div className={`flex min-w-0 flex-col justify-between gap-5 border p-4 sm:p-6 lg:col-span-5 ${r.card} ${config.cardSurface}`}>
               <div>
                 <h3 className="text-lg font-bold leading-snug">{config.beforeAfter.title}</h3>
                 <div className="mt-4 space-y-3">
                   <div className={`border p-3.5 ${r.card} ${subtleBorder} ${beforeBg}`}>
-                    <p className={`text-xs font-bold uppercase tracking-wider ${mutedText}`}>Sebelum</p>
-                    <p className="mt-1 text-[15px] leading-relaxed">{config.beforeAfter.before}</p>
+                    <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${mutedText}`}>
+                      <WarningCircle size={15} weight="fill" aria-hidden="true" className="shrink-0" />
+                      <span>{c.beforeLabel}</span>
+                    </p>
+                    <p className="mt-1.5 text-[15px] leading-relaxed">{config.beforeAfter.before}</p>
                   </div>
                   <div className={`border p-3.5 ${r.card} ${subtleBorder} ${afterBg}`}>
                     <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${config.accentText}`}>
-                      <CheckCircle size={15} weight="fill" aria-hidden="true" />
-                      Sesudah
+                      <CheckCircle size={15} weight="fill" aria-hidden="true" className="shrink-0" />
+                      <span>{c.afterLabel}</span>
                     </p>
-                    <p className="mt-1 text-[15px] leading-relaxed">{config.beforeAfter.after}</p>
+                    <p className="mt-1.5 text-[15px] leading-relaxed">{config.beforeAfter.after}</p>
                   </div>
                 </div>
-                <p className={`mt-3 text-sm font-semibold ${config.accentText}`}>{config.beforeAfter.result}</p>
+                <p className={`mt-3 flex items-start gap-1.5 text-sm font-semibold ${config.accentText}`}>
+                  <ArrowRight size={15} weight="bold" aria-hidden="true" className="mt-0.5 shrink-0" />
+                  <span>{config.beforeAfter.result}</span>
+                </p>
               </div>
 
               {visibleReviews[0] && (
                 <figure className={`border-t pt-4 ${subtleBorder}`}>
-                  <div className={`flex items-center gap-1 ${config.accentText}`} aria-label="Rating 5 dari 5">
+                  <div className={`flex items-center gap-1 ${config.accentText}`} aria-label={c.ratingAria}>
                     {Array.from({ length: 5 }).map((_, idx) => (
                       <Star key={idx} size={16} weight="fill" aria-hidden="true" />
                     ))}
@@ -196,26 +241,29 @@ export function DemoProofSection({ config }: { readonly config: DemoConversionCo
           )}
         </div>
 
-        {/* 2. Before & After + 3. Ulasan Bernama (Full mode) */}
+        {/* 2. Before & After + 3. Named Reviews (Full mode) */}
         {!config.compact && (
-          <div className="mt-6 grid gap-5 lg:grid-cols-12">
-            <div className={`border p-5 sm:p-6 lg:col-span-6 ${r.card} ${config.cardSurface}`}>
-              <h3 className="text-xl font-bold leading-snug">{config.beforeAfter.title}</h3>
-              <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-                <div className={`border p-4 ${r.card} ${subtleBorder} ${beforeBg}`}>
-                  <p className={`text-xs font-bold uppercase tracking-wider ${mutedText}`}>Sebelum</p>
+          <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-5 lg:grid-cols-12">
+            <div className={`min-w-0 border p-4 sm:p-6 lg:col-span-6 ${r.card} ${config.cardSurface}`}>
+              <h3 className="text-lg font-bold leading-snug sm:text-xl">{config.beforeAfter.title}</h3>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-3.5">
+                <div className={`min-w-0 border p-3.5 sm:p-4 ${r.card} ${subtleBorder} ${beforeBg}`}>
+                  <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${mutedText}`}>
+                    <WarningCircle size={15} weight="fill" aria-hidden="true" className="shrink-0" />
+                    <span>{c.beforeLabel}</span>
+                  </p>
                   <p className="mt-1.5 text-[15px] leading-relaxed">{config.beforeAfter.before}</p>
                 </div>
-                <div className={`border p-4 ${r.card} ${subtleBorder} ${afterBg}`}>
+                <div className={`min-w-0 border p-3.5 sm:p-4 ${r.card} ${subtleBorder} ${afterBg}`}>
                   <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${config.accentText}`}>
-                    <CheckCircle size={16} weight="fill" aria-hidden="true" />
-                    Sesudah
+                    <CheckCircle size={15} weight="fill" aria-hidden="true" className="shrink-0" />
+                    <span>{c.afterLabel}</span>
                   </p>
                   <p className="mt-1.5 text-[15px] leading-relaxed">{config.beforeAfter.after}</p>
                 </div>
               </div>
-              <p className={`mt-4 flex items-center gap-2 text-[15px] font-semibold ${config.accentText}`}>
-                <ArrowRight size={16} weight="bold" aria-hidden="true" className="shrink-0" />
+              <p className={`mt-4 flex items-start gap-2 text-[15px] font-semibold ${config.accentText}`}>
+                <ArrowRight size={16} weight="bold" aria-hidden="true" className="mt-0.5 shrink-0" />
                 <span>{config.beforeAfter.result}</span>
               </p>
             </div>
@@ -224,10 +272,10 @@ export function DemoProofSection({ config }: { readonly config: DemoConversionCo
               {visibleReviews.map((review) => (
                 <figure
                   key={review.name}
-                  className={`flex flex-col justify-between border p-5 ${r.card} ${config.cardSurface}`}
+                  className={`flex min-w-0 flex-col justify-between border p-4 sm:p-5 ${r.card} ${config.cardSurface}`}
                 >
                   <div>
-                    <div className={`flex items-center gap-1 ${config.accentText}`} aria-label="Rating 5 dari 5">
+                    <div className={`flex items-center gap-1 ${config.accentText}`} aria-label={c.ratingAria}>
                       {Array.from({ length: 5 }).map((_, idx) => (
                         <Star key={idx} size={16} weight="fill" aria-hidden="true" />
                       ))}
@@ -247,21 +295,21 @@ export function DemoProofSection({ config }: { readonly config: DemoConversionCo
         )}
 
         {/* Thumb-Ready Action Bar */}
-        <div className="mt-7 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-7 sm:flex sm:flex-wrap sm:items-center">
           <a
             href={telHref}
-            className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap px-6 text-base font-bold transition-base active:scale-[0.98] ${r.btn} ${config.primaryBtn}`}
+            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap px-6 text-[15px] font-bold transition-base active:scale-[0.98] sm:w-auto sm:text-base ${r.btn} ${config.primaryBtn}`}
           >
-            <PhoneCall size={20} weight="fill" aria-hidden="true" />
-            <span>Telepon Langsung Sekarang</span>
+            <PhoneCall size={19} weight="fill" aria-hidden="true" className="shrink-0" />
+            <span>{c.callFull}</span>
           </a>
           <WhatsAppLink
             previewOnEmpty
             message={config.waMessage}
-            className={`inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap px-6 text-base font-bold transition-base active:scale-[0.98] ${r.btn} ${config.secondaryBtn}`}
+            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap px-6 text-[15px] font-bold transition-base active:scale-[0.98] sm:w-auto sm:text-base ${r.btn} ${config.secondaryBtn}`}
           >
-            <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
-            <span>Tanya &amp; Kirim Detail via WhatsApp</span>
+            <WhatsappLogo size={19} weight="fill" aria-hidden="true" className="shrink-0" />
+            <span>{c.waFull}</span>
           </WhatsAppLink>
         </div>
       </div>
