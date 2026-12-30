@@ -8,6 +8,8 @@ import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
 
@@ -171,6 +173,7 @@ export default function PercetakanDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F8F8F6] font-sans text-[#141414]">
       <DemoBar title="Lini Cetak & Konveksi (Percetakan, Sablon & Penjahit)" />
+      <DemoTopCallStrip config={demoConversion.percetakan} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D8D8D2] bg-[#F8F8F6]/95 backdrop-blur-md`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
@@ -216,7 +219,7 @@ export default function PercetakanDemo() {
             <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <h1 className="font-archivo text-balance text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-[#141414] sm:text-5xl lg:text-6xl">
-                  Percetakan, Kemasan &amp; Jahit Custom.
+                  Cetak Kemasan atau Seragam Mepet Deadline? Kami Proses Cepat.
                 </h1>
               </div>
 
@@ -227,13 +230,13 @@ export default function PercetakanDemo() {
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <a
                     href="#kalkulator"
-                    className="inline-flex min-h-11 items-center whitespace-nowrap bg-[#C92A2A] px-6 text-xs font-bold uppercase tracking-wider text-white transition-base hover:bg-[#A61E1E] active:scale-[0.98]"
+                    className="inline-flex min-h-12 items-center whitespace-nowrap bg-[#C92A2A] px-6 text-sm font-bold uppercase tracking-wider text-white transition-base hover:bg-[#A61E1E] active:scale-[0.98]"
                   >
                     Hitung Harga Cetak
                   </a>
                   <a
                     href="#alur"
-                    className="inline-flex min-h-11 items-center whitespace-nowrap border border-[#141414] bg-white px-6 text-xs font-bold uppercase tracking-wider text-[#141414] transition-base hover:bg-[#141414] hover:text-white active:scale-[0.98]"
+                    className="inline-flex min-h-12 items-center whitespace-nowrap border border-[#141414] bg-white px-6 text-sm font-bold uppercase tracking-wider text-[#141414] transition-base hover:bg-[#141414] hover:text-white active:scale-[0.98]"
                   >
                     Alur Produksi
                   </a>
@@ -443,6 +446,8 @@ export default function PercetakanDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.percetakan} />
 
       <footer className="border-t border-[#D8D8D2] bg-[#EFEFE9] py-8 text-xs text-[#4A4A46]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

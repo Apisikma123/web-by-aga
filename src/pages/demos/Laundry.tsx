@@ -12,6 +12,8 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
 
@@ -183,6 +185,7 @@ export default function LaundryDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F5F8FC] font-sans text-[#0D1B2A]">
       <DemoBar title="BersihKilo (Laundry Kiloan, Shoe Care & Home Cleaning)" />
+      <DemoTopCallStrip config={demoConversion.laundry} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D8E2F0] bg-[#F5F8FC]/95 backdrop-blur-md`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
@@ -224,7 +227,7 @@ export default function LaundryDemo() {
               Demo Konsep: Laundry, Shoe Care &amp; Home Cleaning
             </p>
             <h1 className="font-bricolage mt-4 text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#0D1B2A] sm:text-5xl xl:text-[3.5rem]">
-              Laundry Express, Shoe Care &amp; Home Cleaning.
+              Cucian menumpuk atau sepatu kotor butuh bersih cepat? Kurir jemput hari ini.
             </h1>
             <p className="mx-auto mt-3.5 max-w-[48ch] text-base leading-relaxed text-[#405268]">
               Cek tarif kiloan, cuci sepatu, hingga cuci sofa di satu halaman lalu pesan kurir antar-jemput lewat WhatsApp.
@@ -553,6 +556,8 @@ export default function LaundryDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.laundry} />
 
       <footer className="border-t border-[#D8E2F0] bg-[#EAF0F8] py-8 text-xs text-[#405268]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

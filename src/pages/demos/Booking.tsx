@@ -2,6 +2,8 @@ import { CalendarBlank, CheckCircle, Clock, MapPin, ShieldCheck, Stethoscope } f
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
 interface DentalService {
@@ -89,6 +91,7 @@ export default function BookingDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F5F8FC] font-sans text-[#0F172A]">
       <DemoBar title="Klinik Gigi Senyum Prima (Website Booking via WhatsApp)" />
+      <DemoTopCallStrip config={demoConversion.booking} />
 
       {/* Top Clinical Header */}
       <header className="border-b border-[#D5E3E2] bg-white">
@@ -146,7 +149,7 @@ export default function BookingDemo() {
                 Demo Konsep: Praktik Dokter Gigi &amp; Estetika
               </p>
               <h1 className="font-display mt-3 max-w-2xl text-balance text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">
-                Perawatan Gigi Tenang &amp; Terjadwal Tanpa Antre.
+                Gigi ngilu atau butuh scaling tanpa antre lama? Jadwalkan hari ini.
               </h1>
               <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-white/88 sm:text-base">
                 Pilih tindakan, cek estimasi tarif di depan, lalu kirim jadwal kunjungan langsung ke resepsionis lewat WhatsApp.
@@ -386,6 +389,8 @@ export default function BookingDemo() {
           </form>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.booking} />
 
       <footer className="border-t border-[#DCE5F0] bg-white py-8 text-xs text-[#64748B]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

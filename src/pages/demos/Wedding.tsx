@@ -2,6 +2,8 @@ import { Calendar, CheckCircle, CaretDown, Clock, Handshake, List, X } from '@ph
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { useDisclosure } from '../../hooks/useDisclosure';
 
 const moodboards = [
@@ -135,6 +137,7 @@ export default function Wedding() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F8FAF7] font-manrope text-[#253324]">
       <DemoBar title="Sekar Wedding Organizer (Wedding & Event)" />
+      <DemoTopCallStrip config={demoConversion.wedding} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#253324]/10 bg-[#F8FAF7]/95 backdrop-blur-sm`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
@@ -209,7 +212,7 @@ export default function Wedding() {
               Demo Konsep: Perencana Pernikahan &amp; Acara Keluarga
             </p>
             <h1 className="mt-4 pb-1 font-cormorant text-balance text-5xl font-medium leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
-              Perayaan hangat, tertata, dan <em className="italic text-[#D8E6D4]">tenang dinikmati</em> bersama keluarga.
+              Bingung atur banyak vendor menjelang hari H? Biar tim kami atur hingga <em className="italic text-[#D8E6D4]">tenang dinikmati.</em>
             </h1>
             <p className="mx-auto mt-5 max-w-[48ch] text-base leading-relaxed text-white/85">
               Dari penyusunan konsep, kurasi vendor, hingga alur acara menit demi menit di hari bahagia Anda.
@@ -551,6 +554,8 @@ export default function Wedding() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.wedding} />
 
       <footer className="border-t border-[#253324]/10 bg-[#F8FAF7] py-8 text-sm text-[#546452]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">

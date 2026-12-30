@@ -2,6 +2,8 @@ import { ArrowRight, Package, Check, HardHat, List, Minus, Plus, MagnifyingGlass
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../config/site';
 import { formatRupiah } from '../../data/pricing';
 
@@ -155,6 +157,7 @@ export default function IndustrialCatalog() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F5F7FA] font-sans text-[#0F172A]">
       <DemoBar title="Prima Teknik Industrial Supply" />
+      <DemoTopCallStrip config={demoConversion['industrial-catalog']} />
 
       <header className="border-b border-[#DCE3EC] bg-white">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8">
@@ -213,7 +216,7 @@ export default function IndustrialCatalog() {
             <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <h1 className="font-display text-balance text-4xl font-bold leading-[1.06] tracking-[-0.025em] text-[#0F172A] sm:text-5xl lg:text-[3.5rem]">
-                  Katalog Alat Teknik &amp; Perlengkapan Industri B2B.
+                  Stok alat teknik &amp; APD proyek menipis? Cek SKU &amp; kirim RFQ hari ini.
                 </h1>
               </div>
               <div className="lg:col-span-4">
@@ -223,14 +226,14 @@ export default function IndustrialCatalog() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a
                     href="#katalog"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#1D4ED8] px-5 text-sm font-bold text-white transition-base hover:bg-[#1E40AF]"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#1D4ED8] px-6 text-[15px] font-bold text-white transition-base hover:bg-[#1E40AF]"
                   >
                     Jelajahi Katalog
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </a>
                   <a
                     href="#rfq"
-                    className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-[#CBD5E1] px-5 text-sm font-semibold text-[#0F172A] transition-base hover:bg-[#F1F5F9]"
+                    className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-[#CBD5E1] px-5 text-[15px] font-semibold text-[#0F172A] transition-base hover:bg-[#F1F5F9]"
                   >
                     Daftar RFQ ({rfqEntries.length})
                   </a>
@@ -411,6 +414,8 @@ export default function IndustrialCatalog() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion['industrial-catalog']} />
 
       <footer className="border-t border-[#DCE3EC] bg-white py-8 text-xs text-[#64748B]">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

@@ -2,6 +2,8 @@ import { Check, Eye, List, ChatCircle, Minus, Plus, MagnifyingGlass, ShoppingBag
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../config/site';
 import { formatRupiah } from '../../data/pricing';
 import { useDisclosure } from '../../hooks/useDisclosure';
@@ -207,6 +209,7 @@ export default function Catalog() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F9FBF9] pb-16 font-sans text-[#13221D] md:pb-0">
       <DemoBar title="Rotan Lestari (Katalog Produk & UMKM)" />
+      <DemoTopCallStrip config={demoConversion.catalog} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#13221D]/10 bg-[#F9FBF9]/95 backdrop-blur-sm`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-8">
@@ -269,7 +272,7 @@ export default function Catalog() {
                 Demo Konsep: Katalog Produk Pengrajin
               </p>
               <h1 className="mt-3 font-cormorant text-balance text-5xl font-medium leading-[1.02] tracking-tight text-[#13221D] sm:text-6xl xl:text-[4.1rem]">
-                Kerajinan rotan fungsional, pilih dan pesan ke WhatsApp.
+                Ruang terasa kaku dan kurang hangat? Pilih rotan siap kirim hari ini.
               </h1>
             </div>
             <div className="lg:col-span-5">
@@ -279,13 +282,13 @@ export default function Catalog() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="#katalog"
-                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-[#2E4A36] px-6 text-sm font-semibold text-white transition-base hover:bg-[#1F3526]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-[#2E4A36] px-6 text-[15px] font-semibold text-white transition-base hover:bg-[#1F3526]"
                 >
                   Belanja Katalog
                 </a>
                 <a
                   href="#cara-pesan"
-                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-[#13221D]/20 bg-white px-5 text-sm font-semibold text-[#13221D] transition-base hover:border-[#2E4A36]"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg border border-[#13221D]/20 bg-white px-5 text-[15px] font-semibold text-[#13221D] transition-base hover:border-[#2E4A36]"
                 >
                   Cara Pesan
                 </a>
@@ -770,6 +773,8 @@ export default function Catalog() {
           </div>
         </div>
       )}
+
+      <DemoProofSection config={demoConversion.catalog} />
 
       <footer className="bg-[#145344] py-8 text-sm text-white/80">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">

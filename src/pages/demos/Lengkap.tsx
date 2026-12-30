@@ -3,6 +3,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
 const productLines = [
@@ -101,6 +103,7 @@ export default function LengkapDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#FAF8F4] font-sans text-[#192030]">
       <DemoBar title="PT. Gulali Marpaung (Website Profil & Galeri Proyek)" />
+      <DemoTopCallStrip config={demoConversion.lengkap} />
 
       {/* Heritage Agro-Industrial Header */}
       <header className="border-b border-white/10 bg-[#141A29] text-white">
@@ -137,7 +140,7 @@ export default function LengkapDemo() {
             Demo Konsep: Profil B2B, Pin Maps &amp; SEO Lokal
           </p>
           <h1 className="font-display mt-4 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
-            Pasokan Gula Aren &amp; Bahan Pangan B2B Skala Nasional.
+            Pasokan gula aren bisnis sering putus atau rasa berubah? Siap suplai rutin.
           </h1>
           <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-[#CBD3E2] sm:text-base">
             PT. Gulali Marpaung melayani pasokan grosir untuk jaringan kedai kopi, bakery, hotel, dan distributor
@@ -388,6 +391,8 @@ export default function LengkapDemo() {
           </div>
         </div>
       </section>
+
+      <DemoProofSection config={demoConversion.lengkap} />
 
       <footer className="bg-[#141A29] py-8 text-xs text-[#CBD3E2]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

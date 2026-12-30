@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
 interface MainService {
@@ -51,6 +53,7 @@ export default function MiniDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#FAF8F6] font-sans text-[#1C161A]">
       <DemoBar title="Senandung Florist (Website Mini)" />
+      <DemoTopCallStrip config={demoConversion.mini} />
 
       {/* Minimalist Full-Bleed Botanical Cover - 1 Halaman Ringkas */}
       <section
@@ -98,7 +101,7 @@ export default function MiniDemo() {
               Demo Konsep: Website Mini Studio Bunga Segar
             </p>
             <h1 className="font-cormorant mt-3 text-balance text-4xl font-medium leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-              Rangkaian Bunga Segar untuk Setiap Momen Berarti.
+              Butuh buket bunga segar kirim mendadak hari ini? Kami rangkai cepat.
             </h1>
             <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-[#E7DDE2] sm:text-lg">
               Satu halaman ringkas berisi profil studio, daftar layanan utama, tautan media sosial, Pin Google Maps, dan
@@ -211,6 +214,8 @@ export default function MiniDemo() {
           </aside>
         </div>
       </main>
+
+      <DemoProofSection config={demoConversion.mini} />
 
       <footer className="border-t border-[#EAE2E4] bg-[#1B1519] py-8 text-white/75">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">

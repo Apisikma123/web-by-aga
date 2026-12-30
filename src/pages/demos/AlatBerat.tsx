@@ -2,6 +2,8 @@ import { ArrowRight, CheckCircle, TrafficCone, MapPin, List, ShieldWarning, Wren
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../config/site';
 import { formatRupiah } from '../../data/pricing';
 
@@ -108,6 +110,7 @@ export default function AlatBerat() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#121315] font-sans text-[#F3F4F6]">
       <DemoBar title="Garuda Heavy Equipment Rental" />
+      <DemoTopCallStrip config={demoConversion['alat-berat']} />
 
       <header className="border-b border-white/10 bg-[#121315]">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8">
@@ -164,7 +167,7 @@ export default function AlatBerat() {
                 Demo Konsep: Rental Alat Berat &amp; Proyek
               </p>
               <h1 className="font-archivo mt-5 max-w-xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl xl:text-6xl">
-                Sewa Alat Berat Siap Mobilisasi Proyek.
+                Alat proyek telat atau butuh unit mendadak? Siap mobilisasi hari ini.
               </h1>
               <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-neutral-300 sm:text-base">
                 Cek kapasitas unit, skema sewa harian atau bulanan, dan ajukan jadwal mobilisasi langsung ke admin pool.
@@ -403,6 +406,8 @@ export default function AlatBerat() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion['alat-berat']} />
 
       <footer className="border-t border-white/10 bg-[#0D0E10] py-8 text-xs text-neutral-400">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

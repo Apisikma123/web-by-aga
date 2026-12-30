@@ -2,6 +2,8 @@ import { Aperture, Camera, Check, CheckCircle, CaretLeft, CaretRight, FilmSlate,
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { formatRupiah } from '../../data/pricing';
 import { useDisclosure } from '../../hooks/useDisclosure';
 
@@ -181,6 +183,7 @@ export default function Photography() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#09090B] font-sans text-[#F4F3EF]">
       <DemoBar title="Kala Frame (Fotografi & Videografi)" />
+      <DemoTopCallStrip config={demoConversion.photography} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#27272A] bg-[#09090B]/95 backdrop-blur-sm`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
@@ -254,7 +257,7 @@ export default function Photography() {
                 Demo Konsep: {currentReel.exif}
               </p>
               <h1 className="mt-3 font-grotesk text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
-                Setiap momen direkam dengan komposisi jujur.
+                Khawatir momen penting lewat tanpa dokumentasi rapi? Kami siap liput.
               </h1>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
@@ -621,6 +624,8 @@ export default function Photography() {
           </div>
         </div>
       )}
+
+      <DemoProofSection config={demoConversion.photography} />
 
       <footer className="border-t border-[#27272A] py-8 text-sm text-[#A1A1AA]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">

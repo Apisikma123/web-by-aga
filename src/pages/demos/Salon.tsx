@@ -7,6 +7,8 @@ import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
 
@@ -160,6 +162,7 @@ export default function SalonDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#111011] font-sans text-[#F3EFEA]">
       <DemoBar title="Atelier Rapi (Barbershop, Salon & Beauty Studio)" />
+      <DemoTopCallStrip config={demoConversion.salon} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-white/10 bg-[#111011]/95 backdrop-blur-md`}>
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
@@ -213,7 +216,7 @@ export default function SalonDemo() {
               Demo Konsep: Barbershop, Hair Salon &amp; Beauty
             </p>
             <h1 className="font-cormorant mt-4 text-balance text-5xl font-medium leading-[1.02] text-white sm:text-6xl xl:text-[4.75rem]">
-              Grooming &amp; Salon <span className="inline-block pb-1 italic text-[#D8A48F]">Terjadwal.</span>
+              Rambut kurang rapi &amp; malas antre? <span className="inline-block pb-1 italic text-[#D8A48F]">Kunci kursi hari ini.</span>
             </h1>
             <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#E3DBD5] sm:text-base">
               Pilih perawatan dan stylist favorit Anda, lihat durasi serta tarif sejak awal, lalu kunci kursi langsung via WhatsApp.
@@ -459,6 +462,8 @@ export default function SalonDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.salon} />
 
       <footer className="border-t border-[#27302A] bg-[#101311] py-8 text-xs text-[#A7B2AA]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

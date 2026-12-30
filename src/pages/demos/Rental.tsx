@@ -2,6 +2,8 @@ import { Bed, CalendarDots, Car, CheckCircle, Clock, MapPin, ShieldCheck, Users 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
 type RentalTab = 'armada' | 'kost';
@@ -113,6 +115,7 @@ export default function RentalDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F3F6F8] font-grotesk text-[#0E1E2B]">
       <DemoBar title="Nusantara Rent & Stay (Kost & Rental)" />
+      <DemoTopCallStrip config={demoConversion.rental} />
 
       {/* Full-Bleed Live-Switching Stay & Fleet Hero (100dvh PC) */}
       <header
@@ -150,7 +153,7 @@ export default function RentalDemo() {
               Demo Konsep: Kost Eksklusif &amp; Rental Armada
             </p>
             <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Kamar Siap Huni &amp; Sewa Mobil Transparan.
+              Cari kost bersih siap huni atau mobil sewa hari ini? Cek unit langsung.
             </h1>
             <p className="mt-5 max-w-[48ch] font-sans text-sm leading-relaxed text-white/85 sm:text-base">
               Cek foto asli unit, bandingkan fasilitas serta tarif sewa, lalu booking unit yang tersedia langsung lewat WhatsApp.
@@ -339,6 +342,8 @@ export default function RentalDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.rental} />
 
       <footer className="border-t border-[#D8E2E8] bg-[#0E2233] py-8 text-white/75">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 font-sans text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">

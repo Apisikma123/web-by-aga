@@ -10,6 +10,8 @@ import { Wrench } from '@phosphor-icons/react/dist/ssr/Wrench';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
 
@@ -182,6 +184,7 @@ export default function BengkelDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#11151A] font-sans text-[#F4F6F8]">
       <DemoBar title="Garasi Presisi (Bengkel Motor, Mobil & Detailing)" />
+      <DemoTopCallStrip config={demoConversion.bengkel} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#242D37] bg-[#11151A]/95 backdrop-blur-md`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
@@ -241,7 +244,7 @@ export default function BengkelDemo() {
                 Demo Konsep: Servis Motor, Mobil &amp; Auto Detailing
               </p>
               <h1 className="font-archivo mt-4 text-balance text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Bengkel Motor, Mobil &amp; Auto Detailing.
+                Mesin brebet, rem bunyi, atau bodi kusam? Kami tangani hari ini.
               </h1>
               <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#CBD5E1]">
                 Pilih pekerjaan, cek estimasi biaya dan durasi pengerjaan di depan, lalu kunci slot bay bengkel lewat WhatsApp.
@@ -526,6 +529,8 @@ export default function BengkelDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.bengkel} />
 
       <footer className="border-t border-[#242D37] bg-[#0D1014] py-8 text-xs text-[#A4B0BE]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

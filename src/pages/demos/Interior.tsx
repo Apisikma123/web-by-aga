@@ -2,6 +2,8 @@ import { ArrowUpRight, Calculator, CheckCircle, Compass, Stack, List, Sun, X } f
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { formatRupiah } from '../../data/pricing';
 import { useDisclosure } from '../../hooks/useDisclosure';
 
@@ -198,6 +200,7 @@ export default function Interior() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F4F6F4] font-manrope text-[#182924]">
       <DemoBar title="Ruang Teduh Studio (Arsitektur & Interior)" />
+      <DemoTopCallStrip config={demoConversion.interior} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#182924]/12 bg-[#F4F6F4]/95 backdrop-blur-sm`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
@@ -270,19 +273,19 @@ export default function Interior() {
                 Demo Konsep: Studio Arsitektur &amp; Interior Tropis
               </p>
               <h1 className="mt-3 max-w-2xl font-cormorant text-balance text-4xl font-medium leading-[1.06] tracking-[-0.02em] sm:text-6xl">
-                Ruang tinggal tenang, terang, dan bernapas mengikuti iklim tropis.
+                Ruang terasa sempit, pengap, dan kurang rapi? Kami bantu tata ulang.
               </h1>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#proyek"
-                  className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-sm bg-[#F4F6F4] px-6 text-sm font-semibold text-[#182924] transition-base hover:bg-[#DCE4DF]"
+                  className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-sm bg-[#F4F6F4] px-6 text-[15px] font-semibold text-[#182924] transition-base hover:bg-[#DCE4DF]"
                 >
                   Lihat Karya
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#kalkulator"
-                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-white/35 bg-[#101C18]/40 px-6 text-sm font-semibold text-white backdrop-blur-xs transition-base hover:bg-white/15"
+                  className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm border border-white/35 bg-[#101C18]/40 px-6 text-[15px] font-semibold text-white backdrop-blur-xs transition-base hover:bg-white/15"
                 >
                   Hitung Estimasi
                 </a>
@@ -718,6 +721,8 @@ export default function Interior() {
           </div>
         </div>
       )}
+
+      <DemoProofSection config={demoConversion.interior} />
 
       <footer className="border-t border-[#182924]/12 bg-[#F4F6F4] py-8 text-sm text-[#4C5E57]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">

@@ -2,6 +2,8 @@ import { Calculator, CheckCircle, ClipboardText, Hammer, HardHat, List, Ruler, S
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { formatRupiah } from '../../data/pricing';
 import { useDisclosure } from '../../hooks/useDisclosure';
 
@@ -131,6 +133,7 @@ export default function Contractor() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-white font-sans text-[#14181D]">
       <DemoBar title="Pilar Karya Konstruksi (Kontraktor & Jasa Profesional)" />
+      <DemoTopCallStrip config={demoConversion.contractor} />
 
       <header className={`sticky ${headerTop} z-40 border-b-2 border-[#14181D] bg-white`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
@@ -208,7 +211,7 @@ export default function Contractor() {
                   Demo Konsep: Kontraktor Sipil &amp; Renovasi
                 </span>
                 <h1 className="mt-4 font-archivo text-balance text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-[#14181D] sm:text-5xl xl:text-[3.6rem]">
-                  Pembangunan Terukur, Jadwal Jelas, RAB Terbuka.
+                  Takut Renovasi Molor &amp; Biaya Bengkak? RAB Terbuka, Jadwal Jelas.
                 </h1>
               </div>
 
@@ -219,14 +222,14 @@ export default function Contractor() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a
                     href="#simulasi"
-                    className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-sm bg-[#14181D] px-6 text-xs font-extrabold uppercase tracking-wider text-[#F5B700] transition-base hover:bg-[#262d36]"
+                    className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-sm bg-[#14181D] px-6 text-sm font-extrabold uppercase tracking-wider text-[#F5B700] transition-base hover:bg-[#262d36]"
                   >
                     <Calculator className="size-4" aria-hidden="true" />
                     Hitung RAB Awal
                   </a>
                   <a
                     href="#hasil"
-                    className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border-2 border-[#14181D] bg-white px-5 text-xs font-bold uppercase tracking-wider text-[#14181D] transition-base hover:bg-[#14181D] hover:text-white"
+                    className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm border-2 border-[#14181D] bg-white px-5 text-sm font-bold uppercase tracking-wider text-[#14181D] transition-base hover:bg-[#14181D] hover:text-white"
                   >
                     Lihat Pekerjaan
                   </a>
@@ -580,6 +583,8 @@ export default function Contractor() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.contractor} />
 
       <footer className="bg-[#14181D] py-8 text-sm text-white/70">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-8">

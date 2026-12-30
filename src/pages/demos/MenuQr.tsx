@@ -2,6 +2,8 @@ import { Coffee, Minus, Plus, QrCode, ShoppingBag, ForkKnife, X } from '@phospho
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
 type MenuCategory = 'Semua' | 'Kopi' | 'Non-Kopi' | 'Pastry';
@@ -168,6 +170,7 @@ export default function MenuQrDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F7F3EC] font-manrope text-[#231A15]">
       <DemoBar title="Kedai Kopi Senja (Menu Digital + QR)" />
+      <DemoTopCallStrip config={demoConversion['menu-qr']} />
 
       {/* Full-Viewport Specialty Roastery Cover Hero (100dvh PC) */}
       <header
@@ -206,7 +209,7 @@ export default function MenuQrDemo() {
               Demo Konsep: Menu Digital + QR (07.30 - 22.00 WIB)
             </p>
             <h1 className="font-cormorant mt-4 text-balance text-5xl font-medium leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
-              Seduhan Harian &amp; Croissant Panggang Pagi.
+              Antre kasir panjang saat jam ramai? Pesan kopi &amp; croissant dari meja.
             </h1>
             <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-[#E3D6C7] sm:text-base">
               Scan QR di meja, atur level gula dan es sesuai selera, lalu kirim pesanan langsung ke kasir tanpa antre.
@@ -445,6 +448,8 @@ export default function MenuQrDemo() {
           </div>
         </aside>
       </main>
+
+      <DemoProofSection config={demoConversion['menu-qr']} />
 
       <footer className="border-t border-[#E5DACB] bg-[#1E1612] py-8 text-[#D7C9BA]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">

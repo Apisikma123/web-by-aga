@@ -16,6 +16,8 @@ import {
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../config/site';
 import { formatRupiah } from '../../data/pricing';
 import { useDisclosure } from '../../hooks/useDisclosure';
@@ -285,6 +287,7 @@ export default function Catering() {
   return (
     <div className="min-h-[100dvh] bg-[#F8FAF8] text-[#141F19]">
       <DemoBar title="Katering (Dapur Nusantara Catering)" />
+      <DemoTopCallStrip config={demoConversion.catering} />
 
       {/* Top Navigation (Single-line desktop, <= 64px height) */}
       <header className={`sticky ${headerTop} z-40 border-b border-[#141F19]/10 bg-[#F8FAF8]/95 backdrop-blur-md`}>
@@ -364,7 +367,7 @@ export default function Catering() {
               Demo Konsep · Katering Acara &amp; Kantor
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-[2.65rem]">
-              Katering rapi dan tepat waktu untuk kantor &amp; acara keluarga.
+              Acara kantor atau keluarga butuh katering rapi &amp; tepat waktu? Siap kami bantu.
             </h1>
             <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-[#D8E2DC] sm:text-base">
               Pilih nasi box, prasmanan, tumpeng, atau coffee break, hitung estimasi porsi secara langsung, lalu kirim rincian acara ke WhatsApp.
@@ -372,13 +375,13 @@ export default function Catering() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#kalkulator-porsi"
-                className="inline-flex min-h-11 items-center rounded-lg bg-[#B54524] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#99381B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-12 items-center rounded-lg bg-[#B54524] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#99381B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Hitung Estimasi Porsi
               </a>
               <a
                 href="#paket-menu"
-                className="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-12 items-center rounded-lg border border-white/25 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Lihat Paket Menu
               </a>
@@ -865,6 +868,8 @@ export default function Catering() {
           </div>
         </div>
       </section>
+
+      <DemoProofSection config={demoConversion.catering} />
 
       <footer className="border-t border-[#141F19]/10 bg-[#12271D] py-8 text-xs text-[#C7D4CD]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

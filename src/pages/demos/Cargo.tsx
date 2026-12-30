@@ -2,6 +2,8 @@ import { ArrowRight, CheckCircle, MapPin, List, Package, Anchor, Truck, Warehous
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { buildWhatsAppUrl } from '../../config/site';
 
 type CargoServiceId = 'darat' | 'laut' | 'proyek';
@@ -111,6 +113,7 @@ export default function Cargo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#09131F] font-sans text-[#F1F5F9]">
       <DemoBar title="Nusantara Cargo Logistics" />
+      <DemoTopCallStrip config={demoConversion.cargo} />
 
       <main id="top">
         {/* Full-bleed Maritime Hero (100dvh desktop) */}
@@ -181,7 +184,7 @@ export default function Cargo() {
                   Demo Konsep: Freight Forwarding B2B Domestik
                 </p>
                 <h1 className="font-archivo mt-4 max-w-3xl text-balance text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
-                  Kargo Darat &amp; Laut Antar Pulau untuk Muatan B2B.
+                  Pengiriman proyek telat atau tarif kargo tidak pasti? Siap angkut hari ini.
                 </h1>
                 <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-slate-200 sm:text-base">
                   Layanan angkutan truk FTL, kontainer laut, dan kargo proyek dengan informasi armada serta pengajuan tarif langsung.
@@ -452,6 +455,8 @@ export default function Cargo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.cargo} />
 
       <footer className="border-t border-white/10 bg-[#070F18] py-8 text-xs text-slate-400">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

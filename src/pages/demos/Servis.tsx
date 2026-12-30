@@ -14,6 +14,8 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BusinessQrCard } from '../../components/ui/BusinessQrCard';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
 
@@ -223,6 +225,7 @@ export default function ServisDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F6F8F6] font-sans text-[#0E241E]">
       <DemoBar title="LokaServis Teknik (Teknisi Panggilan, AC, Elektronik, Pompa & Las)" />
+      <DemoTopCallStrip config={demoConversion.servis} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D9E4DE] bg-[#F6F8F6]/95 backdrop-blur-md`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
@@ -282,7 +285,7 @@ export default function ServisDemo() {
                 Demo Konsep: Layanan Teknisi Panggilan Area Kota
               </p>
               <h1 className="font-display mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl xl:text-[3.75rem]">
-                Teknisi Panggilan AC, Pompa, Elektronik &amp; Las.
+                Listrik padam, AC tidak dingin, atau pompa mati? Teknisi siap bantu hari ini.
               </h1>
               <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-white/85">
                 Pilih jenis perbaikan, cek estimasi tarif di depan, lalu jadwalkan kedatangan teknisi ke lokasi via WhatsApp.
@@ -626,6 +629,8 @@ export default function ServisDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.servis} />
 
       <footer className="border-t border-[#D9E4DE] bg-[#EBF1ED] py-8 text-xs text-[#3D524B]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

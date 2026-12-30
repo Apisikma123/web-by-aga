@@ -8,6 +8,8 @@ import { WhatsappLogo } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 import { formatRupiah } from '../../data/pricing';
 
@@ -150,6 +152,7 @@ export default function PetCareDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F4FAF8] font-sans text-[#102A27]">
       <DemoBar title="Teras Paw (Klinik Hewan, Pet Grooming & Pet Hotel)" />
+      <DemoTopCallStrip config={demoConversion.petcare} />
 
       <header className={`sticky ${headerTop} z-40 border-b border-[#D2E6E1] bg-[#F4FAF8]/95 backdrop-blur-md`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
@@ -192,7 +195,7 @@ export default function PetCareDemo() {
                 Demo Konsep: Klinik Hewan &amp; Grooming
               </p>
               <h1 className="font-bricolage mt-5 text-balance text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#102A27] sm:text-5xl xl:text-[3.4rem]">
-                Perawatan Nyaman untuk Kucing &amp; Anjing.
+                Anabul bau, bulu kusut, atau perlu dicek dokter? Slot tersedia hari ini.
               </h1>
               <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-[#3C5C57]">
                 Pilih paket grooming, vaksin, atau pet hotel sesuai jenis anabul, lalu jadwalkan kunjungan langsung via WhatsApp.
@@ -460,6 +463,8 @@ export default function PetCareDemo() {
           </div>
         </section>
       </main>
+
+      <DemoProofSection config={demoConversion.petcare} />
 
       <footer className="border-t border-[#D2E6E1] bg-[#E8F4F1] py-8 text-xs text-[#3C5C57]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">

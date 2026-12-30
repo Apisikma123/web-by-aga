@@ -1,6 +1,8 @@
 import { Warning, ArrowDownLeft, ArrowUpRight, ChartBar, Bell, Cube, Check, CreditCard, DownloadSimple, FileText, Funnel, Question, SquaresFour, Minus, Package, Plus, ArrowsClockwise, ArrowCounterClockwise, MagnifyingGlass, Gear, ShoppingBag, Trash, Truck, Users, Wallet, X } from '@phosphor-icons/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { DemoBar } from '../../components/ui/DemoBar';
+import { DemoProofSection, DemoTopCallStrip } from '../../components/ui/DemoConversionKit';
+import { demoConversion } from '../../data/demoConversion';
 import { WhatsAppLink } from '../../components/ui/WhatsAppLink';
 
 type OrderStatus = 'Menunggu' | 'Diproses' | 'Selesai';
@@ -645,6 +647,7 @@ export default function CustomAppDemo() {
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#ECEEF1] font-sans text-[#16171A]">
       <DemoBar title="AgaOps Portal (Aplikasi Web Custom)" />
+      <DemoTopCallStrip config={demoConversion['custom-app']} />
 
       {/* Live Feedback Toast */}
       {toast && (
@@ -873,7 +876,7 @@ export default function CustomAppDemo() {
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <h1 className="font-display text-2xl font-bold tracking-[-0.025em] text-[#16171A] sm:text-[32px]">
-                    Selamat datang, {firstName}
+                    Halo {firstName}, rekap order &amp; stok masih tercecer? Rapikan di sini.
                   </h1>
                   <p className="mt-1 text-sm text-[#7A808A]">
                     Pantau omzet harian, progres antrean order, dan mutasi stok dalam satu panel operasional.
@@ -884,15 +887,15 @@ export default function CustomAppDemo() {
                   <button
                     type="button"
                     onClick={() => setShowOrderModal(true)}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#E2E5EA] bg-white px-4 text-xs font-semibold text-[#16171A] transition-base hover:border-[#16171A]"
+                    className="inline-flex min-h-12 items-center gap-1.5 rounded-full border border-[#E2E5EA] bg-white px-5 text-sm font-semibold text-[#16171A] transition-base hover:border-[#16171A]"
                   >
-                    <Plus className="size-3.5" aria-hidden="true" />
+                    <Plus className="size-4" aria-hidden="true" />
                     Order Baru
                   </button>
                   <WhatsAppLink
                     previewOnEmpty
                     message={waReportMessage}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#16171A] px-5 text-xs font-semibold text-white transition-base hover:bg-[#EF5A29]"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#16171A] px-5 text-sm font-semibold text-white transition-base hover:bg-[#EF5A29]"
                   >
                     Buat Sistem Seperti Ini
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -1654,6 +1657,8 @@ export default function CustomAppDemo() {
           </div>
         </div>
       </div>
+
+      <DemoProofSection config={demoConversion['custom-app']} />
 
       {/* Modal Input Transaksi Baru */}
       {showOrderModal && (
