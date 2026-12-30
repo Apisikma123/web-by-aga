@@ -293,13 +293,13 @@ export default function EnHomePage() {
               <div className="min-w-0 lg:col-span-7">
                 <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
                   <MapPin size={14} weight="bold" aria-hidden="true" />
-                  GOOGLE REVIEWS EMBED &amp; GOOGLE PRESENCE · $59 — one-time setup
+                  OPTIONAL ADD-ON · GOOGLE REVIEWS EMBED — $59 (one-time setup)
                 </p>
                 <h2 className="font-display mt-2 text-balance text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-                  Help Customers Find Your Business on Google
+                  Show Verified Public Google Reviews on Your Website
                 </h2>
                 <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
-                  Display verified public reviews and clear business details so customers can trust your business, location, opening hours, and services before reaching out.
+                  Integrate a simple supported public Google review embed or your verified Google review link and QR card into your website so prospects can verify real customer feedback before reaching out.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
@@ -307,7 +307,7 @@ export default function EnHomePage() {
                     onClick={() =>
                       trackEvent('google_business_cta_click', {
                         label: 'Explore Google Reviews Embed',
-                        location: 'en-home-gbp',
+                        location: 'en-home-reviews-embed',
                       })
                     }
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 text-center text-xs font-bold text-white transition-base hover:bg-forest-soft"
@@ -317,25 +317,24 @@ export default function EnHomePage() {
                   </Link>
                   <WhatsAppLink
                     message={enWaMessages.googleBusiness}
-                    trackLabel="EN Google Business Profile WA CTA"
-                    trackLocation="en-home-gbp"
+                    trackLabel="EN Google Reviews Embed WA CTA"
+                    trackLocation="en-home-reviews-embed"
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-forest/25 bg-white px-5 py-2.5 text-center text-xs font-bold text-forest transition-base hover:border-forest"
                   >
                     <WhatsappLogo size={15} weight="bold" aria-hidden="true" />
-                    Discuss Your Business Setup
+                    Ask About Reviews Embed
                   </WhatsAppLink>
                 </div>
               </div>
 
               <div className="min-w-0 rounded-xl border border-line bg-white p-4 sm:p-5 lg:col-span-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-forest">Included Setup Scope</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-forest">Included Add-On Scope ($59)</p>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink">
                   {[
-                    'Business name and category setup.',
-                    'Business location and service area information.',
-                    'Opening hours and business description.',
-                    'Assistance with the Google verification process.',
-                    'Google review link and scannable QR code, when the official owner-provided review URL is available.',
+                    'Simple supported public Google review embed or verified Google review link & QR card.',
+                    'Clean mobile-responsive placement integrated into your website layout.',
+                    'Uses your verified Google Business Profile URL or supported embed snippet.',
+                    'Genuine public reviews only — never alters review meaning or fabricates ratings.',
                   ].map((benefit) => (
                     <li key={benefit} className="flex items-start gap-2">
                       <CheckCircle size={15} weight="bold" className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
@@ -344,7 +343,7 @@ export default function EnHomePage() {
                   ))}
                 </ul>
                 <p className="mt-3 border-t border-line pt-2.5 text-[11px] leading-relaxed text-ink-muted">
-                  Google does not charge a registration fee. Verification and search visibility are subject to Google&apos;s policies. No ranking, position, or customer-volume guarantees.
+                  Excludes paid third-party review widget subscriptions (billed separately by provider if chosen) and full Google Business Profile creation or verification management.
                 </p>
               </div>
             </div>
@@ -352,8 +351,8 @@ export default function EnHomePage() {
 
           <Reveal className="border-t border-line pt-10">
             <details className="group rounded-2xl border border-line bg-mist/45 p-5 sm:p-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <div>
+              <summary className="flex cursor-pointer list-none flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 [&::-webkit-details-marker]:hidden">
+                <div className="min-w-0">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
                     Additional Supported Industries
                   </p>
@@ -361,7 +360,7 @@ export default function EnHomePage() {
                     Other business setups built within these 4 tracks (10 scenarios)
                   </h2>
                 </div>
-                <span className="shrink-0 rounded-full border border-forest/25 bg-white px-3.5 py-1.5 text-xs font-bold text-forest">
+                <span className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-forest/25 bg-white px-4 py-1.5 text-xs font-bold text-forest">
                   Show / Hide Scenarios
                 </span>
               </summary>

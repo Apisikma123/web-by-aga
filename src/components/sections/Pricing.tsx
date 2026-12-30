@@ -85,7 +85,7 @@ const valueCueByPackage: Record<string, string> = {
   PKG_PROFIL_USAHA:
     'Pembanding inti (Business) Rp489.999 (DP 50% Rp245.000, pelunasan Rp244.999): cocok bila butuh 1 halaman profil perusahaan lengkap tanpa galeri proyek & Maps/QR.',
   PKG_DIGITAL_LENGKAP:
-    'Recommended Rp699.999 (DP 50% Rp349.999, pelunasan Rp349.999): tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor.',
+    'Recommended Rp699.999 (DP 50% Rp350.000, pelunasan Rp349.999): tambah Rp210.000 dari Profil Usaha untuk multi-bagian + galeri, Pin Maps & QR, Favicon, Open Graph, Logo Pro & +2 revisi minor.',
 };
 
 /** 3 Preset Utama di Kalkulator: Entry (Mini Rp199.999) · Anchor (Profil Usaha Rp489.999) · Recommended (Digital Lengkap Rp699.999). */
@@ -119,7 +119,7 @@ const quickPresets = [
     label: 'Recommended · Digital Lengkap',
     priceTag: 'Rp699.999',
     sub: 'Multi-bagian + galeri 15 proyek + Maps/QR, Logo Pro & 4x revisi',
-    note: 'DP 50% Rp349.999 · Pelunasan Rp349.999 · Thn 2+ Rp60.000/thn',
+    note: 'DP 50% Rp350.000 · Pelunasan Rp349.999 · Thn 2+ Rp60.000/thn',
     pkgId: 'PKG_DIGITAL_LENGKAP',
     domainId: 'DOM_MY_ID',
     hostingId: 'HOST_FREE',

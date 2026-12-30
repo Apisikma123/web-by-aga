@@ -58,13 +58,13 @@ export const guideArticles: readonly GuideArticle[] = [
           headers: ['Paket Siap Online (Thn Ke-1)', 'Harga Jasa (1x Bayar)', 'DP 50% / Pelunasan', 'Total Thn Ke-1 (.my.id)', 'Cocok Untuk'],
           rows: [
             ['Website Mini', 'Rp99.000', 'Rp100.000 / Rp99.999', 'Rp199.999 (incl. Maps & QR Rp60.999)', 'Teknisi panggilan, florist, bisnis 1 halaman'],
-            ['Menu Digital + QR', 'Rp249.999', 'Rp145.000 / Rp145.000', 'Rp289.999', 'Kafe, kedai kopi, katering, restoran'],
-            ['Website Booking via WhatsApp', 'Rp349.999', 'Rp195.000 / Rp195.000', 'Rp389.999', 'Klinik, bengkel, salon, cleaning service'],
+            ['Menu Digital + QR', 'Rp249.999', 'Rp145.000 / Rp144.999', 'Rp289.999', 'Kafe, kedai kopi, katering, restoran'],
+            ['Website Booking via WhatsApp', 'Rp349.999', 'Rp195.000 / Rp194.999', 'Rp389.999', 'Klinik, bengkel, salon, cleaning service'],
             ['Website Profil Usaha', 'Rp449.999', 'Rp245.000 / Rp244.999', 'Rp489.999', 'CV, PT, kontraktor, usaha jasa lokal'],
             ['Website Portofolio', 'Rp449.999', 'Rp245.000 / Rp244.999', 'Rp489.999', 'Kontraktor interior, las, fotografer, WO'],
             ['Website Katalog Produk', 'Rp449.999', 'Rp245.000 / Rp244.999', 'Rp489.999', 'Supplier B2B, grosir, produsen kerajinan'],
             ['Website Kost & Rental', 'Rp449.999', 'Rp245.000 / Rp244.999', 'Rp489.999', 'Rental alat berat, armada, kost eksklusif'],
-            ['Website Profil & Galeri Proyek', 'Rp659.999', 'Rp349.999 / Rp349.999', 'Rp699.999', 'Perusahaan & bisnis butuh presentasi penuh'],
+            ['Website Profil & Galeri Proyek', 'Rp659.999', 'Rp350.000 / Rp349.999', 'Rp699.999', 'Perusahaan & bisnis butuh presentasi penuh'],
           ],
         },
       },
@@ -327,7 +327,7 @@ export const guideArticles: readonly GuideArticle[] = [
     updatedAt: '2026-12-17',
     readingMinutes: 4,
     directAnswer:
-      'Paket Website Mini Rp199.999 di Web by Aga mencakup jasa pembuatan Rp99.000, Pin Lokasi Google Maps + QR Code Rp60.999, domain .my.id tahun pertama Rp40.000, dan Cloudflare Static Rp0 dengan skema bayar 50/50 (DP Rp100.000 awal, lunas Rp100.000). Hasilnya berupa 1 halaman profil ringkas dengan maksimal 5 layanan teks, tombol WhatsApp, Logo Simple gratis, dan 2x revisi minor.',
+      'Paket Website Mini Rp199.999 di Web by Aga mencakup jasa pembuatan Rp99.000, Pin Lokasi Google Maps + QR Code Rp60.999, domain .my.id tahun pertama Rp40.000, dan Cloudflare Static Rp0 dengan skema bayar 50/50 (DP Rp100.000 awal, lunas Rp99.999). Hasilnya berupa 1 halaman profil ringkas dengan maksimal 5 layanan teks, tombol WhatsApp, Logo Simple gratis, dan 2x revisi minor.',
     keyTakeaways: [
       'Total Rp199.999 sudah siap online untuk tahun pertama tanpa biaya bulanan wajib.',
       'Skema pembayaran 50/50: DP awal Rp100.000 sebelum pengerjaan, lalu pelunasan Rp99.999 dibayar setelah website jadi.',
