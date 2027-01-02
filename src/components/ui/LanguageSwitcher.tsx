@@ -35,7 +35,7 @@ export function LanguageSwitcher({ dark = true, compact = false, onSwitch }: Lan
     : 'min-h-11 w-full justify-between px-3 py-1.5 rounded-lg text-left';
 
   const idText = compact ? 'ID' : 'Bahasa Indonesia (/id)';
-  const enText = compact ? 'EN' : 'English — International (/en)';
+  const enText = compact ? 'EN' : 'English — International (/)';
 
   return (
     <div

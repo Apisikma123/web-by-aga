@@ -17,6 +17,7 @@ export interface HeroProps {
   readonly secondaryCta?: ReactNode;
   readonly marketNotice?: ReactNode;
   readonly highlights?: readonly string[];
+  readonly posterAlt?: string;
 }
 
 const frameSrc = (dir: 'seq-hd' | 'seq-mob', idx: number) =>
@@ -43,6 +44,7 @@ export function Hero({
   secondaryCta,
   marketNotice,
   highlights,
+  posterAlt = 'Visual latar studio Web by Aga untuk jasa pembuatan website usaha di Indonesia',
 }: HeroProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -75,9 +77,18 @@ export function Hero({
     const canvas = canvasRef.current;
     const ctx2d = canvas?.getContext('2d', { alpha: false, desynchronized: true });
     const seqDir: 'seq-hd' | 'seq-mob' = isMobile ? 'seq-mob' : 'seq-hd';
-    const frameCount = isMobile ? MOB_FRAMES : HD_FRAMES;
-    const maxCache = isMobile ? 40 : 48;
-    const maxConcurrent = 6;
+    const rawFrameCount = isMobile ? MOB_FRAMES : HD_FRAMES;
+    const frameStep = isMobile ? 3 : 2;
+    const frameCount = Math.ceil(rawFrameCount / frameStep);
+    const maxCache = isMobile ? 24 : 48;
+    const maxConcurrent = isMobile ? 2 : 4;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lowBandwidth = Boolean(
+      conn?.saveData ||
+        conn?.effectiveType === '2g' ||
+        conn?.effectiveType === 'slow-2g' ||
+        conn?.effectiveType === '3g'
+    );
 
     if (posterRef.current) posterRef.current.style.opacity = '1';
     if (canvas) canvas.style.opacity = '0';
@@ -95,7 +106,7 @@ export function Hero({
     let secTop = 0;
     let maxScroll = 1;
     let pumpTimer: number | null = null;
-    let warmTimer: number | null = null;
+    let sequenceStarted = false;
     let rafId = 0;
     let targetP = 0;
     let smoothP = 0;
@@ -222,7 +233,8 @@ export function Hero({
 
         const ac = new AbortController();
         inFlight.set(bestIdx, ac);
-        const url = frameSrc(seqDir, bestIdx);
+        const fileIdx = Math.min(rawFrameCount - 1, bestIdx * frameStep);
+        const url = frameSrc(seqDir, fileIdx);
         const targetIdx = bestIdx;
 
         if (typeof createImageBitmap === 'function') {
@@ -303,7 +315,9 @@ export function Hero({
       if (!alive) return;
       if (canvasW === 0 || canvasH === 0) syncMetrics();
       const idx = Math.max(0, Math.min(frameCount - 1, Math.round(Math.min(1, p / 0.96) * (frameCount - 1))));
-      ensureWindow(idx);
+      if (!lowBandwidth && (idx > 0 || sequenceStarted)) {
+        ensureWindow(idx);
+      }
       if (force || idx !== lastDrawnIdx) {
         const frame = getNearest(idx);
         if (frame) {
@@ -361,26 +375,23 @@ export function Hero({
     };
 
     syncMetrics();
-    enqueue(0);
-    drainQueue();
     targetP = readTargetProgress();
     smoothP = targetP;
-    drawFrameAtProgress(smoothP, true);
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
-    let sequenceStarted = false;
     const startSequenceLoad = () => {
-      if (!alive) return;
+      if (!alive || lowBandwidth) return;
+      enqueue(0);
       const loadOrder: number[] = [];
       const pushUnique = (idx: number) => {
         if (idx > 0 && idx < frameCount && !cache.has(idx) && !loadOrder.includes(idx)) loadOrder.push(idx);
       };
-      // Warm initial window + evenly spaced anchor keyframes first, then denser coverage up to cache cap
-      for (let i = 1; i < Math.min(frameCount, 20); i++) pushUnique(i);
-      for (let i = 8; i < frameCount; i += 8) pushUnique(i);
+      // Warm initial window + evenly spaced anchor keyframes first, then remaining strided frames
+      for (let i = 1; i < Math.min(frameCount, 8); i++) pushUnique(i);
       for (let i = 4; i < frameCount; i += 4) pushUnique(i);
+      for (let i = 1; i < frameCount; i++) pushUnique(i);
 
       if (pumpTimer !== null) clearTimeout(pumpTimer);
       let cursor = 0;
@@ -390,47 +401,26 @@ export function Hero({
           pumpTimer = window.setTimeout(pumpQueue, 350);
           return;
         }
-        const batch = Math.min(cursor + 4, loadOrder.length);
+        const batch = Math.min(cursor + (isMobile ? 2 : 4), loadOrder.length);
         for (; cursor < batch; cursor++) {
           enqueue(loadOrder[cursor]!);
         }
         drainQueue();
         if (cursor < loadOrder.length) {
-          pumpTimer = window.setTimeout(pumpQueue, 45);
+          pumpTimer = window.setTimeout(pumpQueue, isMobile ? 80 : 45);
         }
       };
       pumpQueue();
     };
 
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const lowBandwidth = Boolean(conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g');
-
-    const scheduleWarm = () => {
-      if (lowBandwidth) return;
-      warmTimer = window.setTimeout(() => {
-        if (!sequenceStarted) {
-          sequenceStarted = true;
-          startSequenceLoad();
-        }
-      }, 150);
-    };
-    if (document.readyState === 'complete') {
-      scheduleWarm();
-    } else {
-      window.addEventListener('load', scheduleWarm, { once: true });
-    }
-
     const cancelInteract = onFirstInteraction(() => {
       sequenceStarted = true;
-      if (warmTimer !== null) clearTimeout(warmTimer);
       if (!lowBandwidth) startSequenceLoad();
     });
 
     return () => {
       alive = false;
       cancelInteract();
-      window.removeEventListener('load', scheduleWarm);
-      if (warmTimer !== null) clearTimeout(warmTimer);
       if (pumpTimer !== null) clearTimeout(pumpTimer);
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
@@ -471,7 +461,7 @@ export function Hero({
             <source media="(max-width: 767px)" srcSet="/images/hero/seq-mob/f000.webp?v=11" />
             <img
               src="/images/hero/seq-hd/f000.webp?v=11"
-              alt="Web by Aga studio background visual"
+              alt={posterAlt}
               width={isMobile ? 1080 : 1920}
               height={isMobile ? 1920 : 836}
               fetchPriority="high"

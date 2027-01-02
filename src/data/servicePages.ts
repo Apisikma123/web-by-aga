@@ -39,9 +39,9 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-website-umkm',
     navLabel: 'Website UMKM',
-    seoTitle: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp199.999 | Web by Aga',
+    seoTitle: 'Jasa Pembuatan Website UMKM Mulai Rp199.999 | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website UMKM & usaha kecil siap online mulai Rp199.999 (sudah termasuk domain .my.id & Cloudflare Rp0). Responsif di HP, tombol WhatsApp, jasa 1x bayar.',
+      'Jasa pembuatan website UMKM & usaha kecil siap online mulai Rp199.999 termasuk domain .my.id & Cloudflare Rp0. Sekali bayar, tombol WhatsApp.',
     serviceSchemaName: 'Jasa Pembuatan Website UMKM & Usaha Kecil',
     eyebrow: 'Jasa Website untuk Usaha Kecil & UMKM',
     h1: 'Jasa Pembuatan Website UMKM & Usaha Kecil Mulai Rp199.999.',
@@ -124,9 +124,9 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-website-company-profile',
     navLabel: 'Company Profile',
-    seoTitle: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan | Web by Aga',
+    seoTitle: 'Jasa Website Company Profile Perusahaan | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website company profile dan profil perusahaan CV/PT mulai Rp489.999 hingga Rp699.999. Tampilkan spesialisasi, galeri proyek, & kontak WhatsApp B2B.',
+      'Jasa pembuatan website company profile CV, PT & kontraktor mulai Rp489.999 hingga Rp699.999. Tampilkan profil, galeri proyek & kontak WA.',
     serviceSchemaName: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan',
     eyebrow: 'Website Profil Perusahaan, Kontraktor & B2B',
     h1: 'Jasa Pembuatan Website Company Profile & Profil Perusahaan Profesional.',
@@ -178,6 +178,7 @@ export const servicePages: readonly ServicePageSpec[] = [
       { label: 'Checklist Company Profile Kontraktor & B2B', to: '/panduan/company-profile-kontraktor-b2b' },
       { label: 'Beda Landing Page vs Company Profile & Website Lama', to: '/panduan/perbedaan-landing-page-vs-company-profile' },
       { label: 'Beda Website Mini vs Company Profile', to: '/panduan/website-mini-vs-company-profile' },
+      { label: 'Jasa Pembuatan Website Custom', to: '/jasa-website-custom' },
       { label: 'Rincian Harga & Add-On B2B', to: '/harga-pembuatan-website' },
     ],
     faqs: [
@@ -207,9 +208,9 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-website-katalog-produk',
     navLabel: 'Website Katalog Produk',
-    seoTitle: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis | Web by Aga',
+    seoTitle: 'Jasa Website Katalog Produk & Supplier | Web by Aga',
     seoDescription:
-      'Jasa pembuatan website katalog produk & katalog bisnis mulai Rp489.999. Dilengkapi filter kategori, pencarian SKU, spesifikasi barang, dan order otomatis ke WhatsApp.',
+      'Jasa pembuatan website katalog produk & supplier B2B mulai Rp489.999. Filter kategori, cari SKU, tanpa komisi marketplace, order ke WhatsApp.',
     serviceSchemaName: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis',
     eyebrow: 'Website Katalog Bisnis, Supplier & Rental',
     h1: 'Jasa Pembuatan Website Katalog Produk & Katalog Bisnis Terhubung WhatsApp.',
@@ -288,9 +289,9 @@ export const servicePages: readonly ServicePageSpec[] = [
   {
     path: '/jasa-landing-page',
     navLabel: 'Landing Page',
-    seoTitle: 'Jasa Pembuatan Landing Page Bisnis Terhubung WhatsApp | Web by Aga',
+    seoTitle: 'Jasa Pembuatan Landing Page WhatsApp | Web by Aga',
     seoDescription:
-      'Jasa pembuatan landing page bisnis terhubung WhatsApp mulai Rp199.999 hingga Rp699.999. Struktur jelas menjelaskan penawaran & mengarahkan klik ke WhatsApp.',
+      'Jasa pembuatan landing page bisnis terhubung WhatsApp mulai Rp199.999. Satu halaman fokus untuk jasa lokal & iklan agar pengunjung cepat chat.',
     serviceSchemaName: 'Jasa Pembuatan Landing Page Bisnis',
     eyebrow: 'Halaman Penawaran Terfokus untuk Konversi WhatsApp',
     h1: 'Jasa Pembuatan Landing Page Bisnis yang Langsung Mengarah ke WhatsApp.',
@@ -354,6 +355,81 @@ export const servicePages: readonly ServicePageSpec[] = [
       },
     ],
     waMessage: waMessages.technical,
+  },
+  {
+    path: '/jasa-website-custom',
+    navLabel: 'Website Custom',
+    seoTitle: 'Jasa Pembuatan Website Custom & Web App | Web by Aga',
+    seoDescription:
+      'Jasa pembuatan website custom & aplikasi web bisnis mulai Rp1.939.999 thn-1 (Server Pro cPanel + .my.id). Database, login & sistem SOW 50/50.',
+    serviceSchemaName: 'Jasa Pembuatan Website Custom & Aplikasi Web Bisnis',
+    eyebrow: 'Aplikasi Web Custom, Database & Sistem Operasional',
+    h1: 'Jasa Pembuatan Website Custom & Aplikasi Web Bisnis Sesuai Alur Usaha.',
+    lead: 'Untuk bisnis yang membutuhkan database, akun login staf atau pelanggan, booking anti-bentrok, manajemen stok, atau dashboard operasional internal.',
+    directAnswer:
+      'Paket Aplikasi Web Custom mulai Rp1.939.999 tahun pertama (jasa mulai Rp1.499.999 sesuai SOW + wajib Server Pro cPanel Rp400.000/thn + domain .my.id Rp40.000, skema 50/50). Seluruh fitur, jadwal pengerjaan, dan batas ruang lingkup disepakati tertulis sebelum DP 50% dibayarkan.',
+    problemsSolved: [
+      'Website statis biasa tidak cukup karena bisnis membutuhkan login akun, database relasional, atau riwayat transaksi.',
+      'Booking layanan atau sewa unit masih bentrok karena belum ada pengecekan slot otomatis di database.',
+      'Pencatatan operasional masih tersebar di spreadsheet dan chat WhatsApp sehingga menyulitkan rekap laporan.',
+    ],
+    idealFor: [
+      {
+        title: 'Sistem Booking Anti-Bentrok',
+        detail: 'Klinik, bengkel, studio, atau rental yang butuh pengecekan slot jadwal dan status unit secara real-time di database.',
+      },
+      {
+        title: 'Portal Klien, Member & CMS Perusahaan',
+        detail: 'Perusahaan grup atau B2B yang membutuhkan panel admin untuk memperbarui layanan, berita, dan dokumen secara mandiri.',
+      },
+      {
+        title: 'Dashboard Operasional & Inventaris',
+        detail: 'Pencatatan barang masuk-keluar, data pelanggan, atau pelaporan PDF otomatis yang terpusat.',
+      },
+      {
+        title: 'Toko Online Database Penuh',
+        detail: 'Bisnis yang membutuhkan keranjang belanja database, manajemen pesanan admin, dan akun pelanggan.',
+      },
+    ],
+    packageIds: ['PKG_CUSTOM_APP', 'PKG_DIGITAL_LENGKAP', 'PKG_KATALOG_PRODUK'],
+    comparisonTitle: 'Website Statis Standar vs Aplikasi Web Custom',
+    comparisonHeaders: ['Aspek Teknis', 'Paket Statis (Rp199.999 - Rp699.999)', 'Aplikasi Web Custom (Mulai Rp1.939.999 Thn-1)'],
+    comparisonRows: [
+      ['Database & Login Akun', 'Tidak termasuk (konten statis)', 'Tersedia sesuai spesifikasi sistem (SQL / backend)'],
+      ['Infrastruktur Hosting', 'Cloudflare Static Rp0/bln', 'Wajib Server Pro cPanel Rp400.000/thn (akses cPanel penuh)'],
+      ['Penetapan Harga & Jadwal', 'Harga paket tetap sesuai katalog', 'Disepakati tertulis lewat SOW setelah diskusi alur'],
+      ['Kepemilikan Source Code', 'Diserahkan penuh setelah pelunasan 100%', 'Diserahkan penuh setelah pelunasan 100%'],
+    ],
+    deliverables: [
+      'Dokumen ruang lingkup tertulis (SOW) sebelum pembayaran DP 50%',
+      'Pengembangan backend, database, dan antarmuka responsif di desktop maupun HP',
+      'Server Pro cPanel Rp400.000/thn dengan akses cPanel dan email bisnis',
+      '2x revisi minor pada fase desain awal & garansi perbaikan bug teknis 14 hari kalender',
+      'Serah terima penuh source code dan database setelah pelunasan 100%',
+    ],
+    demoSlugs: ['custom-app', 'booking', 'lengkap'],
+    clientProjectIds: ['bkj', 'wilmarbuku'],
+    relatedLinks: [
+      { label: 'Kapan Bisnis Butuh Aplikasi Web Custom?', to: '/panduan/kapan-bisnis-butuh-aplikasi-web-custom' },
+      { label: 'Beda Katalog Statis vs Toko Online Database', to: '/panduan/katalog-produk-vs-toko-online' },
+      { label: 'Rincian Harga & Server Pro cPanel', to: '/harga-pembuatan-website' },
+      { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
+    ],
+    faqs: [
+      {
+        q: 'Berapa biaya awal pembuatan website custom di Web by Aga?',
+        a: 'Jasa Aplikasi Web Custom mulai Rp1.499.999 tergantung kompleksitas fitur dan alur kerja, ditambah wajib Server Pro cPanel Rp400.000/tahun serta domain (.my.id Rp40.000 atau .com Rp250.000), sehingga estimasi tahun pertama mulai Rp1.939.999 dengan skema pembayaran 50/50.',
+      },
+      {
+        q: 'Kenapa Aplikasi Web Custom wajib memakai Server Pro cPanel Rp400.000/tahun?',
+        a: 'Karena sistem yang memiliki database, login akun, atau proses backend aktif tidak dapat berjalan di Cloudflare Static Rp0 dan memerlukan server dengan dukungan runtime backend serta database.',
+      },
+      {
+        q: 'Apakah saya mendapat source code dan akses penuh setelah selesai?',
+        a: 'Ya. Setelah pelunasan 100%, seluruh source code, struktur database, dan akses cPanel/domain diserahkan penuh kepada Anda.',
+      },
+    ],
+    waMessage: waMessages.general,
   },
 ];
 

@@ -5,7 +5,7 @@
 ## Ringkasan Bisnis & Pemisahan Entitas
 - **Brand:** Web by Aga (`Thoughtful Design. Purposeful Development.`)
 - **Pengelola:** Muhammad Aga Putra
-- **Website Utama & Harga Resmi:** https://web-by-aga.vercel.app/id (Beranda Indonesia / IDR; root `/` redirect permanen ke `/id`) · https://web-by-aga.vercel.app/en (Beranda English / USD) · Rincian harga di https://web-by-aga.vercel.app/harga-pembuatan-website
+- **Website Utama & Harga Resmi:** https://web-by-aga.vercel.app/ (Beranda English / Global USD) · https://web-by-aga.vercel.app/id (Beranda Indonesia / IDR) · Rincian harga Indonesia di https://web-by-aga.vercel.app/harga-pembuatan-website
 - **Portfolio Personal Developer:** https://porto-aga.vercel.app/ (profil karier Software Engineer & proyek engineering khusus oleh Muhammad Aga Putra; BUKAN daftar harga paket standar Web by Aga)
 - **Positioning & Cakupan Layanan:** Membantu UMKM, jasa teknis, kontraktor, supplier/distributor, rental/logistik, bisnis retail, maupun perusahaan menyusun informasi layanan, katalog produk, serta alur konsultasi WhatsApp secara rapi dan terpercaya.
 - **Wilayah Layanan:** Seluruh wilayah Indonesia secara jarak jauh (remote) dan menerima konsultasi internasional berbahasa Inggris (UTC+7) berbasis persetujuan ruang lingkup tertulis.
@@ -41,6 +41,7 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Jasa Website Company Profile: https://web-by-aga.vercel.app/jasa-website-company-profile
 - Jasa Website Katalog Produk: https://web-by-aga.vercel.app/jasa-website-katalog-produk
 - Jasa Landing Page Bisnis: https://web-by-aga.vercel.app/jasa-landing-page
+- Jasa Website Custom & Aplikasi Web: https://web-by-aga.vercel.app/jasa-website-custom
 - Daftar Harga Pembuatan Website: https://web-by-aga.vercel.app/harga-pembuatan-website
 - Tentang Web by Aga: https://web-by-aga.vercel.app/tentang
 - Form Konsultasi & Brief (ID): https://web-by-aga.vercel.app/id/inquiry
@@ -59,7 +60,7 @@ Harga bundling standar mencakup Domain .my.id + pengaturan awal tahun pertama (R
 - Persiapan Materi, Revisi & Update Konten: https://web-by-aga.vercel.app/panduan/persiapan-materi-revisi-update-website
 - Kenapa Website Belum Menghasilkan Pelanggan: https://web-by-aga.vercel.app/panduan/kenapa-website-belum-menghasilkan-pelanggan
 - Kapan Bisnis Butuh Aplikasi Web Custom: https://web-by-aga.vercel.app/panduan/kapan-bisnis-butuh-aplikasi-web-custom
-- Beranda Internasional (EN / USD): https://web-by-aga.vercel.app/en
+- Beranda Internasional (EN / USD): https://web-by-aga.vercel.app/
 - Layanan Global (EN): https://web-by-aga.vercel.app/en/services
 - Business Websites (EN): https://web-by-aga.vercel.app/en/services/business-websites
 - Industrial Product Catalogs (EN): https://web-by-aga.vercel.app/en/services/industrial-product-catalogs

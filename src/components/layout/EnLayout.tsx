@@ -34,7 +34,7 @@ export function EnLayout() {
 
       <header className="fixed inset-x-0 top-0 z-40 border-b border-[#79c2cf]/18 bg-[#06181e]/92 pt-[env(safe-area-inset-top)] text-white backdrop-blur-md">
         <Container className="flex h-16 items-center justify-between gap-3 lg:h-[72px]">
-          <Link to="/en" aria-label="Web by Aga international home" className="inline-flex min-h-11 items-center">
+          <Link to="/" aria-label="Web by Aga international home" className="inline-flex min-h-11 items-center">
             <Logo light />
           </Link>
 
@@ -42,8 +42,8 @@ export function EnLayout() {
             <ul className="flex items-center gap-1 text-xs font-semibold tracking-wide text-white/85 xl:gap-1.5">
               {enNavLinks.map((item) => {
                 const isActive =
-                  item.to === '/en'
-                    ? cleanPath === '/en'
+                  item.to === '/'
+                    ? cleanPath === '/'
                     : cleanPath === item.to || cleanPath.startsWith(`${item.to}/`);
                 return (
                   <li key={item.to}>
@@ -97,8 +97,8 @@ export function EnLayout() {
               <ul className="divide-y divide-[#79c2cf]/15">
                 {enNavLinks.map((item) => {
                   const isActive =
-                    item.to === '/en'
-                      ? cleanPath === '/en'
+                    item.to === '/'
+                      ? cleanPath === '/'
                       : cleanPath === item.to || cleanPath.startsWith(`${item.to}/`);
                   return (
                     <li key={item.to}>

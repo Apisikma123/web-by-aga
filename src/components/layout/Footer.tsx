@@ -23,6 +23,7 @@ const serviceLinks = [
   { label: 'Jasa Website Company Profile', to: '/jasa-website-company-profile' },
   { label: 'Jasa Website Katalog Produk', to: '/jasa-website-katalog-produk' },
   { label: 'Jasa Landing Page Bisnis', to: '/jasa-landing-page' },
+  { label: 'Jasa Website Custom', to: '/jasa-website-custom' },
   { label: 'Harga Pembuatan Website', to: '/harga-pembuatan-website' },
   { label: 'Form Ringkasan Proyek', to: '/id/inquiry' },
   { label: 'Tentang Web by Aga', to: '/tentang' },

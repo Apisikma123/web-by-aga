@@ -3,8 +3,8 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/id",
+      "source": "/en",
+      "destination": "/",
       "permanent": true
     },
     {

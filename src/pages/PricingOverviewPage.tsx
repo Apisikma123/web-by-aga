@@ -54,7 +54,7 @@ export default function PricingOverviewPage() {
             Daftar Harga Resmi &amp; Transparan
           </p>
           <h1 className="font-display mt-2.5 max-w-4xl text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
-            Harga &amp; Biaya Pembuatan Website Usaha &amp; UMKM Mulai Rp199.999.
+            Harga Jasa &amp; Biaya Pembuatan Website Usaha &amp; UMKM Mulai Rp199.999.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
             Fokus pada 4 paket utama (Website Mini Rp199.999, Website Profil Usaha Rp489.999, Website Katalog Produk Rp489.999, dan Website Profil &amp; Galeri Proyek Rp699.999) dengan skema 50/50, solusi khusus, serta kalkulator transparan.
@@ -224,6 +224,12 @@ export default function PricingOverviewPage() {
             </div>
 
             <div id="perawatan-website" className="mt-6 rounded-2xl border border-forest/20 bg-white p-5">
+              <div className="mb-4 rounded-xl border border-forest/15 bg-mist/70 p-3.5 text-xs leading-relaxed text-ink">
+                <p className="font-bold text-forest">Kenapa 8 Paket Standar Statis (Bukan WordPress) &amp; Cara Update Kontennya?</p>
+                <p className="mt-1 text-ink-muted">
+                  Delapan paket standar dibangun sebagai website statis ringan di Cloudflare Static (Rp0/bln) sehingga cepat dibuka dari HP dan bebas risiko error plugin atau biaya server bulanan. Bila suatu saat butuh ganti harga, foto, atau teks promo, Anda cukup memakai <strong>Update Konten Tambahan Rp29.999/putaran</strong> (tanpa langganan), <strong>Perawatan Website Rp84.999/bln</strong>, atau memilih <Link to="/jasa-website-custom" className="font-semibold text-forest underline decoration-forest/35 hover:text-accent">Aplikasi Web Custom</Link> bila memerlukan panel login admin/CMS mandiri.
+                </p>
+              </div>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">4. Perawatan Website (Bulanan Opsional)</p>
               <h3 className="font-display mt-1 text-lg font-bold text-ink">
                 Perawatan Website vs Update Konten Tambahan

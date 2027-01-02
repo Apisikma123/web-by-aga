@@ -9,25 +9,26 @@ import {
   getRouteSeo,
   normalizeRoutePath,
 } from './data/seo';
-import AboutPage from './pages/AboutPage';
-import DemosCatalogPage from './pages/DemosCatalogPage';
-import GuideDetailPage from './pages/GuideDetailPage';
-import GuidesIndexPage from './pages/GuidesIndexPage';
 import { Home } from './pages/Home';
-import NotFound from './pages/NotFound';
-import PricingOverviewPage from './pages/PricingOverviewPage';
-import ServiceLandingPage from './pages/ServiceLandingPage';
-import EnAboutPage from './pages/en/EnAboutPage';
-import EnHomePage from './pages/en/EnHomePage';
-import EnInquiryPage from './pages/en/EnInquiryPage';
-import EnNotFound from './pages/en/EnNotFound';
-import EnPricingPage from './pages/en/EnPricingPage';
-import EnProcessPage from './pages/en/EnProcessPage';
-import EnServiceDetailPage from './pages/en/EnServiceDetailPage';
-import EnServicesPage from './pages/en/EnServicesPage';
-import EnWorkPage from './pages/en/EnWorkPage';
 import { PUBLIC_LEGAL_PAGES_ENABLED } from './config/site';
-import LegalDocumentPage from './pages/LegalDocumentPage';
+
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const DemosCatalogPage = lazy(() => import('./pages/DemosCatalogPage'));
+const GuideDetailPage = lazy(() => import('./pages/GuideDetailPage'));
+const GuidesIndexPage = lazy(() => import('./pages/GuidesIndexPage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const PricingOverviewPage = lazy(() => import('./pages/PricingOverviewPage'));
+const ServiceLandingPage = lazy(() => import('./pages/ServiceLandingPage'));
+const LegalDocumentPage = lazy(() => import('./pages/LegalDocumentPage'));
+const EnAboutPage = lazy(() => import('./pages/en/EnAboutPage'));
+const EnHomePage = lazy(() => import('./pages/en/EnHomePage'));
+const EnInquiryPage = lazy(() => import('./pages/en/EnInquiryPage'));
+const EnNotFound = lazy(() => import('./pages/en/EnNotFound'));
+const EnPricingPage = lazy(() => import('./pages/en/EnPricingPage'));
+const EnProcessPage = lazy(() => import('./pages/en/EnProcessPage'));
+const EnServiceDetailPage = lazy(() => import('./pages/en/EnServiceDetailPage'));
+const EnServicesPage = lazy(() => import('./pages/en/EnServicesPage'));
+const EnWorkPage = lazy(() => import('./pages/en/EnWorkPage'));
 
 const enDemos = {
   'industrial-catalog': lazy(() => import('./pages/en/demos/EnIndustrialCatalogDemo')),
@@ -160,9 +161,11 @@ export function AppRoutes() {
       <ScrollManager />
       <Suspense fallback={<div className="min-h-[100dvh]" />}>
         <Routes>
-          <Route path="/" element={<Navigate to="/id" replace />} />
-          <Route path="en" element={<EnLayout />}>
+          <Route path="/" element={<EnLayout />}>
             <Route index element={<EnHomePage />} />
+          </Route>
+          <Route path="en" element={<EnLayout />}>
+            <Route index element={<Navigate to="/" replace />} />
             <Route path="work" element={<EnWorkPage />} />
             <Route path="about" element={<EnAboutPage />} />
             <Route path="services" element={<EnServicesPage />} />
@@ -195,6 +198,7 @@ export function AppRoutes() {
             <Route path="jasa-website-company-profile" element={<ServiceLandingPage />} />
             <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />
             <Route path="jasa-landing-page" element={<ServiceLandingPage />} />
+            <Route path="jasa-website-custom" element={<ServiceLandingPage />} />
             <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
             <Route path="tentang" element={<AboutPage />} />
             <Route path="demo" element={<DemosCatalogPage />} />

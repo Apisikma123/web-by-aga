@@ -59,9 +59,11 @@ export function render(url: string): string {
       <StaticRouter location={url}>
         <Suspense fallback={<div className="min-h-[100dvh]" />}>
           <Routes>
-            <Route path="/" element={<Navigate to="/id" replace />} />
-            <Route path="en" element={<EnLayout />}>
+            <Route path="/" element={<EnLayout />}>
               <Route index element={<EnHomePage />} />
+            </Route>
+            <Route path="en" element={<EnLayout />}>
+              <Route index element={<Navigate to="/" replace />} />
               <Route path="work" element={<EnWorkPage />} />
               <Route path="about" element={<EnAboutPage />} />
               <Route path="services" element={<EnServicesPage />} />
@@ -96,6 +98,7 @@ export function render(url: string): string {
               <Route path="jasa-website-company-profile" element={<ServiceLandingPage />} />
               <Route path="jasa-website-katalog-produk" element={<ServiceLandingPage />} />
               <Route path="jasa-landing-page" element={<ServiceLandingPage />} />
+              <Route path="jasa-website-custom" element={<ServiceLandingPage />} />
               <Route path="harga-pembuatan-website" element={<PricingOverviewPage />} />
               <Route path="tentang" element={<AboutPage />} />
               <Route path="demo" element={<DemosCatalogPage />} />

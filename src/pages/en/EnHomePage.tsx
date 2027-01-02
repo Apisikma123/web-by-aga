@@ -71,6 +71,7 @@ export default function EnHomePage() {
         titleLead="A website that makes your business"
         titleAccent="easier to understand, trust, and contact."
         subtitle={enSite.subheadline}
+        posterAlt="Web by Aga independent web studio background visual"
         primaryAction={
           <Link
             to="/en/inquiry"

@@ -39,6 +39,7 @@ export interface SeoRouteMeta {
   readonly description: string;
   readonly robots: string;
   readonly sitemapPriority: string | null;
+  readonly lastmod?: string;
   readonly ogType: 'website' | 'article';
   readonly breadcrumbs: readonly { readonly name: string; readonly path: string }[];
 }
@@ -68,11 +69,12 @@ const homeMeta: SeoRouteMeta = {
   ogLocale: 'id_ID',
   ogImage: OG_IMAGE_PATH,
   ogImageAlt: ID_OG_ALT,
-  title: 'Jasa Pembuatan Website Usaha & Bisnis Indonesia | Web by Aga',
+  title: 'Jasa Pembuatan Website Usaha & Bisnis | Web by Aga',
   description:
-    'Jasa pembuatan website usaha dan bisnis di Indonesia oleh Muhammad Aga Putra: profil usaha, website UMKM, company profile, katalog produk, landing page, hingga aplikasi web custom mulai Rp199.999.',
+    'Jasa pembuatan web dan website profesional untuk usaha, UMKM, company profile, katalog produk & web custom di Indonesia mulai Rp199.999, bayar 50/50.',
   robots: INDEX_ROBOTS,
   sitemapPriority: '1.0',
+  lastmod: '2027-01-02',
   ogType: 'website',
   breadcrumbs: [{ name: 'Beranda', path: '/id' }],
 };
@@ -93,6 +95,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
         description: sp.seoDescription,
         robots: INDEX_ROBOTS,
         sitemapPriority: '0.9',
+        lastmod: '2027-01-02',
         ogType: 'website',
         breadcrumbs: [
           { name: 'Beranda', path: '/id' },
@@ -108,11 +111,12 @@ const staticCorePages: readonly SeoRouteMeta[] = [
     ogLocale: 'id_ID',
     ogImage: OG_ID_PRICING_PATH,
     ogImageAlt: 'Web by Aga: Daftar Harga & Paket Pembuatan Website Transparan',
-    title: 'Harga & Biaya Pembuatan Website Usaha & UMKM | Web by Aga',
+    title: 'Harga Jasa & Biaya Pembuatan Website UMKM | Web by Aga',
     description:
-      'Daftar harga dan biaya pembuatan website usaha & UMKM Web by Aga: Website Mini Rp199.999, Profil Usaha Rp489.999, Katalog Produk Rp489.999, Paket Digital Lengkap Rp699.999, bayar 50/50.',
+      'Daftar harga jasa pembuatan website Web by Aga: Website Mini Rp199.999, Profil Usaha & Katalog Rp489.999, Digital Lengkap Rp699.999, bayar 50/50.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
+    lastmod: '2027-01-02',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Beranda', path: '/id' },
@@ -239,6 +243,7 @@ const staticCorePages: readonly SeoRouteMeta[] = [
       description: g.seoDescription,
       robots: INDEX_ROBOTS,
       sitemapPriority: '0.7',
+      lastmod: g.updatedAt,
       ogType: 'article',
       breadcrumbs: [
         { name: 'Beranda', path: '/id' },
@@ -251,19 +256,20 @@ const staticCorePages: readonly SeoRouteMeta[] = [
 
 const englishCorePages: readonly SeoRouteMeta[] = [
   {
-    path: '/en',
-    outFile: 'en/index.html',
+    path: '/',
+    outFile: 'index.html',
     lang: 'en',
     ogLocale: 'en_US',
     ogImage: OG_IMAGE_EN_PATH,
     ogImageAlt: EN_OG_ALT,
-    title: 'Web by Aga | Business Website & Custom Web Application Development',
+    title: 'Business Website & Web App Development | Web by Aga',
     description:
-      'Business Website & Custom Web Application Development operated directly by Muhammad Aga Putra in Indonesia ($349+ USD, remote).',
+      'Independent business website & custom web application studio operated by Muhammad Aga Putra in Indonesia ($349+ USD, remote).',
     robots: INDEX_ROBOTS,
     sitemapPriority: '1.0',
+    lastmod: '2027-01-02',
     ogType: 'website',
-    breadcrumbs: [{ name: 'Home', path: '/en' }],
+    breadcrumbs: [{ name: 'Home', path: '/' }],
   },
   {
     path: '/en/work',
@@ -279,7 +285,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Work & Portfolio', path: '/en/work' },
     ],
   },
@@ -292,12 +298,13 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     ogImageAlt: 'Web by Aga: Clear USD Scope, Starting Packages & Handover Terms',
     title: 'USD Pricing & Included Scope | Web by Aga',
     description:
-      'Clear USD starting prices from $349 (One-Page Business Website) to $1,099 (B2B Product Catalog Website) and Custom Web Applications from $2,499 — scope confirmed in writing before starting.',
+      'Clear USD starting rates from $349 (One-Page) to $1,099 (B2B Catalog) & Custom Web Apps from $2,499 with written scope and source handover.',
     robots: INDEX_ROBOTS,
     sitemapPriority: '0.9',
+    lastmod: '2026-12-29',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Pricing', path: '/en/pricing' },
     ],
   },
@@ -315,7 +322,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Process & Trust', path: '/en/process' },
     ],
   },
@@ -333,7 +340,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Project Inquiry', path: '/en/inquiry' },
     ],
   },
@@ -351,7 +358,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: null,
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Terms of Service', path: '/en/terms' },
     ],
   },
@@ -369,7 +376,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: null,
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Privacy Notice', path: '/en/privacy' },
     ],
   },
@@ -387,7 +394,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
       sitemapPriority: null,
       ogType: 'website',
       breadcrumbs: [
-        { name: 'Home', path: '/en' },
+        { name: 'Home', path: '/' },
         { name: 'Work', path: '/en/work' },
         { name: demo.title, path: demo.demoPath },
       ],
@@ -407,7 +414,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.8',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'About', path: '/en/about' },
     ],
   },
@@ -425,7 +432,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
     sitemapPriority: '0.9',
     ogType: 'website',
     breadcrumbs: [
-      { name: 'Home', path: '/en' },
+      { name: 'Home', path: '/' },
       { name: 'Services', path: '/en/services' },
     ],
   },
@@ -443,7 +450,7 @@ const englishCorePages: readonly SeoRouteMeta[] = [
       sitemapPriority: '0.9',
       ogType: 'website',
       breadcrumbs: [
-        { name: 'Home', path: '/en' },
+        { name: 'Home', path: '/' },
         { name: 'Services', path: '/en/services' },
         { name: sp.title, path: sp.path },
       ],
@@ -497,7 +504,7 @@ export const enNotFoundMeta: SeoRouteMeta = {
   robots: NOINDEX_ROBOTS,
   sitemapPriority: null,
   ogType: 'website',
-  breadcrumbs: [{ name: 'Home', path: '/en' }],
+  breadcrumbs: [{ name: 'Home', path: '/' }],
 };
 
 const LEGAL_ROUTE_PATHS = new Set(['/id/terms', '/id/privacy', '/en/terms', '/en/privacy']);
@@ -595,8 +602,19 @@ function makeOrganizationEntity(origin: string) {
           '@type': 'Offer',
           name: `${pkg.name} (Bundling Siap Online Tahun Ke-1)`,
           description: pkg.summary,
-          price: String(bundle.firstYearTotal),
-          priceCurrency: 'IDR',
+          url: `${origin}/harga-pembuatan-website`,
+          ...(pkg.startingFrom
+            ? {
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: String(bundle.firstYearTotal),
+                  priceCurrency: 'IDR',
+                },
+              }
+            : {
+                price: String(bundle.firstYearTotal),
+                priceCurrency: 'IDR',
+              }),
         };
       }),
     },
@@ -608,7 +626,7 @@ function makeEnglishOrganizationEntity(origin: string) {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${origin}/#organization`,
     name: BRAND_NAME,
-    url: `${origin}/en`,
+    url: `${origin}/`,
     sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL, PORTFOLIO_URL],
     logo: {
       '@type': 'ImageObject',
@@ -668,7 +686,7 @@ function makeEnglishOrganizationEntity(origin: string) {
 }
 
 function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRouteMeta): string {
-  const pageUrl = `${cleanOrigin}${cleanPath}`;
+  const pageUrl = cleanPath === '/' ? `${cleanOrigin}/` : `${cleanOrigin}${cleanPath}`;
 
   if (meta.path === '/en/404' || cleanPath.startsWith('/en/demos/')) {
     return JSON.stringify({
@@ -681,7 +699,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
           name: meta.title,
           description: meta.description,
           inLanguage: 'en',
-          isPartOf: { '@id': `${cleanOrigin}/en#website` },
+          isPartOf: { '@id': `${cleanOrigin}/#website-en` },
         },
       ],
     });
@@ -690,8 +708,8 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'WebSite',
-      '@id': `${cleanOrigin}/en#website`,
-      url: `${cleanOrigin}/en`,
+      '@id': `${cleanOrigin}/#website-en`,
+      url: `${cleanOrigin}/`,
       name: BRAND_NAME,
       inLanguage: 'en',
       description:
@@ -701,7 +719,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     makeEnglishOrganizationEntity(cleanOrigin),
   ];
 
-  if (cleanPath === '/en') {
+  if (cleanPath === '/') {
     graph.push({
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
@@ -709,7 +727,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       name: meta.title,
       description: meta.description,
       inLanguage: 'en',
-      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      isPartOf: { '@id': `${cleanOrigin}/#website-en` },
       about: { '@id': `${cleanOrigin}/#organization` },
     });
     graph.push({
@@ -732,7 +750,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       name: meta.title,
       description: meta.description,
       inLanguage: 'en',
-      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      isPartOf: { '@id': `${cleanOrigin}/#website-en` },
       mainEntity: { '@id': `${cleanOrigin}/#organization` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     });
@@ -756,7 +774,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       name: meta.title,
       description: meta.description,
       inLanguage: 'en',
-      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      isPartOf: { '@id': `${cleanOrigin}/#website-en` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     });
     graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
@@ -784,7 +802,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
       name: meta.title,
       description: meta.description,
       inLanguage: 'en',
-      isPartOf: { '@id': `${cleanOrigin}/en#website` },
+      isPartOf: { '@id': `${cleanOrigin}/#website-en` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     });
     graph.push(makeBreadcrumbSchema(cleanOrigin, meta));
@@ -818,7 +836,7 @@ function buildEnglishJsonLd(cleanPath: string, cleanOrigin: string, meta: SeoRou
     name: meta.title,
     description: meta.description,
     inLanguage: 'en',
-    isPartOf: { '@id': `${cleanOrigin}/en#website` },
+    isPartOf: { '@id': `${cleanOrigin}/#website-en` },
   });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }

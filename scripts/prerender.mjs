@@ -57,6 +57,7 @@ for (const route of routes) {
   const safeOgAlt = escapeAttr(route.ogImageAlt);
   const jsonLd = mod.buildJsonLd(route.path, siteUrl);
   const isNotFound = route.path === '/404' || route.path === '/en/404';
+  const isHeroRoute = route.path === '/id' || route.path === '/';
 
   let html = template
     .replace(/<html\s+lang="[^"]*">/, () => `<html lang="${route.lang}">`)
@@ -75,6 +76,13 @@ for (const route of routes) {
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
       () => `<script type="application/ld+json">${jsonLd}</script>`
     );
+
+  if (!isHeroRoute) {
+    html = html.replace(
+      /\s*<link\s+rel="preload"\s+as="image"\s+href="\/images\/hero\/[^"]*"[^>]*\/>/g,
+      ''
+    );
+  }
 
   if (siteUrl) {
     const absUrl = `${siteUrl}${route.path === '/' ? '/' : route.path}`;
@@ -110,15 +118,7 @@ for (const route of routes) {
 }
 
 if (siteUrl) {
-  const rootRedirectHtml = template
-    .replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/, (_, a, b) => `${a}noindex, follow${b}`)
-    .replace(
-      '</head>',
-      `    <link rel="canonical" href="${siteUrl}/id" />\n  </head>`
-    );
-  writeFileSync(join(distDir, 'index.html'), rootRedirectHtml, 'utf8');
-
-  const today = new Date().toISOString().slice(0, 10);
+  const defaultLastmod = '2026-12-29';
   const indexableRoutes = routes.filter((r) => r.sitemapPriority !== null);
   const urlEntries = indexableRoutes
     .map((r) => {
@@ -133,7 +133,7 @@ if (siteUrl) {
         '  <url>',
         `    <loc>${siteUrl}${r.path === '/' ? '/' : r.path}</loc>`,
         altLines,
-        `    <lastmod>${today}</lastmod>`,
+        `    <lastmod>${r.lastmod || defaultLastmod}</lastmod>`,
         `    <priority>${r.sitemapPriority}</priority>`,
         '  </url>',
       ]

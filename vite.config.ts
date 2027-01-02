@@ -18,9 +18,6 @@ export default defineConfig(({ isSsrBuild }) => ({
               ) {
                 return 'react-vendor';
               }
-              if (id.includes('node_modules/@phosphor-icons/')) {
-                return 'icons-vendor';
-              }
               if (id.includes('node_modules/motion/') || id.includes('node_modules/framer-motion/')) {
                 return 'motion-vendor';
               }

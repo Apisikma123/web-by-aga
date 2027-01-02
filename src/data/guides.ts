@@ -117,8 +117,8 @@ export const guideArticles: readonly GuideArticle[] = [
       'Bandingkan Website Mini Rp199.999 dengan Website Profil Usaha Rp489.999 dan Digital Lengkap Rp699.999 untuk memilih struktur website yang sesuai.',
     category: 'Pemilihan Paket',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    readingMinutes: 4,
+    updatedAt: '2027-01-02',
+    readingMinutes: 5,
     directAnswer:
       'Website Mini (Rp199.999) adalah halaman tunggal ringkas untuk kontak cepat, maksimal 5 layanan teks, dan Pin Lokasi Google Maps + QR Code. Company Profile seperti Website Profil Usaha (Rp489.999) atau Website Profil & Galeri Proyek (Rp699.999) menyajikan identitas PT/CV lebih lengkap, deskripsi keunggulan, hingga galeri proyek untuk meyakinkan calon klien B2B maupun korporat.',
     keyTakeaways: [
@@ -155,11 +155,26 @@ export const guideArticles: readonly GuideArticle[] = [
           'Pilih Website Profil & Galeri Proyek Rp699.999 bila membutuhkan portofolio proyek nyata hingga 15 dokumentasi, Favicon, Open Graph, dan Logo Profesional Rp0.',
         ],
       },
+      {
+        heading: '3. Perbedaan Website Company Profile vs Website Katalog Produk',
+        paragraphs: [
+          'Banyak pemilik usaha bingung memilih antara Company Profile (Website Profil Usaha Rp489.999 atau Profil & Galeri Proyek Rp699.999) dengan Website Katalog Produk (Rp489.999). Keduanya sama-sama tampil profesional untuk UMKM maupun B2B, tetapi fungsi utamanya berbeda.',
+          'Company Profile berfokus pada kredibilitas perusahaan, keahlian tim, dan dokumentasi proyek yang pernah dikerjakan (cocok untuk kontraktor, jasa teknis, dan perusahaan layanan). Sebaliknya, Website Katalog Produk berfokus pada etalase hingga 20 item/SKU berfoto lengkap filter kategori, pencarian nama barang, spesifikasi, dan tombol order otomatis ke WhatsApp (cocok untuk supplier, distributor, percetakan, dan produsen barang).',
+        ],
+        table: {
+          headers: ['Kriteria', 'Website Company Profile', 'Website Katalog Produk (Rp489.999)'],
+          rows: [
+            ['Fokus Utama', 'Profil perusahaan, layanan & rekam jejak proyek', 'Etalase maks. 20 produk/SKU + filter kategori & pencarian'],
+            ['Alur Konversi WA', 'Konsultasi proyek / permintaan survei', 'Pesan atau minta penawaran (RFQ) per item produk langsung'],
+            ['Cocok Untuk', 'Kontraktor, CV/PT jasa, konsultan, interior', 'Supplier B2B, distributor, grosir, percetakan, produsen'],
+          ],
+        },
+      },
     ],
     relatedServicePath: '/jasa-website-company-profile',
     relatedServiceLabel: 'Pelajari Jasa Website Company Profile',
-    secondaryServicePath: '/jasa-website-umkm',
-    secondaryServiceLabel: 'Bandingkan dengan Jasa Website UMKM',
+    secondaryServicePath: '/jasa-website-katalog-produk',
+    secondaryServiceLabel: 'Bandingkan dengan Jasa Website Katalog Produk',
     relatedDemoSlugs: ['mini', 'contractor', 'lengkap'],
     waMessage: 'Halo Aga, saya ingin dibantu memilih antara Website Mini, Website Profil Usaha, atau Website Profil & Galeri Proyek.',
   },
@@ -439,8 +454,8 @@ export const guideArticles: readonly GuideArticle[] = [
       'Panduan cek jasa website UMKM aman: kepemilikan domain atas nama usaha, serah terima source code, skema DP 50/50, biaya tahunan, dan karya nyata.',
     category: 'Panduan Pemilik Bisnis',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-18',
-    readingMinutes: 5,
+    updatedAt: '2027-01-02',
+    readingMinutes: 6,
     directAnswer:
       'Sebelum memilih jasa pembuatan website UMKM, pastikan 5 hal ini tertulis jelas di awal: rincian biaya jasa vs domain/hosting, biaya perpanjangan tahun kedua, kepemilikan domain atas nama bisnis Anda, penyerahan source code setelah lunas, serta portofolio website klien asli yang masih aktif.',
     keyTakeaways: [
@@ -475,6 +490,21 @@ export const guideArticles: readonly GuideArticle[] = [
         paragraphs: [
           'Sebagian besar kolaborasi pembuatan website UMKM saat ini berjalan jarak jauh melalui WhatsApp agar usaha di kota mana pun tetap efisien. Pastikan pengembang mencantumkan rincian paket di halaman resmi, identitas founder yang jelas, serta hasil karya yang bisa diklik langsung oleh calon pelanggan.',
         ],
+      },
+      {
+        heading: '4. Membandingkan Jasa Website Bulanan vs Jasa Pembuatan Web Sekali Bayar',
+        paragraphs: [
+          'Di Indonesia, penyedia jasa pembuatan web umumnya terbagi dua: paket sewa bulanan (website berhenti aktif jika berhenti bayar) dan jasa pembuatan sekali bayar dengan kepemilikan domain di tangan klien. Memahami perbedaan ini menghindarkan bisnis dari biaya berulang yang membengkak pada tahun kedua dan ketiga.',
+        ],
+        table: {
+          headers: ['Aspek Evaluasi', 'Paket Sewa Bulanan Umum', 'Jasa Sekali Bayar (Web by Aga)'],
+          rows: [
+            ['Biaya Jasa Pembuatan', 'Ditagih rutin per bulan / terikat paket langganan', 'Sekali bayar (skema 50/50, DP 50% di awal & 50% sebelum live)'],
+            ['Hosting Website Profil / Katalog', 'Sudah termasuk selama langganan aktif', 'Cloudflare Static Rp0/bln untuk 8 paket statis (tanpa iuran bulanan wajib)'],
+            ['Biaya Wajib Tahun Ke-2+', 'Mengikuti tarif langganan bulanan penuh', 'Perpanjangan domain saja (misal .my.id + DNS Rp60.000/thn; .com est. Rp280.000/thn)'],
+            ['Kepemilikan Source Code', 'Sering tidak diserahkan selama sistem sewa', 'Domain atas nama usaha klien & source code diserahkan setelah lunas 100%'],
+          ],
+        },
       },
     ],
     relatedServicePath: '/jasa-website-umkm',
@@ -692,8 +722,8 @@ export const guideArticles: readonly GuideArticle[] = [
         },
       },
     ],
-    relatedServicePath: '/harga-pembuatan-website',
-    relatedServiceLabel: 'Lihat Rincian Custom App & Server Pro cPanel',
+    relatedServicePath: '/jasa-website-custom',
+    relatedServiceLabel: 'Lihat Jasa Pembuatan Website Custom',
     secondaryServicePath: '/jasa-website-katalog-produk',
     secondaryServiceLabel: 'Lihat Alternatif Katalog Statis WhatsApp',
     relatedDemoSlugs: ['custom-app', 'booking', 'industrial-catalog'],

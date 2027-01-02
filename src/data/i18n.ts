@@ -17,16 +17,17 @@ export interface HreflangLink {
  * (per Google Search Central multilingual guidelines: reciprocal indexable pages only).
  */
 export const RECIPROCAL_ROUTE_PAIRS: readonly RouteLocalePair[] = [
-  { idPath: '/id', enPath: '/en' },
+  { idPath: '/id', enPath: '/' },
   { idPath: '/harga-pembuatan-website', enPath: '/en/pricing' },
   { idPath: '/tentang', enPath: '/en/about' },
   { idPath: '/jasa-website-company-profile', enPath: '/en/services/business-websites' },
   { idPath: '/jasa-website-katalog-produk', enPath: '/en/services/industrial-product-catalogs' },
+  { idPath: '/jasa-website-custom', enPath: '/en/services/custom-business-web-applications' },
   { idPath: '/id/inquiry', enPath: '/en/inquiry' },
 ];
 
 const NOINDEX_OR_REDIRECT_PATHS = new Set([
-  '/',
+  '/en',
   '/404',
   '/en/404',
   ...(PUBLIC_LEGAL_PAGES_ENABLED ? ['/id/terms', '/id/privacy', '/en/terms', '/en/privacy'] : []),
@@ -48,7 +49,6 @@ const ID_TO_EN_SWITCH_FALLBACK: Readonly<Record<string, string>> = {
 const EN_TO_ID_SWITCH_FALLBACK: Readonly<Record<string, string>> = {
   '/en/services': '/jasa-website-umkm',
   '/en/services/equipment-rental-websites': '/jasa-website-company-profile',
-  '/en/services/custom-business-web-applications': '/panduan/kapan-bisnis-butuh-aplikasi-web-custom',
   '/en/work': '/demo',
   '/en/process': '/id#proses',
   '/en/privacy': '/id/privacy',
@@ -62,7 +62,7 @@ export function normalizePathname(pathname: string): string {
 
 export function isEnglishPath(pathname: string): boolean {
   const clean = normalizePathname(pathname);
-  return clean === '/en' || clean.startsWith('/en/');
+  return clean === '/' || clean === '/en' || clean.startsWith('/en/');
 }
 
 export function getLocaleFromPath(pathname: string): SiteLocale {
@@ -79,7 +79,7 @@ export function getAlternatePath(pathname: string, targetLocale: SiteLocale): st
     if (pair) return pair.enPath;
     if (clean.startsWith('/demo/')) return '/en/work';
     if (clean.startsWith('/panduan/')) return '/en/process';
-    return ID_TO_EN_SWITCH_FALLBACK[clean] ?? '/en';
+    return ID_TO_EN_SWITCH_FALLBACK[clean] ?? '/';
   }
 
   const pair = RECIPROCAL_ROUTE_PAIRS.find((p) => p.enPath === clean);
@@ -104,7 +104,7 @@ export function getHreflangLinks(pathname: string): readonly HreflangLink[] {
     return [
       { hrefLang: 'id', path: pair.idPath },
       { hrefLang: 'en', path: pair.enPath },
-      { hrefLang: 'x-default', path: pair.idPath },
+      { hrefLang: 'x-default', path: pair.enPath },
     ];
   }
 

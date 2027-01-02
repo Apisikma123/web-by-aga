@@ -96,7 +96,7 @@ export const enSolutionCategories: readonly EnSolutionCategory[] = [
 ];
 
 export const enNavLinks = [
-  { label: 'Home', to: '/en' },
+  { label: 'Home', to: '/' },
   { label: 'Work', to: '/en/work' },
   { label: 'Services', to: '/en/services' },
   { label: 'Pricing', to: '/en/pricing' },

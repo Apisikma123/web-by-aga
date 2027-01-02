@@ -83,12 +83,21 @@ for (const abs of allHtmlAbs) {
   else if (rel.endsWith('/index.html')) routeMap.set('/' + rel.slice(0, -'/index.html'.length), rel);
 }
 
-// 1. Prerendered route count & root fallback
+// 1. Prerendered route count & dual homepage checks (/ EN + /id ID)
 const rootMeta = parseHtmlMeta(readDist('index.html'));
+const idHomeMeta = parseHtmlMeta(readDist('id/index.html'));
 record(
   'prerender_routes',
-  routeMap.size >= 67 && rootMeta.canonical === `${origin}/id` && rootMeta.robots === 'noindex, follow',
-  `routes=${routeMap.size}, rootCanonical=${rootMeta.canonical}, rootRobots=${rootMeta.robots}`
+  routeMap.size >= 67 &&
+    rootMeta.lang === 'en' &&
+    rootMeta.canonical === `${origin}/` &&
+    rootMeta.robots.startsWith('index, follow') &&
+    rootMeta.hasPrerenderContent &&
+    idHomeMeta.lang === 'id' &&
+    idHomeMeta.canonical === `${origin}/id` &&
+    idHomeMeta.robots.startsWith('index, follow') &&
+    idHomeMeta.hasPrerenderContent,
+  `routes=${routeMap.size}, rootLang=${rootMeta.lang}, rootCanonical=${rootMeta.canonical}, rootRobots=${rootMeta.robots}, idLang=${idHomeMeta.lang}, idCanonical=${idHomeMeta.canonical}`
 );
 
 // 2. Per-route SEO: lang, canonical, title, desc, OG/Twitter, JSON-LD, prerendered HTML, currency isolation
@@ -97,20 +106,40 @@ const descs = new Map();
 const hreflangGraph = new Map();
 const perRouteFailures = [];
 const currencyLeaks = [];
+const soft404Failures = [];
+const heroPreloadFailures = [];
+
+const commercialRoutes = new Set([
+  '/',
+  '/id',
+  '/harga-pembuatan-website',
+  '/jasa-website-umkm',
+  '/jasa-website-company-profile',
+  '/jasa-website-katalog-produk',
+  '/jasa-landing-page',
+  '/jasa-website-custom',
+  '/tentang',
+  '/en/pricing',
+  '/en/services/business-websites',
+  '/en/services/industrial-product-catalogs',
+  '/en/services/equipment-rental-websites',
+  '/en/services/custom-business-web-applications',
+]);
 
 for (const [route, rel] of routeMap.entries()) {
-  if (route === '/' || route === '/404' || route === '/en/404') continue;
+  if (route === '/404' || route === '/en/404') continue;
   const html = readDist(rel);
   const m = parseHtmlMeta(html);
-  const isEn = route === '/en' || route.startsWith('/en/');
+  const isEn = route === '/' || route === '/en' || route.startsWith('/en/');
   const expectLang = isEn ? 'en' : 'id';
   const expectLocale = isEn ? 'en_US' : 'id_ID';
+  const expectUrl = route === '/' ? `${origin}/` : `${origin}${route}`;
 
   if (m.lang !== expectLang) perRouteFailures.push(`${route}: lang=${m.lang} != ${expectLang}`);
-  if (m.canonical !== `${origin}${route}`) perRouteFailures.push(`${route}: canonical=${m.canonical}`);
+  if (m.canonical !== expectUrl) perRouteFailures.push(`${route}: canonical=${m.canonical}`);
   if (!m.title || !m.desc) perRouteFailures.push(`${route}: missing title/desc`);
   if (m.ogLocale !== expectLocale) perRouteFailures.push(`${route}: og:locale=${m.ogLocale}`);
-  if (m.ogUrl !== `${origin}${route}`) perRouteFailures.push(`${route}: og:url=${m.ogUrl}`);
+  if (m.ogUrl !== expectUrl) perRouteFailures.push(`${route}: og:url=${m.ogUrl}`);
   if (!m.ogTitle || !m.ogDesc || !m.ogImg || !m.twTitle || !m.twDesc) {
     perRouteFailures.push(`${route}: incomplete OG/Twitter tags`);
   }
@@ -119,7 +148,7 @@ for (const [route, rel] of routeMap.entries()) {
   try {
     const parsed = JSON.parse(m.ldRaw);
     const s = JSON.stringify(parsed);
-    if (s.includes(`"${origin}/"`)) perRouteFailures.push(`${route}: JSON-LD points to root /`);
+    if (s.includes(`"${origin}/en"`)) perRouteFailures.push(`${route}: JSON-LD points to redirecting /en`);
   } catch (e) {
     perRouteFailures.push(`${route}: invalid JSON-LD (${e.message})`);
   }
@@ -129,7 +158,24 @@ for (const [route, rel] of routeMap.entries()) {
   hreflangGraph.set(route, m.hreflangs);
 
   const mainHtml = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [])[1] || html;
-  const visibleText = mainHtml.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+  const visibleText = mainHtml.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const wordCount = visibleText ? visibleText.split(' ').length : 0;
+
+  if (/Alamat halaman yang Anda tuju tidak tersedia|Page not found/i.test(m.h1)) {
+    soft404Failures.push(`${route}: rendered NotFound H1 (${m.h1})`);
+  }
+  if (commercialRoutes.has(route)) {
+    if (!m.robots.startsWith('index, follow')) {
+      soft404Failures.push(`${route}: commercial page is not index, follow (${m.robots})`);
+    }
+    if (wordCount < 300) {
+      soft404Failures.push(`${route}: commercial page too thin (${wordCount} words)`);
+    }
+  }
+  if (route !== '/id' && route !== '/' && /rel="preload"[^>]*href="\/images\/hero\//i.test(html)) {
+    heroPreloadFailures.push(`${route}: unused hero preload`);
+  }
+
   if (isEn && /Rp\s?\d/.test(visibleText)) {
     currencyLeaks.push(`${route} -> ${visibleText.match(/Rp\s?[\d.,]+/g)?.join(',')}`);
   }
@@ -139,6 +185,8 @@ for (const [route, rel] of routeMap.entries()) {
 }
 
 record('per_route_seo_jsonld_ssr', perRouteFailures.length === 0, perRouteFailures.join('; '));
+record('no_soft_404_and_commercial_indexability', soft404Failures.length === 0, soft404Failures.join('; '));
+record('hero_preload_scoped_to_home', heroPreloadFailures.length === 0, heroPreloadFailures.join('; '));
 
 const dupTitles = [...titles.entries()].filter(([, v]) => v.length > 1);
 const dupDescs = [...descs.entries()].filter(([, v]) => v.length > 1);
@@ -149,19 +197,20 @@ record(
 );
 record('currency_isolation_id_en', currencyLeaks.length === 0, currencyLeaks.join('; '));
 
-// 3. Homepage & reciprocal hreflang
+// 3. Dual Homepage (/ EN + /id ID) & reciprocal hreflang
 const idMeta = parseHtmlMeta(readDist('id/index.html'));
-const enMeta = parseHtmlMeta(readDist('en/index.html'));
+const enMeta = parseHtmlMeta(readDist('index.html'));
 const expectedHomeHreflang = JSON.stringify([
   { hl: 'id', href: `${origin}/id` },
-  { hl: 'en', href: `${origin}/en` },
-  { hl: 'x-default', href: `${origin}/id` },
+  { hl: 'en', href: `${origin}/` },
+  { hl: 'x-default', href: `${origin}/` },
 ]);
 const hreflangFailures = [];
 if (JSON.stringify(idMeta.hreflangs) !== expectedHomeHreflang) hreflangFailures.push('/id hreflangs mismatch');
-if (JSON.stringify(enMeta.hreflangs) !== expectedHomeHreflang) hreflangFailures.push('/en hreflangs mismatch');
+if (JSON.stringify(enMeta.hreflangs) !== expectedHomeHreflang) hreflangFailures.push('/ hreflangs mismatch');
 
 for (const [route, alts] of hreflangGraph.entries()) {
+  const selfHref = route === '/' ? `${origin}/` : `${origin}${route}`;
   for (const alt of alts) {
     const target = alt.href.replace(origin, '') || '/';
     if (!routeMap.has(target)) {
@@ -169,7 +218,7 @@ for (const [route, alts] of hreflangGraph.entries()) {
       continue;
     }
     const targetAlts = hreflangGraph.get(target) || [];
-    if (!targetAlts.some((t) => t.href === `${origin}${route}`)) {
+    if (!targetAlts.some((t) => t.href === selfHref)) {
       hreflangFailures.push(`${route} -> ${target} not reciprocal`);
     }
   }
@@ -189,7 +238,7 @@ for (const lp of ['/id/privacy', '/id/terms', '/en/privacy', '/en/terms']) {
 if (!readDist('id/index.html').includes('href="/id/privacy"') || !readDist('id/index.html').includes('href="/id/terms"')) {
   legalFailures.push('ID footer missing legal links');
 }
-if (!readDist('en/index.html').includes('href="/en/privacy"') || !readDist('en/index.html').includes('href="/en/terms"')) {
+if (!readDist('index.html').includes('href="/en/privacy"') || !readDist('index.html').includes('href="/en/terms"')) {
   legalFailures.push('EN footer missing legal links');
 }
 record('legal_noindex_and_language', legalFailures.length === 0, legalFailures.join('; '));
@@ -200,7 +249,7 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const sitemapFailures = [];
 if (!sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>')) sitemapFailures.push('missing XML declaration');
 for (const forbidden of [
-  '/',
+  '/en',
   '/id/privacy',
   '/id/terms',
   '/en/privacy',
@@ -213,13 +262,14 @@ for (const forbidden of [
   if (locs.includes(`${origin}${forbidden}`)) sitemapFailures.push(`forbidden URL in sitemap: ${forbidden}`);
 }
 for (const required of [
+  '/',
   '/id',
-  '/en',
   '/demo',
   '/jasa-website-umkm',
   '/jasa-website-company-profile',
   '/jasa-website-katalog-produk',
   '/jasa-landing-page',
+  '/jasa-website-custom',
   '/harga-pembuatan-website',
   '/tentang',
   '/panduan',
@@ -269,8 +319,8 @@ for (const [route, rel] of routeMap.entries()) {
   const html = readDist(rel);
   for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
     const target = m[1].replace(/\/+$/, '') || '/';
-    if (target === '/') {
-      if (route !== '/') brokenLinks.add(`${route} -> /`);
+    if (target === '/en') {
+      brokenLinks.add(`${route} -> /en (redirecting legacy path)`);
       continue;
     }
     if (!routeMap.has(target) && !existsSync(join(dist, target.slice(1)))) {
@@ -282,15 +332,17 @@ record('zero_broken_internal_links', brokenLinks.size === 0, [...brokenLinks].jo
 
 // 8. Vercel config & CSP SHA-256 hash
 const vercel = JSON.parse(readFileSync(join(repo, 'vercel.json'), 'utf8'));
-const hasRoot308 = vercel.redirects?.some(
-  (r) => r.source === '/' && r.destination === '/id' && r.permanent === true
+const hasRootRedirToId = vercel.redirects?.some(
+  (r) => r.source === '/' && r.destination === '/id'
 );
-const hasOldEnRedir = vercel.redirects?.some((r) => r.source === '/en');
+const hasEnRedirToRoot = vercel.redirects?.some(
+  (r) => r.source === '/en' && r.destination === '/' && r.permanent === true
+);
 const hasRewrites = Array.isArray(vercel.rewrites) && vercel.rewrites.length > 0;
 record(
   'vercel_redirect_config',
-  Boolean(hasRoot308 && !hasOldEnRedir && vercel.trailingSlash === false && !hasRewrites),
-  `root308=${hasRoot308}, oldEnRedir=${hasOldEnRedir}, trailingSlash=${vercel.trailingSlash}, rewrites=${hasRewrites}`
+  Boolean(!hasRootRedirToId && hasEnRedirToRoot && vercel.trailingSlash === false && !hasRewrites),
+  `rootRedirToId=${hasRootRedirToId}, enToRoot308=${hasEnRedirToRoot}, trailingSlash=${vercel.trailingSlash}, rewrites=${hasRewrites}`
 );
 
 const indexSrc = readFileSync(join(repo, 'index.html'), 'utf8');
@@ -303,7 +355,7 @@ record('csp_inline_script_hash', cspHeader.includes(cspHash), cspHash);
 
 // 9. Content structure, WhatsApp CTAs & accidental duplicate blocks
 const idHtml = readDist('id/index.html');
-const enHtml = readDist('en/index.html');
+const enHtml = readDist('index.html');
 const demoHtml = readDist('demo/index.html');
 const enWorkHtml = readDist('en/work/index.html');
 const idFeaturedDemos = (idHtml.match(/Buka Demo/g) || []).length;
@@ -438,7 +490,7 @@ async function runCdpRuntimeCheck(browserPath, baseUrl) {
           returnByValue: true,
         });
         snap = JSON.parse(evalRes.result.value);
-        if (r === '/' ? snap.path === '/id' && snap.h1.length > 0 : snap.ready === 'complete' && snap.h1.length > 0) {
+        if (r === '/en' ? snap.path === '/' && snap.h1.length > 0 : snap.ready === 'complete' && snap.h1.length > 0) {
           break;
         }
       }
@@ -465,13 +517,14 @@ try {
     record('local_preview_http', false, 'Preview server did not start');
   } else {
     const httpRoutes = [
+      '/',
       '/id',
-      '/en',
       '/demo',
       '/jasa-website-umkm',
       '/jasa-website-company-profile',
       '/jasa-website-katalog-produk',
       '/jasa-landing-page',
+      '/jasa-website-custom',
       '/harga-pembuatan-website',
       '/tentang',
       '/panduan',
@@ -508,12 +561,19 @@ try {
     if (browserPath && typeof WebSocket !== 'undefined') {
       const cdp = await runCdpRuntimeCheck(browserPath, baseUrl);
       const rootNav = cdp.results.find((r) => r.requested === '/');
+      const idNav = cdp.results.find((r) => r.requested === '/id');
+      const enNav = cdp.results.find((r) => r.requested === '/en');
       const overflowPages = cdp.results.filter((r) => r.overflowX).map((r) => `${r.requested}(${r.scrollW}>${r.innerW})`);
-      const spaRedirectOk = rootNav?.path === '/id';
+      const dualHomeRuntimeOk =
+        rootNav?.path === '/' &&
+        rootNav?.lang === 'en' &&
+        idNav?.path === '/id' &&
+        idNav?.lang === 'id' &&
+        enNav?.path === '/';
       record(
         'browser_runtime_console_and_mobile_layout',
-        cdp.runtimeErrors.length === 0 && spaRedirectOk && overflowPages.length === 0,
-        `spaRootTo=${rootNav?.path}, runtimeErrors=${cdp.runtimeErrors.length}, mobileOverflow=${overflowPages.join(',') || 'none'}${
+        cdp.runtimeErrors.length === 0 && dualHomeRuntimeOk && overflowPages.length === 0,
+        `root=${rootNav?.path}(${rootNav?.lang}), id=${idNav?.path}(${idNav?.lang}), enTo=${enNav?.path}, runtimeErrors=${cdp.runtimeErrors.length}, mobileOverflow=${overflowPages.join(',') || 'none'}${
           cdp.runtimeErrors.length ? ' | ' + cdp.runtimeErrors.join('; ') : ''
         }`
       );

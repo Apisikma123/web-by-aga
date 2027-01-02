@@ -100,7 +100,7 @@ const coreSolutions = [
     name: 'Rental Armada, Alat Berat & Custom',
     detail: 'Katalog unit sewa dengan spesifikasi kapasitas, syarat sewa, cek ketersediaan WA, hingga sistem aplikasi web custom.',
     priceHint: `Rental ${standardBundlePriceLabel(rentalBundle)} · Custom ${standardBundlePriceLabel(customBundle)}`,
-    to: '/jasa-landing-page',
+    to: '/jasa-website-custom',
   },
 ] as const;
 
@@ -258,10 +258,10 @@ export function Home() {
     <div className="bg-paper text-ink">
       {/* 1. HERO: COMMERCIAL KEYWORD + BUSINESS PROBLEM SOLVER + ONE TAP TO CONTACT */}
       <Hero
-        eyebrow="Web by Aga · Jasa Website Bisnis Indonesia"
+        eyebrow="Web by Aga · Jasa Pembuatan Web & Website Bisnis Profesional"
         titleLead="Jasa Pembuatan Website untuk Usaha dan Bisnis"
-        titleAccent="yang lebih jelas, tepercaya, dan mudah dihubungi."
-        subtitle={`Pembuatan Website Mini (1 halaman), Profil Usaha, Company Profile, Katalog Produk, Landing Page, Website Rental, hingga Aplikasi Web Custom. Dikerjakan langsung oleh developer — paket Website Mini mulai ${standardBundlePriceLabel(miniBundle)} siap online (skema 50/50).`}
+        titleAccent="di Indonesia."
+        subtitle={`Profil usaha, website UMKM, company profile, katalog produk, landing page, hingga aplikasi web custom yang jelas, tepercaya, dan mudah dihubungi via WhatsApp. Paket siap online mulai ${standardBundlePriceLabel(miniBundle)} (skema 50/50).`}
         primaryAction={
           <WhatsAppLink
             message={waMessages.general}
@@ -289,7 +289,7 @@ export function Home() {
         }
         marketNotice={
           <Link
-            to="/en"
+            to="/"
             hrefLang="en"
             className="inline-flex min-h-11 items-center gap-1 underline decoration-white/35 transition-base hover:text-[#e7c37e]"
           >
@@ -796,6 +796,12 @@ export function Home() {
               </Link>
               <Link to="/jasa-landing-page" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
                 Jasa Landing Page Bisnis
+              </Link>
+              <Link to="/jasa-website-custom" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Jasa Website Custom
+              </Link>
+              <Link to="/harga-pembuatan-website" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
+                Harga Jasa Pembuatan Website
               </Link>
               <Link to="/panduan/biaya-pembuatan-website-umkm" className="inline-flex min-h-10 items-center underline decoration-forest/35 hover:text-accent">
                 Panduan Biaya Website Usaha

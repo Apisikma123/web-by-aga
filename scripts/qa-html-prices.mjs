@@ -95,7 +95,7 @@ async function main() {
     const allLiveUrls = [...new Set([...sitemapUrls, ...extraNonIndexableUrls])];
     for (const u of allLiveUrls) {
       const pathname = new URL(u).pathname;
-      const isEn = pathname === '/en' || pathname.startsWith('/en/');
+      const isEn = pathname === '/' || pathname === '/en' || pathname.startsWith('/en/');
       const html = await (await fetch(u)).text();
       checked++;
       failures.push(...auditHtml(`LIVE:${pathname}`, html, isEn));
@@ -117,7 +117,7 @@ async function main() {
       ) {
         continue;
       }
-      const isEn = rel === 'en/index.html' || rel.startsWith('en/');
+      const isEn = rel === 'index.html' || rel === 'en/index.html' || rel.startsWith('en/');
       const html = readFileSync(abs, 'utf8');
       checked++;
       failures.push(...auditHtml(`dist/${rel}`, html, isEn));
